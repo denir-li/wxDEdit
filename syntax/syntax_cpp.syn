@@ -4,6 +4,12 @@ CaseSensitive=Yes
 Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
 LineComment=//
 BlockComment=/* */
+
+FoldBraces={ }
+FoldOpen=#if #ifdef #ifndef
+FoldClose=#endif
+FoldMiddle=#else #elif
+FoldComment=Yes
 EscapeChar=\
 StringChar="'
 DirectiveLeading=#

@@ -657,7 +657,7 @@ bool CheckTextNumMin(const wxStaticText* label, const wxTextCtrl* txtctrl, int64
 
 	if (n < minval)
 	{
-		errmsg = wxString::Format(_("%s should not less than %lld."), name.wc_str(), minval);
+		errmsg = wxString::Format(_("%s should not less than %lld."), name.wc_str(), (long long)minval);
 		return false;
 	}
 	return true;
@@ -797,7 +797,7 @@ void WXMEnumerationDialog::OnChoiceNumSysSelect(wxCommandEvent& event)
 
 	if (ns->Max() < std::numeric_limits<int64_t>::max())
 	{
-		wxString note0 = wxString::Format(_("Note: This numbering system can only represent the range of 1-%lld.\n"), ns->Max());
+		wxString note0 = wxString::Format(_("Note: This numbering system can only represent the range of 1-%lld.\n"), (long long)ns->Max());
 		wxString note1 = _("Numbers out of range will be represent in Latin numbering system with grouping separator.");
 		wxMessageBox(note0 + note1, wxT("wxMEdit"), wxICON_INFORMATION);
 	}

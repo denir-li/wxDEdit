@@ -29,6 +29,71 @@
 #include <wx/image.h>
 #include <wx/dataobj.h>
 #include <wx/datetime.h>
+
+// ---- word auto-completion popup ----
+#include <wx/popupwin.h>
+#include <wx/listbox.h>
+#include <unicode/uscript.h>
+#include <algorithm>
+
+class WXMAutoCompletePopup : public wxPopupWindow
+{
+public:
+    WXMAutoCompletePopup(MadEdit *edit)
+        : wxPopupWindow(edit, wxBORDER_SIMPLE), m_edit(edit)
+    {
+        m_list = new wxListBox(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0, nullptr, wxLB_SINGLE);
+        m_list->Bind(wxEVT_LISTBOX_DCLICK, &WXMAutoCompletePopup::OnDClick, this);
+        m_list->Bind(wxEVT_LISTBOX, &WXMAutoCompletePopup::OnClick, this);
+    }
+    wxListBox *List() { return m_list; }
+
+    void Fill(const wxArrayString &items, const wxFont &font, const wxPoint &below, int rowheight)
+    {
+        m_list->SetFont(font);
+        m_list->Set(items);
+        m_list->SetSelection(0);
+
+        wxClientDC dc(m_list);
+        dc.SetFont(font);
+        int w = 0, h = 0;
+        for(size_t i = 0; i < items.GetCount(); ++i)
+        {
+            wxSize sz = dc.GetTextExtent(items[i]);
+            if(sz.x > w) w = sz.x;
+            if(sz.y > h) h = sz.y;
+        }
+        const int itemh = h + 6;
+        const int rows = std::min<int>(int(items.GetCount()), 10);
+        wxSize size(std::max(w + 40, 120), rows * itemh + 6);
+        m_list->SetSize(size);
+        SetClientSize(size);
+
+        // below the caret row; above it when there is no room
+        wxPoint pos = below;
+        wxRect screen(0, 0, wxSystemSettings::GetMetric(wxSYS_SCREEN_X), wxSystemSettings::GetMetric(wxSYS_SCREEN_Y));
+        if(pos.y + size.y > screen.GetBottom())
+            pos.y -= size.y + rowheight;
+        if(pos.x + size.x > screen.GetRight())
+            pos.x = std::max(0, screen.GetRight() - size.x);
+        SetPosition(pos);
+    }
+
+private:
+    void OnDClick(wxCommandEvent &)
+    {
+        m_edit->ACAccept();
+        m_edit->SetFocus();
+    }
+    void OnClick(wxCommandEvent &)
+    {
+        m_edit->SetFocus();     // keep typing in the editor
+    }
+
+    MadEdit   *m_edit;
+    wxListBox *m_list;
+};
+
 #ifdef __WXMSW__
 # include <wx/msw/private.h>
 # include <wx/fontutil.h>
@@ -1038,6 +1103,18 @@ int MadEdit::GetLineByRow(MadLineIterator &lit, wxFileOffset &pos, int &rowid)
         }
     }
 
+    // skip lines hidden by code folding (they occupy no row)
+    if(lit->m_FoldHidden)
+    {
+        MadLineIterator nx = lit;
+        while(lit->m_FoldHidden && ++nx != m_Lines->m_LineList.end())
+        {
+            pos += lit->m_Size;
+            lit = nx;
+            ++lineid;
+        }
+    }
+
     if(m_UpdateValidPos<0 || (m_UpdateValidPos>0 && rowid<m_ValidPos_rowid))
     {
         m_ValidPos_iter     = lit;
@@ -1352,6 +1429,19 @@ void MadEdit::UpdateCaretByPos(MadCaretPos &caretPos,
                                int &ucharPos)
 {
     wxFileOffset pos=caretPos.pos;
+
+    if(m_HasFolds && !m_FoldUpdating)
+    {
+        MadLineIterator flit;
+        wxFileOffset fpos = caretPos.pos;
+        int frow;
+        GetLineByPos(flit, fpos, frow);
+        if(flit->m_FoldHidden)
+        {
+            FoldEnsureLineVisible(flit);
+            FoldUpdateAfterChange();
+        }
+    }
 
     caretPos.lineid=GetLineByPos(caretPos.iter, pos, caretPos.rowid);
 
@@ -1790,6 +1880,188 @@ void MadEdit::PaintText(wxDC *dc, int x, int y, const ucs4_t *text, const int *w
 #endif //__WXMSW__
 }
 
+//===========================================================================
+// Highlight all occurrences of the searching text (gedit-like)
+//===========================================================================
+#include <unicode/uchar.h>
+#include <boost/xpressive/xpressive_dynamic.hpp>
+
+namespace
+{
+    struct SearchHighlightState
+    {
+        bool active = false;
+        bool caseSensitive = false;
+        bool wholeWord = false;
+        bool regex = false;
+        std::vector<ucs4_t> pattern;        // case-folded when !caseSensitive
+        boost::xpressive::wsregex expr;
+    };
+    SearchHighlightState sg_hl;
+
+    inline ucs4_t FoldCase(ucs4_t c) { return (ucs4_t)u_foldCase((UChar32)c, U_FOLD_CASE_DEFAULT); }
+}
+
+void MadEdit::SetSearchHighlight(const wxString &text, bool caseSensitive, bool wholeWord, bool regex)
+{
+    sg_hl.active = false;
+    sg_hl.pattern.clear();
+    if(text.IsEmpty())
+        return;
+
+    sg_hl.caseSensitive = caseSensitive;
+    sg_hl.wholeWord = wholeWord;
+    sg_hl.regex = regex;
+
+    if(regex)
+    {
+        try
+        {
+            using namespace boost::xpressive;
+            regex_constants::syntax_option_type opt = regex_constants::ECMAScript;
+            if(!caseSensitive) opt = opt | regex_constants::icase;
+            sg_hl.expr = wsregex::compile(text.ToStdWstring(), opt);
+        }
+        catch(...)
+        {
+            return; // invalid expression: no highlighting
+        }
+    }
+    else
+    {
+        for(wxString::const_iterator it = text.begin(); it != text.end(); ++it)
+        {
+            ucs4_t c = (ucs4_t)(wxUniChar(*it).GetValue());
+            sg_hl.pattern.push_back(caseSensitive ? c : FoldCase(c));
+        }
+    }
+    sg_hl.active = true;
+}
+
+void MadEdit::ClearSearchHighlight()
+{
+    sg_hl.active = false;
+    sg_hl.pattern.clear();
+}
+
+bool MadEdit::HasSearchHighlight()
+{
+    return sg_hl.active;
+}
+
+void MadEdit::PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, const std::vector<int> &xs,
+                                    const std::vector<int> &ws, const std::vector<size_t> &segs,
+                                    const std::vector<std::pair<wxColor, wxFont*> > &segattrs,
+                                    int row_top, int text_top, int minleft, int maxright, const wxColor &textbg)
+{
+    const size_t n = chars.size();
+    if(n == 0 || !sg_hl.active)
+        return;
+
+    // collect matches [begin, end) in this row
+    std::vector<std::pair<size_t, size_t> > matches;
+
+    struct Boundary
+    {
+        MadSyntax *syn;
+        bool IsDelim(ucs4_t uc) const { return uc <= 0x20 || uc == 0x3000 || syn->IsDelimiter(uc); }
+    } bd = { m_Syntax };
+    const std::vector<ucs4_t> &cs = chars;
+    auto is_word_boundary = [&](size_t pos) -> bool
+    {
+        if(pos == 0 || pos >= n) return true;
+        return bd.IsDelim(cs[pos]) || bd.IsDelim(cs[pos - 1]);
+    };
+
+    if(sg_hl.regex)
+    {
+        std::wstring ws_row;
+        ws_row.reserve(n);
+        for(size_t i = 0; i < n; ++i) ws_row.push_back((wchar_t)chars[i]);
+
+        using namespace boost::xpressive;
+        try
+        {
+            wsregex_iterator it(ws_row.begin(), ws_row.end(), sg_hl.expr), end;
+            for(; it != end; ++it)
+            {
+                size_t b = (size_t)it->position(0);
+                size_t len = (size_t)it->length(0);
+                if(len == 0) continue;
+                if(sg_hl.wholeWord && (!is_word_boundary(b) || !is_word_boundary(b + len))) continue;
+                matches.push_back(std::make_pair(b, b + len));
+            }
+        }
+        catch(...)
+        {
+        }
+    }
+    else
+    {
+        const std::vector<ucs4_t> &pat = sg_hl.pattern;
+        const size_t m = pat.size();
+        if(m == 0 || m > n) return;
+
+        std::vector<ucs4_t> row(chars);
+        if(!sg_hl.caseSensitive)
+            for(size_t i = 0; i < n; ++i) row[i] = FoldCase(row[i]);
+
+        for(size_t i = 0; i + m <= n; )
+        {
+            if(std::equal(pat.begin(), pat.end(), row.begin() + i) &&
+               (!sg_hl.wholeWord || (is_word_boundary(i) && is_word_boundary(i + m))))
+            {
+                matches.push_back(std::make_pair(i, i + m));
+                i += m;
+            }
+            else
+                ++i;
+        }
+    }
+
+    if(matches.empty())
+        return;
+
+    // highlight color: light yellow on light schemes, dark amber on dark schemes
+    const int lum = (textbg.Red() * 299 + textbg.Green() * 587 + textbg.Blue() * 114) / 1000;
+    const wxColor hlcolor = (lum >= 128) ? wxColor(0xFF, 0xEB, 0x5A) : wxColor(0x80, 0x60, 0x00);
+
+    const wxColor saved_color = m_Syntax->nw_Color;
+
+    for(size_t k = 0; k < matches.size(); ++k)
+    {
+        const size_t b = matches[k].first, e = matches[k].second;
+        int x0 = xs[b];
+        int x1 = xs[e - 1] + ws[e - 1];
+        if(x1 <= minleft || x0 >= maxright) continue;
+        int cx0 = std::max(x0, minleft), cx1 = std::min(x1, maxright);
+
+        dc->SetPen(*wxThePenList->FindOrCreatePen(hlcolor, 1, wxPENSTYLE_SOLID));
+        dc->SetBrush(*wxTheBrushList->FindOrCreateBrush(hlcolor));
+        dc->DrawRectangle(cx0, row_top, cx1 - cx0, m_RowHeight);
+
+        // redraw the matched characters over the highlight, segment by segment
+        size_t i = b;
+        while(i < e)
+        {
+            size_t j = i + 1;
+            while(j < e && segs[j] == segs[i]) ++j;
+
+            if(chars[i] != 0x20 && chars[i] != 0x09)
+            {
+                const std::pair<wxColor, wxFont*> &attr = segattrs[segs[i]];
+                m_Syntax->nw_Color = attr.first;
+                dc->SetTextForeground(attr.first);
+                dc->SetFont(*attr.second);
+                PaintText(dc, xs[i], text_top, &chars[i], &ws[i], int(j - i), minleft, maxright);
+            }
+            i = j;
+        }
+    }
+
+    m_Syntax->nw_Color = saved_color;
+}
+
 void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowcount, const wxColor &bgcolor)
 {
     MadLineIterator lineiter;
@@ -1865,6 +2137,12 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
     int SelLeft=0/*?*/, SelRight=0/*?*/;
     int xpos1=0, xpos2=0;
 
+    // per-row buffers for highlighting the searching text
+    std::vector<ucs4_t> hl_chars;
+    std::vector<int> hl_xs, hl_ws;
+    std::vector<size_t> hl_segs;
+    std::vector<std::pair<wxColor, wxFont*> > hl_segattrs;
+
     // Begin Paint Lines
     for(;;)                         // every line
     {
@@ -1872,6 +2150,9 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
         {
             left = leftpos;
             wxColor current_bgcolor = bgcolor;
+
+            const bool collect_hl = sg_hl.active && CanShowSearchHighlight();
+            hl_chars.clear(); hl_xs.clear(); hl_ws.clear(); hl_segs.clear(); hl_segattrs.clear();
 
             // paint left margin
             int leftmarginwidth=m_LeftMarginWidth-m_DrawingXPos;
@@ -1915,6 +2196,19 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
             do                        // every word of row
             {
                 wordlength = m_Syntax->NextWord(wordwidth);
+                if(wordlength && collect_hl)
+                {
+                    hl_segattrs.push_back(std::make_pair(m_Syntax->nw_Color, m_Syntax->nw_Font));
+                    int x = left;
+                    for(int wi = 0; wi < wordlength; ++wi)
+                    {
+                        hl_chars.push_back(m_WordBuffer[wi]);
+                        hl_xs.push_back(x);
+                        hl_ws.push_back(m_WidthBuffer[wi]);
+                        hl_segs.push_back(hl_segattrs.size() - 1);
+                        x += m_WidthBuffer[wi];
+                    }
+                }
                 if(wordlength)
                 {
                     if(left < maxright && left + wordwidth > minleft)
@@ -2060,6 +2354,13 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
                 }
             }
 
+            if(collect_hl)
+            {
+                PaintSearchHighlights(dc, hl_chars, hl_xs, hl_ws, hl_segs, hl_segattrs,
+                                      row_top, text_top, minleft, maxright,
+                                      m_Syntax->GetAttributes(aeText)->bgcolor);
+            }
+
             if(bPaintSelection)
             {
                 if(!m_ShowEndOfLine && m_Syntax->nw_EndOfLine)
@@ -2125,6 +2426,14 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
                 }
             }
 
+            // mark a collapsed block: dotted line under the header line
+            if(lineiter->m_Folded && m_Syntax->nw_EndOfLine)
+            {
+                MadAttributes *lnattr = m_Syntax->GetAttributes(aeLineNumber);
+                dc->SetPen(*wxThePenList->FindOrCreatePen(lnattr->bgcolor, 1, wxPENSTYLE_SHORT_DASH));
+                dc->DrawLine(minleft, row_top + m_RowHeight - 1, maxright, row_top + m_RowHeight - 1);
+            }
+
             wxRect tmprect(rect.GetLeft(), row_top, CachedLineNumberAreaWidth() + 1, m_RowHeight);
             PaintLineNumberArea(bgcolor, dc, tmprect, is_trailing_subrow, lineiter, lineid, text_top);
 
@@ -2144,11 +2453,19 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
         }
 
         ++lineiter;
+        ++lineid;
+        // skip lines hidden by code folding
+        while(lineiter != m_Lines->m_LineList.end() && lineiter->m_FoldHidden)
+        {
+            ++lineiter;
+            ++lineid;
+        }
+        if(lineiter == m_Lines->m_LineList.end())
+            break;
+
         m_Syntax->InitNextWord2(lineiter, 0);
         subrowid = 0;
         is_trailing_subrow = false;
-
-        ++lineid;
     }
 }
 
@@ -4042,6 +4359,9 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
     MadLineIterator lit;
     wxFileOffset bpos=pos;
     int tmp_rowid;
+
+    FoldBeforeEdit(pos, delsize);
+    ++m_ACEditStamp;
 
     m_UpdateValidPos = 1;   // update if pos < oldpos
 
@@ -6300,6 +6620,11 @@ void MadEdit::FindLeftBrace(int &rowid, MadLineIterator lit, wxFileOffset linepo
 
     // found
     bpi=*bit;
+    if(lit->m_FoldHidden)   // the pair is inside a collapsed block: don't mark it
+    {
+        rowid=-1;
+        return;
+    }
     // set rowid
     int subrowid=1;
     while(lit->m_RowIndices[subrowid].m_Start <= bpi.LinePos)
@@ -6414,6 +6739,11 @@ void MadEdit::FindRightBrace(int &rowid, MadLineIterator lit, wxFileOffset linep
 
     // found
     bpi=*bit;
+    if(lit->m_FoldHidden)   // the pair is inside a collapsed block: don't mark it
+    {
+        rowid=-1;
+        return;
+    }
     // set rowid
     int subrowid=1;
     while(lit->m_RowIndices[subrowid].m_Start <= bpi.LinePos)
@@ -6996,6 +7326,12 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                                 {
                                     MadLineIterator & lit = m_CaretPos.iter;
                                     --lit;
+                                    while(lit->m_FoldHidden)    // skip collapsed lines
+                                    {
+                                        m_CaretPos.pos -= lit->m_Size;
+                                        --lit;
+                                        --m_CaretPos.lineid;
+                                    }
 
                                     --m_CaretPos.lineid;
                                     m_CaretPos.linepos = lit->m_Size - lit->m_NewLineSize;
@@ -7049,6 +7385,12 @@ void MadEdit::ProcessCommand(MadEditCommand command)
 
                                 ++lit;
                                 ++m_CaretPos.lineid;
+                                while(lit->m_FoldHidden)    // skip collapsed lines
+                                {
+                                    m_CaretPos.pos += lit->m_Size;
+                                    ++lit;
+                                    ++m_CaretPos.lineid;
+                                }
                                 m_CaretPos.linepos = 0;
 
                                 ++m_CaretPos.rowid;
@@ -7110,6 +7452,12 @@ void MadEdit::ProcessCommand(MadEditCommand command)
 
                             MadLineIterator & lit = m_CaretPos.iter;
                             --lit;
+                            while(lit->m_FoldHidden)    // skip collapsed lines
+                            {
+                                m_CaretPos.pos -= lit->m_Size;
+                                --lit;
+                                --m_CaretPos.lineid;
+                            }
                             m_CaretPos.subrowid = int(lit->RowCount() - 1);
 
                             MadRowIndexIterator riter = lit->m_RowIndices.begin();
@@ -7157,6 +7505,12 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                             m_CaretPos.linepos = 0;
                             ++lit;
                             ++m_CaretPos.lineid;
+                            while(lit->m_FoldHidden)    // skip collapsed lines
+                            {
+                                m_CaretPos.pos += lit->m_Size;
+                                ++lit;
+                                ++m_CaretPos.lineid;
+                            }
                             ++m_CaretPos.rowid;
 
                             m_CaretPos.subrowid = 0;
@@ -7290,6 +7644,16 @@ void MadEdit::ProcessCommand(MadEditCommand command)
 
                 case ecEndDoc:
                 case ecSelEndDoc:
+                    if(m_HasFolds)
+                    {
+                        MadLineIterator e = m_Lines->m_LineList.end();
+                        --e;
+                        if(e->m_FoldHidden)
+                        {
+                            FoldEnsureLineVisible(e);
+                            FoldUpdateAfterChange();
+                        }
+                    }
                     m_CaretPos.iter = m_Lines->m_LineList.end();
                     --m_CaretPos.iter;
                     m_CaretPos.pos = m_Lines->m_Size;
@@ -8610,6 +8974,7 @@ void MadEdit::OnChar(wxKeyEvent& evt)
     else if (IsCharInput(ucs4, key) && IsCharFlags(flags))
     {
         ProcessCommand(ucs4);
+        ACUpdate(true, false);
     }
     else
     {
@@ -8626,6 +8991,28 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
     if (evt.AltDown())     flags |= wxACCEL_ALT;
     if (evt.ControlDown()) flags |= wxACCEL_CTRL;
     if (evt.ShiftDown())   flags |= wxACCEL_SHIFT;
+
+    // word auto-completion list
+    if (ACVisible() && flags == wxACCEL_NORMAL)
+    {
+        switch (key)
+        {
+        case WXK_UP:       case WXK_NUMPAD_UP:       ACMove(-1); return;
+        case WXK_DOWN:     case WXK_NUMPAD_DOWN:     ACMove(+1); return;
+        case WXK_PAGEUP:   case WXK_NUMPAD_PAGEUP:   ACMove(-9); return;
+        case WXK_PAGEDOWN: case WXK_NUMPAD_PAGEDOWN: ACMove(+9); return;
+        case WXK_RETURN:   case WXK_NUMPAD_ENTER:
+        case WXK_TAB:      case WXK_NUMPAD_TAB:      ACAccept(); return;
+        case WXK_ESCAPE:                             ACHide(); return;
+        default: break;
+        }
+    }
+    if (key == WXK_SPACE && flags == wxACCEL_CTRL &&
+        CanShowSearchHighlight())
+    {
+        ShowAutoCompletion();
+        return;
+    }
 
     if(key==WXK_TAB && m_WantTab==false)
     {
@@ -8670,6 +9057,11 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
             ProcessCommand(cmd);
         }
 
+        if (cmd == ecBackSpace)
+            ACUpdate(false, false);     // refresh a visible list
+        else
+            ACHide();
+
 #ifdef __WXMSW__
         if(key == int(evt.GetUnicodeKey()))
 #endif
@@ -8683,6 +9075,7 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
 
 void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
 {
+    ACHide();
 #ifdef __WXMSW__
     if (!m_mouse_in_window)
     {
@@ -8700,6 +9093,21 @@ void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
 
     m_MouseLeftDown = true;
     int row = evt.m_y / m_RowHeight;
+
+    // click on the fold margin (right part of the line number area)
+    if(m_EditMode != emHexMode)
+    {
+        const int fw = FoldMarginWidth();
+        const int lw = CachedLineNumberAreaWidth();
+        if(fw > 0 && evt.m_x >= lw - fw && evt.m_x < lw)
+        {
+            if(ToggleFoldAtRow(row + m_TopRow))
+            {
+                m_MouseLeftDown = false;
+                return;
+            }
+        }
+    }
 
     if(m_EditMode == emHexMode && row == 0)
     {
@@ -9044,6 +9452,8 @@ void MadEdit::OnWXMEditKillFocus()
 
 void MadEdit::OnKillFocus(wxFocusEvent &evt)
 {
+    if (m_ACPopup == nullptr || (evt.GetWindow() != m_ACPopup && evt.GetWindow() != m_ACPopup->List()))
+        ACHide();
     wxWindow *win=FindFocus();
     if(win==m_VScrollBar || win==m_HScrollBar)
     {
@@ -9187,6 +9597,7 @@ void MadEdit::UpdateClientBitmap()
 
 void MadEdit::OnSize(wxSizeEvent &evt)
 {
+    ACHide();
     UpdateClientBitmap();
     evt.Skip();
 }
@@ -9194,6 +9605,7 @@ void MadEdit::OnSize(wxSizeEvent &evt)
 
 void MadEdit::OnVScroll(wxScrollEvent &evt)
 {
+    ACHide();
     m_TopRow=evt.GetPosition();
 
     if(m_EditMode!=emHexMode)
@@ -9216,6 +9628,7 @@ void MadEdit::OnVScroll(wxScrollEvent &evt)
 
 void MadEdit::OnHScroll(wxScrollEvent &evt)
 {
+    ACHide();
     m_DrawingXPos=evt.GetPosition();
 
     if(m_EditMode!=emHexMode)
@@ -9249,6 +9662,7 @@ void MadEdit::OnHScroll(wxScrollEvent &evt)
 
 void MadEdit::OnMouseWheel(wxMouseEvent &evt)
 {
+    ACHide();
     if(evt.ControlDown()) // inc/dec font size
     {
         wxString name;
@@ -10149,4 +10563,613 @@ wxMilliClock_t MadEdit::GetTripleClickInterval()
     }
 
     return t;
+}
+
+
+//===========================================================================
+// Code folding
+//===========================================================================
+bool MadEdit::FoldingAvailable()
+{
+    return m_EditMode == emTextMode && !InPrinting() && CanShowSearchHighlight() && m_Syntax->HasFolding();
+}
+
+// number of lines (after the header) that the block of 'header' covers; 0 if it isn't foldable
+int MadEdit::FoldRangeCount(MadLineIterator header)
+{
+    if(!header->IsFoldHeader())
+        return 0;
+
+    const int T = header->m_FoldMin;   // block ends when depth drops to T
+    int D = header->m_FoldNet;
+    int count = 0;
+
+    MadLineIterator end = m_Lines->m_LineList.end();
+    MadLineIterator L = header;
+    for(++L; L != end; ++L)
+    {
+        int lmin = D + L->m_FoldMin;
+        int lend = D + L->m_FoldNet;
+        if(lmin <= T)                  // closing line
+        {
+            if(lend > T)               // e.g. "} else {": keep it visible
+                return count;
+            return count + 1;
+        }
+        D = lend;
+        ++count;
+    }
+
+    // unclosed block: up to end of file, but not the trailing empty line
+    MadLineIterator last = end;
+    --last;
+    if(count > 0 && last->m_Size == 0)
+        --count;
+    return count;
+}
+
+void MadEdit::FoldLine(MadLineIterator header, int count)
+{
+    if(count <= 0)
+        return;
+
+    header->m_Folded = true;
+    header->m_FoldCount = count;
+
+    MadLineIterator end = m_Lines->m_LineList.end();
+    MadLineIterator L = header;
+    ++L;
+    for(int i = 0; i < count && L != end; ++i, ++L)
+        L->m_FoldHidden = true;
+
+    m_HasFolds = true;
+}
+
+void MadEdit::UnfoldLine(MadLineIterator header)
+{
+    if(!header->m_Folded)
+        return;
+
+    header->m_Folded = false;
+    if(header->m_FoldHidden)            // still inside another collapsed block
+        return;
+
+    const int count = header->m_FoldCount;
+    MadLineIterator end = m_Lines->m_LineList.end();
+    MadLineIterator L = header;
+    ++L;
+    int i = 0;
+    while(i < count && L != end)
+    {
+        L->m_FoldHidden = false;
+        if(L->m_Folded)                 // nested collapsed block stays collapsed
+        {
+            const int c2 = L->m_FoldCount;
+            ++L; ++i;
+            for(int j = 0; j < c2 && i < count && L != end; ++j, ++L, ++i)
+                L->m_FoldHidden = true;
+        }
+        else
+        {
+            ++L; ++i;
+        }
+    }
+}
+
+void MadEdit::FoldEnsureLineVisible(MadLineIterator lit)
+{
+    MadLineIterator begin = m_Lines->m_LineList.begin();
+    int guard = 0;
+    while(lit->m_FoldHidden && ++guard < 100000)
+    {
+        // nearest visible line above: header of the outermost collapsed block covering lit
+        MadLineIterator M = lit;
+        while(M != begin && M->m_FoldHidden)
+            --M;
+
+        if(M->m_Folded && !M->m_FoldHidden)
+        {
+            UnfoldLine(M);      // nested collapsed blocks are handled by the next iteration
+        }
+        else
+        {
+            // inconsistent state: make the lines between M and lit visible
+            MadLineIterator N = M;
+            for(++N; ; ++N)
+            {
+                N->m_FoldHidden = false;
+                if(N == lit) break;
+            }
+        }
+    }
+}
+
+void MadEdit::FoldMoveCaretOutOfHidden()
+{
+    MadLineIterator lit;
+    wxFileOffset lpos = m_CaretPos.pos;
+    int rowid;
+    GetLineByPos(lit, lpos, rowid);
+    if(!lit->m_FoldHidden)
+        return;
+
+    MadLineIterator begin = m_Lines->m_LineList.begin();
+    while(lit != begin && lit->m_FoldHidden)
+    {
+        --lit;
+        lpos -= lit->m_Size;
+    }
+    m_CaretPos.pos = lpos + lit->m_Size - lit->m_NewLineSize;
+}
+
+void MadEdit::FoldUpdateAfterChange()
+{
+    if(m_FoldUpdating)
+        return;
+    m_FoldUpdating = true;
+
+    // recount rows
+    size_t rows = 0;
+    bool any = false;
+    for(MadLineIterator it = m_Lines->m_LineList.begin(); it != m_Lines->m_LineList.end(); ++it)
+    {
+        rows += it->RowCount();
+        if(it->m_Folded) any = true;
+    }
+    m_Lines->m_RowCount = rows;
+    m_HasFolds = any;
+
+    // reset validpos
+    m_ValidPos_iter = m_Lines->m_LineList.begin();
+    m_ValidPos_lineid = 0;
+    m_ValidPos_rowid = 0;
+    m_ValidPos_pos = 0;
+
+    m_UpdateValidPos = -1;
+    UpdateCaretByPos(m_CaretPos, m_ActiveRowUChars, m_ActiveRowWidths, m_CaretRowUCharPos);
+    m_UpdateValidPos = 0;
+    m_LastCaretXPos = m_CaretPos.xpos;
+
+    if(m_Selection)
+        UpdateSelectionPos();
+
+    if(m_TopRow >= int(m_Lines->m_RowCount))
+        m_TopRow = int(m_Lines->m_RowCount) - 1;
+    if(m_TopRow < 0)
+        m_TopRow = 0;
+
+    m_FoldUpdating = false;
+
+    if(!InPrinting())
+    {
+        FindBracePairUnderCaretPos();
+        UpdateScrollBarPos();
+        m_RepaintAll = true;
+        Refresh(false);
+    }
+}
+
+void MadEdit::FoldBeforeEdit(wxFileOffset pos, wxFileOffset size)
+{
+    if(!m_HasFolds || m_FoldUpdating)
+        return;
+
+    MadLineIterator lit;
+    wxFileOffset lpos = pos;
+    int rowid;
+    GetLineByPos(lit, lpos, rowid);
+
+    const wxFileOffset endpos = pos + size;
+    MadLineIterator end = m_Lines->m_LineList.end();
+    bool changed = false;
+    for(;;)
+    {
+        if(lit->m_FoldHidden)
+        {
+            FoldEnsureLineVisible(lit);
+            changed = true;
+        }
+        if(lit->m_Folded)
+        {
+            UnfoldLine(lit);
+            changed = true;
+        }
+        lpos += lit->m_Size;
+        ++lit;
+        if(lit == end || lpos > endpos)
+            break;
+    }
+
+    if(changed)
+        FoldUpdateAfterChange();
+}
+
+bool MadEdit::ToggleFoldAtRow(int row)
+{
+    if(!FoldingAvailable() || m_Lines->m_RowCount == 0)
+        return false;
+
+    if(row >= int(m_Lines->m_RowCount)) row = int(m_Lines->m_RowCount) - 1;
+    if(row < 0) row = 0;
+
+    MadLineIterator lit;
+    wxFileOffset lpos;
+    GetLineByRow(lit, lpos, row);
+
+    if(lit->m_Folded)
+    {
+        UnfoldLine(lit);
+        FoldUpdateAfterChange();
+        return true;
+    }
+
+    int count = FoldRangeCount(lit);
+    if(count <= 0)
+        return false;
+
+    // byte range that will be hidden
+    wxFileOffset hbeg = lpos + lit->m_Size, hend = hbeg;
+    MadLineIterator L = lit;
+    ++L;
+    for(int i = 0; i < count && L != m_Lines->m_LineList.end(); ++i, ++L)
+        hend += L->m_Size;
+
+    if(m_CaretPos.pos >= hbeg && m_CaretPos.pos < hend)
+        m_CaretPos.pos = lpos + lit->m_Size - lit->m_NewLineSize;
+    if(m_Selection)
+    {
+        wxFileOffset sb = m_SelectionBegin->pos, se = m_SelectionEnd->pos;
+        if((sb >= hbeg && sb < hend) || (se > hbeg && se < hend))
+            m_Selection = false;
+    }
+
+    FoldLine(lit, count);
+    FoldUpdateAfterChange();
+    return true;
+}
+
+void MadEdit::ToggleFoldAtCaret()
+{
+    if(!FoldingAvailable())
+        return;
+
+    MadLineIterator lit = m_CaretPos.iter;
+    if(lit->m_Folded || FoldRangeCount(lit) > 0)
+    {
+        ToggleFoldAtRow(m_CaretPos.rowid - m_CaretPos.subrowid);
+        return;
+    }
+
+    // find the enclosing block above the caret
+    MadLineIterator begin = m_Lines->m_LineList.begin();
+    MadLineIterator M = lit;
+    int dist = 0, rows_above = 0;
+    while(M != begin && dist < 20000)
+    {
+        --M;
+        ++dist;
+        rows_above += int(M->RowCount());
+        if(!M->m_FoldHidden && M->IsFoldHeader() && FoldRangeCount(M) >= dist)
+        {
+            int row = (m_CaretPos.rowid - m_CaretPos.subrowid) - rows_above;
+            ToggleFoldAtRow(row);
+            return;
+        }
+    }
+}
+
+void MadEdit::FoldAll()
+{
+    if(!FoldingAvailable())
+        return;
+
+    struct Open { MadLineIterator h; int idx; int T; };
+    std::vector<Open> stack;
+
+    MadLineIterator end = m_Lines->m_LineList.end();
+    int A = 0, idx = 0;
+    for(MadLineIterator L = m_Lines->m_LineList.begin(); L != end; ++L, ++idx)
+    {
+        const int lmin = A + L->m_FoldMin;
+        const int lend = A + L->m_FoldNet;
+        while(!stack.empty() && stack.back().T >= lmin)
+        {
+            const Open &o = stack.back();
+            int endidx = (lend > o.T) ? idx - 1 : idx;
+            FoldLine(o.h, endidx - o.idx);
+            stack.pop_back();
+        }
+        if(L->IsFoldHeader())
+            stack.push_back(Open{L, idx, A + L->m_FoldMin});
+        A = lend;
+    }
+
+    // unclosed blocks
+    MadLineIterator last = end;
+    --last;
+    int lastidx = idx - 1;
+    if(last->m_Size == 0) --lastidx;
+    while(!stack.empty())
+    {
+        FoldLine(stack.back().h, lastidx - stack.back().idx);
+        stack.pop_back();
+    }
+
+    m_Selection = false;
+    FoldMoveCaretOutOfHidden();
+    FoldUpdateAfterChange();
+}
+
+void MadEdit::UnfoldAll()
+{
+    bool any = false;
+    for(MadLineIterator it = m_Lines->m_LineList.begin(); it != m_Lines->m_LineList.end(); ++it)
+    {
+        if(it->m_FoldHidden || it->m_Folded) any = true;
+        it->m_FoldHidden = false;
+        it->m_Folded = false;
+    }
+    if(any || m_HasFolds)
+        FoldUpdateAfterChange();
+}
+
+
+//===========================================================================
+// Word auto-completion
+//===========================================================================
+bool MadEdit::ms_AutoCompletion = true;
+
+bool MadEdit::ACIsWordChar(ucs4_t uc)
+{
+    if(uc == '_')
+        return true;
+    if(uc < 0x80)
+        return (uc >= '0' && uc <= '9') || (uc >= 'A' && uc <= 'Z') || (uc >= 'a' && uc <= 'z');
+    if(m_Syntax->IsDelimiter(uc) || !(u_isalpha(UChar32(uc)) || u_isdigit(UChar32(uc))))
+        return false;
+
+    // CJK text has no spaces between words: don't treat it as completion words
+    UErrorCode err = U_ZERO_ERROR;
+    UScriptCode sc = uscript_getScript(UChar32(uc), &err);
+    if(sc == USCRIPT_HAN || sc == USCRIPT_HIRAGANA || sc == USCRIPT_KATAKANA || sc == USCRIPT_HANGUL)
+        return false;
+    return true;
+}
+
+bool MadEdit::ACGetPrefix(std::vector<ucs4_t> &prefix, int &bytes, int &width, bool &wordAfter)
+{
+    prefix.clear();
+    bytes = width = 0;
+    wordAfter = false;
+
+    int pos = m_CaretRowUCharPos;
+    if(pos > int(m_ActiveRowUChars.size()))
+        return false;
+
+    if(pos < int(m_ActiveRowUChars.size()))
+        wordAfter = ACIsWordChar(m_ActiveRowUChars[pos].ucs4());
+
+    int i = pos;
+    while(i > 0 && ACIsWordChar(m_ActiveRowUChars[i - 1].ucs4()))
+        --i;
+    for(int k = i; k < pos; ++k)
+    {
+        prefix.push_back(m_ActiveRowUChars[k].ucs4());
+        bytes += int(m_ActiveRowUChars[k].nbytes());
+        if(k < int(m_ActiveRowWidths.size()))
+            width += m_ActiveRowWidths[k];
+    }
+    // a word must not start with a digit
+    return !prefix.empty() && !(prefix[0] >= '0' && prefix[0] <= '9');
+}
+
+void MadEdit::ACBuildIndex()
+{
+    boost::unordered_set<wxString, wxStringHash> words;
+
+    MadLineIterator begin = m_Lines->m_LineList.begin();
+    MadLineIterator end = m_Lines->m_LineList.end();
+    MadLineIterator lit = begin;
+    wxFileOffset linepos = 0;
+    size_t maxlines = size_t(-1);
+
+    // very large files: only the area around the caret
+    if(m_Lines->m_Size > 16 * 1024 * 1024)
+    {
+        lit = m_CaretPos.iter;
+        linepos = m_CaretPos.pos - m_CaretPos.linepos;
+        for(int n = 0; n < 30000 && lit != begin; ++n)
+        {
+            --lit;
+            linepos -= lit->m_Size;
+        }
+        maxlines = 60000;
+    }
+
+    const wxFileOffset caret = m_CaretPos.pos;
+    std::vector<ucs4_t> w;
+    xm::UCQueue q;
+
+    for(size_t n = 0; lit != end && n < maxlines; ++lit, ++n)
+    {
+        m_Lines->InitNextUChar(lit, 0);
+        wxFileOffset pos = linepos, wbeg = linepos;
+        w.clear();
+        for(;;)
+        {
+            q.clear();
+            bool more = m_Lines->NextUChar(q);
+            ucs4_t uc = more ? q.back().ucs4() : 0;
+            if(more && ACIsWordChar(uc))
+            {
+                if(w.empty()) wbeg = pos;
+                w.push_back(uc);
+            }
+            else
+            {
+                // keep words of 3..64 chars; skip the word being typed at the caret
+                if(w.size() >= 3 && w.size() <= 64 && !(w[0] >= '0' && w[0] <= '9') &&
+                   !(caret >= wbeg && caret <= pos))
+                {
+                    wxString ws;
+                    for(size_t k = 0; k < w.size(); ++k) ws << wxUniChar(w[k]);
+                    words.insert(ws);
+                }
+                w.clear();
+            }
+            if(!more) break;
+            pos += q.back().nbytes();
+        }
+        linepos += lit->m_Size;
+    }
+
+    m_ACWords.clear();
+    m_ACWords.reserve(words.size());
+    for(boost::unordered_set<wxString, wxStringHash>::iterator it = words.begin(); it != words.end(); ++it)
+        m_ACWords.push_back(std::make_pair(it->Lower(), *it));
+    std::sort(m_ACWords.begin(), m_ACWords.end());
+
+    m_ACIndexStamp = m_ACEditStamp;
+    m_ACIndexTime = wxGetLocalTimeMillis();
+}
+
+bool MadEdit::ACVisible()
+{
+    return m_ACPopup != nullptr && m_ACPopup->IsShown();
+}
+
+void MadEdit::ACHide()
+{
+    if(ACVisible())
+        m_ACPopup->Hide();
+}
+
+void MadEdit::ACMove(int delta)
+{
+    wxListBox *list = m_ACPopup->List();
+    int n = int(list->GetCount());
+    if(n == 0) return;
+    int sel = list->GetSelection() + delta;
+    if(sel < 0) sel = (delta == -1) ? n - 1 : 0;
+    if(sel >= n) sel = (delta == 1) ? 0 : n - 1;
+    list->SetSelection(sel);
+}
+
+void MadEdit::ACUpdate(bool typed, bool manual)
+{
+    if(!(ms_AutoCompletion || manual) || !CanShowSearchHighlight() || m_EditMode != emTextMode ||
+       IsReadOnly() || m_Selection)
+    {
+        ACHide();
+        return;
+    }
+
+    std::vector<ucs4_t> prefix;
+    int bytes, width;
+    bool wordAfter;
+    if(!ACGetPrefix(prefix, bytes, width, wordAfter) || prefix.size() < (manual ? 1u : 3u))
+    {
+        ACHide();
+        return;
+    }
+    // automatic popup only when typing at the end of a word
+    if(!manual && !ACVisible() && (!typed || wordAfter))
+        return;
+
+    // (re)build the word index: at most every 2 seconds while editing
+    if(m_ACIndexStamp != m_ACEditStamp &&
+       (m_ACWords.empty() || m_ACIndexStamp == unsigned(-1) || wxGetLocalTimeMillis() - m_ACIndexTime > 2000))
+        ACBuildIndex();
+
+    wxString pre;
+    for(size_t k = 0; k < prefix.size(); ++k) pre << wxUniChar(prefix[k]);
+    const wxString lpre = pre.Lower();
+
+    // candidates: document words + syntax keywords (case-insensitive prefix match)
+    boost::unordered_set<wxString, wxStringHash> seen;
+    std::vector<wxString> exact, other;
+    auto add = [&](const wxString &cand)
+    {
+        if(cand.Len() <= pre.Len() || cand == pre || !seen.insert(cand).second)
+            return;
+        (cand.StartsWith(pre) ? exact : other).push_back(cand);
+    };
+
+    std::vector<std::pair<wxString, wxString> >::iterator it =
+        std::lower_bound(m_ACWords.begin(), m_ACWords.end(), std::make_pair(lpre, wxString()));
+    for(; it != m_ACWords.end() && it->first.StartsWith(lpre); ++it)
+        add(it->second);
+
+    for(size_t i = 0; i < m_Syntax->m_CustomKeyword.size(); ++i)
+    {
+        MadKeywordSet &ks = m_Syntax->m_CustomKeyword[i].m_Keywords;
+        for(MadKeywordSet::iterator kit = ks.begin(); kit != ks.end(); ++kit)
+            if(kit->Len() > pre.Len() && kit->Lower().StartsWith(lpre))
+                add(*kit);
+    }
+
+    auto ci_less = [](const wxString &a, const wxString &b)
+    {
+        int r = a.CmpNoCase(b);
+        return r != 0 ? r < 0 : a < b;
+    };
+    std::sort(exact.begin(), exact.end(), ci_less);
+    std::sort(other.begin(), other.end(), ci_less);
+
+    wxArrayString items;
+    for(size_t k = 0; k < exact.size() && items.GetCount() < 200; ++k) items.Add(exact[k]);
+    for(size_t k = 0; k < other.size() && items.GetCount() < 200; ++k) items.Add(other[k]);
+
+    if(items.IsEmpty())
+    {
+        ACHide();
+        return;
+    }
+
+    // manual trigger with a single candidate: complete it directly
+    if(manual && items.GetCount() == 1)
+    {
+        if(m_ACPopup == nullptr)
+            m_ACPopup = new WXMAutoCompletePopup(this);
+        m_ACPopup->List()->Set(items);
+        m_ACPopup->List()->SetSelection(0);
+        ACAccept();
+        return;
+    }
+
+    if(m_ACPopup == nullptr)
+        m_ACPopup = new WXMAutoCompletePopup(this);
+
+    const int x = CachedLineNumberAreaWidth() + m_LeftMarginWidth - m_DrawingXPos + m_CaretPos.xpos - width;
+    const int y = (m_CaretPos.rowid - m_TopRow + 1) * m_RowHeight;
+    m_ACPopup->Fill(items, *m_TextFont, ClientToScreen(wxPoint(x, y)), m_RowHeight);
+    if(!m_ACPopup->IsShown())
+        m_ACPopup->Show();
+}
+
+void MadEdit::ACAccept()
+{
+    if(m_ACPopup == nullptr)
+        return;
+
+    wxListBox *list = m_ACPopup->List();
+    int sel = list->GetSelection();
+    wxString word = (sel >= 0 && sel < int(list->GetCount())) ? list->GetString(sel) : wxString();
+    m_ACPopup->Hide();
+    if(word.IsEmpty())
+        return;
+
+    std::vector<ucs4_t> prefix;
+    int bytes, width;
+    bool wordAfter;
+    ACGetPrefix(prefix, bytes, width, wordAfter);
+
+    std::vector<ucs4_t> ucs;
+    for(wxString::const_iterator wit = word.begin(); wit != word.end(); ++wit)
+        ucs.push_back(ucs4_t(wxUniChar(*wit).GetValue()));
+
+    // replace the typed prefix with the chosen word
+    if(bytes > 0)
+        SetSelection(m_CaretPos.pos - bytes, m_CaretPos.pos);
+    InsertRegularText(ucs);
 }

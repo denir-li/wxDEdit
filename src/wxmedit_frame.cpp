@@ -739,6 +739,19 @@ void ApplySyntaxAttributes(MadSyntax *syn)
     }
 }
 
+void RepaintAllEditors()
+{
+    if(g_MainFrame == nullptr || g_MainFrame->m_Notebook == nullptr)
+        return;
+
+    int count=int(g_MainFrame->m_Notebook->GetPageCount());
+    for(int id=0;id<count;id++)
+    {
+        InFrameWXMEdit *wxmedit = (InFrameWXMEdit*)g_MainFrame->m_Notebook->GetPage(id);
+        wxmedit->RepaintAllNow();
+    }
+}
+
 void ResetStatusBar()
 {
     g_MainFrame->m_Notebook->ConnectMouseClick();
@@ -1021,6 +1034,12 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_MENU(menuWrapByColumn, MadEditFrame::OnViewWrapByColumn)
 	EVT_MENU(menuDisplayBookmark, MadEditFrame::OnViewDisplayBookmark)
 	EVT_MENU(menuDisplayLineNumber, MadEditFrame::OnViewDisplayLineNumber)
+	EVT_MENU(menuToggleFold, MadEditFrame::OnViewToggleFold)
+	EVT_MENU(menuCompleteWord, MadEditFrame::OnEditCompleteWord)
+	EVT_MENU(menuAutoCompletion, MadEditFrame::OnEditAutoCompletion)
+	EVT_UPDATE_UI(menuAutoCompletion, MadEditFrame::OnUpdateUI_MenuEditAutoCompletion)
+	EVT_MENU(menuFoldAll, MadEditFrame::OnViewFoldAll)
+	EVT_MENU(menuUnfoldAll, MadEditFrame::OnViewUnfoldAll)
 	EVT_MENU(menuShowEndOfLine, MadEditFrame::OnViewShowEndOfLine)
 	EVT_MENU(menuShowTabChar, MadEditFrame::OnViewShowTabChar)
 	EVT_MENU(menuShowSpaceChar, MadEditFrame::OnViewShowSpaceChar)
@@ -1135,6 +1154,9 @@ CommandData CommandTable[]=
 
     { ecInsertDateTime, 1, menuInsertDateTime,           wxT("menuInsertDateTime"),           _("Insert Dat&e and Time"),                   wxT("F7"),           wxITEM_NORMAL,    -1,                0,                     _("Insert date and time at current position")},
     { 0,                1, menuInsertEnumeration,        wxT("menuInsertEnumeration"),        _("Insert &Ordered Sequence..."),             wxT("Shift-Alt-N"),  wxITEM_NORMAL,    olist_xpm_idx,     0,                     _("Insert ordered sequence with certain format in specified numbering system")},
+    { 0,                1, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0},
+    { 0,                1, menuCompleteWord,             wxT("menuCompleteWord"),             _("Co&mplete Word"),                          wxT("Ctrl-RETURN"),  wxITEM_NORMAL,    -1,                0,                     _("Show the word completion list (words in the file and syntax keywords)")},
+    { 0,                1, menuAutoCompletion,           wxT("menuAutoCompletion"),           _("Auto-Complete While T&yping"),             wxT(""),             wxITEM_CHECK,     -1,                0,                     _("Show the word completion list automatically after typing 3 characters")},
 
     { 0,                1, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0 },
     { 0,                1, menuColumn,                   wxT("menuColumn"),                   _("Colum&n"),                                  0,                   wxITEM_NORMAL,    -1,                &g_Menu_Edit_Column,   0 },
@@ -1360,6 +1382,10 @@ CommandData CommandTable[]=
     { 0,              1, menuShowSpaceChar,     wxT("menuShowSpaceChar"),     _("Show Space Char"),      wxT("Shift-Alt-S"),  wxITEM_CHECK,     -1,                 0,                         _("Show the sign of Space char")},
     { 0,              1, menuMarkActiveLine,    wxT("menuMarkActiveLine"),    _("Mark Active Line"),     wxT(""),             wxITEM_CHECK,     -1,                 0,                         _("Mark the current line")},
     { 0,              1, menuMarkBracePair,     wxT("menuMarkBracePair"),     _("Mark Brace Pair"),      wxT(""),             wxITEM_CHECK,     -1,                 0,                         _("Mark the BracePair under the caret")},
+    { 0,              1, 0,                     0,                            0,                         0,                   wxITEM_SEPARATOR, -1,                 0,                         0},
+    { 0,              1, menuToggleFold,        wxT("menuToggleFold"),        _("Toggle F&old"),         wxT("Shift-Alt-C"),  wxITEM_NORMAL,    -1,                 0,                         _("Collapse or expand the block at the caret")},
+    { 0,              1, menuFoldAll,           wxT("menuFoldAll"),           _("Fold A&ll"),            wxT("Alt-0"),        wxITEM_NORMAL,    -1,                 0,                         _("Collapse all foldable blocks")},
+    { 0,              1, menuUnfoldAll,         wxT("menuUnfoldAll"),         _("&Unfold All"),          wxT("Shift-Alt-0"),  wxITEM_NORMAL,    -1,                 0,                         _("Expand all collapsed blocks")},
     { 0,              1, 0,                     0,                            0,                         0,                   wxITEM_SEPARATOR, -1,                 0,                         0},
     { ecTextMode,     1, menuTextMode,          wxT("menuTextMode"),          _("&Text Mode"),           wxT("Alt-1"),        wxITEM_CHECK,     textmode_xpm_idx,   0,                         _("Change the editing mode to Text-Mode")},
     { ecColumnMode,   1, menuColumnMode,        wxT("menuColumnMode"),        _("&Column Mode"),         wxT("Alt-2"),        wxITEM_CHECK,     columnmode_xpm_idx, 0,                         _("Change the editing mode to Column-Mode")},
@@ -2002,6 +2028,7 @@ void MadEditFrame::CreateGUIControls()
 
     // information window
     int infoW = 300, infoH = 130;
+    m_Config->Read(wxT("/wxMEdit/AutoCompletion"), &MadEdit::ms_AutoCompletion, true);
     m_Config->Read(wxT("/wxMEdit/InfoWindowWidth"), &infoW);
     m_Config->Read(wxT("/wxMEdit/InfoWindowHeight"), &infoH);
     wxSize nbsize(infoW, infoH);
@@ -4362,6 +4389,37 @@ void MadEditFrame::OnViewDisplayLineNumber(wxCommandEvent& event)
         return;
 
     g_active_wxmedit->SetLineNumberVisible(IsEventChecked(event, &InFrameWXMEdit::LineNumberVisible));
+}
+void MadEditFrame::OnEditCompleteWord(wxCommandEvent& event)
+{
+    if (g_active_wxmedit != nullptr)
+        g_active_wxmedit->ShowAutoCompletion();
+}
+void MadEditFrame::OnEditAutoCompletion(wxCommandEvent& event)
+{
+    MadEdit::ms_AutoCompletion = event.IsChecked();
+    m_Config->Write(wxT("/wxMEdit/AutoCompletion"), MadEdit::ms_AutoCompletion);
+    if (!MadEdit::ms_AutoCompletion && g_active_wxmedit != nullptr)
+        g_active_wxmedit->ACHide();
+}
+void MadEditFrame::OnUpdateUI_MenuEditAutoCompletion(wxUpdateUIEvent& event)
+{
+    event.Check(MadEdit::ms_AutoCompletion);
+}
+void MadEditFrame::OnViewToggleFold(wxCommandEvent& event)
+{
+    if (g_active_wxmedit != nullptr)
+        g_active_wxmedit->ToggleFoldAtCaret();
+}
+void MadEditFrame::OnViewFoldAll(wxCommandEvent& event)
+{
+    if (g_active_wxmedit != nullptr)
+        g_active_wxmedit->FoldAll();
+}
+void MadEditFrame::OnViewUnfoldAll(wxCommandEvent& event)
+{
+    if (g_active_wxmedit != nullptr)
+        g_active_wxmedit->UnfoldAll();
 }
 void MadEditFrame::OnViewDisplayBookmark(wxCommandEvent& event)
 {

@@ -48,6 +48,7 @@ const long WXMSearchReplaceDialog::ID_WXCHECKBOXCASESENSITIVE = wxNewId();
 const long WXMSearchReplaceDialog::ID_WXCHECKBOXWHOLEWORD = wxNewId();
 const long WXMSearchReplaceDialog::ID_WXCHECKBOXREGEX = wxNewId();
 const long WXMSearchReplaceDialog::ID_WXCHECKBOXFINDHEX = wxNewId();
+const long WXMSearchReplaceDialog::ID_WXCHECKBOXHIGHLIGHTALL = wxNewId();
 const long WXMSearchReplaceDialog::ID_WXCHECKBOXSEARCHINSELECTION = wxNewId();
 const long WXMSearchReplaceDialog::ID_WXSTATICTEXTFROM = wxNewId();
 const long WXMSearchReplaceDialog::ID_WXEDITFROM = wxNewId();
@@ -122,6 +123,9 @@ WXMSearchReplaceDialog::WXMSearchReplaceDialog(wxWindow* parent,wxWindowID id,co
 	WxCheckBoxFindHex = new wxCheckBox(this, ID_WXCHECKBOXFINDHEX, _("Find &Hex String (Example: BE 00 3A or BE003A)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXFINDHEX"));
 	WxCheckBoxFindHex->SetValue(false);
 	BoxSizer6->Add(WxCheckBoxFindHex, 0, wxALL|wxALIGN_LEFT, 2);
+	WxCheckBoxHighlightAll = new wxCheckBox(this, ID_WXCHECKBOXHIGHLIGHTALL, _("Hi&ghlight All Matches"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXHIGHLIGHTALL"));
+	WxCheckBoxHighlightAll->SetValue(true);
+	BoxSizer6->Add(WxCheckBoxHighlightAll, 0, wxALL|wxALIGN_LEFT, 2);
 	BoxSizer7 = new wxBoxSizer(wxHORIZONTAL);
 	WxCheckBoxSearchInSelection = new wxCheckBox(this, ID_WXCHECKBOXSEARCHINSELECTION, _("Search In &Selection"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXSEARCHINSELECTION"));
 	WxCheckBoxSearchInSelection->SetValue(false);
@@ -165,6 +169,7 @@ WXMSearchReplaceDialog::WXMSearchReplaceDialog(wxWindow* parent,wxWindowID id,co
 	Center();
 
 	Connect(ID_WXCHECKBOXFINDHEX,wxEVT_COMMAND_CHECKBOX_CLICKED,(wxObjectEventFunction)&WXMSearchReplaceDialog::WxCheckBoxFindHexClick);
+	Connect(ID_WXCHECKBOXHIGHLIGHTALL,wxEVT_COMMAND_CHECKBOX_CLICKED,(wxObjectEventFunction)&WXMSearchReplaceDialog::WxCheckBoxHighlightAllClick);
 	Connect(ID_WXCHECKBOXSEARCHINSELECTION,wxEVT_COMMAND_CHECKBOX_CLICKED,(wxObjectEventFunction)&WXMSearchReplaceDialog::WxCheckBoxSearchInSelectionClick);
 	Connect(ID_WXBUTTONFINDNEXT,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&WXMSearchReplaceDialog::WxButtonFindNextClick);
 	Connect(ID_WXBUTTONFINDPREV,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&WXMSearchReplaceDialog::WxButtonFindPrevClick);
@@ -304,6 +309,8 @@ void WXMSearchReplaceDialog::WxButtonFindNextClick(wxCommandEvent& event)
 
 	if(text.Len()>0)
 	{
+		UpdateSearchHighlight(text);
+
 		m_RecentFindText->AddItemToHistory(text);
 
 		MadSearchResult sr;
@@ -395,6 +402,8 @@ void WXMSearchReplaceDialog::WxButtonFindPrevClick(wxCommandEvent& event)
 
 	if(text.Len()>0)
 	{
+		UpdateSearchHighlight(text);
+
 		m_RecentFindText->AddItemToHistory(text);
 
 		MadSearchResult sr;
@@ -494,6 +503,9 @@ void WXMSearchReplaceDialog::ReadWriteSettings(bool bRead)
 		m_Config->Read(wxT("/wxMEdit/SearchRegex"), &bb, false);
 		WxCheckBoxRegex->SetValue(bb);
 
+		m_Config->Read(wxT("/wxMEdit/SearchHighlightAll"), &bb, true);
+		WxCheckBoxHighlightAll->SetValue(bb);
+
 		m_Config->Read(wxT("/wxMEdit/SearchHex"), &bb, false);
 		WxCheckBoxFindHex->SetValue(bb);
 		UpdateCheckBoxByCBHex(bb);
@@ -516,6 +528,7 @@ void WXMSearchReplaceDialog::ReadWriteSettings(bool bRead)
 		m_Config->Write(wxT("/wxMEdit/SearchWholeWord"), WxCheckBoxWholeWord->GetValue());
 		m_Config->Write(wxT("/wxMEdit/SearchRegex"), WxCheckBoxRegex->GetValue());
 		m_Config->Write(wxT("/wxMEdit/SearchHex"), WxCheckBoxFindHex->GetValue());
+		m_Config->Write(wxT("/wxMEdit/SearchHighlightAll"), WxCheckBoxHighlightAll->GetValue());
 
 		m_Config->Write(wxT("/wxMEdit/SearchInSelection"), WxCheckBoxSearchInSelection->GetValue());
 		m_Config->Write(wxT("/wxMEdit/SearchFrom"), WxEditFrom->GetValue());
@@ -774,6 +787,8 @@ void WXMSearchReplaceDialog::WxButtonCountClick(wxCommandEvent& event)
 
 	if(text.Len()>0)
 	{
+		UpdateSearchHighlight(text);
+
 		m_RecentFindText->AddItemToHistory(text);
 
 		wxInt64 from = 0, to = 0;
@@ -824,6 +839,8 @@ void WXMSearchReplaceDialog::WxButtonReplaceAllClick(wxCommandEvent& event)
 
 	if(text.Len()>0)
 	{
+		UpdateSearchHighlight(text);
+
 		wxString reptext;
 		m_ReplaceText->GetText(reptext, true);
 
@@ -979,4 +996,33 @@ WXMSearchReplaceDialog& GetSearchReplaceDialog(wxWindow* parent)
 	if (g_SearchReplaceDialog == nullptr)
 		g_SearchReplaceDialog = new WXMSearchReplaceDialog(parent);
 	return *g_SearchReplaceDialog;
+}
+
+void RepaintAllEditors(); // wxmedit_frame.cpp
+
+void WXMSearchReplaceDialog::UpdateSearchHighlight(const wxString &text)
+{
+	if(WxCheckBoxHighlightAll->GetValue() && !WxCheckBoxFindHex->GetValue() && !text.IsEmpty())
+		MadEdit::SetSearchHighlight(text, WxCheckBoxCaseSensitive->GetValue(),
+		                            WxCheckBoxWholeWord->GetValue(), WxCheckBoxRegex->GetValue());
+	else
+		MadEdit::ClearSearchHighlight();
+
+	RepaintAllEditors();
+}
+
+void WXMSearchReplaceDialog::ClearSearchHighlight()
+{
+	if(!MadEdit::HasSearchHighlight())
+		return;
+
+	MadEdit::ClearSearchHighlight();
+	RepaintAllEditors();
+}
+
+void WXMSearchReplaceDialog::WxCheckBoxHighlightAllClick(wxCommandEvent& event)
+{
+	wxString text;
+	m_FindText->GetText(text, true);
+	UpdateSearchHighlight(text);
 }

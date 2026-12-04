@@ -298,6 +298,7 @@ syntax_DATA = extension.list \
 	DarkBlue.sch \
 	Gray.sch \
 	syntax_actionscript.syn \
+	syntax_aspect.syn \
 	syntax_angelscript.syn \
 	syntax_awk.syn \
 	syntax_batch.syn \
@@ -314,9 +315,12 @@ syntax_DATA = extension.list \
 	syntax_java.syn \
 	syntax_js_html.syn \
 	syntax_jsp.syn \
+	syntax_json.syn \
 	syntax_latex.syn \
+	syntax_markdown.syn \
 	syntax_lua.syn \
 	syntax_nfo.syn \
+	syntax_nsh.syn \
 	syntax_pas.syn \
 	syntax_perl.syn \
 	syntax_php.syn \
@@ -325,6 +329,7 @@ syntax_DATA = extension.list \
 	syntax_ruby.syn \
 	syntax_sh.syn \
 	syntax_sql.syn \
+	syntax_ttl.syn \
 	syntax_squirrel.syn \
 	syntax_syn.syn \
 	syntax_txt.syn \

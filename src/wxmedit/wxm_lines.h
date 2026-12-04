@@ -405,6 +405,15 @@ struct MadLine
 
     vector <BracePairIndex> m_BracePairIndices;
 
+    // code folding
+    wxInt16                 m_FoldNet = 0;      // depth change of this line
+    wxInt16                 m_FoldMin = 0;      // lowest depth reached in this line (<= 0)
+    bool                    m_FoldHidden = false; // line is hidden inside a collapsed block
+    bool                    m_Folded = false;   // this line is the header of a collapsed block
+    int                     m_FoldCount = 0;    // number of lines hidden by this header
+
+    bool IsFoldHeader() const { return m_FoldNet > m_FoldMin; }
+
     MadLine():m_Size(0), m_NewLineSize(0), m_nl(&wxm::g_nl_none)
     {
     }
@@ -464,6 +473,10 @@ struct MadLine
 
 
     size_t RowCount()
+    {
+        return m_FoldHidden ? 0 : m_RowIndices.size() - 1;
+    }
+    size_t RealRowCount()
     {
         return m_RowIndices.size() - 1;
     }

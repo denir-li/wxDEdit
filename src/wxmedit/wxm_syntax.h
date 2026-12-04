@@ -189,6 +189,28 @@ public:
 
     bool m_CheckState;
 
+    // ---- code folding (FoldBraces / FoldOpen / FoldClose / FoldMiddle / FoldFirstWordOnly) ----
+    struct FoldWord
+    {
+        std::vector<ucs4_t> word;     // lower-cased when !m_CaseSensitive
+        std::vector<ucs4_t> lastword; // non-empty: only counts when the line's last word is this (e.g. TTL "if>then")
+    };
+    vector < ucs4_t >   m_FoldBraceOpen;
+    vector < ucs4_t >   m_FoldBraceClose;
+    vector < FoldWord > m_FoldOpen;
+    vector < FoldWord > m_FoldClose;
+    vector < FoldWord > m_FoldMiddle;
+    bool                m_FoldFirstWordOnly;
+    bool                m_FoldStatementStart;  // keywords only count at statement start (shell)
+    bool                m_FoldComment;         // multi-line block comments are foldable
+
+    bool HasFolding() const
+    {
+        return !m_FoldBraceOpen.empty() || !m_FoldOpen.empty() || m_FoldComment;
+    }
+    // scan one line (without strings/comments); net: depth change, minv: lowest depth reached (<=0)
+    void ComputeFold(const UnicodeString &ustr, const MadLineState &state, int &net, int &minv);
+
 public:
     MadSyntax(const wxString &filename, bool loadAttr = true);
     MadSyntax(bool loadAttr = true);

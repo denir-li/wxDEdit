@@ -487,7 +487,7 @@ public:
 		if(delta.ToLong()>=350)
 		{
 			g_Time=t;
-			g_Continue=g_ProgressDialog->Update(0, wxString::Format(fmtmsg1, g_FileNameList.size()));
+			g_Continue=g_ProgressDialog->Update(0, wxString::Format(fmtmsg1, int(g_FileNameList.size())));
 			if(!g_Continue) return wxDIR_STOP;
 		}
 		return wxDIR_CONTINUE;
@@ -690,7 +690,7 @@ void WXMFindInFilesDialog::FindReplaceInFiles(bool bReplace)
 			{
 				g_Time=t;
 				int idx = int(i*max / totalfiles);
-				wxString str=wxString::Format(fmt, i, totalfiles);
+				wxString str=wxString::Format(fmt, int(i), int(totalfiles));
 				wxString fn=madedit->GetFileName();
 				if(!fn.IsEmpty())
 				{

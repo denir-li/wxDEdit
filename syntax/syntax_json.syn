@@ -1,0 +1,73 @@
+# JSON / JSONC / JSON5
+Title=JSON
+CaseSensitive=Yes
+Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
+EscapeChar=\
+StringChar="'
+DirectiveLeading=
+KeywordPrefix=
+SpecialWordPrefix=
+IndentChar={ [
+UnindentChar=} ]
+BracePair=( ) [ ] { }
+AutoCompletePair=[] {} ""
+
+# comments are not standard JSON, but are used by JSONC / JSON5 (e.g. VS Code settings, tsconfig.json)
+LineComment=//
+BlockComment=/* */
+
+TextColor=Black
+TextBgColor=White
+TextStyle=
+
+DelimiterColor=DimGray
+DelimiterBgColor=
+DelimiterStyle=
+
+SpaceColor=Aqua
+SpaceBgColor=
+SpaceStyle=
+
+NumberColor=Blue
+NumberBgColor=
+NumberStyle=
+
+StringColor=DarkGreen
+StringBgColor=
+StringStyle=
+
+CommentColor=Teal
+CommentBgColor=
+CommentStyle=
+
+DirectiveColor=Green
+DirectiveBgColor=
+DirectiveStyle=
+
+SpecialWordColor=Navy
+SpecialWordBgColor=
+SpecialWordStyle=
+
+LineNumberColor=White
+LineNumberBgColor=A0A0A0
+LineNumberStyle=
+
+ActiveLineColor=Fuchsia
+
+BookmarkColor=DeepSkyBlue
+BookmarkBgColor=MediumBlue
+
+# User Defined Keywords
+[1.Literals]
+Color=DarkOrange
+BgColor=
+Style=Bold
+InRange=0
+Keyword=true false null
+
+[2.JSON5]
+Color=DarkMagenta
+BgColor=
+Style=
+InRange=0
+Keyword=Infinity NaN

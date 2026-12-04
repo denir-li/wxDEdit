@@ -1407,6 +1407,9 @@ msgstr "正規表現を使用(&X)"
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "16進文字列検索(&H) (例: BE 00 3A or BE003A)"
 
+msgid "Hi&ghlight All Matches"
+msgstr "一致するものをすべて強調表示(&G)"
+
 #: src/dialog/wxm_find_in_files_dialog.cpp:130
 msgid "&List the First Found Item Only"
 msgstr "リスト - 最初に見つけたアイテムのみ(&L)"
@@ -3281,6 +3284,36 @@ msgstr "行番号を表示&"
 #: src/wxmedit_frame.cpp:1370
 msgid "Display the Line Numbers"
 msgstr "行番号を表示"
+
+msgid "Co&mplete Word"
+msgstr "単語補完(&M)"
+
+msgid "Show the word completion list (words in the file and syntax keywords)"
+msgstr "単語補完の候補一覧を表示（ファイル内の単語と構文キーワード）"
+
+msgid "Auto-Complete While T&yping"
+msgstr "入力中に自動補完(&Y)"
+
+msgid "Show the word completion list automatically after typing 3 characters"
+msgstr "3 文字入力すると補完候補を自動的に表示"
+
+msgid "Toggle F&old"
+msgstr "折りたたみの切り替え(&O)"
+
+msgid "Collapse or expand the block at the caret"
+msgstr "カーソル位置のブロックを折りたたむ／展開する"
+
+msgid "Fold A&ll"
+msgstr "すべて折りたたむ(&L)"
+
+msgid "Collapse all foldable blocks"
+msgstr "折りたたみ可能なブロックをすべて折りたたむ"
+
+msgid "&Unfold All"
+msgstr "すべて展開(&U)"
+
+msgid "Expand all collapsed blocks"
+msgstr "折りたたまれたブロックをすべて展開する"
 
 #: src/wxmedit_frame.cpp:1371
 msgid "Show End Of Line"

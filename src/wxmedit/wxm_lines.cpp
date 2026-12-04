@@ -632,6 +632,9 @@ bool MadFileData::Rename(const wxString &name)
 
 void MadLine::Reset(void)
 {
+    m_FoldNet = m_FoldMin = 0;
+    m_FoldHidden = m_Folded = false;
+    m_FoldCount = 0;
     m_Blocks.clear();
     m_RowIndices.clear();
     m_BracePairIndices.clear();
@@ -639,6 +642,9 @@ void MadLine::Reset(void)
 
 void MadLine::Empty(void)
 {
+    m_FoldNet = m_FoldMin = 0;
+    m_FoldHidden = m_Folded = false;
+    m_FoldCount = 0;
     m_Size = 0;
     m_NewLineSize = 0;
     m_nl = &wxm::g_nl_none;
@@ -1474,7 +1480,19 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
     iter->m_BracePairIndices.clear();
 
     if(iter->m_Size == 0)                    // is a empty line
+    {
+        iter->m_FoldNet = iter->m_FoldMin = 0;
         return iter->m_State;
+    }
+
+    // a hidden (folded) line keeps being hidden; count its rows normally while reformatting
+    const bool fold_hidden = iter->m_FoldHidden;
+    if(fold_hidden)
+    {
+        iter->m_FoldHidden = false;
+        m_RowCount += iter->RowCount();
+    }
+    MadLineIterator fold_first = iter;
 
     m_NextUChar_BufferLoadNew=false;
     m_NextUChar_BufferStart=0;
@@ -1562,6 +1580,18 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
 
             m_NextUChar_BufferStart = 0;
             UnicodeString ustr = DumpUTF16String(iter);
+
+            if(m_Syntax->HasFolding())
+            {
+                int fnet, fmin;
+                m_Syntax->ComputeFold(ustr, state, fnet, fmin);
+                iter->m_FoldNet = wxInt16(fnet);
+                iter->m_FoldMin = wxInt16(fmin);
+            }
+            else
+            {
+                iter->m_FoldNet = iter->m_FoldMin = 0;
+            }
 
             m_line_bi->setText(ustr);
 
@@ -1748,6 +1778,16 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
     }
 
     m_NextUChar_BufferLoadNew=true;
+
+    if(fold_hidden)
+    {
+        for(MadLineIterator it = fold_first; ; ++it)
+        {
+            m_RowCount -= it->RowCount();
+            it->m_FoldHidden = true;
+            if(it == iter) break;
+        }
+    }
 
     return state;
 }
@@ -2005,6 +2045,9 @@ void MadLines::RecountLineWidth(void)
         }
 
         wxASSERT(bpi==nullptr);
+
+        if(iter->m_FoldHidden)
+            m_RowCount -= iter->RealRowCount();
     }
     while(++iter != iterend);
 

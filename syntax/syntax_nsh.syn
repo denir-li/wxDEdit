@@ -1,0 +1,86 @@
+# UEFI Shell Script (.nsh)
+# Commands from EDK2 ShellPkg (ShellCommandRegisterCommandName / ShellCommandRegisterAlias)
+Title=UEFI Shell Script
+CaseSensitive=No
+Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
+EscapeChar=^
+StringChar="
+DirectiveLeading=:
+DirectiveLeadingAtBOL=Yes
+KeywordPrefix=
+SpecialWordPrefix=%
+IndentChar=
+UnindentChar=
+BracePair=( )
+AutoCompletePair=() ""
+
+LineComment=#
+BlockComment=
+
+FoldFirstWordOnly=Yes
+FoldOpen=if for
+FoldClose=endif endfor
+FoldMiddle=else
+
+TextColor=Black
+TextBgColor=White
+TextStyle=
+
+DelimiterColor=SaddleBrown
+DelimiterBgColor=
+DelimiterStyle=
+
+SpaceColor=Aqua
+SpaceBgColor=
+SpaceStyle=
+
+NumberColor=Blue
+NumberBgColor=
+NumberStyle=
+
+StringColor=Red
+StringBgColor=
+StringStyle=
+
+CommentColor=Teal
+CommentBgColor=
+CommentStyle=
+
+DirectiveColor=Green
+DirectiveBgColor=
+DirectiveStyle=
+
+SpecialWordColor=Navy
+SpecialWordBgColor=
+SpecialWordStyle=
+
+LineNumberColor=White
+LineNumberBgColor=A0A0A0
+LineNumberStyle=
+
+ActiveLineColor=Fuchsia
+
+BookmarkColor=DeepSkyBlue
+BookmarkBgColor=MediumBlue
+
+# User Defined Keywords
+[1.Control]
+Color=DarkOrange
+BgColor=
+Style=Bold
+InRange=0
+Keyword=if then else endif for in run endfor goto shift exit
+
+[2.Commands]
+Color=DarkBlue
+BgColor=
+Style=Bold
+InRange=0
+Keyword=acpiview alias attrib bcfg cat cd cls comp connect copy cp cxl date dblk del devices devtree dh dir disconnect dmem dmpstore dp drivers drvcfg drvdiag echo edit eficompress efidecompress getmtc help hexedit http ifconfig ifconfig6 load loadpcirom ls map md mem memmap mkdir mm mode mount move mv openinfo parse pause pci ping ping6 reconnect ren reset rm sermode set setsize setvar smbiosview stall tftp time timezone touch type unload ver vol
+
+[3.Operators]
+Color=DarkMagenta
+BgColor=
+Style=
+InRange=0
+Keyword=eq ne gt lt ge le ugt ult uge ule not and or exist isint

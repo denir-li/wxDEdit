@@ -79,6 +79,9 @@ void MadEdit::SetSyntax(const wxString &title, bool manual)
     if (m_Syntax->GetTitle() == title)
         return;
 
+    if (m_HasFolds)
+        UnfoldAll();
+
     delete m_Syntax;
     m_Syntax = MadSyntax::GetSyntaxByTitle(title);
     m_Syntax->SetEncoding(m_Encoding);
@@ -511,6 +514,9 @@ void MadEdit::SetEditMode(MadEditMode mode)
 {
     if (m_EditMode == mode)
         return;
+
+    if (mode != emTextMode && m_HasFolds)
+        UnfoldAll();
 
     bool selchange = false;
 
@@ -1617,6 +1623,8 @@ bool MadEdit::LoadFromFile(const wxString& filename, const std::wstring& encodin
 
     if (!m_Lines->LoadFromFile(filename, encoding, hexmode))
         return false;
+
+    m_HasFolds = false;
 
     m_UndoBuffer->Clear();
     m_SavePoint = nullptr;

@@ -27,6 +27,9 @@ struct InFrameWXMEdit : public MadEdit
 	void ColumnAlign();
 	void ColumnPaste();
 
+	virtual bool CanShowSearchHighlight() override { return !InPrinting(); }
+	virtual int FoldMarginWidth() override;
+
 	virtual bool BookmarkVisible() { return m_bookmark_visible; }
 	virtual void SetBookmarkVisible(bool visible);
 

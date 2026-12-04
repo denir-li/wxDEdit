@@ -60,6 +60,7 @@ using U_ICU_NAMESPACE::BreakIterator;
 enum { ID_VSCROLLBAR=19876, ID_HSCROLLBAR };
 
 class MadEdit;
+class WXMAutoCompletePopup;
 
 namespace wxm
 {
@@ -494,6 +495,10 @@ protected:
 
     void PaintText(wxDC *dc, int x, int y, const ucs4_t *text, const int *width, int count, int minleft, int maxright);
     void PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowcount, const wxColor &bgcolor);
+    void PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, const std::vector<int> &xs,
+                               const std::vector<int> &ws, const std::vector<size_t> &segs,
+                               const std::vector<std::pair<wxColor, wxFont*> > &segattrs,
+                               int row_top, int text_top, int minleft, int maxright, const wxColor &textbg);
 
     virtual int CachedLineNumberAreaWidth() = 0;
     virtual void CacheLineNumberAreaWidth(int width) = 0;
@@ -541,6 +546,50 @@ protected:
 
 public:
     static bool PutTextToClipboard(const wxString &ws);
+
+    // highlight all occurrences of the searching text (like gedit); shared by all editors
+    static void SetSearchHighlight(const wxString &text, bool caseSensitive, bool wholeWord, bool regex);
+    static void ClearSearchHighlight();
+    static bool HasSearchHighlight();
+    void RepaintAllNow() { m_RepaintAll = true; Refresh(false); }
+    // ---- word auto-completion (document words + syntax keywords) ----
+    static bool ms_AutoCompletion;       // auto popup while typing (all editors)
+    void ShowAutoCompletion() { ACUpdate(false, true); }   // manual trigger
+    void ACAccept();
+    void ACHide();
+    bool ACVisible();
+protected:
+    WXMAutoCompletePopup *m_ACPopup = nullptr;
+    std::vector<std::pair<wxString, wxString> > m_ACWords;   // (lower-cased, original), sorted
+    unsigned m_ACEditStamp = 0, m_ACIndexStamp = unsigned(-1);
+    wxLongLong m_ACIndexTime = 0;
+    bool ACIsWordChar(ucs4_t uc);
+    bool ACGetPrefix(std::vector<ucs4_t> &prefix, int &bytes, int &width, bool &wordAfter);
+    void ACBuildIndex();
+    void ACUpdate(bool typed, bool manual);
+    void ACMove(int delta);
+public:
+    // ---- code folding ----
+    bool FoldingAvailable();
+    bool ToggleFoldAtRow(int row);     // row: absolute row id; returns true if a fold was toggled
+    void ToggleFoldAtCaret();
+    void FoldAll();
+    void UnfoldAll();
+    bool HasFolds() { return m_HasFolds; }
+    virtual int FoldMarginWidth() { return 0; }
+protected:
+    bool m_HasFolds = false;
+    bool m_FoldUpdating = false;
+    int  FoldRangeCount(MadLineIterator header);
+    void FoldLine(MadLineIterator header, int count);
+    void UnfoldLine(MadLineIterator header);
+    void FoldEnsureLineVisible(MadLineIterator lit);
+    void FoldMoveCaretOutOfHidden();
+    void FoldUpdateAfterChange();
+    void FoldBeforeEdit(wxFileOffset pos, wxFileOffset size);
+public:
+    // only editors in the main frame show search highlights (not the dialogs' single-line editors)
+    virtual bool CanShowSearchHighlight() { return false; }
 
     bool GetRawBytesFromClipboardDirectly(vector<char>& cs);
     void ConvertToRawBytesFromUnicodeText(vector<char>& cs, const vector<ucs4_t>& ucs);

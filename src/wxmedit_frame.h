@@ -261,6 +261,12 @@ public:
     void OnViewWrapByColumn(wxCommandEvent& event);
     void OnViewDisplayBookmark(wxCommandEvent& event);
     void OnViewDisplayLineNumber(wxCommandEvent& event);
+    void OnViewToggleFold(wxCommandEvent& event);
+    void OnEditCompleteWord(wxCommandEvent& event);
+    void OnEditAutoCompletion(wxCommandEvent& event);
+    void OnUpdateUI_MenuEditAutoCompletion(wxUpdateUIEvent& event);
+    void OnViewFoldAll(wxCommandEvent& event);
+    void OnViewUnfoldAll(wxCommandEvent& event);
     void OnViewShowEndOfLine(wxCommandEvent& event);
     void OnViewShowTabChar(wxCommandEvent& event);
     void OnViewShowSpaceChar(wxCommandEvent& event);

@@ -57,6 +57,7 @@ class WXMSearchReplaceDialog: public wxDialog
 		wxButton* WxButtonReplaceExpand;
 		wxCheckBox* WxCheckBoxCaseSensitive;
 		wxCheckBox* WxCheckBoxFindHex;
+		wxCheckBox* WxCheckBoxHighlightAll;
 		wxCheckBox* WxCheckBoxMoveFocus;
 		wxCheckBox* WxCheckBoxRegex;
 		wxCheckBox* WxCheckBoxSearchInSelection;
@@ -81,6 +82,7 @@ class WXMSearchReplaceDialog: public wxDialog
 		static const long ID_WXCHECKBOXWHOLEWORD;
 		static const long ID_WXCHECKBOXREGEX;
 		static const long ID_WXCHECKBOXFINDHEX;
+		static const long ID_WXCHECKBOXHIGHLIGHTALL;
 		static const long ID_WXCHECKBOXSEARCHINSELECTION;
 		static const long ID_WXSTATICTEXTFROM;
 		static const long ID_WXEDITFROM;
@@ -119,10 +121,17 @@ class WXMSearchReplaceDialog: public wxDialog
 		virtual bool Show(bool show) override
 		{
 			if (!show)
+			{
 				ResetMessage();
+				ClearSearchHighlight();
+			}
 
 			return wxDialog::Show(show);
 		}
+
+		// highlight all occurrences of the searching text in the editors (like gedit)
+		void UpdateSearchHighlight(const wxString &text);
+		void ClearSearchHighlight();
 	private:
 		enum SearchMsgType
 		{
@@ -140,6 +149,7 @@ class WXMSearchReplaceDialog: public wxDialog
 		void WXMSearchReplaceDialogClose(wxCloseEvent& event);
 		void WXMSearchReplaceDialogKeyDown(wxKeyEvent& event);
 		void WxCheckBoxFindHexClick(wxCommandEvent& event);
+		void WxCheckBoxHighlightAllClick(wxCommandEvent& event);
 		void WxCheckBoxSearchInSelectionClick(wxCommandEvent& event);
 		void WxButtonFindNextClick(wxCommandEvent& event);
 		void WxButtonReplaceClick(wxCommandEvent& event);

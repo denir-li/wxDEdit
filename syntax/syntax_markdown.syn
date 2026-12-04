@@ -1,0 +1,78 @@
+# Markdown (CommonMark / GitHub Flavored Markdown)
+# - Lines starting with '#' (headings) are shown as Directive
+# - Lines starting with '>' (block quotes) are shown as Comment
+# - ``` / ~~~ fenced code blocks and <!-- --> are shown as Block Comment
+# - `inline code` is shown as String
+Title=Markdown
+CaseSensitive=No
+Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
+EscapeChar=\
+StringChar=`
+DirectiveLeading=#
+DirectiveLeadingAtBOL=Yes
+KeywordPrefix=
+SpecialWordPrefix=
+IndentChar=
+UnindentChar=
+BracePair=( ) [ ] { }
+AutoCompletePair=() [] {}
+
+LineComment=>
+LineCommentAtBOL=Yes
+BlockComment=``` ``` ~~~ ~~~ <!-- -->
+
+TextColor=Black
+TextBgColor=White
+TextStyle=
+
+DelimiterColor=DarkOrange
+DelimiterBgColor=
+DelimiterStyle=Bold
+
+SpaceColor=Aqua
+SpaceBgColor=
+SpaceStyle=
+
+NumberColor=Blue
+NumberBgColor=
+NumberStyle=
+
+StringColor=DarkRed
+StringBgColor=F0F0F0
+StringStyle=
+
+CommentColor=DimGray
+CommentBgColor=F4F4F4
+CommentStyle=
+
+DirectiveColor=Navy
+DirectiveBgColor=
+DirectiveStyle=Bold
+
+SpecialWordColor=Navy
+SpecialWordBgColor=
+SpecialWordStyle=
+
+LineNumberColor=White
+LineNumberBgColor=A0A0A0
+LineNumberStyle=
+
+ActiveLineColor=Fuchsia
+
+BookmarkColor=DeepSkyBlue
+BookmarkBgColor=MediumBlue
+
+# User Defined Keywords
+[1.Admonitions]
+Color=Crimson
+BgColor=
+Style=Bold
+InRange=0
+Keyword=TODO FIXME NOTE WARNING IMPORTANT TIP CAUTION XXX
+
+[2.Protocols]
+Color=Blue
+BgColor=
+Style=Underline
+InRange=0
+Keyword=http https ftp mailto file

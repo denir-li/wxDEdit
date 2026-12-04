@@ -4,8 +4,14 @@ CaseSensitive=No
 Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
 LineComment=#
 BlockComment=
+
+FoldBraces={ }
+FoldStatementStart=Yes
+FoldOpen=if case do
+FoldClose=fi esac done
+FoldMiddle=elif else
 EscapeChar=\
-StringChar="
+StringChar="'
 DirectiveLeading=
 KeywordPrefix=
 SpecialWordPrefix=

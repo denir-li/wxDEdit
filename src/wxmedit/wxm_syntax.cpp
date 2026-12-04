@@ -15,6 +15,7 @@
 # pragma warning( disable : 4996 )
 #endif
 // disable 4996 {
+#include <unicode/uchar.h>
 #include <wx/fileconf.h>
 #include <wx/tokenzr.h>
 #include <wx/dir.h>
@@ -694,6 +695,51 @@ void MadSyntax::ParseSyntax(const wxString &filename)
                 pr=tkz.GetNextToken();
             }
         }
+        else if(entry == wxT("foldbraces"))
+        {
+            wxStringTokenizer tkz(value);
+            wxString pl=tkz.GetNextToken();
+            wxString pr=tkz.GetNextToken();
+            while(pl.Len()==1 && pr.Len()==1)
+            {
+                m_FoldBraceOpen.push_back((ucs4_t)wxUniChar(pl[0]).GetValue());
+                m_FoldBraceClose.push_back((ucs4_t)wxUniChar(pr[0]).GetValue());
+                pl=tkz.GetNextToken();
+                pr=tkz.GetNextToken();
+            }
+        }
+        else if(entry == wxT("foldopen") || entry == wxT("foldclose") || entry == wxT("foldmiddle"))
+        {
+            vector<FoldWord> &fw = (entry == wxT("foldopen")) ? m_FoldOpen :
+                                   (entry == wxT("foldclose")) ? m_FoldClose : m_FoldMiddle;
+            wxStringTokenizer tkz(value);
+            while(tkz.HasMoreTokens())
+            {
+                wxString tok = tkz.GetNextToken();
+                if(tok.IsEmpty()) continue;
+                FoldWord w;
+                wxString first = tok.BeforeFirst(wxT('>'));
+                wxString last = tok.Contains(wxT(">")) ? tok.AfterFirst(wxT('>')) : wxString();
+                for(size_t i=0;i<first.Len();i++) w.word.push_back((ucs4_t)wxUniChar(first[i]).GetValue());
+                for(size_t i=0;i<last.Len();i++) w.lastword.push_back((ucs4_t)wxUniChar(last[i]).GetValue());
+                fw.push_back(w);
+            }
+        }
+        else if(entry == wxT("foldfirstwordonly"))
+        {
+            if(value.Lower() == wxT("yes"))
+                m_FoldFirstWordOnly=true;
+        }
+        else if(entry == wxT("foldstatementstart"))
+        {
+            if(value.Lower() == wxT("yes"))
+                m_FoldStatementStart=true;
+        }
+        else if(entry == wxT("foldcomment"))
+        {
+            if(value.Lower() == wxT("yes"))
+                m_FoldComment=true;
+        }
         else if(entry == wxT("autocompletepair"))
         {
             wxStringTokenizer tkz(value);
@@ -1018,6 +1064,15 @@ void MadSyntax::Reset()
 
     m_LineCommentAtBOL=false;
     m_DirectiveLeadingAtBOL=false;
+
+    m_FoldBraceOpen.clear();
+    m_FoldBraceClose.clear();
+    m_FoldOpen.clear();
+    m_FoldClose.clear();
+    m_FoldMiddle.clear();
+    m_FoldFirstWordOnly=false;
+    m_FoldStatementStart=false;
+    m_FoldComment=false;
 
     m_CustomRange.clear();
     m_RangeBeginString.clear();
@@ -2307,7 +2362,7 @@ void MadSyntax::SaveAttributes(const wxString &file)
     {
         wxString s, cname;
         cname=GetColorName(m_CustomRange[i].bgcolor);
-        s.Printf(wxT(" %d b%d e%d %s"), i+1, i+1, i+1, cname.c_str());
+        s.Printf(wxT(" %d b%d e%d %s"), int(i+1), int(i+1), int(i+1), cname.c_str());
         str+=s;
     }
     syn.Write(wxT("/CustomRange"), str);
@@ -2339,13 +2394,13 @@ void MadSyntax::SaveAttributes(const wxString &file)
     // write custom keywords
     for(i=0; i<m_CustomKeyword.size(); i++)
     {
-        str.Printf(wxT("/%x.Keyword/Color"), i+1);
+        str.Printf(wxT("/%x.Keyword/Color"), int(i+1));
         value.Printf(wxT("%s"), GetColorName(m_CustomKeyword[i].m_Attr.color).c_str());
         syn.Write(str, value);
-        str.Printf(wxT("/%x.Keyword/BgColor"), i+1);
+        str.Printf(wxT("/%x.Keyword/BgColor"), int(i+1));
         value.Printf(wxT("%s"), GetColorName(m_CustomKeyword[i].m_Attr.bgcolor).c_str());
         syn.Write(str, value);
-        str.Printf(wxT("/%x.Keyword/Style"), i+1);
+        str.Printf(wxT("/%x.Keyword/Style"), int(i+1));
         value.Printf(wxT("%s"), GetStyleString(m_CustomKeyword[i].m_Attr.style).c_str());
         syn.Write(str, value);
     }
@@ -2394,4 +2449,240 @@ void MadSyntax::AssignAttributes(MadSyntax *syn, bool add)
             m_CustomKeyword.push_back(ke);
         }
     }
+}
+
+
+//===========================================================================
+// code folding: per-line scanner
+//===========================================================================
+namespace
+{
+    inline ucs4_t FoldLower(ucs4_t c)
+    {
+        return (ucs4_t)u_tolower((UChar32)c);
+    }
+
+    // match string s (wxString) at position i of line
+    bool FoldMatchAt(const std::vector<ucs4_t> &line, size_t i, const wxString &s, bool cs)
+    {
+        if(s.IsEmpty() || i + s.Len() > line.size()) return false;
+        for(size_t k = 0; k < s.Len(); ++k)
+        {
+            ucs4_t a = line[i + k], b = (ucs4_t)wxUniChar(s[k]).GetValue();
+            if(cs ? (a != b) : (FoldLower(a) != FoldLower(b))) return false;
+        }
+        return true;
+    }
+}
+
+void MadSyntax::ComputeFold(const UnicodeString &ustr, const MadLineState &state, int &net, int &minv)
+{
+    net = 0;
+    minv = 0;
+    if(!HasFolding())
+        return;
+
+    // decode the line (stop at newline)
+    std::vector<ucs4_t> line;
+    line.reserve(ustr.length());
+    for(int32_t i = 0; i < ustr.length(); )
+    {
+        UChar32 c = ustr.char32At(i);
+        if(c == 0x0D || c == 0x0A) break;
+        line.push_back((ucs4_t)c);
+        i += U16_LENGTH(c);
+    }
+    const size_t n = line.size();
+    const bool cs = m_CaseSensitive;
+
+    // events: +1 open, -1 close; keywords are collected first and resolved later
+    struct Ev { int delta; size_t word; };   // word: index into words, or size_t(-1) for braces
+    std::vector<Ev> evs;
+    std::vector<std::vector<ucs4_t> > words;
+
+    size_t incomment = state.CommentId;      // 1-based block comment id
+    size_t instring = state.StringId;        // 1-based string char id
+    bool only_space_before = true;
+    ucs4_t prev_sig = 0;                     // previous significant (non-space) char outside strings/comments
+    std::vector<bool> word_at_stmt;          // per word: is at statement start
+    bool comment_from_prev_line = (incomment != 0);
+    bool comment_opened_here = false;
+
+    size_t i = 0;
+    while(i < n)
+    {
+        ucs4_t c = line[i];
+
+        if(incomment)
+        {
+            if(incomment <= m_BlockCommentOff.size() && FoldMatchAt(line, i, m_BlockCommentOff[incomment-1], cs))
+            {
+                i += m_BlockCommentOff[incomment-1].Len();
+                incomment = 0;
+                if(m_FoldComment && comment_from_prev_line)
+                    evs.push_back(Ev{-1, size_t(-1)});
+                comment_from_prev_line = false;
+                comment_opened_here = false;
+            }
+            else ++i;
+            continue;
+        }
+        if(instring)
+        {
+            if(c == nw_EscapeChar) i += 2;
+            else
+            {
+                if(instring <= m_StringChar.Len() && c == (ucs4_t)wxUniChar(m_StringChar[instring-1]).GetValue())
+                    instring = 0;
+                ++i;
+            }
+            continue;
+        }
+
+        // line comment: rest of line is ignored
+        bool is_lc = false;
+        for(size_t k = 0; k < m_LineComment.size(); ++k)
+        {
+            if((!m_LineCommentAtBOL || only_space_before) && FoldMatchAt(line, i, m_LineComment[k], cs))
+            {
+                // word-like comment leaders (e.g. "rem") must be whole words
+                const wxString &lc = m_LineComment[k];
+                ucs4_t lc0 = (ucs4_t)wxUniChar(lc[0]).GetValue();
+                if(!IsDelimiter(lc0) && lc0 > 0x20)
+                {
+                    size_t e = i + lc.Len();
+                    bool prev_ok = (i == 0) || IsDelimiter(line[i-1]) || line[i-1] <= 0x20;
+                    bool next_ok = (e >= n) || IsDelimiter(line[e]) || line[e] <= 0x20;
+                    if(!prev_ok || !next_ok) continue;
+                }
+                is_lc = true;
+                break;
+            }
+        }
+        if(is_lc) break;
+
+        // block comment on
+        bool is_bc = false;
+        for(size_t k = 0; k < m_BlockCommentOn.size(); ++k)
+        {
+            if(FoldMatchAt(line, i, m_BlockCommentOn[k], cs))
+            {
+                incomment = k + 1;
+                i += m_BlockCommentOn[k].Len();
+                is_bc = true;
+                comment_opened_here = true;
+                break;
+            }
+        }
+        if(is_bc) { only_space_before = false; continue; }
+
+        // string
+        int sidx = m_StringChar.Find(wxUniChar(c));
+        if(c > 0x20 && sidx != wxNOT_FOUND)
+        {
+            instring = size_t(sidx) + 1;
+            ++i;
+            only_space_before = false;
+            prev_sig = c;
+            continue;
+        }
+
+        if(c == nw_EscapeChar && i + 1 < n) { i += 2; only_space_before = false; continue; }
+
+        // braces
+        bool is_brace = false;
+        for(size_t k = 0; k < m_FoldBraceOpen.size(); ++k)
+        {
+            if(c == m_FoldBraceOpen[k]) { evs.push_back(Ev{+1, size_t(-1)}); is_brace = true; break; }
+            if(c == m_FoldBraceClose[k]) { evs.push_back(Ev{-1, size_t(-1)}); is_brace = true; break; }
+        }
+        if(is_brace) { ++i; only_space_before = false; prev_sig = c; continue; }
+
+        // word ('#' directly before a word is part of it: "#if", "#endif")
+        const bool hashword = (c == '#' && i + 1 < n && line[i+1] > 0x20 && !IsDelimiter(line[i+1]));
+        if(hashword || (c > 0x20 && !IsDelimiter(c)))
+        {
+            std::vector<ucs4_t> w;
+            if(hashword) { w.push_back('#'); ++i; }
+            while(i < n && line[i] > 0x20 && !IsDelimiter(line[i]))
+            {
+                w.push_back(cs ? line[i] : FoldLower(line[i]));
+                ++i;
+            }
+            if(!m_FoldOpen.empty() || !m_FoldClose.empty() || !m_FoldMiddle.empty())
+            {
+                const bool stmt = (prev_sig == 0 || prev_sig == ';' || prev_sig == '&' || prev_sig == '|' ||
+                                   prev_sig == '(' || prev_sig == '{' || prev_sig == '`');
+                words.push_back(w);
+                word_at_stmt.push_back(stmt);
+                evs.push_back(Ev{0, words.size() - 1});
+            }
+            only_space_before = false;
+            prev_sig = 'a';
+            continue;
+        }
+
+        if(c > 0x20) { only_space_before = false; prev_sig = c; }
+        ++i;
+    }
+
+    // a block comment that starts here and continues on the next line opens a fold
+    if(m_FoldComment && incomment != 0 && comment_opened_here)
+        evs.push_back(Ev{+1, size_t(-1)});
+
+    // resolve keywords
+    auto eq = [&](const std::vector<ucs4_t> &a, const std::vector<ucs4_t> &b) -> bool
+    {
+        if(a.size() != b.size()) return false;
+        for(size_t k = 0; k < a.size(); ++k)
+        {
+            ucs4_t x = cs ? b[k] : FoldLower(b[k]);
+            if(a[k] != x) return false;
+        }
+        return true;
+    };
+    auto find = [&](const std::vector<FoldWord> &list, const std::vector<ucs4_t> &w) -> const FoldWord*
+    {
+        for(size_t k = 0; k < list.size(); ++k)
+            if(eq(w, list[k].word)) return &list[k];
+        return nullptr;
+    };
+
+    int d = 0;
+    for(size_t e = 0; e < evs.size(); ++e)
+    {
+        if(evs[e].word == size_t(-1))
+        {
+            d += evs[e].delta;
+        }
+        else
+        {
+            const size_t wi = evs[e].word;
+            // first-word-only languages (TTL, ASPECT, UEFI shell): only the statement keyword counts
+            if(m_FoldFirstWordOnly && !(wi == 0 && e == 0))
+                continue;
+            if(m_FoldStatementStart && !word_at_stmt[wi])
+                continue;
+
+            const std::vector<ucs4_t> &w = words[wi];
+            if(const FoldWord *fw = find(m_FoldOpen, w))
+            {
+                if(!fw->lastword.empty() && !eq(words.back(), fw->lastword))
+                    continue;
+                d += 1;
+            }
+            else if(find(m_FoldClose, w))
+            {
+                d -= 1;
+            }
+            else if(find(m_FoldMiddle, w))
+            {
+                d -= 1;
+                if(d < minv) minv = d;
+                d += 1;
+            }
+        }
+        if(d < minv) minv = d;
+    }
+    net = d;
 }

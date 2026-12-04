@@ -114,3 +114,21 @@ vmd	syntax_verilog.syn
 vhd	syntax_vhdl.syn
 vho	syntax_vhdl.syn
 vhdl	syntax_vhdl.syn
+
+md	syntax_markdown.syn
+markdown	syntax_markdown.syn
+mkd	syntax_markdown.syn
+mkdn	syntax_markdown.syn
+mdown	syntax_markdown.syn
+
+json	syntax_json.syn
+jsonc	syntax_json.syn
+json5	syntax_json.syn
+geojson	syntax_json.syn
+webmanifest	syntax_json.syn
+
+ttl	syntax_ttl.syn
+
+was	syntax_aspect.syn
+
+nsh	syntax_nsh.syn

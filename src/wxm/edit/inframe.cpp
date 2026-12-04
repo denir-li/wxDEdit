@@ -284,13 +284,22 @@ int InFrameWXMEdit::CalcLineNumberAreaWidth(MadLineIterator lit, int lineid, int
 	return GetLineNumberAreaWidth(lineid);
 }
 
+int InFrameWXMEdit::FoldMarginWidth()
+{
+	if (!LineNumberAreaVisible() || !FoldingAvailable())
+		return 0;
+
+	int w = m_TextFontHeight > 0 ? m_TextFontHeight : 12;
+	return w;
+}
+
 int InFrameWXMEdit::GetLineNumberAreaWidth(int number)
 {
 	if (!LineNumberAreaVisible())
 		return 0;
 
 	if (!m_linenum_visible)
-		return m_TextFontMaxDigitWidth + m_TextFontMaxDigitWidth/4;
+		return m_TextFontMaxDigitWidth + m_TextFontMaxDigitWidth/4 + FoldMarginWidth();
 
 	int n = 2;
 	while (number >= 100)
@@ -299,7 +308,7 @@ int InFrameWXMEdit::GetLineNumberAreaWidth(int number)
 		++n;
 	}
 
-	return (n * m_TextFontMaxDigitWidth) + (m_TextFontMaxDigitWidth / 4);
+	return (n * m_TextFontMaxDigitWidth) + (m_TextFontMaxDigitWidth / 4) + FoldMarginWidth();
 }
 
 void InFrameWXMEdit::SetLineNumberVisible(bool visible)
@@ -355,6 +364,7 @@ void InFrameWXMEdit::BeginPrint(const wxRect &printRect)
 
 void InFrameWXMEdit::BeginTextPrinting()
 {
+	UnfoldAll();   // print the whole text
 	SetTextPrinting();
 	m_ClientWidth = m_PrintRect.width + m_RightMarginWidth;
 	m_ClientHeight = m_PrintRect.height;
@@ -792,6 +802,22 @@ void InFrameWXMEdit::PaintLineNumberArea(const wxColor & bgcolor, wxDC * dc, con
 	if (is_trailing_subrow)
 		return;
 
+	// fold marker
+	const int foldw = FoldMarginWidth();
+	if (foldw > 0 && (lineiter->m_Folded || lineiter->IsFoldHeader()))
+	{
+		const int box = (std::min(foldw, m_RowHeight) * 2 / 3) | 1;   // odd size: centred sign
+		const int bx = rect.x + rect.width - 1 - foldw + (foldw - box) / 2;
+		const int by = rect.y + (m_RowHeight - box) / 2;
+		const int mid = box / 2;
+		dc->SetPen(*wxThePenList->FindOrCreatePen(GetSyntax()->nw_Color, 1, wxPENSTYLE_SOLID));
+		dc->SetBrush(*wxTheBrushList->FindOrCreateBrush(GetSyntax()->nw_BgColor));
+		dc->DrawRectangle(bx, by, box, box);
+		dc->DrawLine(bx + 2, by + mid, bx + box - 2, by + mid);            // minus
+		if (lineiter->m_Folded)
+			dc->DrawLine(bx + mid, by + 2, bx + mid, by + box - 2);        // plus
+	}
+
 	if (m_bookmark_visible && m_Lines->m_LineList.Bookmarked(lineiter))
 	{
 		int b = m_RowHeight < 24 ? 1 : m_RowHeight / 24;
@@ -808,7 +834,7 @@ void InFrameWXMEdit::PaintLineNumberArea(const wxColor & bgcolor, wxDC * dc, con
 	if (!m_linenum_visible)
 		return;
 
-	const int ncount = CachedLineNumberAreaWidth() / m_TextFontMaxDigitWidth;
+	const int ncount = (CachedLineNumberAreaWidth() - foldw) / m_TextFontMaxDigitWidth;
 
 	wxString fmt(wxString::Format(wxT("%%%dd"), ncount));
 	wxString lnstr = wxString::Format(fmt, lineid);

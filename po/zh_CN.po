@@ -1411,6 +1411,9 @@ msgstr "使用正则表达式(&X)"
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "查找十六进制字符串 (例如: BE 00 3A 或 BE003A)(&H)"
 
+msgid "Hi&ghlight All Matches"
+msgstr "标示所有匹配项(&G)"
+
 #: src/dialog/wxm_find_in_files_dialog.cpp:130
 msgid "&List the First Found Item Only"
 msgstr "只列出第一个找到的条目(&L)"
@@ -3281,6 +3284,36 @@ msgstr "显示行号(&D)"
 #: src/wxmedit_frame.cpp:1370
 msgid "Display the Line Numbers"
 msgstr "显示行号"
+
+msgid "Co&mplete Word"
+msgstr "补全字词(&M)"
+
+msgid "Show the word completion list (words in the file and syntax keywords)"
+msgstr "显示自动补全候选列表（文件中的字词与语法关键字）"
+
+msgid "Auto-Complete While T&yping"
+msgstr "输入时自动补全(&Y)"
+
+msgid "Show the word completion list automatically after typing 3 characters"
+msgstr "输入 3 个字符后自动显示补全候选列表"
+
+msgid "Toggle F&old"
+msgstr "切换折叠(&O)"
+
+msgid "Collapse or expand the block at the caret"
+msgstr "折叠或展开光标所在的区块"
+
+msgid "Fold A&ll"
+msgstr "全部折叠(&L)"
+
+msgid "Collapse all foldable blocks"
+msgstr "折叠所有可折叠的区块"
+
+msgid "&Unfold All"
+msgstr "全部展开(&U)"
+
+msgid "Expand all collapsed blocks"
+msgstr "展开所有已折叠的区块"
 
 #: src/wxmedit_frame.cpp:1371
 msgid "Show End Of Line"

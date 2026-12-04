@@ -4,6 +4,8 @@ CaseSensitive=No
 Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
 LineComment=REM ::
 BlockComment=
+
+FoldBraces=( )
 EscapeChar=
 StringChar="'
 DirectiveLeading=
