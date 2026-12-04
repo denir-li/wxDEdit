@@ -47,7 +47,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
    - 修正 Windows 版會在程式資料夾留下 `portable_test` 檔案的問題。
 7. **免安裝版編譯腳本**：`build-static.sh` 可編出不依賴發行版 libicu 版本的
    Linux 執行檔；`build-windows.sh` 可在 Linux 上交叉編譯出 Windows 免安裝版。
-8. 正體中文翻譯一律改稱「正體中文」。
+8. 正體中文翻譯已全部補完，一律改稱「正體中文」並採用臺灣慣用譯名。
 
 ### 語法檔中的摺疊規則
 

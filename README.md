@@ -50,7 +50,7 @@ code folding, word auto-completion and highlighting of all search matches.
 7. **Portable builds**: `build-static.sh` builds a Linux binary that does not
    depend on the distribution's libicu, and `build-windows.sh` cross-compiles
    a portable Windows build on Linux.
-8. The Traditional Chinese translation now uses 正體中文.
+8. The Traditional Chinese translation is complete and uses 正體中文 and Taiwan usage.
 
 ### Folding rules in syntax files
 

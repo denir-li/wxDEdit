@@ -5200,7 +5200,7 @@ msgid "Cyrillic Extended-C"
 msgstr "சிரிலிக் நீட்டிக்கப்பட்ட-சி"
 
 #: src/xm/ublock_des.cpp:294
-msgid "\tGlagolitic Supplement"
+msgid "Glagolitic Supplement"
 msgstr "\tகிளாகோலிடிக் துணை"
 
 #: src/xm/ublock_des.cpp:295

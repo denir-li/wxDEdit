@@ -5227,7 +5227,7 @@ msgid "Cyrillic Extended-C"
 msgstr ""
 
 #: src/xm/ublock_des.cpp:294
-msgid "\tGlagolitic Supplement"
+msgid "Glagolitic Supplement"
 msgstr ""
 
 #: src/xm/ublock_des.cpp:295

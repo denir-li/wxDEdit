@@ -31,12 +31,12 @@
 #: src/dialog/wxmedit_options_dialog.cpp:739
 msgid ""
 msgstr ""
-"Project-Id-Version: wxMEdit 3.2\n"
+"Project-Id-Version: wxDEdit 1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
 "POT-Creation-Date: 2026-12-04 15:49+0800\n"
-"PO-Revision-Date: 2016-02-06 09:52+0800\n"
-"Last-Translator: Vincent_TW <wxmedit@gmail.com>\n"
-"Language-Team: wxMEdit <wxmedit@gmail.com>\n"
+"PO-Revision-Date: 2026-12-04 17:40+0800\n"
+"Last-Translator: Denir Li <denir-li@users.noreply.github.com>\n"
+"Language-Team: wxDEdit <https://github.com/denir-li/wxDEdit>\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -1246,11 +1246,11 @@ msgstr "天城文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:620 src/xm/ublock_des.cpp:56
 msgid "Ethiopic"
-msgstr "埃塞俄比亞文"
+msgstr "衣索比亞文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:621 src/xm/ublock_des.cpp:54
 msgid "Georgian"
-msgstr "格魯吉亞文"
+msgstr "喬治亞文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:622
 msgid "Greek"
@@ -1286,7 +1286,7 @@ msgstr "高棉文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:630 src/xm/ublock_des.cpp:51
 msgid "Lao"
-msgstr "老撾文"
+msgstr "寮文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:631 src/xm/ublock_des.cpp:48
 msgid "Malayalam"
@@ -1298,7 +1298,7 @@ msgstr "緬甸文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:633 src/xm/ublock_des.cpp:44
 msgid "Oriya"
-msgstr "奧利亞文"
+msgstr "歐利亞文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:634
 msgid "Perso-Arabic"
@@ -1306,11 +1306,11 @@ msgstr "波斯（東阿拉伯）文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:635 src/xm/ublock_des.cpp:45
 msgid "Tamil"
-msgstr "泰米爾文"
+msgstr "坦米爾文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:636
 msgid "Tamil Digits"
-msgstr "泰米爾文數字"
+msgstr "坦米爾文數字"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:637 src/xm/ublock_des.cpp:46
 msgid "Telugu"
@@ -1854,7 +1854,7 @@ msgstr "介面語言（需要重啟 wxDEdit）"
 
 #: src/dialog/wxmedit_options_dialog.cpp:395
 msgid "Always use this encoding to open file (without encoding detection)"
-msgstr ""
+msgstr "一律以此編碼開啟檔案（不偵測編碼）"
 
 #: src/dialog/wxmedit_options_dialog.cpp:402
 msgid ""
@@ -2321,7 +2321,7 @@ msgstr "字元位置：%s/%s"
 #: src/wxm/edit/inframe.cpp:162
 #, c-format
 msgid " (%s)"
-msgstr ""
+msgstr "（%s）"
 
 #: src/wxm/edit/inframe.cpp:165
 #, c-format
@@ -2452,19 +2452,19 @@ msgstr "wxDEdit 列印"
 
 #: src/wxmedit/wxm_lines.cpp:42
 msgid "CR/0D (Classic Mac OS)"
-msgstr ""
+msgstr "CR/0D (傳統 Mac OS)"
 
 #: src/wxmedit/wxm_lines.cpp:43
 msgid "LF/0A (UNIX/macOS)"
-msgstr ""
+msgstr "LF/0A (UNIX/macOS)"
 
 #: src/wxmedit/wxm_lines.cpp:44
 msgid "CRLF/0D0A (Windows/DOS)"
-msgstr ""
+msgstr "CRLF/0D0A (Windows/DOS)"
 
 #: src/wxmedit/wxm_lines.cpp:45
 msgid "No EOL"
-msgstr ""
+msgstr "無換行字元"
 
 #: src/wxmedit/wxmedit_advanced.cpp:1306 src/xm/ublock_des.cpp:371
 msgid "Invalid Unicode Characters"
@@ -3447,11 +3447,11 @@ msgstr "轉換檔案格式為 Windows/DOS 的格式"
 
 #: src/wxmedit_frame.cpp:1411
 msgid "Convert To CR/0D (Classic &Mac OS)"
-msgstr ""
+msgstr "轉換為 CR/0D (傳統 &Mac OS)"
 
 #: src/wxmedit_frame.cpp:1411
 msgid "Convert the file format to classic Mac OS format"
-msgstr ""
+msgstr "轉換檔案格式為傳統 Mac OS 的格式"
 
 #: src/wxmedit_frame.cpp:1412
 msgid "Convert To LF/0A (&UNIX/macOS)"
@@ -3475,7 +3475,7 @@ msgstr "按Enter鍵時插入 CR&LF 字元"
 
 #: src/wxmedit_frame.cpp:1415
 msgid "Insert CR/0D (Classic &Mac OS)"
-msgstr ""
+msgstr "插入 CR/0D (傳統 &Mac OS)"
 
 #: src/wxmedit_frame.cpp:1415
 msgid "Insert CR char when pressing Enter key"
@@ -3589,7 +3589,7 @@ msgstr "把剪貼簿中的中文漢字轉換成日文漢字"
 
 #: src/wxmedit_frame.cpp:1433
 msgid "&Word Count..."
-msgstr ""
+msgstr "統計字數(&W)..."
 
 #: src/wxmedit_frame.cpp:1433
 msgid "Count the words and chars of the file or selection"
@@ -4196,1232 +4196,1232 @@ msgstr "OEM "
 
 #: src/xm/ublock_des.cpp:25
 msgid "No_Block"
-msgstr ""
+msgstr "無區塊"
 
 #: src/xm/ublock_des.cpp:26
 msgid "Basic Latin"
-msgstr ""
+msgstr "基本拉丁字母"
 
 #: src/xm/ublock_des.cpp:27
 msgid "Latin-1 Supplement"
-msgstr ""
+msgstr "拉丁字母-1 補充"
 
 #: src/xm/ublock_des.cpp:28
 msgid "Latin Extended-A"
-msgstr ""
+msgstr "拉丁字母擴充-A"
 
 #: src/xm/ublock_des.cpp:29
 msgid "Latin Extended-B"
-msgstr ""
+msgstr "拉丁字母擴充-B"
 
 #: src/xm/ublock_des.cpp:30
 msgid "IPA Extensions"
-msgstr ""
+msgstr "國際音標擴充"
 
 #: src/xm/ublock_des.cpp:31
 msgid "Spacing Modifier Letters"
-msgstr ""
+msgstr "佔位修飾字母"
 
 #: src/xm/ublock_des.cpp:32
 msgid "Combining Diacritical Marks"
-msgstr ""
+msgstr "組合附加符號"
 
 #: src/xm/ublock_des.cpp:33
 msgid "Greek and Coptic"
-msgstr ""
+msgstr "希臘文及科普特文"
 
 #: src/xm/ublock_des.cpp:34
 msgid "Cyrillic"
-msgstr ""
+msgstr "西里爾字母"
 
 #: src/xm/ublock_des.cpp:38
 msgid "Syriac"
-msgstr ""
+msgstr "敘利亞文"
 
 #: src/xm/ublock_des.cpp:39
 msgid "Thaana"
-msgstr ""
+msgstr "塔安那文"
 
 #: src/xm/ublock_des.cpp:49
 msgid "Sinhala"
-msgstr ""
+msgstr "僧伽羅文"
 
 #: src/xm/ublock_des.cpp:55
 msgid "Hangul Jamo"
-msgstr ""
+msgstr "韓文字母"
 
 #: src/xm/ublock_des.cpp:57
 msgid "Cherokee"
-msgstr ""
+msgstr "柴羅基文"
 
 #: src/xm/ublock_des.cpp:58
 msgid "Unified Canadian Aboriginal Syllabics"
-msgstr ""
+msgstr "統一加拿大原住民音節文字"
 
 #: src/xm/ublock_des.cpp:59
 msgid "Ogham"
-msgstr ""
+msgstr "歐甘文"
 
 #: src/xm/ublock_des.cpp:60
 msgid "Runic"
-msgstr ""
+msgstr "盧恩文"
 
 #: src/xm/ublock_des.cpp:62
 msgid "Mongolian"
-msgstr ""
+msgstr "蒙古文"
 
 #: src/xm/ublock_des.cpp:63
 msgid "Latin Extended Additional"
-msgstr ""
+msgstr "拉丁字母擴充附加"
 
 #: src/xm/ublock_des.cpp:64
 msgid "Greek Extended"
-msgstr ""
+msgstr "希臘文擴充"
 
 #: src/xm/ublock_des.cpp:65
 msgid "General Punctuation"
-msgstr ""
+msgstr "一般標點符號"
 
 #: src/xm/ublock_des.cpp:66
 msgid "Superscripts and Subscripts"
-msgstr ""
+msgstr "上標及下標"
 
 #: src/xm/ublock_des.cpp:67
 msgid "Currency Symbols"
-msgstr ""
+msgstr "貨幣符號"
 
 #: src/xm/ublock_des.cpp:68
 msgid "Combining Diacritical Marks for Symbols"
-msgstr ""
+msgstr "符號用組合附加符號"
 
 #: src/xm/ublock_des.cpp:69
 msgid "Letterlike Symbols"
-msgstr ""
+msgstr "類字母符號"
 
 #: src/xm/ublock_des.cpp:70
 msgid "Number Forms"
-msgstr ""
+msgstr "數字形式"
 
 #: src/xm/ublock_des.cpp:71
 msgid "Arrows"
-msgstr ""
+msgstr "箭頭"
 
 #: src/xm/ublock_des.cpp:72
 msgid "Mathematical Operators"
-msgstr ""
+msgstr "數學運算子"
 
 #: src/xm/ublock_des.cpp:73
 msgid "Miscellaneous Technical"
-msgstr ""
+msgstr "其他技術符號"
 
 #: src/xm/ublock_des.cpp:74
 msgid "Control Pictures"
-msgstr ""
+msgstr "控制字元圖示"
 
 #: src/xm/ublock_des.cpp:75
 msgid "Optical Character Recognition"
-msgstr ""
+msgstr "光學字元辨識"
 
 #: src/xm/ublock_des.cpp:76
 msgid "Enclosed Alphanumerics"
-msgstr ""
+msgstr "圍繞英數字元"
 
 #: src/xm/ublock_des.cpp:77
 msgid "Box Drawing"
-msgstr ""
+msgstr "框線繪製"
 
 #: src/xm/ublock_des.cpp:78
 msgid "Block Elements"
-msgstr ""
+msgstr "方塊元素"
 
 #: src/xm/ublock_des.cpp:79
 msgid "Geometric Shapes"
-msgstr ""
+msgstr "幾何圖形"
 
 #: src/xm/ublock_des.cpp:80
 msgid "Miscellaneous Symbols"
-msgstr ""
+msgstr "其他符號"
 
 #: src/xm/ublock_des.cpp:81
 msgid "Dingbats"
-msgstr ""
+msgstr "裝飾符號"
 
 #: src/xm/ublock_des.cpp:82
 msgid "Braille Patterns"
-msgstr ""
+msgstr "點字圖案"
 
 #: src/xm/ublock_des.cpp:83
 msgid "CJK Radicals Supplement"
-msgstr ""
+msgstr "中日韓部首補充"
 
 #: src/xm/ublock_des.cpp:84
 msgid "Kangxi Radicals"
-msgstr ""
+msgstr "康熙部首"
 
 #: src/xm/ublock_des.cpp:85
 msgid "Ideographic Description Characters"
-msgstr ""
+msgstr "表意文字描述字元"
 
 #: src/xm/ublock_des.cpp:86
 msgid "CJK Symbols and Punctuation"
-msgstr ""
+msgstr "中日韓符號及標點"
 
 #: src/xm/ublock_des.cpp:87
 msgid "Hiragana"
-msgstr ""
+msgstr "平假名"
 
 #: src/xm/ublock_des.cpp:88
 msgid "Katakana"
-msgstr ""
+msgstr "片假名"
 
 #: src/xm/ublock_des.cpp:89
 msgid "Bopomofo"
-msgstr ""
+msgstr "注音符號"
 
 #: src/xm/ublock_des.cpp:90
 msgid "Hangul Compatibility Jamo"
-msgstr ""
+msgstr "韓文相容字母"
 
 #: src/xm/ublock_des.cpp:91
 msgid "Kanbun"
-msgstr ""
+msgstr "漢文訓讀符號"
 
 #: src/xm/ublock_des.cpp:92
 msgid "Bopomofo Extended"
-msgstr ""
+msgstr "注音符號擴充"
 
 #: src/xm/ublock_des.cpp:93
 msgid "Enclosed CJK Letters and Months"
-msgstr ""
+msgstr "圍繞中日韓字母及月份"
 
 #: src/xm/ublock_des.cpp:94
 msgid "CJK Compatibility"
-msgstr ""
+msgstr "中日韓相容字元"
 
 #: src/xm/ublock_des.cpp:95
 msgid "CJK Unified Ideographs Extension A"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 A"
 
 #: src/xm/ublock_des.cpp:96
 msgid "CJK Unified Ideographs"
-msgstr ""
+msgstr "中日韓統一表意文字"
 
 #: src/xm/ublock_des.cpp:97
 msgid "Yi Syllables"
-msgstr ""
+msgstr "彝文音節"
 
 #: src/xm/ublock_des.cpp:98
 msgid "Yi Radicals"
-msgstr ""
+msgstr "彝文部首"
 
 #: src/xm/ublock_des.cpp:99
 msgid "Hangul Syllables"
-msgstr ""
+msgstr "韓文音節"
 
 #: src/xm/ublock_des.cpp:100
 msgid "High Surrogates"
-msgstr ""
+msgstr "高位代理區"
 
 #: src/xm/ublock_des.cpp:101
 msgid "High Private Use Surrogates"
-msgstr ""
+msgstr "高位私人使用代理區"
 
 #: src/xm/ublock_des.cpp:102
 msgid "Low Surrogates"
-msgstr ""
+msgstr "低位代理區"
 
 #: src/xm/ublock_des.cpp:103
 msgid "Private Use Area"
-msgstr ""
+msgstr "私人使用區"
 
 #: src/xm/ublock_des.cpp:104
 msgid "CJK Compatibility Ideographs"
-msgstr ""
+msgstr "中日韓相容表意文字"
 
 #: src/xm/ublock_des.cpp:105
 msgid "Alphabetic Presentation Forms"
-msgstr ""
+msgstr "字母表現形式"
 
 #: src/xm/ublock_des.cpp:106
 msgid "Arabic Presentation Forms-A"
-msgstr ""
+msgstr "阿拉伯文表現形式-A"
 
 #: src/xm/ublock_des.cpp:107
 msgid "Combining Half Marks"
-msgstr ""
+msgstr "組合半形符號"
 
 #: src/xm/ublock_des.cpp:108
 msgid "CJK Compatibility Forms"
-msgstr ""
+msgstr "中日韓相容形式"
 
 #: src/xm/ublock_des.cpp:109
 msgid "Small Form Variants"
-msgstr ""
+msgstr "小型變體"
 
 #: src/xm/ublock_des.cpp:110
 msgid "Arabic Presentation Forms-B"
-msgstr ""
+msgstr "阿拉伯文表現形式-B"
 
 #: src/xm/ublock_des.cpp:111
 msgid "Specials"
-msgstr ""
+msgstr "特殊字元"
 
 #: src/xm/ublock_des.cpp:112
 msgid "Halfwidth and Fullwidth Forms"
-msgstr ""
+msgstr "半形及全形字元"
 
 #: src/xm/ublock_des.cpp:113
 msgid "Old Italic"
-msgstr ""
+msgstr "古義大利文"
 
 #: src/xm/ublock_des.cpp:114
 msgid "Gothic"
-msgstr ""
+msgstr "哥德文"
 
 #: src/xm/ublock_des.cpp:115
 msgid "Deseret"
-msgstr ""
+msgstr "德瑟雷特文"
 
 #: src/xm/ublock_des.cpp:116
 msgid "Byzantine Musical Symbols"
-msgstr ""
+msgstr "拜占庭音樂符號"
 
 #: src/xm/ublock_des.cpp:117
 msgid "Musical Symbols"
-msgstr ""
+msgstr "音樂符號"
 
 #: src/xm/ublock_des.cpp:118
 msgid "Mathematical Alphanumeric Symbols"
-msgstr ""
+msgstr "數學英數符號"
 
 #: src/xm/ublock_des.cpp:119
 msgid "CJK Unified Ideographs Extension B"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 B"
 
 #: src/xm/ublock_des.cpp:120
 msgid "CJK Compatibility Ideographs Supplement"
-msgstr ""
+msgstr "中日韓相容表意文字補充"
 
 #: src/xm/ublock_des.cpp:121
 msgid "Tags"
-msgstr ""
+msgstr "標籤"
 
 #: src/xm/ublock_des.cpp:122
 msgid "Cyrillic Supplement"
-msgstr ""
+msgstr "西里爾字母補充"
 
 #: src/xm/ublock_des.cpp:123
 msgid "Tagalog"
-msgstr ""
+msgstr "他加祿文"
 
 #: src/xm/ublock_des.cpp:124
 msgid "Hanunoo"
-msgstr ""
+msgstr "哈努諾文"
 
 #: src/xm/ublock_des.cpp:125
 msgid "Buhid"
-msgstr ""
+msgstr "布希德文"
 
 #: src/xm/ublock_des.cpp:126
 msgid "Tagbanwa"
-msgstr ""
+msgstr "塔格巴努亞文"
 
 #: src/xm/ublock_des.cpp:127
 msgid "Miscellaneous Mathematical Symbols-A"
-msgstr ""
+msgstr "其他數學符號-A"
 
 #: src/xm/ublock_des.cpp:128
 msgid "Supplemental Arrows-A"
-msgstr ""
+msgstr "箭頭補充-A"
 
 #: src/xm/ublock_des.cpp:129
 msgid "Supplemental Arrows-B"
-msgstr ""
+msgstr "箭頭補充-B"
 
 #: src/xm/ublock_des.cpp:130
 msgid "Miscellaneous Mathematical Symbols-B"
-msgstr ""
+msgstr "其他數學符號-B"
 
 #: src/xm/ublock_des.cpp:131
 msgid "Supplemental Mathematical Operators"
-msgstr ""
+msgstr "數學運算子補充"
 
 #: src/xm/ublock_des.cpp:132
 msgid "Katakana Phonetic Extensions"
-msgstr ""
+msgstr "片假名語音擴充"
 
 #: src/xm/ublock_des.cpp:133
 msgid "Variation Selectors"
-msgstr ""
+msgstr "異體字選擇器"
 
 #: src/xm/ublock_des.cpp:134
 msgid "Supplementary Private Use Area-A"
-msgstr ""
+msgstr "補充私人使用區-A"
 
 #: src/xm/ublock_des.cpp:135
 msgid "Supplementary Private Use Area-B"
-msgstr ""
+msgstr "補充私人使用區-B"
 
 #: src/xm/ublock_des.cpp:136
 msgid "Limbu"
-msgstr ""
+msgstr "林布文"
 
 #: src/xm/ublock_des.cpp:137
 msgid "Tai Le"
-msgstr ""
+msgstr "德宏傣文"
 
 #: src/xm/ublock_des.cpp:138
 msgid "Khmer Symbols"
-msgstr ""
+msgstr "高棉文符號"
 
 #: src/xm/ublock_des.cpp:139
 msgid "Phonetic Extensions"
-msgstr ""
+msgstr "語音擴充"
 
 #: src/xm/ublock_des.cpp:140
 msgid "Miscellaneous Symbols and Arrows"
-msgstr ""
+msgstr "其他符號及箭頭"
 
 #: src/xm/ublock_des.cpp:141
 msgid "Yijing Hexagram Symbols"
-msgstr ""
+msgstr "易經六十四卦符號"
 
 #: src/xm/ublock_des.cpp:142
 msgid "Linear B Syllabary"
-msgstr ""
+msgstr "線形文字 B 音節文字"
 
 #: src/xm/ublock_des.cpp:143
 msgid "Linear B Ideograms"
-msgstr ""
+msgstr "線形文字 B 表意文字"
 
 #: src/xm/ublock_des.cpp:144
 msgid "Aegean Numbers"
-msgstr ""
+msgstr "愛琴海數字"
 
 #: src/xm/ublock_des.cpp:145
 msgid "Ugaritic"
-msgstr ""
+msgstr "烏加里特文"
 
 #: src/xm/ublock_des.cpp:146
 msgid "Shavian"
-msgstr ""
+msgstr "蕭伯納字母"
 
 #: src/xm/ublock_des.cpp:147
 msgid "Osmanya"
-msgstr ""
+msgstr "奧斯曼亞文"
 
 #: src/xm/ublock_des.cpp:148
 msgid "Cypriot Syllabary"
-msgstr ""
+msgstr "賽普勒斯音節文字"
 
 #: src/xm/ublock_des.cpp:149
 msgid "Tai Xuan Jing Symbols"
-msgstr ""
+msgstr "太玄經符號"
 
 #: src/xm/ublock_des.cpp:150
 msgid "Variation Selectors Supplement"
-msgstr ""
+msgstr "異體字選擇器補充"
 
 #: src/xm/ublock_des.cpp:151
 msgid "Ancient Greek Musical Notation"
-msgstr ""
+msgstr "古希臘音樂記號"
 
 #: src/xm/ublock_des.cpp:152
 msgid "Ancient Greek Numbers"
-msgstr ""
+msgstr "古希臘數字"
 
 #: src/xm/ublock_des.cpp:153
 msgid "Arabic Supplement"
-msgstr ""
+msgstr "阿拉伯文補充"
 
 #: src/xm/ublock_des.cpp:154
 msgid "Buginese"
-msgstr ""
+msgstr "布吉文"
 
 #: src/xm/ublock_des.cpp:155
 msgid "CJK Strokes"
-msgstr ""
+msgstr "中日韓筆畫"
 
 #: src/xm/ublock_des.cpp:156
 msgid "Combining Diacritical Marks Supplement"
-msgstr ""
+msgstr "組合附加符號補充"
 
 #: src/xm/ublock_des.cpp:157
 msgid "Coptic"
-msgstr ""
+msgstr "科普特文"
 
 #: src/xm/ublock_des.cpp:158
 msgid "Ethiopic Extended"
-msgstr ""
+msgstr "衣索比亞文擴充"
 
 #: src/xm/ublock_des.cpp:159
 msgid "Ethiopic Supplement"
-msgstr ""
+msgstr "衣索比亞文補充"
 
 #: src/xm/ublock_des.cpp:160
 msgid "Georgian Supplement"
-msgstr ""
+msgstr "喬治亞文補充"
 
 #: src/xm/ublock_des.cpp:161
 msgid "Glagolitic"
-msgstr ""
+msgstr "格拉哥里字母"
 
 #: src/xm/ublock_des.cpp:162
 msgid "Kharoshthi"
-msgstr ""
+msgstr "佉盧文"
 
 #: src/xm/ublock_des.cpp:163
 msgid "Modifier Tone Letters"
-msgstr ""
+msgstr "修飾聲調字母"
 
 #: src/xm/ublock_des.cpp:164
 msgid "New Tai Lue"
-msgstr ""
+msgstr "新傣仂文"
 
 #: src/xm/ublock_des.cpp:165
 msgid "Old Persian"
-msgstr ""
+msgstr "古波斯文"
 
 #: src/xm/ublock_des.cpp:166
 msgid "Phonetic Extensions Supplement"
-msgstr ""
+msgstr "語音擴充補充"
 
 #: src/xm/ublock_des.cpp:167
 msgid "Supplemental Punctuation"
-msgstr ""
+msgstr "標點符號補充"
 
 #: src/xm/ublock_des.cpp:168
 msgid "Syloti Nagri"
-msgstr ""
+msgstr "錫爾赫特文"
 
 #: src/xm/ublock_des.cpp:169
 msgid "Tifinagh"
-msgstr ""
+msgstr "提非納文"
 
 #: src/xm/ublock_des.cpp:170
 msgid "Vertical Forms"
-msgstr ""
+msgstr "直書形式"
 
 #: src/xm/ublock_des.cpp:171
 msgid "NKo"
-msgstr ""
+msgstr "西非書面文"
 
 #: src/xm/ublock_des.cpp:172
 msgid "Balinese"
-msgstr ""
+msgstr "峇里文"
 
 #: src/xm/ublock_des.cpp:173
 msgid "Latin Extended-C"
-msgstr ""
+msgstr "拉丁字母擴充-C"
 
 #: src/xm/ublock_des.cpp:174
 msgid "Latin Extended-D"
-msgstr ""
+msgstr "拉丁字母擴充-D"
 
 #: src/xm/ublock_des.cpp:175
 msgid "Phags-pa"
-msgstr ""
+msgstr "八思巴文"
 
 #: src/xm/ublock_des.cpp:176
 msgid "Phoenician"
-msgstr ""
+msgstr "腓尼基文"
 
 #: src/xm/ublock_des.cpp:177
 msgid "Cuneiform"
-msgstr ""
+msgstr "楔形文字"
 
 #: src/xm/ublock_des.cpp:178
 msgid "Cuneiform Numbers and Punctuation"
-msgstr ""
+msgstr "楔形文字數字及標點"
 
 #: src/xm/ublock_des.cpp:179
 msgid "Counting Rod Numerals"
-msgstr ""
+msgstr "算籌數字"
 
 #: src/xm/ublock_des.cpp:180
 msgid "Sundanese"
-msgstr ""
+msgstr "巽他文"
 
 #: src/xm/ublock_des.cpp:181
 msgid "Lepcha"
-msgstr ""
+msgstr "雷布查文"
 
 #: src/xm/ublock_des.cpp:182
 msgid "Ol Chiki"
-msgstr ""
+msgstr "桑塔利文"
 
 #: src/xm/ublock_des.cpp:183
 msgid "Cyrillic Extended-A"
-msgstr ""
+msgstr "西里爾字母擴充-A"
 
 #: src/xm/ublock_des.cpp:185
 msgid "Cyrillic Extended-B"
-msgstr ""
+msgstr "西里爾字母擴充-B"
 
 #: src/xm/ublock_des.cpp:186
 msgid "Saurashtra"
-msgstr ""
+msgstr "索拉什特拉文"
 
 #: src/xm/ublock_des.cpp:187
 msgid "Kayah Li"
-msgstr ""
+msgstr "克耶文"
 
 #: src/xm/ublock_des.cpp:188
 msgid "Rejang"
-msgstr ""
+msgstr "勒姜文"
 
 #: src/xm/ublock_des.cpp:189
 msgid "Cham"
-msgstr ""
+msgstr "占文"
 
 #: src/xm/ublock_des.cpp:190
 msgid "Ancient Symbols"
-msgstr ""
+msgstr "古代符號"
 
 #: src/xm/ublock_des.cpp:191
 msgid "Phaistos Disc"
-msgstr ""
+msgstr "費斯托斯圓盤"
 
 #: src/xm/ublock_des.cpp:192
 msgid "Lycian"
-msgstr ""
+msgstr "呂基亞文"
 
 #: src/xm/ublock_des.cpp:193
 msgid "Carian"
-msgstr ""
+msgstr "卡里亞文"
 
 #: src/xm/ublock_des.cpp:194
 msgid "Lydian"
-msgstr ""
+msgstr "呂底亞文"
 
 #: src/xm/ublock_des.cpp:195
 msgid "Mahjong Tiles"
-msgstr ""
+msgstr "麻將牌"
 
 #: src/xm/ublock_des.cpp:196
 msgid "Domino Tiles"
-msgstr ""
+msgstr "多米諾骨牌"
 
 #: src/xm/ublock_des.cpp:197
 msgid "Samaritan"
-msgstr ""
+msgstr "撒馬利亞文"
 
 #: src/xm/ublock_des.cpp:198
 msgid "Unified Canadian Aboriginal Syllabics Extended"
-msgstr ""
+msgstr "統一加拿大原住民音節文字擴充"
 
 #: src/xm/ublock_des.cpp:199
 msgid "Tai Tham"
-msgstr ""
+msgstr "老傣文"
 
 #: src/xm/ublock_des.cpp:200
 msgid "Vedic Extensions"
-msgstr ""
+msgstr "吠陀擴充"
 
 #: src/xm/ublock_des.cpp:201
 msgid "Lisu"
-msgstr ""
+msgstr "傈僳文"
 
 #: src/xm/ublock_des.cpp:202
 msgid "Bamum"
-msgstr ""
+msgstr "巴姆穆文"
 
 #: src/xm/ublock_des.cpp:203
 msgid "Common Indic Number Forms"
-msgstr ""
+msgstr "通用印度數字形式"
 
 #: src/xm/ublock_des.cpp:204
 msgid "Devanagari Extended"
-msgstr ""
+msgstr "天城文擴充"
 
 #: src/xm/ublock_des.cpp:205
 msgid "Hangul Jamo Extended-A"
-msgstr ""
+msgstr "韓文字母擴充-A"
 
 #: src/xm/ublock_des.cpp:206
 msgid "Javanese"
-msgstr ""
+msgstr "爪哇文"
 
 #: src/xm/ublock_des.cpp:207
 msgid "Myanmar Extended-A"
-msgstr ""
+msgstr "緬甸文擴充-A"
 
 #: src/xm/ublock_des.cpp:208
 msgid "Tai Viet"
-msgstr ""
+msgstr "傣越文"
 
 #: src/xm/ublock_des.cpp:209
 msgid "Meetei Mayek"
-msgstr ""
+msgstr "曼尼普爾文"
 
 #: src/xm/ublock_des.cpp:210
 msgid "Hangul Jamo Extended-B"
-msgstr ""
+msgstr "韓文字母擴充-B"
 
 #: src/xm/ublock_des.cpp:211
 msgid "Imperial Aramaic"
-msgstr ""
+msgstr "帝國亞蘭文"
 
 #: src/xm/ublock_des.cpp:212
 msgid "Old South Arabian"
-msgstr ""
+msgstr "古南阿拉伯文"
 
 #: src/xm/ublock_des.cpp:213
 msgid "Avestan"
-msgstr ""
+msgstr "阿維斯陀文"
 
 #: src/xm/ublock_des.cpp:214
 msgid "Inscriptional Parthian"
-msgstr ""
+msgstr "碑刻帕提亞文"
 
 #: src/xm/ublock_des.cpp:215
 msgid "Inscriptional Pahlavi"
-msgstr ""
+msgstr "碑刻巴列維文"
 
 #: src/xm/ublock_des.cpp:216
 msgid "Old Turkic"
-msgstr ""
+msgstr "古突厥文"
 
 #: src/xm/ublock_des.cpp:217
 msgid "Rumi Numeral Symbols"
-msgstr ""
+msgstr "魯米數字符號"
 
 #: src/xm/ublock_des.cpp:218
 msgid "Kaithi"
-msgstr ""
+msgstr "凱提文"
 
 #: src/xm/ublock_des.cpp:219
 msgid "Egyptian Hieroglyphs"
-msgstr ""
+msgstr "埃及聖書體"
 
 #: src/xm/ublock_des.cpp:220
 msgid "Enclosed Alphanumeric Supplement"
-msgstr ""
+msgstr "圍繞英數字元補充"
 
 #: src/xm/ublock_des.cpp:221
 msgid "Enclosed Ideographic Supplement"
-msgstr ""
+msgstr "圍繞表意文字補充"
 
 #: src/xm/ublock_des.cpp:222
 msgid "CJK Unified Ideographs Extension C"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 C"
 
 #: src/xm/ublock_des.cpp:223
 msgid "Mandaic"
-msgstr ""
+msgstr "曼達文"
 
 #: src/xm/ublock_des.cpp:224
 msgid "Batak"
-msgstr ""
+msgstr "巴塔克文"
 
 #: src/xm/ublock_des.cpp:225
 msgid "Ethiopic Extended-A"
-msgstr ""
+msgstr "衣索比亞文擴充-A"
 
 #: src/xm/ublock_des.cpp:226
 msgid "Brahmi"
-msgstr ""
+msgstr "婆羅米文"
 
 #: src/xm/ublock_des.cpp:227
 msgid "Bamum Supplement"
-msgstr ""
+msgstr "巴姆穆文補充"
 
 #: src/xm/ublock_des.cpp:228
 msgid "Kana Supplement"
-msgstr ""
+msgstr "假名補充"
 
 #: src/xm/ublock_des.cpp:229
 msgid "Playing Cards"
-msgstr ""
+msgstr "撲克牌"
 
 #: src/xm/ublock_des.cpp:230
 msgid "Miscellaneous Symbols And Pictographs"
-msgstr ""
+msgstr "其他符號及圖形文字"
 
 #: src/xm/ublock_des.cpp:231
 msgid "Emoticons"
-msgstr ""
+msgstr "表情符號"
 
 #: src/xm/ublock_des.cpp:232
 msgid "Transport And Map Symbols"
-msgstr ""
+msgstr "交通及地圖符號"
 
 #: src/xm/ublock_des.cpp:233
 msgid "Alchemical Symbols"
-msgstr ""
+msgstr "鍊金術符號"
 
 #: src/xm/ublock_des.cpp:234
 msgid "CJK Unified Ideographs Extension D"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 D"
 
 #: src/xm/ublock_des.cpp:235
 msgid "Arabic Extended-A"
-msgstr ""
+msgstr "阿拉伯文擴充-A"
 
 #: src/xm/ublock_des.cpp:236
 msgid "Arabic Mathematical Alphabetic Symbols"
-msgstr ""
+msgstr "阿拉伯文數學字母符號"
 
 #: src/xm/ublock_des.cpp:237
 msgid "Chakma"
-msgstr ""
+msgstr "查克馬文"
 
 #: src/xm/ublock_des.cpp:238
 msgid "Meetei Mayek Extensions"
-msgstr ""
+msgstr "曼尼普爾文擴充"
 
 #: src/xm/ublock_des.cpp:239
 msgid "Meroitic Cursive"
-msgstr ""
+msgstr "麥羅埃草書"
 
 #: src/xm/ublock_des.cpp:240
 msgid "Meroitic Hieroglyphs"
-msgstr ""
+msgstr "麥羅埃聖書體"
 
 #: src/xm/ublock_des.cpp:241
 msgid "Miao"
-msgstr ""
+msgstr "柏格理苗文"
 
 #: src/xm/ublock_des.cpp:242
 msgid "Sharada"
-msgstr ""
+msgstr "夏拉達文"
 
 #: src/xm/ublock_des.cpp:243
 msgid "Sora Sompeng"
-msgstr ""
+msgstr "索拉僧平文"
 
 #: src/xm/ublock_des.cpp:244
 msgid "Sundanese Supplement"
-msgstr ""
+msgstr "巽他文補充"
 
 #: src/xm/ublock_des.cpp:245
 msgid "Takri"
-msgstr ""
+msgstr "塔克里文"
 
 #: src/xm/ublock_des.cpp:247
 msgid "Bassa Vah"
-msgstr ""
+msgstr "巴薩文"
 
 #: src/xm/ublock_des.cpp:248
 msgid "Caucasian Albanian"
-msgstr ""
+msgstr "高加索阿爾巴尼亞文"
 
 #: src/xm/ublock_des.cpp:249
 msgid "Coptic Epact Numbers"
-msgstr ""
+msgstr "科普特閏餘數字"
 
 #: src/xm/ublock_des.cpp:250
 msgid "Combining Diacritical Marks Extended"
-msgstr ""
+msgstr "組合附加符號擴充"
 
 #: src/xm/ublock_des.cpp:251
 msgid "Duployan"
-msgstr ""
+msgstr "杜普洛耶速記"
 
 #: src/xm/ublock_des.cpp:252
 msgid "Elbasan"
-msgstr ""
+msgstr "愛爾巴桑文"
 
 #: src/xm/ublock_des.cpp:253
 msgid "Geometric Shapes Extended"
-msgstr ""
+msgstr "幾何圖形擴充"
 
 #: src/xm/ublock_des.cpp:254
 msgid "Grantha"
-msgstr ""
+msgstr "古蘭塔文"
 
 #: src/xm/ublock_des.cpp:255
 msgid "Khojki"
-msgstr ""
+msgstr "和卓文"
 
 #: src/xm/ublock_des.cpp:256
 msgid "Khudawadi"
-msgstr ""
+msgstr "庫達瓦迪文"
 
 #: src/xm/ublock_des.cpp:257
 msgid "Latin Extended-E"
-msgstr ""
+msgstr "拉丁字母擴充-E"
 
 #: src/xm/ublock_des.cpp:258
 msgid "Linear A"
-msgstr ""
+msgstr "線形文字 A"
 
 #: src/xm/ublock_des.cpp:259
 msgid "Mahajani"
-msgstr ""
+msgstr "馬哈佳尼文"
 
 #: src/xm/ublock_des.cpp:260
 msgid "Manichaean"
-msgstr ""
+msgstr "摩尼文"
 
 #: src/xm/ublock_des.cpp:261
 msgid "Mende Kikakui"
-msgstr ""
+msgstr "門德文"
 
 #: src/xm/ublock_des.cpp:262
 msgid "Modi"
-msgstr ""
+msgstr "莫迪文"
 
 #: src/xm/ublock_des.cpp:263
 msgid "Mro"
-msgstr ""
+msgstr "姆羅文"
 
 #: src/xm/ublock_des.cpp:264
 msgid "Myanmar Extended-B"
-msgstr ""
+msgstr "緬甸文擴充-B"
 
 #: src/xm/ublock_des.cpp:265
 msgid "Nabataean"
-msgstr ""
+msgstr "納巴泰文"
 
 #: src/xm/ublock_des.cpp:266
 msgid "Old North Arabian"
-msgstr ""
+msgstr "古北阿拉伯文"
 
 #: src/xm/ublock_des.cpp:267
 msgid "Old Permic"
-msgstr ""
+msgstr "古彼爾姆文"
 
 #: src/xm/ublock_des.cpp:268
 msgid "Ornamental Dingbats"
-msgstr ""
+msgstr "裝飾圖案符號"
 
 #: src/xm/ublock_des.cpp:269
 msgid "Pahawh Hmong"
-msgstr ""
+msgstr "救世苗文"
 
 #: src/xm/ublock_des.cpp:270
 msgid "Palmyrene"
-msgstr ""
+msgstr "帕米拉文"
 
 #: src/xm/ublock_des.cpp:271
 msgid "Pau Cin Hau"
-msgstr ""
+msgstr "包欽豪文"
 
 #: src/xm/ublock_des.cpp:272
 msgid "Psalter Pahlavi"
-msgstr ""
+msgstr "詩篇巴列維文"
 
 #: src/xm/ublock_des.cpp:273
 msgid "Shorthand Format Controls"
-msgstr ""
+msgstr "速記格式控制字元"
 
 #: src/xm/ublock_des.cpp:274
 msgid "Siddham"
-msgstr ""
+msgstr "悉曇文"
 
 #: src/xm/ublock_des.cpp:275
 msgid "Sinhala Archaic Numbers"
-msgstr ""
+msgstr "僧伽羅古數字"
 
 #: src/xm/ublock_des.cpp:276
 msgid "Supplemental Arrows-C"
-msgstr ""
+msgstr "箭頭補充-C"
 
 #: src/xm/ublock_des.cpp:277
 msgid "Tirhuta"
-msgstr ""
+msgstr "提爾胡塔文"
 
 #: src/xm/ublock_des.cpp:278
 msgid "Warang Citi"
-msgstr ""
+msgstr "瓦蘭齊地文"
 
 #: src/xm/ublock_des.cpp:280
 msgid "Ahom"
-msgstr ""
+msgstr "阿洪姆文"
 
 #: src/xm/ublock_des.cpp:281
 msgid "Anatolian Hieroglyphs"
-msgstr ""
+msgstr "安納托利亞象形文字"
 
 #: src/xm/ublock_des.cpp:282
 msgid "Cherokee Supplement"
-msgstr ""
+msgstr "柴羅基文補充"
 
 #: src/xm/ublock_des.cpp:283
 msgid "CJK Extension E"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 E"
 
 #: src/xm/ublock_des.cpp:284
 msgid "Early Dynastic Cuneiform"
-msgstr ""
+msgstr "早期王朝楔形文字"
 
 #: src/xm/ublock_des.cpp:285
 msgid "Hatran"
-msgstr ""
+msgstr "哈特拉文"
 
 #: src/xm/ublock_des.cpp:286
 msgid "Multani"
-msgstr ""
+msgstr "穆爾塔尼文"
 
 #: src/xm/ublock_des.cpp:287
 msgid "Old Hungarian"
-msgstr ""
+msgstr "古匈牙利文"
 
 #: src/xm/ublock_des.cpp:288
 msgid "Supplemental Symbols and Pictographs"
-msgstr ""
+msgstr "符號及圖形文字補充"
 
 #: src/xm/ublock_des.cpp:289
 msgid "Sutton SignWriting"
-msgstr ""
+msgstr "薩頓手語書寫符號"
 
 #: src/xm/ublock_des.cpp:291
 msgid "Adlam"
-msgstr ""
+msgstr "阿德拉姆文"
 
 #: src/xm/ublock_des.cpp:292
 msgid "Bhaiksuki"
-msgstr ""
+msgstr "拜克舒基文"
 
 #: src/xm/ublock_des.cpp:293
 msgid "Cyrillic Extended-C"
-msgstr ""
+msgstr "西里爾字母擴充-C"
 
 #: src/xm/ublock_des.cpp:294
-msgid "\tGlagolitic Supplement"
-msgstr ""
+msgid "Glagolitic Supplement"
+msgstr "格拉哥里字母補充"
 
 #: src/xm/ublock_des.cpp:295
 msgid "Ideographic Symbols and Punctuation"
-msgstr ""
+msgstr "表意符號及標點"
 
 #: src/xm/ublock_des.cpp:296
 msgid "Marchen"
-msgstr ""
+msgstr "瑪欽文"
 
 #: src/xm/ublock_des.cpp:297
 msgid "Mongolian Supplement"
-msgstr ""
+msgstr "蒙古文補充"
 
 #: src/xm/ublock_des.cpp:298
 msgid "Newa"
-msgstr ""
+msgstr "尼瓦爾文"
 
 #: src/xm/ublock_des.cpp:299
 msgid "Osage"
-msgstr ""
+msgstr "歐塞奇文"
 
 #: src/xm/ublock_des.cpp:300
 msgid "Tangut"
-msgstr ""
+msgstr "西夏文"
 
 #: src/xm/ublock_des.cpp:301
 msgid "Tangut Components"
-msgstr ""
+msgstr "西夏文部件"
 
 #: src/xm/ublock_des.cpp:303
 msgid "CJK Unified Ideographs Extension F"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 F"
 
 #: src/xm/ublock_des.cpp:304
 msgid "Kana Extended-A"
-msgstr ""
+msgstr "假名擴充-A"
 
 #: src/xm/ublock_des.cpp:305
 msgid "Masaram Gondi"
-msgstr ""
+msgstr "馬薩拉姆貢德文"
 
 #: src/xm/ublock_des.cpp:306
 msgid "Nushu"
-msgstr ""
+msgstr "女書"
 
 #: src/xm/ublock_des.cpp:307
 msgid "Soyombo"
-msgstr ""
+msgstr "索永布文"
 
 #: src/xm/ublock_des.cpp:308
 msgid "Syriac Supplement"
-msgstr ""
+msgstr "敘利亞文補充"
 
 #: src/xm/ublock_des.cpp:309
 msgid "Zanabazar Square"
-msgstr ""
+msgstr "札那巴札爾方形字母"
 
 #: src/xm/ublock_des.cpp:311
 msgid "Chess Symbols"
-msgstr ""
+msgstr "西洋棋符號"
 
 #: src/xm/ublock_des.cpp:312
 msgid "Dogra"
-msgstr ""
+msgstr "多格拉文"
 
 #: src/xm/ublock_des.cpp:313
 msgid "Georgian Extended"
-msgstr ""
+msgstr "喬治亞文擴充"
 
 #: src/xm/ublock_des.cpp:314
 msgid "Gunjala Gondi"
-msgstr ""
+msgstr "貢賈拉貢德文"
 
 #: src/xm/ublock_des.cpp:315
 msgid "Hanifi Rohingya"
-msgstr ""
+msgstr "哈乃斐羅興亞文"
 
 #: src/xm/ublock_des.cpp:316
 msgid "Indic Siyaq Numbers"
-msgstr ""
+msgstr "印度西亞克數字"
 
 #: src/xm/ublock_des.cpp:317
 msgid "Makasar"
-msgstr ""
+msgstr "望加錫文"
 
 #: src/xm/ublock_des.cpp:318
 msgid "Mayan Numerals"
-msgstr ""
+msgstr "馬雅數字"
 
 #: src/xm/ublock_des.cpp:319
 msgid "Medefaidrin"
-msgstr ""
+msgstr "梅德法伊德林文"
 
 #: src/xm/ublock_des.cpp:320
 msgid "Old Sogdian"
-msgstr ""
+msgstr "古粟特文"
 
 #: src/xm/ublock_des.cpp:321
 msgid "Sogdian"
-msgstr ""
+msgstr "粟特文"
 
 #: src/xm/ublock_des.cpp:323
 msgid "Egyptian Hieroglyph Format Controls"
-msgstr ""
+msgstr "埃及聖書體格式控制字元"
 
 #: src/xm/ublock_des.cpp:324
 msgid "Elymaic"
-msgstr ""
+msgstr "埃利邁文"
 
 #: src/xm/ublock_des.cpp:325
 msgid "Nandinagari"
-msgstr ""
+msgstr "南迪城文"
 
 #: src/xm/ublock_des.cpp:326
 msgid "Nyiakeng Puachue Hmong"
-msgstr ""
+msgstr "創世紀苗文"
 
 #: src/xm/ublock_des.cpp:327
 msgid "Ottoman Siyaq Numbers"
-msgstr ""
+msgstr "鄂圖曼西亞克數字"
 
 #: src/xm/ublock_des.cpp:328
 msgid "Small Kana Extension"
-msgstr ""
+msgstr "小型假名擴充"
 
 #: src/xm/ublock_des.cpp:329
 msgid "Symbols and Pictographs Extended-A"
-msgstr ""
+msgstr "符號及圖形文字擴充-A"
 
 #: src/xm/ublock_des.cpp:330
 msgid "Tamil Supplement"
-msgstr ""
+msgstr "坦米爾文補充"
 
 #: src/xm/ublock_des.cpp:331
 msgid "Wancho"
-msgstr ""
+msgstr "萬秋文"
 
 #: src/xm/ublock_des.cpp:333
 msgid "Chorasmian"
-msgstr ""
+msgstr "花剌子模文"
 
 #: src/xm/ublock_des.cpp:334
 msgid "CJK Unified Ideographs Extension G"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 G"
 
 #: src/xm/ublock_des.cpp:335
 msgid "Dives Akuru"
-msgstr ""
+msgstr "迪維希阿庫魯文"
 
 #: src/xm/ublock_des.cpp:336
 msgid "Khitan Small Script"
-msgstr ""
+msgstr "契丹小字"
 
 #: src/xm/ublock_des.cpp:337
 msgid "Lisu Supplement"
-msgstr ""
+msgstr "傈僳文補充"
 
 #: src/xm/ublock_des.cpp:338
 msgid "Symbols for Legacy Computing"
-msgstr ""
+msgstr "舊式電腦符號"
 
 #: src/xm/ublock_des.cpp:339
 msgid "Tangut Supplement"
-msgstr ""
+msgstr "西夏文補充"
 
 #: src/xm/ublock_des.cpp:340
 msgid "Yezidi"
-msgstr ""
+msgstr "雅茲迪文"
 
 #: src/xm/ublock_des.cpp:342
 msgid "Arabic Extended-B"
-msgstr ""
+msgstr "阿拉伯文擴充-B"
 
 #: src/xm/ublock_des.cpp:343
 msgid "Cypro-Minoan"
-msgstr ""
+msgstr "賽普勒斯-米諾斯文"
 
 #: src/xm/ublock_des.cpp:344
 msgid "Ethiopic Extended-B"
-msgstr ""
+msgstr "衣索比亞文擴充-B"
 
 #: src/xm/ublock_des.cpp:345
 msgid "Kana Extended-B"
-msgstr ""
+msgstr "假名擴充-B"
 
 #: src/xm/ublock_des.cpp:346
 msgid "Latin Extended-F"
-msgstr ""
+msgstr "拉丁字母擴充-F"
 
 #: src/xm/ublock_des.cpp:347
 msgid "Latin Extended-G"
-msgstr ""
+msgstr "拉丁字母擴充-G"
 
 #: src/xm/ublock_des.cpp:348
 msgid "Old Uyghur"
-msgstr ""
+msgstr "古回鶻文"
 
 #: src/xm/ublock_des.cpp:349
 msgid "Tangsa"
-msgstr ""
+msgstr "唐薩文"
 
 #: src/xm/ublock_des.cpp:350
 msgid "Toto"
-msgstr ""
+msgstr "托托文"
 
 #: src/xm/ublock_des.cpp:351
 msgid "Unified Canadian Aboriginal Syllabics Extended-A"
-msgstr ""
+msgstr "統一加拿大原住民音節文字擴充-A"
 
 #: src/xm/ublock_des.cpp:352
 msgid "Vithkuqi"
-msgstr ""
+msgstr "維斯庫奇文"
 
 #: src/xm/ublock_des.cpp:353
 msgid "Znamenny Musical Notation"
-msgstr ""
+msgstr "茲納緬內聖歌記譜符號"
 
 #: src/xm/ublock_des.cpp:355
 msgid "Arabic Extended-C"
-msgstr ""
+msgstr "阿拉伯文擴充-C"
 
 #: src/xm/ublock_des.cpp:356
 msgid "CJK Unified Ideographs Extension H"
-msgstr ""
+msgstr "中日韓統一表意文字擴充 H"
 
 #: src/xm/ublock_des.cpp:357
 msgid "Cyrillic Extended-D"
-msgstr ""
+msgstr "西里爾字母擴充-D"
 
 #: src/xm/ublock_des.cpp:358
 msgid "Devanagari Extended-A"
-msgstr ""
+msgstr "天城文擴充-A"
 
 #: src/xm/ublock_des.cpp:359
 msgid "Kaktovik Numerals"
-msgstr ""
+msgstr "卡克托維克數字"
 
 #: src/xm/ublock_des.cpp:360
 msgid "Kawi"
-msgstr ""
+msgstr "卡維文"
 
 #: src/xm/ublock_des.cpp:361
 msgid "Nag Mundari"
-msgstr ""
+msgstr "納格蒙達里文"

@@ -291,7 +291,7 @@ void UnicodeBlockSet::InitBlockDescriptions()
 	m_des_map[UBLOCK_ADLAM] = _("Adlam");
 	m_des_map[UBLOCK_BHAIKSUKI] = _("Bhaiksuki");
 	m_des_map[UBLOCK_CYRILLIC_EXTENDED_C] = _("Cyrillic Extended-C");
-	m_des_map[UBLOCK_GLAGOLITIC_SUPPLEMENT] = _("	Glagolitic Supplement");
+	m_des_map[UBLOCK_GLAGOLITIC_SUPPLEMENT] = _("Glagolitic Supplement");
 	m_des_map[UBLOCK_IDEOGRAPHIC_SYMBOLS_AND_PUNCTUATION] = _("Ideographic Symbols and Punctuation");
 	m_des_map[UBLOCK_MARCHEN] = _("Marchen");
 	m_des_map[UBLOCK_MONGOLIAN_SUPPLEMENT] = _("Mongolian Supplement");

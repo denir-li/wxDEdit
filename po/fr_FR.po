@@ -5236,7 +5236,7 @@ msgid "Cyrillic Extended-C"
 msgstr "Cyrilique Etendu C"
 
 #: src/xm/ublock_des.cpp:294
-msgid "\tGlagolitic Supplement"
+msgid "Glagolitic Supplement"
 msgstr "\tSupplément Glagolithique"
 
 #: src/xm/ublock_des.cpp:295
