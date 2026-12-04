@@ -9,6 +9,11 @@
 	 6. fixed wxWidgets 3.x assertions in Find in Files, saving highlighting schemes and Insert Ordered Sequence.
 	 7. added build-static.sh to build a portable Linux binary, and build-windows.sh to cross-compile a portable Windows binary with MinGW-w64.
 	 8. fixed that the file "portable_test" was left in the program directory under Windows.
+	 9. fixed crash in encoding detection with short or binary input (by Ianus Inferus).
+	10. fixed font sizes and toolbar icon size on High DPI displays under Windows (by Ianus Inferus).
+	11. added version information to the Windows executable; ignore build suffixes when checking for updates.
+	12. replaced README.txt with README.md and README.zh-TW.md.
+	13. use "正體中文" in the Traditional Chinese translation.
 
 2023-07-02 23:01:21 +0800 JiaYanwei <wxmedit@gmail.com>
 

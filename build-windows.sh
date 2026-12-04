@@ -138,7 +138,7 @@ $HOST-g++ -mwindows -static -s -o "$OBJ/wxdedit.exe" "$OBJ"/*.o $LIBS
 rm -rf "$PKG" && mkdir -p "$PKG/syntax"
 cp "$OBJ/wxdedit.exe" "$PKG/"
 # Windows line endings for the text files
-sed 's/\r*$/\r/' "$SRC/README.txt" > "$PKG/README.txt"
+cp "$SRC/README.md" "$SRC/README.zh-TW.md" "$PKG/"
 sed 's/\r*$/\r/' "$SRC/LICENSE"    > "$PKG/LICENSE.txt"
 sed 's/\r*$/\r/' "$SRC/ChangeLog"  > "$PKG/ChangeLog.txt"
 cp "$SRC"/syntax/*.syn "$SRC"/syntax/*.sch "$SRC"/syntax/*.list "$PKG/syntax/"

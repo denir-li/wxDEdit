@@ -384,13 +384,26 @@ bool MadEditApp::OnInit()
 
 #ifdef __WXGTK__
 # ifdef DATA_DIR
-    wxString readmeFile = wxT(DATA_DIR "/doc/wxdedit/README.txt");
+    wxString readmeDir = wxT(DATA_DIR "/doc/wxdedit/");
 # else
-    wxString readmeFile = wxT("/usr/share/doc/wxdedit/README.txt");
+    wxString readmeDir = wxT("/usr/share/doc/wxdedit/");
 # endif
 #else
-    wxString readmeFile = wxm::AppPath::Instance().AppDir() + wxT("README.txt");
+    wxString readmeDir = wxm::AppPath::Instance().AppDir();
 #endif
+    // portable builds keep the README next to the executable
+    if (!wxFileExists(readmeDir + wxT("README.md")))
+        readmeDir = wxm::AppPath::Instance().AppDir();
+    // Show the Traditional Chinese README to zh_TW/zh_HK/zh_MO users when it exists.
+    wxString readmeFile = readmeDir + wxT("README.md");
+    wxString localeName = g_locale->GetCanonicalName();
+    if (localeName.StartsWith(wxT("zh_TW")) || localeName.StartsWith(wxT("zh_HK")) ||
+        localeName.StartsWith(wxT("zh_MO")) || localeName.StartsWith(wxT("zh_Hant")))
+    {
+        wxString zhTW = readmeDir + wxT("README.zh-TW.md");
+        if (wxFileExists(zhTW))
+            readmeFile = zhTW;
+    }
 
     wxString prevVersion;
     cfg->Read(wxT("/wxMEdit/LastRunVersion"), &prevVersion);

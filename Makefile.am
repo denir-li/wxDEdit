@@ -73,6 +73,7 @@ wxdedit_SOURCES =	$(enc_src) \
 	src/wxm/update.h \
 	src/wxm/utils.cpp \
 	src/wxm/utils.h \
+	src/wxm/version.h \
 	src/wxm/wx_avoid_wxmsw_bug4373.h \
 	src/wxm/wx_icu.cpp \
 	src/wxm/wx_icu.h \
@@ -146,7 +147,7 @@ wxmedit_test_SOURCES =	$(enc_src) \
 	test/encoding_test.h \
 	test/test.cpp
 
-dist_doc_DATA = ChangeLog LICENSE README.txt
+dist_doc_DATA = ChangeLog LICENSE README.md README.zh-TW.md
 
 appdir = $(datadir)/applications
 app_DATA = wxdedit.desktop
@@ -175,7 +176,7 @@ install-data-hook:
 EXTRA_DIST = $(app_DATA) $(pixmaps_DATA) \
 	$(icons16_DATA) $(icons24_DATA) $(icons32_DATA) $(icons48_DATA) $(iconssvg_DATA)
 
-noinst_HEADERS =	README.txt \
+noinst_HEADERS =	\
 	autogen.sh \
 	build-static.sh \
 	build-windows.sh \

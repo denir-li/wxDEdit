@@ -51,7 +51,7 @@ rm -rf $RPM_BUILD_DIR/%{name}-%{version}
 %license LICENSE
 %doc ChangeLog
 %doc LICENSE
-%doc README.txt
+%doc README.md README.zh-TW.md
 %{_bindir}/*
 %{_datadir}/applications/*
 %{_datadir}/icons/*

@@ -990,15 +990,15 @@ msgstr "無"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:68
 msgid "Simplified Chinese => Traditional Chinese"
-msgstr "簡體中文 => 繁體中文"
+msgstr "簡體中文 => 正體中文"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:69
 msgid "Traditional Chinese => Simplified Chinese"
-msgstr "繁體中文 => 簡體中文"
+msgstr "正體中文 => 簡體中文"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:70
 msgid "Japanese Kanji => Traditional Chinese"
-msgstr "日文漢字 => 繁體中文"
+msgstr "日文漢字 => 正體中文"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:71
 msgid "Japanese Kanji => Simplified Chinese"
@@ -1234,11 +1234,11 @@ msgstr "簡體中文大寫"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:617
 msgid "Chinese Traditional"
-msgstr "繁體中文"
+msgstr "正體中文"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:618
 msgid "Chinese Traditional Financial"
-msgstr "繁體中文大寫"
+msgstr "正體中文大寫"
 
 #: src/dialog/wxm_enumeration_dialog.cpp:619 src/xm/ublock_des.cpp:40
 msgid "Devanagari"
@@ -2517,7 +2517,7 @@ msgstr "西班牙文翻譯"
 
 #: src/wxmedit_frame.cpp:210 src/wxmedit_frame.cpp:211
 msgid "Translator for Traditional Chinese"
-msgstr "繁體中文翻譯"
+msgstr "正體中文翻譯"
 
 #: src/wxmedit_frame.cpp:212 src/wxmedit_frame.cpp:214
 msgid "Translator for Russian"
@@ -3503,29 +3503,29 @@ msgstr "轉換漢字字元(&C)"
 
 #: src/wxmedit_frame.cpp:1421
 msgid "File: Simplified Chinese to &Traditional Chinese"
-msgstr "檔案：簡體中文 => 繁體中文(&T)"
+msgstr "檔案：簡體中文 => 正體中文(&T)"
 
 #: src/wxmedit_frame.cpp:1421
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the file"
-msgstr "把檔案中的簡體字轉換成繁體字"
+msgstr "把檔案中的簡體字轉換成正體字"
 
 #: src/wxmedit_frame.cpp:1422
 msgid "File: Traditional Chinese to &Simplified Chinese"
-msgstr "檔案：繁體中文 => 簡體中文(&S)"
+msgstr "檔案：正體中文 => 簡體中文(&S)"
 
 #: src/wxmedit_frame.cpp:1422
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the file"
-msgstr "把檔案中的繁體字轉換成簡體字"
+msgstr "把檔案中的正體字轉換成簡體字"
 
 #: src/wxmedit_frame.cpp:1423
 msgid "File: Japanese Kanji to Tr&aditional Chinese"
-msgstr "檔案：日文漢字 => 繁體中文(&A)"
+msgstr "檔案：日文漢字 => 正體中文(&A)"
 
 #: src/wxmedit_frame.cpp:1423
 msgid "Convert Japanese Kanji to traditional Chinese chars in the file"
-msgstr "把檔案中的日文漢字轉換成繁體字"
+msgstr "把檔案中的日文漢字轉換成正體字"
 
 #: src/wxmedit_frame.cpp:1424
 msgid "File: Japanese Kanji to Si&mplified Chinese"
@@ -3545,31 +3545,31 @@ msgstr "把檔案中的中文漢字轉換成日文漢字"
 
 #: src/wxmedit_frame.cpp:1427
 msgid "Clipboard: Simplified Chinese to T&raditional Chinese"
-msgstr "剪貼簿：簡體中文 => 繁體中文(&R)"
+msgstr "剪貼簿：簡體中文 => 正體中文(&R)"
 
 #: src/wxmedit_frame.cpp:1427
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the "
 "clipboard"
-msgstr "把剪貼簿中的簡體字轉換成繁體字"
+msgstr "把剪貼簿中的簡體字轉換成正體字"
 
 #: src/wxmedit_frame.cpp:1428
 msgid "Clipboard: Traditional Chinese to S&implified Chinese"
-msgstr "剪貼簿：繁體中文 => 簡體中文(&I)"
+msgstr "剪貼簿：正體中文 => 簡體中文(&I)"
 
 #: src/wxmedit_frame.cpp:1428
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the "
 "clipboard"
-msgstr "把剪貼簿中的繁體字轉換成簡體字"
+msgstr "把剪貼簿中的正體字轉換成簡體字"
 
 #: src/wxmedit_frame.cpp:1429
 msgid "Clipboard: Japanese Kanji to Tra&ditional Chinese"
-msgstr "剪貼簿：日文漢字 => 繁體中文(&D)"
+msgstr "剪貼簿：日文漢字 => 正體中文(&D)"
 
 #: src/wxmedit_frame.cpp:1429
 msgid "Convert Japanese Kanji to traditional Chinese chars in the clipboard"
-msgstr "把剪貼簿中的日文漢字轉換成繁體字"
+msgstr "把剪貼簿中的日文漢字轉換成正體字"
 
 #: src/wxmedit_frame.cpp:1430
 msgid "Clipboard: Japanese Kanji to Sim&plified Chinese"
@@ -4136,7 +4136,7 @@ msgstr "Windows 韓文 "
 
 #: src/xm/encoding/encoding.cpp:124
 msgid "Windows Chinese Traditional "
-msgstr "Windows 繁體中文 "
+msgstr "Windows 正體中文 "
 
 #: src/xm/encoding/encoding.cpp:125
 msgid "EUC-JP Double-Byte Edition of Windows "

@@ -81,7 +81,7 @@ make -j"$JOBS"
 # --- 5. portable directory: syntax/ and locale/ next to the executable are used ---
 rm -rf "$PKG" && mkdir -p "$PKG/syntax" "$PKG/icons"
 cp wxdedit "$PKG/" && strip "$PKG/wxdedit"
-cp "$SRC"/README.txt "$SRC"/LICENSE "$SRC"/ChangeLog "$SRC"/wxdedit.desktop "$PKG/"
+cp "$SRC"/README.md "$SRC"/README.zh-TW.md "$SRC"/LICENSE "$SRC"/ChangeLog "$SRC"/wxdedit.desktop "$PKG/"
 cp "$SRC"/syntax/*.syn "$SRC"/syntax/*.sch "$SRC"/syntax/*.list "$PKG/syntax/"
 cp "$SRC"/images/48x48/wxdedit.png "$SRC"/images/scalable/wxdedit.svg "$PKG/icons/"
 for po in "$SRC"/po/*.po; do

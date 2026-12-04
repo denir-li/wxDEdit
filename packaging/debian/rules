@@ -77,7 +77,7 @@ binary-arch: build install
 	dh_testdir
 	dh_testroot
 	dh_installchangelogs
-	dh_installdocs README.txt
+	dh_installdocs README.md README.zh-TW.md
 	dh_installexamples
 #	dh_install
 	dh_installmenu
@@ -92,7 +92,7 @@ binary-arch: build install
 	dh_installman
 	dh_link
 	dh_strip
-	dh_compress -XREADME.txt
+	dh_compress -XREADME.md
 	dh_fixperms
 #	dh_perl
 #	dh_python

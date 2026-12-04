@@ -23,7 +23,8 @@ share/pixmaps/wxmedit_16x16.xpm
 share/pixmaps/wxmedit_32x32.xpm
 %%DOCSDIR%%/ChangeLog
 %%DOCSDIR%%/LICENSE
-%%DOCSDIR%%/README.txt
+%%DOCSDIR%%/README.md
+%%DOCSDIR%%/README.zh-TW.md
 %%DATADIR%%/syntax/Dark.sch
 %%DATADIR%%/syntax/DarkBlue.sch
 %%DATADIR%%/syntax/Gray.sch
