@@ -12,7 +12,7 @@
 	 9. fixed crash in encoding detection with short or binary input (by Ianus Inferus).
 	10. fixed font sizes and toolbar icon size on High DPI displays under Windows (by Ianus Inferus).
 	11. added version information to the Windows executable; ignore build suffixes when checking for updates.
-	12. replaced README.txt with README.md and README.zh-TW.md.
+	12. replaced README.txt with README.md and README.zh-TW.md; the README opened on first run is wrapped by the window.
 	13. completed the Traditional Chinese translation and use "正體中文" and Taiwan usage in it.
 	14. fixed a stray tab in the "Glagolitic Supplement" Unicode block name.
 

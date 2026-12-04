@@ -17,6 +17,7 @@
 #include "dialog/wxmedit_options_dialog.h"
 
 #include "wxmedit/wxmedit.h"
+#include "wxm/edit/inframe.h"
 
 #ifdef _MSC_VER
 # pragma warning( push )
@@ -50,6 +51,7 @@ HANDLE g_Mutex=NULL;
 #endif
 
 wxLocale* g_locale = new wxLocale();
+extern wxm::InFrameWXMEdit* g_active_wxmedit;
 
 bool g_DoNotSaveSettings = false;
 bool g_regex_dot_match_newline = false;
@@ -412,6 +414,18 @@ bool MadEditApp::OnInit()
     if (wxm::IsFirstNewer(WXMEDIT_VERSION, prevVerStr, true) && MadDirExists(readmeFile) == 0 && wxFileExists(readmeFile))
     {
         myFrame->OpenFile(readmeFile, true);
+
+        // The README uses long lines (Markdown paragraphs): wrap it by the
+        // window, but keep the user's default wrap mode for other files.
+        if (g_active_wxmedit != nullptr)
+        {
+            wxString oldpath = cfg->GetPath();
+            long wrapmode = wwmNoWrap;
+            cfg->Read(wxT("/wxMEdit/WordWrapMode"), &wrapmode, (long)wwmNoWrap);
+            g_active_wxmedit->SetWordWrapMode(wwmWrapByWindow);
+            cfg->Write(wxT("/wxMEdit/WordWrapMode"), wrapmode);
+            cfg->SetPath(oldpath);
+        }
     }
 
     if(myFrame->OpenedFileCount()==0)
