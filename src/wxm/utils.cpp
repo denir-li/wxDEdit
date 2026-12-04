@@ -402,15 +402,19 @@ bool FileWritable(const wxString& test_file)
 {
 	wxLogNull nolog;
 
-	wxFile ft(test_file.c_str(), wxFile::write);
-	if (!ft.IsOpened())
-		return false;
+	bool ok = false;
+	{
+		wxFile ft(test_file.c_str(), wxFile::write);
+		if (!ft.IsOpened())
+			return false;
 
-	time_t t = time(nullptr);
-	if (ft.Write(&t, sizeof(t)) != sizeof(t))
-		return false;
+		time_t t = time(nullptr);
+		ok = (ft.Write(&t, sizeof(t)) == sizeof(t));
+	}
 
-	return true;
+	// the file was only created to test the directory: remove it
+	wxRemoveFile(test_file);
+	return ok;
 }
 
 bool ConfigInUserHomeFromRegistry()

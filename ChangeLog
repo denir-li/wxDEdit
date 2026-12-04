@@ -7,7 +7,8 @@
 	 4. added syntax files: Markdown, JSON, UEFI Shell Script, Tera Term macro, Procomm Plus ASPECT.
 	 5. renamed to wxDEdit, new icon, configuration in ~/.wxdedit.
 	 6. fixed wxWidgets 3.x assertions in Find in Files, saving highlighting schemes and Insert Ordered Sequence.
-	 7. added build-static.sh to build a portable Linux binary.
+	 7. added build-static.sh to build a portable Linux binary, and build-windows.sh to cross-compile a portable Windows binary with MinGW-w64.
+	 8. fixed that the file "portable_test" was left in the program directory under Windows.
 
 2023-07-02 23:01:21 +0800 JiaYanwei <wxmedit@gmail.com>
 

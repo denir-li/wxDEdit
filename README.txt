@@ -45,8 +45,17 @@ Building a portable Linux binary:
   syntax/ and locale/. It runs on Linux distributions with a glibc not older
   than the one of the build machine.
 
-  The Windows build files (build/) and the packaging files (packaging/) are
-  inherited from wxMEdit and are not updated for wxDEdit yet.
+Building a portable Windows binary (on Linux):
+---------------------------------------------
+  build-windows.sh cross-compiles wxDEdit for 64-bit Windows with MinGW-w64.
+  ICU, wxWidgets, libcurl (Schannel TLS) and the C++ runtime are linked
+  statically, so wxdedit.exe needs no extra DLL. Run it in the source tree:
+      ./build-windows.sh
+  The result is a portable folder (and .zip): settings are saved next to
+  wxdedit.exe when that folder is writable.
+
+  The Bakefile/Visual C++ build files (build/) and the packaging files
+  (packaging/) are inherited from wxMEdit and are not updated for wxDEdit yet.
 
 Supported Platforms:
 -------------------

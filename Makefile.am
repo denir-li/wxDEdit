@@ -177,6 +177,7 @@ EXTRA_DIST = $(app_DATA) $(pixmaps_DATA) \
 noinst_HEADERS =	README.txt \
 	autogen.sh \
 	build-static.sh \
+	build-windows.sh \
 	src/wxmedit_app.rc \
 	src/dialog/wxm_file_association_dialog.cpp \
 	src/dialog/wxm_file_association_dialog.h \
