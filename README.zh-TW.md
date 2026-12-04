@@ -154,7 +154,7 @@ wxDEdit 1.0 以 wxMEdit 3.2 為基礎。wxMEdit 與 MadEdit 的修改紀錄請�
 
 ## 授權條款與 AI 輔助開發聲明
 
-wxDEdit 與 wxMEdit、MadEdit 相同，以 [GNU 通用公眾授權條款第 3 版](LICENSE)（或依您的選擇，任何更新的版本）釋出。
+wxDEdit 與 wxMEdit、MadEdit 相同，以 [GNU 通用公眾授權條款第 3 版](LICENSE) 釋出。
 
 ### AI 輔助開發說明
 本編輯器中的部份程式碼與技術文件係透過 AI 工具輔助生成 (Vibe Coding)，並由專案作者進行審查、架構整合與人工修改調整。
