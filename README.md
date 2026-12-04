@@ -152,9 +152,12 @@ When wxDEdit quits, it saves its settings to:
 
 wxDEdit 1.0 is based on wxMEdit 3.2. For the changes of wxMEdit and MadEdit, see [ChangeLog](ChangeLog).
 
-## License
+## License & AI Disclosure
 
 wxDEdit, like wxMEdit and MadEdit, is released under the [GNU General Public License version 3](LICENSE) or (at your option) any later version.
+
+### AI-Assisted Development Notice
+Portions of the code and documentation in this editor were generated or assisted by AI tools (Vibe Coding), and subsequently reviewed, integrated, and modified by the author. 
 
 ## Authors
 
