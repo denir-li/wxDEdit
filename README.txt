@@ -1,18 +1,52 @@
                       ==================================
-                                wxMEdit v3.2
+                                wxDEdit v1.0
                       ==================================
 About:
 -----
-wxMEdit is a cross-platform Text/Hex Editor written in C++ & wxWidgets.
-wxMEdit is an improved version of MadEdit which has been discontinued.
-wxMEdit supports many useful functions, e.g. Bookmark, Syntax Highlightings, 
-Word Wraps, Encodings, Column/Hex Modes, Updates checking.
-In HexMode, wxMEdit can open large files which size is up to 32GB (INT_MAX*16).
+wxDEdit is a cross-platform Text/Hex Editor written in C++ & wxWidgets.
+wxDEdit is a fork of wxMEdit 3.2 (https://wxmedit.github.io/), which is an
+improved version of MadEdit. It keeps all the features of wxMEdit, e.g.
+Bookmark, Syntax Highlightings, Word Wraps, Encodings, Column/Hex Modes,
+and adds the features below.
+Homepage: https://github.com/denir-li/wxDEdit
 
-Important Note:
---------------
-wxMEdit 3.2 changed some keyboard shortcuts,
-see https://github.com/wxMEdit/wxMEdit/wiki/Keyboard-shortcuts-change-in-wxMEdit-3.2 .
+New in wxDEdit 1.0:
+------------------
+  1. Code folding for C/C++, Java, Shell, DOS Batch, UEFI Shell (.nsh),
+     Tera Term macro (.ttl) and Procomm Plus ASPECT (.was).
+     Fold rules are defined in syntax files with the keys FoldBraces,
+     FoldOpen, FoldClose, FoldMiddle, FoldFirstWordOnly, FoldStatementStart
+     and FoldComment.
+  2. Word auto-completion with the words in the file and the keywords of
+     the syntax: the list pops up after typing 3 characters.
+  3. Highlight all matches of the searching text (like gedit).
+  4. New syntax files: Markdown, JSON, UEFI Shell Script, Tera Term macro,
+     Procomm Plus ASPECT.
+  5. New icon.
+  6. Fixed wxWidgets 3.x assertions in Find in Files, saving highlighting
+     schemes and Insert Ordered Sequence.
+
+Keyboard shortcuts added in wxDEdit:
+-----------------------------------
+  Shift+Alt+C           Toggle fold at caret (View menu)
+  Alt+0 / Shift+Alt+0   Fold all / Unfold all (View menu)
+  Ctrl+Enter            Complete word (Edit menu)
+  Ctrl+Space            Complete word (may be taken by the input method)
+  In the completion list: Up/Down/PgUp/PgDn to select, Enter/Tab to accept,
+  Esc to cancel.
+
+Building a portable Linux binary:
+--------------------------------
+  build-static.sh builds wxDEdit with statically linked ICU, wxWidgets and
+  libstdc++, so it does not depend on the libicu version of the Linux
+  distribution. Run it in the source tree:
+      ./build-static.sh
+  The result is a portable directory (and .tar.xz) containing wxdedit,
+  syntax/ and locale/. It runs on Linux distributions with a glibc not older
+  than the one of the build machine.
+
+  The Windows build files (build/) and the packaging files (packaging/) are
+  inherited from wxMEdit and are not updated for wxDEdit yet.
 
 Supported Platforms:
 -------------------
@@ -49,27 +83,30 @@ NOTE:
 
 Syntax files, Locale files and Settings:
 ---------------------------------------
-  Syntax files: in the path $(wxMEditConfigPath)/syntax/
-  Locale files: in the path $(wxMEditConfigPath)/locale/
+  Syntax files: in the path $(wxDEditConfigPath)/syntax/
+  Locale files: in the path $(wxDEditConfigPath)/locale/
   
-  $(wxMEditConfigPath) are the one of below paths:
-    1. wxMEdit execution file directory under Windows and Unix-like OS.
-    2. $(HOME)/.wxmedit/ under Unix-like OS.
-    3. $(PREFIX)/share/wxmedit/ under Unix-like OS.
-    4. %APPDATA%\wxmedit\ under Windows accroding to settings.
+  $(wxDEditConfigPath) are the one of below paths:
+    1. wxDEdit execution file directory under Windows and Unix-like OS.
+    2. $(HOME)/.wxdedit/ under Unix-like OS.
+    3. $(PREFIX)/share/wxdedit/ under Unix-like OS.
+    4. %APPDATA%\wxdedit\ under Windows accroding to settings.
   
-  If wxMEdit does not find any files in those paths, 
-  wxMEdit can also execute standalone by using default settings.
+  If wxDEdit does not find any files in those paths, 
+  wxDEdit can also execute standalone by using default settings.
   
-  When quit wxMEdit, wxMEdit will save the settings to:
-    1. $(HOME)/.wxmedit/wxmedit.cfg under Unix-like OS.
-    2. %APPDATA%\wxmedit\ or $(wxMEdit execution file directory)/wxmedit.cfg under Windows accroding to settings.
+  When quit wxDEdit, wxDEdit will save the settings to:
+    1. $(HOME)/.wxdedit/wxdedit.cfg under Unix-like OS.
+    2. %APPDATA%\wxdedit\ or $(wxDEdit execution file directory)/wxdedit.cfg under Windows accroding to settings.
   And FontWidth.dat will also be saved to the same path.
-  FontWidth.dat is Cache of Font-Width-Data, it can speed-up wxMEdit a lot.
+  FontWidth.dat is Cache of Font-Width-Data, it can speed-up wxDEdit a lot.
 
 
 ChangeLog:
 ----------
+wxDEdit v1.0:
+  See "New in wxDEdit 1.0" above.
+
 wxMEdit v3.2:
   1. added new feature: show file size in human readable format.
   2. added a option that always use certain encoding to open files.
@@ -137,12 +174,13 @@ See file ChangeLog for more changes.
 
 License:
 -------
-wxMEdit is released under the GNU General Public License Version 3
+wxDEdit (like wxMEdit and MadEdit) is released under the GNU General Public License Version 3
 or (at your option) any later version.
 
 
 Authors:
 ------
+Denir Li                                  (creator of wxDEdit)
 JiaYanwei <wxmedit[at]gmail.com>          (current maintainer of wxMEdit)
 jerome KASPER <neon.king.fr[at]gmail.com> (current maintainer of wxMEdit)
 Alston Chen <madedit[at]gmail.com>        (creator of MadEdit)
@@ -150,6 +188,7 @@ Alston Chen <madedit[at]gmail.com>        (creator of MadEdit)
 
 Links:
 -----
+wxDEdit: https://github.com/denir-li/wxDEdit
 wxMEdit: https://wxmedit.github.io/
 MadEdit: https://sourceforge.net/projects/madedit/
 wxWidgets: https://www.wxwidgets.org/

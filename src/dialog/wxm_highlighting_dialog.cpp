@@ -1038,7 +1038,7 @@ void WXMHighlightingDialog::WxButtonLoadClick(wxCommandEvent& event)
     }
     else
     {
-        wxMessageBox(_("Cannot load this scheme."), wxT("wxMEdit"), wxICON_WARNING|wxOK);
+        wxMessageBox(_("Cannot load this scheme."), wxT("wxDEdit"), wxICON_WARNING|wxOK);
     }
 }
 
@@ -1058,7 +1058,7 @@ void WXMHighlightingDialog::WxButtonSaveClick(wxCommandEvent& event)
     }
     else
     {
-        wxMessageBox(_("Cannot save to the scheme."), wxT("wxMEdit"), wxICON_WARNING|wxOK);
+        wxMessageBox(_("Cannot save to the scheme."), wxT("wxDEdit"), wxICON_WARNING|wxOK);
     }
 }
 
@@ -1077,7 +1077,7 @@ void WXMHighlightingDialog::WxButtonDeleteClick(wxCommandEvent& event)
     }
     else
     {
-        wxMessageBox(_("Cannot delete this scheme."), wxT("wxMEdit"), wxICON_WARNING|wxOK);
+        wxMessageBox(_("Cannot delete this scheme."), wxT("wxDEdit"), wxICON_WARNING|wxOK);
     }
 }
 

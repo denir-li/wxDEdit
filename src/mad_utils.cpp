@@ -254,7 +254,7 @@ bool StringToHex(wxString ws, std::vector<wxByte> &hex)
         if(len<2)
         {
             wxMessageDialog dlg(nullptr, errmsg+wxT("\n\n")+ws,
-                            wxT("wxMEdit"), wxOK|wxICON_ERROR );
+                            wxT("wxDEdit"), wxOK|wxICON_ERROR );
             dlg.ShowModal();
             return false;
         }
@@ -266,7 +266,7 @@ bool StringToHex(wxString ws, std::vector<wxByte> &hex)
         if(b0<0 || b1<0)
         {
             wxMessageDialog dlg(nullptr, errmsg+wxT("\n\n")+ws,
-                            wxT("wxMEdit"), wxOK|wxICON_ERROR );
+                            wxT("wxDEdit"), wxOK|wxICON_ERROR );
             dlg.ShowModal();
             return false;
         }

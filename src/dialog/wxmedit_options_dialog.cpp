@@ -385,7 +385,7 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	BoxSizer27 = new wxBoxSizer(wxHORIZONTAL);
 	WxComboBoxLanguage = new wxComboBox(Panel1, ID_WXCOMBOBOXLANGUAGE, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, 0, wxCB_READONLY|wxCB_DROPDOWN, wxDefaultValidator, _T("ID_WXCOMBOBOXLANGUAGE"));
 	BoxSizer27->Add(WxComboBoxLanguage, 0, wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 0);
-	StaticText16 = new wxStaticText(Panel1, ID_STATICTEXT16, _("Language of User Interface (must restart wxMEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT16"));
+	StaticText16 = new wxStaticText(Panel1, ID_STATICTEXT16, _("Language of User Interface (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT16"));
 	BoxSizer27->Add(StaticText16, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer41->Add(BoxSizer27, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
 	BoxSizer40 = new wxBoxSizer(wxHORIZONTAL);
@@ -399,11 +399,11 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	BoxSizer4 = new wxBoxSizer(wxHORIZONTAL);
 	WxComboBoxEncoding = new wxComboBox(Panel1, ID_WXCOMBOBOXENCODING, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, 0, wxCB_READONLY|wxCB_DROPDOWN, wxDefaultValidator, _T("ID_WXCOMBOBOXENCODING"));
 	BoxSizer4->Add(WxComboBoxEncoding, 0, wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 0);
-	StaticText13 = new wxStaticText(Panel1, ID_STATICTEXT13, _("Use this encoding to create new file or when wxMEdit cannot determine the encoding of existing file"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT13"));
+	StaticText13 = new wxStaticText(Panel1, ID_STATICTEXT13, _("Use this encoding to create new file or when wxDEdit cannot determine the encoding of existing file"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT13"));
 	BoxSizer4->Add(StaticText13, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer41->Add(BoxSizer4, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
 	BoxSizer7 = new wxBoxSizer(wxVERTICAL);
-	WxCheckBoxSingleInstance = new wxCheckBox(Panel1, ID_WXCHECKBOXSINGLEINSTANCE, _("Single Instance (must restart wxMEdit)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXSINGLEINSTANCE"));
+	WxCheckBoxSingleInstance = new wxCheckBox(Panel1, ID_WXCHECKBOXSINGLEINSTANCE, _("Single Instance (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXSINGLEINSTANCE"));
 	WxCheckBoxSingleInstance->SetValue(false);
 	BoxSizer7->Add(WxCheckBoxSingleInstance, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 5);
 	WxCheckBoxReloadFiles = new wxCheckBox(Panel1, ID_WXCHECKBOXRELOADFILES, _("Reload files previously open on startup"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXRELOADFILES"));
@@ -426,7 +426,7 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	BoxSizer9 = new wxBoxSizer(wxHORIZONTAL);
 	WxEditMaxLineLength = new wxTextCtrl(Panel2, ID_WXEDITMAXLINELENGTH, _("0"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXEDITMAXLINELENGTH"));
 	BoxSizer9->Add(WxEditMaxLineLength, 0, wxALIGN_CENTER_VERTICAL, 0);
-	StaticText3 = new wxStaticText(Panel2, ID_STATICTEXT3, _("Max line length before Line-Wrap (must restart wxMEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT3"));
+	StaticText3 = new wxStaticText(Panel2, ID_STATICTEXT3, _("Max line length before Line-Wrap (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT3"));
 	BoxSizer9->Add(StaticText3, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer42->Add(BoxSizer9, 0, wxBOTTOM|wxALIGN_LEFT, 2);
 	BoxSizer10 = new wxBoxSizer(wxHORIZONTAL);
@@ -615,7 +615,7 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	BoxSizer21->Add(BoxSizer25, 5, wxLEFT|wxEXPAND, 7);
 	BoxSizer20->Add(BoxSizer21, 1, wxTOP|wxBOTTOM|wxEXPAND, 9);
 	BoxSizer26 = new wxBoxSizer(wxHORIZONTAL);
-	WxCheckBoxResetAllKeys = new wxCheckBox(Panel4, ID_WXCHECKBOXRESETALLKEYS, _("Reset all keys to default (must restart wxMEdit)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXRESETALLKEYS"));
+	WxCheckBoxResetAllKeys = new wxCheckBox(Panel4, ID_WXCHECKBOXRESETALLKEYS, _("Reset all keys to default (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXRESETALLKEYS"));
 	WxCheckBoxResetAllKeys->SetValue(false);
 	BoxSizer26->Add(WxCheckBoxResetAllKeys, 0, wxALIGN_CENTER_VERTICAL, 0);
 	BoxSizer20->Add(BoxSizer26, 0, wxTOP|wxALIGN_LEFT, 7);
@@ -628,7 +628,7 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	BoxSizer36 = new wxBoxSizer(wxVERTICAL);
 	BoxSizer45 = new wxBoxSizer(wxVERTICAL);
 	BoxSizer37 = new wxBoxSizer(wxHORIZONTAL);
-	WxCheckBoxDoNotSaveSettings = new wxCheckBox(Panel5, ID_WXCHECKBOXDONOTSAVESETTINGS, _("Do not save settings to wxmedit.cfg when wxMEdit closed (this session only)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXDONOTSAVESETTINGS"));
+	WxCheckBoxDoNotSaveSettings = new wxCheckBox(Panel5, ID_WXCHECKBOXDONOTSAVESETTINGS, _("Do not save settings to wxdedit.cfg when wxDEdit closed (this session only)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXDONOTSAVESETTINGS"));
 	WxCheckBoxDoNotSaveSettings->SetValue(false);
 	BoxSizer37->Add(WxCheckBoxDoNotSaveSettings, 0, wxBOTTOM|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer45->Add(BoxSizer37, 0, wxBOTTOM|wxALIGN_LEFT, 2);
@@ -773,11 +773,11 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	WxComboBoxPasteAsHexString->SetValue(wxm::HexAreaClipboardPasteProxy::Instance().GetDefaultTitle());
 
 #ifdef __WXMSW__
-	WxCheckBoxRightClickMenu = new wxCheckBox(Panel1, -1, _("Add wxMEdit to the RightClickMenu of Explorer(Deselect to Remove the Entry from Windows Registry)"),
+	WxCheckBoxRightClickMenu = new wxCheckBox(Panel1, -1, _("Add wxDEdit to the RightClickMenu of Explorer(Deselect to Remove the Entry from Windows Registry)"),
 	                                          wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("WxCheckBoxRightClickMenu"));
 	WxCheckBoxRightClickMenu->SetValue(false);
 
-	WxCheckBoxConfigInUserHome = new wxCheckBox(Panel1, -1, _("Place configuration files into application data directory of current user (%APPDATA%\\wxmedit) rather than wxMEdit executable directory"),
+	WxCheckBoxConfigInUserHome = new wxCheckBox(Panel1, -1, _("Place configuration files into application data directory of current user (%APPDATA%\\wxdedit) rather than wxDEdit executable directory"),
 	                                             wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("WxCheckBoxConfigInUserHome"));
 	WxCheckBoxConfigInUserHome->SetValue(false);
 	BoxSizer7->Add(WxCheckBoxRightClickMenu, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 5);
@@ -982,7 +982,7 @@ void WXMEditOptionsDialog::LoadOptions(void)
 	WxCheckBoxRestoreCaretPos->SetValue(bb);
 
 #ifdef __WXMSW__
-	boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + wxT("*\\shell\\wxMEdit\\command")) );
+	boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + wxT("*\\shell\\wxDEdit\\command")) );
 	if(pRegKey->Exists())
 	{
 		wxString str;
@@ -1374,7 +1374,7 @@ void WXMEditOptionsDialog::WxButtonAddKeyClick(wxCommandEvent& event)
 		{
 			/*
 			wxMessageDialog dlg(this, key +wxT(": ") +WxEditKeyHint->GetValue() +wxT("\n\n") + wxString(_("Do you want to reassign this key?")),
-				wxT("wxMEdit"), wxYES_NO|wxICON_QUESTION );
+				wxT("wxDEdit"), wxYES_NO|wxICON_QUESTION );
 			if(dlg.ShowModal()!=wxID_YES)
 			{
 				return;

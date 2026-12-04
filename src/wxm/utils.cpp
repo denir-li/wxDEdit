@@ -394,7 +394,7 @@ void MouseCapturer::Release()
 }
 
 AppPath* AppPath::s_inst = nullptr;
-wxString g_wxsRegKeyWxMEdit = wxT("HKEY_CURRENT_USER\\Software\\wxMEdit");
+wxString g_wxsRegKeyWxMEdit = wxT("HKEY_CURRENT_USER\\Software\\wxDEdit");
 wxString g_wxsRegValConfigInHome = wxT("ConfigInUserHome");
 
 #ifdef __WXMSW__

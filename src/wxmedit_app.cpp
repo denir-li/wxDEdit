@@ -93,7 +93,7 @@ GApplication *g_app;
 
 void on_activate(GApplication* application)
 {
-    wxLogTrace(wxT("wxMEdit activated%s\n"), wxT(""));
+    wxLogTrace(wxT("wxDEdit activated%s\n"), wxT(""));
 }
 
 void on_files_open(GApplication* application, GFile** files, gint n_files, const gchar *hint)
@@ -107,7 +107,7 @@ void on_files_open(GApplication* application, GFile** files, gint n_files, const
         g_free (path);
     }
 
-    wxLogTrace(wxT("wxMEdit receive open files: %s\n"), wxs);
+    wxLogTrace(wxT("wxDEdit receive open files: %s\n"), wxs);
     OnReceiveMessage(wxs.data(), wxs.length());
 }
 
@@ -147,7 +147,7 @@ void DeleteConfig()
 bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
 {
 #ifdef __WXMSW__
-    g_Mutex = CreateMutex(NULL, true, wxT("wxMEdit_App"));
+    g_Mutex = CreateMutex(NULL, true, wxT("wxDEdit_App"));
     if(GetLastError() != ERROR_ALREADY_EXISTS)
         return false;
 
@@ -169,7 +169,7 @@ bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
             if(len>=8 && title[len-1]==wxT(' '))    // last wchar is space?
             {
                 title[7]=0;
-                if(lstrcmp(title, wxT("wxMEdit"))==0) // compare first 7 wchars
+                if(lstrcmp(title, wxT("wxDEdit"))==0) // compare first 7 wchars
                     break;
             }
         }
@@ -206,7 +206,7 @@ bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
 
     return true;
 #elif defined(__WXGTK__)
-    g_app = g_application_new("io.github.wxmedit", G_APPLICATION_HANDLES_OPEN);
+    g_app = g_application_new("io.github.denir_li.wxdedit", G_APPLICATION_HANDLES_OPEN);
     g_signal_connect(g_app, "activate", G_CALLBACK (on_activate), nullptr);
     g_signal_connect(g_app, "open", G_CALLBACK (on_files_open), nullptr);
 
@@ -242,6 +242,9 @@ bool MadEditApp::OnInit()
 
     xm::RemoteAccessInit();
 
+    // fixed application name: configuration in ~/.wxdedit (or %APPDATA%\wxdedit)
+    // regardless of the executable file name, separated from wxMEdit
+    SetAppName(wxT("wxdedit"));
     wxm::AppPath::Instance().Init(GetAppName());
 
     // parse commandline to filelist
@@ -315,7 +318,7 @@ bool MadEditApp::OnInit()
 # endif
 #endif
 
-    g_locale->AddCatalog(wxT("wxmedit"));
+    g_locale->AddCatalog(wxT("wxdedit"));
 
     // set colors
     wxm::SetL10nHtmlColors();
@@ -381,9 +384,9 @@ bool MadEditApp::OnInit()
 
 #ifdef __WXGTK__
 # ifdef DATA_DIR
-    wxString readmeFile = wxT(DATA_DIR "/doc/wxmedit/README.txt");
+    wxString readmeFile = wxT(DATA_DIR "/doc/wxdedit/README.txt");
 # else
-    wxString readmeFile = wxT("/usr/share/doc/wxmedit/README.txt");
+    wxString readmeFile = wxT("/usr/share/doc/wxdedit/README.txt");
 # endif
 #else
     wxString readmeFile = wxm::AppPath::Instance().AppDir() + wxT("README.txt");

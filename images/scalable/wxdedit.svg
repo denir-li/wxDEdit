@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F6FE4"/>
+      <stop offset="1" stop-color="#1C3F94"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#bg)"/>
+  <!-- letter D (even-odd: counter shows the background) -->
+  <path fill="#FFFFFF" fill-rule="evenodd"
+        d="M60 48 H128 C190 48 220 86 220 128 C220 170 190 208 128 208 H60 Z
+           M96 82 H126 C166 82 184 102 184 128 C184 154 166 174 126 174 H96 Z"/>
+  <!-- syntax-coloured code lines inside the D -->
+  <rect x="108" y="98"  width="52" height="16" rx="8" fill="#FBBF24"/>
+  <rect x="124" y="120" width="44" height="16" rx="8" fill="#34D399"/>
+  <rect x="108" y="142" width="40" height="16" rx="8" fill="#FB7185"/>
+</svg>

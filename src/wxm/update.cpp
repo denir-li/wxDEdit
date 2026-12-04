@@ -92,23 +92,23 @@ void ConfirmUpdate(bool notify_all)
 	if (g_result_checkupdates.empty())
 	{
 		if (notify_all)
-			wxMessageBox(_("Cannot check for new version!"), wxT("wxMEdit"), wxICON_ERROR|wxOK);
+			wxMessageBox(_("Cannot check for new version!"), wxT("wxDEdit"), wxICON_ERROR|wxOK);
 		return;
 	}
 
 	if (g_result_checkupdates == NO_NEW_VERSION)
 	{
 		if (notify_all)
-			wxMessageBox(_("wxMEdit is already the newest version."), wxT("wxMEdit"), wxICON_INFORMATION|wxOK);
+			wxMessageBox(_("wxDEdit is already the newest version."), wxT("wxDEdit"), wxICON_INFORMATION|wxOK);
 		return;
 	}
 
-	wxString download_page = wxT("https://wxmedit.github.io/downloads.html");
+	wxString download_page = wxT("https://github.com/denir-li/wxDEdit/releases");
 	if (IsPrerelease(g_result_checkupdates))
-		download_page = wxT("https://wxmedit.github.io/prerelease.html");
+		download_page = wxT("https://github.com/denir-li/wxDEdit/releases");
 
-	wxString title(_("wxMEdit - New version available"));
-	wxString msg( wxString::Format( _("wxMEdit %s is available. \nClick OK to open the download page."), 
+	wxString title(_("wxDEdit - New version available"));
+	wxString msg( wxString::Format( _("wxDEdit %s is available. \nClick OK to open the download page."), 
 	                                wxString(g_result_checkupdates.c_str(), wxConvUTF8).c_str() ) );
 
 	if (wxOK == wxMessageBox(msg, title, wxICON_INFORMATION|wxOK|wxCANCEL))
@@ -117,7 +117,7 @@ void ConfirmUpdate(bool notify_all)
 
 std::string GetVersionFromRemoteChangeLog()
 {
-	std::string str(xm::GetRemoteText("https://raw.github.com/wxMEdit/wxMEdit/master/ChangeLog"));
+	std::string str(xm::GetRemoteText("https://raw.githubusercontent.com/denir-li/wxDEdit/HEAD/ChangeLog"));
 
 	size_t poslf1 = str.find_first_of('\n', 0);
 	size_t poslf2 = str.find_first_of('\n', poslf1+1);
@@ -234,7 +234,7 @@ void AutoCheckUpdates(wxFileConfig* cfg)
 	g_update_checking = false;
 
 #ifdef _DEBUG
-	wxMessageBox(wxT("Automatically Update Thread Error."), wxT("wxMEdit - Error"), wxICON_ERROR|wxOK);
+	wxMessageBox(wxT("Automatically Update Thread Error."), wxT("wxDEdit - Error"), wxICON_ERROR|wxOK);
 #endif
 }
 

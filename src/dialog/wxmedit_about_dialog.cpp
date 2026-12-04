@@ -28,7 +28,7 @@
 #endif
 
 #define static static const
-#include "../../images/wxmedit.xpm"
+#include "../../images/wxdedit.xpm"
 #include "../../images/wxmedit0.xpm"
 #undef static
 
@@ -60,7 +60,7 @@ WXMEditAboutDialog::WXMEditAboutDialog(wxWindow* parent,wxWindowID id,const wxPo
 	wxBoxSizer* BoxSizer6;
 	wxBoxSizer* BoxSizer7;
 
-	Create(parent, wxID_ANY, _("About wxMEdit"), wxDefaultPosition, wxDefaultSize, wxCAPTION|wxSYSTEM_MENU|wxRESIZE_BORDER|wxCLOSE_BOX, _T("wxID_ANY"));
+	Create(parent, wxID_ANY, _("About wxDEdit"), wxDefaultPosition, wxDefaultSize, wxCAPTION|wxSYSTEM_MENU|wxRESIZE_BORDER|wxCLOSE_BOX, _T("wxID_ANY"));
 	BoxSizer1 = new wxBoxSizer(wxVERTICAL);
 	BoxSizer2 = new wxBoxSizer(wxHORIZONTAL);
 	BoxSizer4 = new wxBoxSizer(wxVERTICAL);
@@ -114,7 +114,7 @@ WXMEditAboutDialog::WXMEditAboutDialog(wxWindow* parent,wxWindowID id,const wxPo
 
 	wxm::SetDefaultMonoFont(TxtCredits);
 
-	StaticBitmap1->SetBitmap(wxBitmap(wxmedit_xpm));
+	StaticBitmap1->SetBitmap(wxBitmap(wxdedit_xpm));
 	StaticBitmap1->Enable(true);
 	StaticBitmap2->SetBitmap(wxBitmap(wxmedit0_xpm));
 	StaticBitmap2->Enable(true);

@@ -74,7 +74,7 @@
 #define static static const
 
 #if !defined(__WXMSW__) && !defined(__WXPM__)
-#   include "../images/wxmedit.xpm"
+#   include "../images/wxdedit.xpm"
 #endif
 
 #include "../images/null.xpm"
@@ -161,7 +161,7 @@
 #include "../images/options.xpm"
 #define options_xpm_idx (hexmode_xpm_idx+1)
 
-#include "../images/wxmedit_24x24.xpm"
+#include "../images/wxdedit_24x24.xpm"
 #define wxmedit_24x24_xpm_idx (options_xpm_idx+1)
 
 #undef static
@@ -174,13 +174,15 @@
 
 namespace wxm
 {
-const wxString g_wxMEdit_Homepage_URL(wxT("https://wxmedit.github.io/"));
+const wxString g_wxMEdit_Homepage_URL(wxT("https://github.com/denir-li/wxDEdit"));
+const wxString g_wxMEdit_Upstream_URL(wxT("https://wxmedit.github.io/"));
 const wxString g_wxMEdit_License_URL(wxT("https://www.gnu.org/licenses/gpl-3.0.html"));
 wxString g_wxMEdit_About_URL = g_wxMEdit_Homepage_URL;
 
 const static wxString s_wxMEdit_License(
-wxT("Copyright (C) 2013-2023  JiaYanwei <wxmedit@gmail.com>\n")
-wxT("Copyright (C) 2005-2010  Alston Chen <madedit@gmail.com>\n")
+wxT("Copyright (C) 2026  Denir Li (wxDEdit)\n")
+wxT("Copyright (C) 2013-2023  JiaYanwei <wxmedit@gmail.com> (wxMEdit)\n")
+wxT("Copyright (C) 2005-2010  Alston Chen <madedit@gmail.com> (MadEdit)\n")
 wxT("\n")
 wxT("This program is free software: you can redistribute it and/or modify ")
 wxT("it under the terms of the GNU General Public License as published by ")
@@ -198,6 +200,7 @@ wxT("GNU General Public License for more details.\n")
 #define s_(s)   wxString(_T(s))
 typedef std::vector<std::pair<wxString, wxString> > CreditsList;
 const static CreditsList s_wxMEdit_Credits = boost::assign::pair_list_of
+        (s_("Denir Li"),                    _("Creator of wxDEdit"))
         (s_("JiaYanwei"),                   _("Current maintainer of wxMEdit"))
         (s_("j\u00E9r\u00F4me KASPER"),     _("Current maintainer of wxMEdit"))
         (s_("Alston Chen"),                 _("Creator of MadEdit"))
@@ -1125,7 +1128,7 @@ CommandData CommandTable[]=
     { 0, 1, 0,                      0,                             0,                               0,                   wxITEM_SEPARATOR, -1,                0,                        0},
     { 0, 1, menuRecentFiles,        wxT("menuRecentFiles"),        _("Recent Files"),               wxT(""),             wxITEM_NORMAL,    -1,                &g_Menu_File_RecentFiles, 0},
     { 0, 1, 0,                      0,                             0,                               0,                   wxITEM_SEPARATOR, -1,                0,                        0},
-    { 0, 1, menuExit,               wxT("menuExit"),               _("E&xit"),                      wxT(""),             wxITEM_NORMAL,    quit_xpm_idx,      0,                        _("Quit wxMEdit")},
+    { 0, 1, menuExit,               wxT("menuExit"),               _("E&xit"),                      wxT(""),             wxITEM_NORMAL,    quit_xpm_idx,      0,                        _("Quit wxDEdit")},
 
     // Edit
     { 0, 0, 0, 0, _("&Edit"), 0, wxITEM_NORMAL, 0, &g_Menu_Edit, 0},
@@ -1437,8 +1440,8 @@ CommandData CommandTable[]=
 
     // Help
     { 0, 0, 0, 0, _("&Help"), 0, wxITEM_NORMAL, 0, &g_Menu_Help, 0},
-    { 0, 1, menuCheckUpdates, wxT("menuCheckUpdates"), _("&Check for updates..."), wxT(""),       wxITEM_NORMAL, -1,                    0, _("Check for new versions of wxMEdit")},
-    { 0, 1, menuAbout,        wxT("menuAbout"),        _("&About wxMEdit..."),     wxT(""),       wxITEM_NORMAL, wxmedit_24x24_xpm_idx, 0, _("Show about dialog")},
+    { 0, 1, menuCheckUpdates, wxT("menuCheckUpdates"), _("&Check for updates..."), wxT(""),       wxITEM_NORMAL, -1,                    0, _("Check for new versions of wxDEdit")},
+    { 0, 1, menuAbout,        wxT("menuAbout"),        _("&About wxDEdit..."),     wxT(""),       wxITEM_NORMAL, wxmedit_24x24_xpm_idx, 0, _("Show about dialog")},
     // end menu
 
     // begin editor
@@ -1585,9 +1588,9 @@ MadEditFrame::MadEditFrame( wxWindow *parent, wxWindowID id, const wxString &tit
     MadSyntax::AddSyntaxFilesPath(wxm::AppPath::Instance().AppDir() + wxT("syntax/"));
     MadSyntax::AddSyntaxFilesPath(wxm::AppPath::Instance().HomeDir() + wxT("syntax/"));
     #if defined (DATA_DIR)
-    MadSyntax::AddSyntaxFilesPath(wxT(DATA_DIR"/wxmedit/syntax/"));
+    MadSyntax::AddSyntaxFilesPath(wxT(DATA_DIR"/wxdedit/syntax/"));
     #else
-    MadSyntax::AddSyntaxFilesPath(wxT("/usr/share/wxmedit/syntax/"));
+    MadSyntax::AddSyntaxFilesPath(wxT("/usr/share/wxdedit/syntax/"));
     #endif
 #else // other platform
     MadSyntax::AddSyntaxFilesPath(wxm::AppPath::Instance().AppDir() + wxT("syntax/"));
@@ -1709,12 +1712,12 @@ void MadEditFrame::CreateGUIControls()
     WxToolBar1->Realize();
     this->SetToolBar(WxToolBar1);
     m_wxmstatusbar.Attach();
-    this->SetTitle(wxT("wxMEdit "));
+    this->SetTitle(wxT("wxDEdit "));
 
 #ifdef __WXMSW__
     SetIcon(wxIcon(wxT("appicon")));
 #else
-    SetIcon(wxIcon(wxmedit_xpm));
+    SetIcon(wxIcon(wxdedit_xpm));
 #endif
 
     // load MenuText
@@ -1793,7 +1796,7 @@ void MadEditFrame::CreateGUIControls()
     m_ImageList->Add(wxBitmap(columnmode_xpm));
     m_ImageList->Add(wxBitmap(hexmode_xpm));
     m_ImageList->Add(wxBitmap(options_xpm));
-    m_ImageList->Add(wxBitmap(wxmedit_24x24_xpm));
+    m_ImageList->Add(wxBitmap(wxdedit_24x24_xpm));
 
 
     // add menuitems
@@ -2302,7 +2305,7 @@ void MadEditFrame::OnNotebookPageChanged(wxAuiNotebookEvent& event)
         if (g_active_wxmedit->IsModified() && title[title.Len()-1]!=wxT('*'))
             title += wxT('*');
 
-        SetTitle(wxString(wxT("wxMEdit - ["))+ title +wxString(wxT("] ")));
+        SetTitle(wxString(wxT("wxDEdit - ["))+ title +wxString(wxT("] ")));
 
         g_active_wxmedit->OnSelectionAndStatusChanged();
 
@@ -2313,7 +2316,7 @@ void MadEditFrame::OnNotebookPageChanged(wxAuiNotebookEvent& event)
     }
     else
     {
-        SetTitle(wxString(wxT("wxMEdit ")));
+        SetTitle(wxString(wxT("wxDEdit ")));
     }
 }
 
@@ -2344,7 +2347,7 @@ void MadEditFrame::OnNotebookPageClosed(bool bZeroPage)
     if(bZeroPage || m_Notebook->GetPageCount()==0)
     {
         g_active_wxmedit = nullptr;
-        SetTitle(wxString(wxT("wxMEdit ")));
+        SetTitle(wxString(wxT("wxDEdit ")));
         ResetStatusBar();
     }
     else
@@ -2364,7 +2367,7 @@ void MadEditFrame::OnNotebookPageClosed(bool bZeroPage)
             if(g_active_wxmedit->IsModified() && title[title.Len()-1]!=wxT('*'))
                 title += wxT('*');
 
-            SetTitle(wxString(wxT("wxMEdit - ["))+ title +wxString(wxT("] ")));
+            SetTitle(wxString(wxT("wxDEdit - ["))+ title +wxString(wxT("] ")));
         }
         g_active_wxmedit->ReloadByModificationTime();
     }
@@ -2747,7 +2750,7 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
     if (g_active_wxmedit->IsModified() && title[title.Len()-1]!=wxT('*'))
         title += wxT('*');
 
-    SetTitle(wxString(wxT("wxMEdit - ["))+ title +wxString(wxT("] ")));
+    SetTitle(wxString(wxT("wxDEdit - ["))+ title +wxString(wxT("] ")));
 }
 
 void MadEditFrame::CloseFile(int pageId)
@@ -3383,7 +3386,7 @@ void MadEditFrame::OnFileCloseAll(wxCommandEvent& event)
         m_PageClosing=false;
 
         g_active_wxmedit = nullptr;
-        SetTitle(wxString(wxT("wxMEdit ")));
+        SetTitle(wxString(wxT("wxDEdit ")));
         ResetStatusBar();;
     }
 }
@@ -3485,7 +3488,7 @@ void MadEditFrame::OnFilePrintPreview(wxCommandEvent& event)
     }
     else
     {
-        wxPreviewFrame *frame = new wxPreviewFrame(preview, this, _("wxMEdit Print Preview"),
+        wxPreviewFrame *frame = new wxPreviewFrame(preview, this, _("wxDEdit Print Preview"),
             wxPoint(0, 0),
 #ifdef __WXMSW__
             wxSize(600, 720)
@@ -4526,14 +4529,14 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 #ifdef __WXMSW__
         if(g_OptionsDialog->WxCheckBoxRightClickMenu->GetValue())
         {
-            boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + wxT("*\\shell\\wxMEdit\\command")) );
+            boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + wxT("*\\shell\\wxDEdit\\command")) );
             pRegKey->Create();
             wxString exepath=GetExecutablePath();
             pRegKey->SetValue(wxEmptyString, wxString(wxT('"'))+exepath+wxString(wxT("\" \"%1\"")));
         }
         else
         {
-            boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + wxT("*\\shell\\wxMEdit")) );
+            boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + wxT("*\\shell\\wxDEdit")) );
             pRegKey->DeleteSelf();
         }
 
@@ -5044,12 +5047,14 @@ void MadEditFrame::OnHelpAbout(wxCommandEvent& event)
 {
     wxm::g_wxMEdit_About_URL = wxm::g_wxMEdit_Homepage_URL;
     WXMEditAboutDialog dlg(this);
-    dlg.TxtAbout->AppendText(wxString(wxT("wxMEdit v")) + wxT(WXMEDIT_VERSION) + wxT("\n\n") +
+    dlg.TxtAbout->AppendText(wxString(wxT("wxDEdit v")) + wxT(WXMEDIT_VERSION) + wxT("\n\n") +
                             _("A Cross-platform Text/Hex Editor") + wxT("\n\n") +
                             wxm::g_wxMEdit_Homepage_URL + wxT("\n\n") +
+                            wxString::Format(_("Based on %s (%s) and MadEdit by Alston Chen."),
+                                wxT(WXDEDIT_BASED_ON), wxm::g_wxMEdit_Upstream_URL.c_str()) + wxT("\n\n") +
                             _("Press OK to visit our HomePage."));
 
-    dlg.TxtLicense->AppendText( wxString(_("wxMEdit, a Cross-platform Text/Hex Editor")) + wxT("\n\n") +
+    dlg.TxtLicense->AppendText( wxString(_("wxDEdit, a Cross-platform Text/Hex Editor")) + wxT("\n\n") +
                             wxm::s_wxMEdit_License + wxT("\n\n") +
                             wxm::g_wxMEdit_License_URL + wxT("\n\n") +
                             _("Press OK to view the license online version.\n"));

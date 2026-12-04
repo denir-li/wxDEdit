@@ -3,12 +3,43 @@
 # This file is distributed under the same license as wxMEdit.
 # JiaYanwei <wxmedit@gmail.com>, 2013.
 #
+#: src/dialog/wxmedit_options_dialog.cpp:705
+#: src/dialog/wxmedit_options_dialog.cpp:706
+#: src/dialog/wxmedit_options_dialog.cpp:708
+#: src/dialog/wxmedit_options_dialog.cpp:709
+#: src/dialog/wxmedit_options_dialog.cpp:711
+#: src/dialog/wxmedit_options_dialog.cpp:712
+#: src/dialog/wxmedit_options_dialog.cpp:714
+#: src/dialog/wxmedit_options_dialog.cpp:715
+#: src/dialog/wxmedit_options_dialog.cpp:716
+#: src/dialog/wxmedit_options_dialog.cpp:718
+#: src/dialog/wxmedit_options_dialog.cpp:719
+#: src/dialog/wxmedit_options_dialog.cpp:720
+#: src/dialog/wxmedit_options_dialog.cpp:721
+#: src/dialog/wxmedit_options_dialog.cpp:722
+#: src/dialog/wxmedit_options_dialog.cpp:723
+#: src/dialog/wxmedit_options_dialog.cpp:724
+#: src/dialog/wxmedit_options_dialog.cpp:725
+#: src/dialog/wxmedit_options_dialog.cpp:726
+#: src/dialog/wxmedit_options_dialog.cpp:727
+#: src/dialog/wxmedit_options_dialog.cpp:728
+#: src/dialog/wxmedit_options_dialog.cpp:729
+#: src/dialog/wxmedit_options_dialog.cpp:730
+#: src/dialog/wxmedit_options_dialog.cpp:731
+#: src/dialog/wxmedit_options_dialog.cpp:732
+#: src/dialog/wxmedit_options_dialog.cpp:733
+#: src/dialog/wxmedit_options_dialog.cpp:734
+#: src/dialog/wxmedit_options_dialog.cpp:735
+#: src/dialog/wxmedit_options_dialog.cpp:736
+#: src/dialog/wxmedit_options_dialog.cpp:737
+#: src/dialog/wxmedit_options_dialog.cpp:738
+#: src/dialog/wxmedit_options_dialog.cpp:739
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
-"Report-Msgid-Bugs-To: wxmedit@gmail.com\n"
-"POT-Creation-Date: 2023-06-23 18:25+0800\n"
+"Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
+"POT-Creation-Date: 2026-12-04 15:49+0800\n"
 "PO-Revision-Date: 2024-01-10 16:22+0530\n"
 "Last-Translator: தமிழ்நேரம் <https://TamilNeram.github.io>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,605 +48,91 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: po/wxstd.po.cpp:3
+msgid "OK"
+msgstr "சரி"
+
+#: po/wxstd.po.cpp:4 src/dialog/wxm_sort_dialog.cpp:70
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+#: po/wxstd.po.cpp:5
+#, c-format
+msgid "File '%s' already exists, do you really want to overwrite it?"
+msgstr "'%s' கோப்பு ஏற்கனவே உள்ளது, நீங்கள் அதை மேலெழுத விரும்புகிறீர்களா?"
+
+#: po/wxstd.po.cpp:6 src/dialog/wxm_word_count_dialog.cpp:114
+msgid "&Close"
+msgstr "மூடு (&C)"
+
+#: po/wxstd.po.cpp:7
+msgid "&Goto..."
+msgstr "இங்கேசெல்... (&G)"
+
+#: po/wxstd.po.cpp:8
+msgid "Goto Page"
+msgstr "பக்கத்திற்கு செல்"
+
+#: po/wxstd.po.cpp:9
+#, c-format
+msgid "Enter a page number between %d and %d:"
+msgstr "%d மற்றும் %d க்கு இடையில் ஒரு பக்க எண்ணை உள்ளிடவும்:"
+
 #: po/wxstd.po.cpp:10
 msgid "Please wait while printing\n"
 msgstr "அச்சிடும் போது காத்திருங்கள்\n"
-
-#: po/wxstd.po.cpp:100
-msgid "FloralWhite"
-msgstr "மலர்வெள்ளை"
-
-#: po/wxstd.po.cpp:101
-msgid "ForestGreen"
-msgstr "வனப்பகுதிபச்சை"
-
-#: po/wxstd.po.cpp:102
-msgid "Fuchsia"
-msgstr "ஃபுச்ச்சியா"
-
-#: po/wxstd.po.cpp:103
-msgid "Gainsboro"
-msgstr "கெய்ன்ச்போரோ"
-
-#: po/wxstd.po.cpp:104
-msgid "GhostWhite"
-msgstr "பேய்வெள்ளை"
-
-#: po/wxstd.po.cpp:105
-msgid "Gold"
-msgstr "தங்கம்"
-
-#: po/wxstd.po.cpp:106
-msgid "GoldenRod"
-msgstr "தங்கரோட்"
-
-#: po/wxstd.po.cpp:107
-msgid "Gray"
-msgstr "சாம்பல்"
-
-#: po/wxstd.po.cpp:108
-msgid "Green"
-msgstr "பச்சை"
-
-#: po/wxstd.po.cpp:109
-msgid "GreenYellow"
-msgstr "பச்சைமஞ்சள்"
 
 #: po/wxstd.po.cpp:11
 msgid "Printing "
 msgstr "அச்சிடுதல்"
 
-#: po/wxstd.po.cpp:110
-msgid "HoneyDew"
-msgstr "அனிட்யூ"
-
-#: po/wxstd.po.cpp:111
-msgid "HotPink"
-msgstr "சூடானஇளஞ்சிவப்பு"
-
-#: po/wxstd.po.cpp:112
-msgid "IndianRed"
-msgstr "இந்தியன்சிவப்பு"
-
-#: po/wxstd.po.cpp:113
-msgid "Indigo"
-msgstr "இண்டிகோ"
-
-#: po/wxstd.po.cpp:114
-msgid "Ivory"
-msgstr "தந்தம்"
-
-#: po/wxstd.po.cpp:115
-msgid "Khaki"
-msgstr "காக்கி"
-
-#: po/wxstd.po.cpp:116
-msgid "Lavender"
-msgstr "லாவெண்டர்"
-
-#: po/wxstd.po.cpp:117
-msgid "LavenderBlush"
-msgstr "லாவெண்டர்பிளச்"
-
-#: po/wxstd.po.cpp:118
-msgid "LawnGreen"
-msgstr "லாங்பச்சை"
-
-#: po/wxstd.po.cpp:119
-msgid "LemonChiffon"
-msgstr "எலுமிச்சைஃபோன்"
-
 #: po/wxstd.po.cpp:12
 msgid "All"
 msgstr "அனைத்தும்"
-
-#: po/wxstd.po.cpp:120
-msgid "LightBlue"
-msgstr "மெல்லியநீலம்"
-
-#: po/wxstd.po.cpp:121
-msgid "LightCoral"
-msgstr "ஒளிரும்கோரல்"
-
-#: po/wxstd.po.cpp:122
-msgid "LightCyan"
-msgstr "மெல்லியசியன்"
-
-#: po/wxstd.po.cpp:123
-msgid "LightGoldenRodYellow"
-msgstr "மெல்லியதங்கரோட்மஞ்சள்"
-
-#: po/wxstd.po.cpp:124
-msgid "LightGreen"
-msgstr "மெல்லியபச்சை"
-
-#: po/wxstd.po.cpp:125
-msgid "LightGrey"
-msgstr "மெல்லியசாம்பல்"
-
-#: po/wxstd.po.cpp:126
-msgid "LightPink"
-msgstr "மெல்லியஇளஞ்சிவப்பு"
-
-#: po/wxstd.po.cpp:127
-msgid "LightSalmon"
-msgstr "மெல்லியசால்மன்"
-
-#: po/wxstd.po.cpp:128
-msgid "LightSeaGreen"
-msgstr "மெல்லியவான்பச்சை"
-
-#: po/wxstd.po.cpp:129
-msgid "LightSkyBlue"
-msgstr "மெல்லியவான்நீலம்"
 
 #: po/wxstd.po.cpp:13
 msgid "Bottom margin (mm):"
 msgstr "கீழ் விளிம்பு (மிமீ):"
 
-#: po/wxstd.po.cpp:130
-msgid "LightSlateBlue"
-msgstr "மெல்லியபலகைநீலம்"
-
-#: po/wxstd.po.cpp:131
-msgid "LightSlateGray"
-msgstr "மெல்லியபலகைசாம்பல்"
-
-#: po/wxstd.po.cpp:132
-msgid "LightSteelBlue"
-msgstr "இளஇரும்பு நீலம்"
-
-#: po/wxstd.po.cpp:133
-msgid "LightYellow"
-msgstr "வெளிர்மஞ்சள்"
-
-#: po/wxstd.po.cpp:134
-msgid "Lime"
-msgstr "சுண்ணாம்பு"
-
-#: po/wxstd.po.cpp:135
-msgid "LimeGreen"
-msgstr "இளம்பச்சை"
-
-#: po/wxstd.po.cpp:136
-msgid "Linen"
-msgstr "கைத்தறி"
-
-#: po/wxstd.po.cpp:137
-msgid "Magenta"
-msgstr "மெசந்தா"
-
-#: po/wxstd.po.cpp:138
-msgid "Maroon"
-msgstr "மெரூன்"
-
-#: po/wxstd.po.cpp:139
-msgid "MediumAquaMarine"
-msgstr "நடுத்தரஅக்வாமரைன்"
-
 #: po/wxstd.po.cpp:14
 msgid "Copies:"
 msgstr "நகல்கள்:"
-
-#: po/wxstd.po.cpp:140
-msgid "MediumBlue"
-msgstr "நடுத்தரநீலம்"
-
-#: po/wxstd.po.cpp:141
-msgid "MediumOrchid"
-msgstr "நடுத்தரஆர்கிட்"
-
-#: po/wxstd.po.cpp:142
-msgid "MediumPurple"
-msgstr "நடுத்தரகத்தரி"
-
-#: po/wxstd.po.cpp:143
-msgid "MediumSeaGreen"
-msgstr "நடுத்தரகடல்பச்சை"
-
-#: po/wxstd.po.cpp:144
-msgid "MediumSlateBlue"
-msgstr "நடுத்தரபலகை நீலம்"
-
-#: po/wxstd.po.cpp:145
-msgid "MediumSpringGreen"
-msgstr "நடுத்தரஇலை பச்சை"
-
-#: po/wxstd.po.cpp:146
-msgid "MediumTurquoise"
-msgstr "நடுத்தரடர்க்கைச்"
-
-#: po/wxstd.po.cpp:147
-msgid "MediumVioletRed"
-msgstr "நடுத்தரகத்தரிசிவப்பு"
-
-#: po/wxstd.po.cpp:148
-msgid "MidnightBlue"
-msgstr "யாமநீலம்"
-
-#: po/wxstd.po.cpp:149
-msgid "MintCream"
-msgstr "புதினாகிரீம்"
 
 #: po/wxstd.po.cpp:15
 msgid "Default printer"
 msgstr "இயல்புநிலை அச்சுப்பொறி"
 
-#: po/wxstd.po.cpp:150
-msgid "MistyRose"
-msgstr "மிச்டிரோச்"
-
-#: po/wxstd.po.cpp:151
-msgid "Moccasin"
-msgstr "மொக்கசின்"
-
-#: po/wxstd.po.cpp:152
-msgid "NavajoWhite"
-msgstr "நவாசோவெள்ளை"
-
-#: po/wxstd.po.cpp:153
-msgid "Navy"
-msgstr "கடற்படை"
-
-#: po/wxstd.po.cpp:154
-msgid "OldLace"
-msgstr "பழையலேச்"
-
-#: po/wxstd.po.cpp:155
-msgid "Olive"
-msgstr "ஆலிவ்"
-
-#: po/wxstd.po.cpp:156
-msgid "OliveDrab"
-msgstr "ஆலிவோட்ராப்"
-
-#: po/wxstd.po.cpp:157
-msgid "Orange"
-msgstr "ஆரஞ்சு"
-
-#: po/wxstd.po.cpp:158
-msgid "OrangeRed"
-msgstr "ஆரஞ்சுசிவப்பு"
-
-#: po/wxstd.po.cpp:159
-msgid "Orchid"
-msgstr "ஆர்க்கிட்"
-
-#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:129
+#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:133
 msgid "From:"
 msgstr "இருந்து:"
-
-#: po/wxstd.po.cpp:160
-msgid "PaleGoldenRod"
-msgstr "வெளிர்தங்கரோட்"
-
-#: po/wxstd.po.cpp:161
-msgid "PaleGreen"
-msgstr "வெளிர் பச்சை"
-
-#: po/wxstd.po.cpp:162
-msgid "PaleTurquoise"
-msgstr "வெளுத்தடர்க்கைச்"
-
-#: po/wxstd.po.cpp:163
-msgid "PaleVioletRed"
-msgstr "வெளுத்தகத்தரிசிவப்பு"
-
-#: po/wxstd.po.cpp:164
-msgid "PapayaWhip"
-msgstr "பப்பாளி"
-
-#: po/wxstd.po.cpp:165
-msgid "PeachPuff"
-msgstr "பீச்ச்பஃப்"
-
-#: po/wxstd.po.cpp:166
-msgid "Peru"
-msgstr "பெரு"
-
-#: po/wxstd.po.cpp:167
-msgid "Pink"
-msgstr "இளஞ்சிவப்பு"
-
-#: po/wxstd.po.cpp:168
-msgid "Plum"
-msgstr "பிளம்"
-
-#: po/wxstd.po.cpp:169
-msgid "PowderBlue"
-msgstr "தூள்நீலம்"
 
 #: po/wxstd.po.cpp:17
 msgid "Landscape"
 msgstr "நிலப்பரப்பு"
 
-#: po/wxstd.po.cpp:170
-msgid "Purple"
-msgstr "ஊதா"
-
-#: po/wxstd.po.cpp:171
-msgid "Red"
-msgstr "சிவப்பு"
-
-#: po/wxstd.po.cpp:172
-msgid "RosyBrown"
-msgstr "ரோசிபழுப்பு"
-
-#: po/wxstd.po.cpp:173
-msgid "RoyalBlue"
-msgstr "ராயல்நீலம்"
-
-#: po/wxstd.po.cpp:174
-msgid "SaddleBrown"
-msgstr "சாடில்பழுப்பு"
-
-#: po/wxstd.po.cpp:175
-msgid "Salmon"
-msgstr "சால்மன்"
-
-#: po/wxstd.po.cpp:176
-msgid "SandyBrown"
-msgstr "சாண்ட்பழுப்பு"
-
-#: po/wxstd.po.cpp:177
-msgid "SeaGreen"
-msgstr "கடல்பச்சை"
-
-#: po/wxstd.po.cpp:178
-msgid "SeaShell"
-msgstr "கடலோடு"
-
-#: po/wxstd.po.cpp:179
-msgid "Sienna"
-msgstr "சியன்னா"
-
 #: po/wxstd.po.cpp:18
 msgid "Left margin (mm):"
 msgstr "இடது விளிம்பு (மிமீ):"
-
-#: po/wxstd.po.cpp:180
-msgid "Silver"
-msgstr "வெள்ளி"
-
-#: po/wxstd.po.cpp:181
-msgid "SkyBlue"
-msgstr "வான்நீலம்"
-
-#: po/wxstd.po.cpp:182
-msgid "SlateBlue"
-msgstr "பலகைநீலம்"
-
-#: po/wxstd.po.cpp:183
-msgid "SlateGray"
-msgstr "பலகைசாம்பல்"
-
-#: po/wxstd.po.cpp:184
-msgid "Snow"
-msgstr "பனி"
-
-#: po/wxstd.po.cpp:185
-msgid "SpringGreen"
-msgstr "இலைபச்சை"
-
-#: po/wxstd.po.cpp:186
-msgid "SteelBlue"
-msgstr "இரும்புநீலம்"
-
-#: po/wxstd.po.cpp:187
-msgid "Tan"
-msgstr "டான்"
-
-#: po/wxstd.po.cpp:188
-msgid "Teal"
-msgstr "டீல்"
-
-#: po/wxstd.po.cpp:189
-msgid "Thistle"
-msgstr "திச்டில்"
 
 #: po/wxstd.po.cpp:19
 msgid "Orientation"
 msgstr "நோக்குநிலை"
 
-#: po/wxstd.po.cpp:190
-msgid "Tomato"
-msgstr "தக்காளி"
-
-#: po/wxstd.po.cpp:191
-msgid "Turquoise"
-msgstr "டர்க்கைச்"
-
-#: po/wxstd.po.cpp:192
-msgid "Violet"
-msgstr "கத்தரி"
-
-#: po/wxstd.po.cpp:193
-msgid "VioletRed"
-msgstr "கத்தரிசிவப்பு"
-
-#: po/wxstd.po.cpp:194
-msgid "Wheat"
-msgstr "கோதுமை"
-
-#: po/wxstd.po.cpp:195
-msgid "White"
-msgstr "வெள்ளை"
-
-#: po/wxstd.po.cpp:196
-msgid "WhiteSmoke"
-msgstr "வெள்ளைபுகை"
-
-#: po/wxstd.po.cpp:197
-msgid "Yellow"
-msgstr "மஞ்சள்"
-
-#: po/wxstd.po.cpp:198
-msgid "YellowGreen"
-msgstr "மஞ்சள்பச்சை"
-
 #: po/wxstd.po.cpp:20
 msgid "Page Setup"
 msgstr "பக்கம் அமைப்பு"
-
-#: po/wxstd.po.cpp:200
-msgid "Plain Text"
-msgstr "சாதாரண எழுத்து"
-
-#: po/wxstd.po.cpp:201
-msgid "AngelScript"
-msgstr "ஏஞ்சல்கைஉரை"
-
-#: po/wxstd.po.cpp:202
-msgid "ASCII Art"
-msgstr "தபஅநிகு கலை"
-
-#: po/wxstd.po.cpp:203
-msgid "ASP(VBScript)"
-msgstr "ஏஎச்பி (விபிகைஉரை)"
-
-#: po/wxstd.po.cpp:204
-msgid "awk"
-msgstr "எடபல்யுகே"
-
-#: po/wxstd.po.cpp:205
-msgid "C#"
-msgstr "சி#"
-
-#: po/wxstd.po.cpp:206
-msgid "C/C++"
-msgstr "சி/சி++"
-
-#: po/wxstd.po.cpp:207
-msgid "CSS"
-msgstr "சிஎச்எச்"
-
-#: po/wxstd.po.cpp:208
-msgid "D"
-msgstr "டி"
-
-#: po/wxstd.po.cpp:209
-msgid "diff/patch"
-msgstr "வேறுபாடு/இணைப்பு"
 
 #: po/wxstd.po.cpp:21
 msgid "Pages"
 msgstr "பக்கங்கள்"
 
-#: po/wxstd.po.cpp:210
-msgid "DOS Batch"
-msgstr "வஇமு தொகுதி"
-
-#: po/wxstd.po.cpp:211
-msgid "Flash ActionScript"
-msgstr "ஒளிரும் ஆக்சன்கைஉரை"
-
-#: po/wxstd.po.cpp:212
-msgid "Fortran 90"
-msgstr "ஃபோர்ட்ரான் 90"
-
-#: po/wxstd.po.cpp:213
-msgid "FreeBASIC"
-msgstr "இலவசஅடிப்படை"
-
-#: po/wxstd.po.cpp:214
-msgid "HTML"
-msgstr "உஉகுமொ"
-
-#: po/wxstd.po.cpp:215
-msgid "Java"
-msgstr "சாவா"
-
-#: po/wxstd.po.cpp:216
-msgid "JavaScript"
-msgstr "சாவாகைஉரை"
-
-#: po/wxstd.po.cpp:217
-msgid "JavaScript in HTML"
-msgstr "உஉகுமொ இல் சாவாகைஉரை"
-
-#: po/wxstd.po.cpp:218
-msgid "JSP"
-msgstr "சேஎச்பி"
-
-#: po/wxstd.po.cpp:219
-msgid "Lua"
-msgstr "லுவா"
-
 #: po/wxstd.po.cpp:22
 msgid "Paper Size"
 msgstr "காகித அளவு"
 
-#: po/wxstd.po.cpp:220
-msgid "Pascal/Delphi"
-msgstr "பாச்கல்/டெல்பி"
-
-#: po/wxstd.po.cpp:221
-msgid "Perl"
-msgstr "பெர்ல்"
-
-#: po/wxstd.po.cpp:222
-msgid "PHP"
-msgstr "பிஎச்பி"
-
-#: po/wxstd.po.cpp:223
-msgid "Python"
-msgstr "பைதான்"
-
-#: po/wxstd.po.cpp:224
-msgid "Ruby"
-msgstr "ரூபி"
-
-#: po/wxstd.po.cpp:225
-msgid "SQL"
-msgstr "கவிமொ"
-
-#: po/wxstd.po.cpp:226
-msgid "Squirrel"
-msgstr "அணில்"
-
-#: po/wxstd.po.cpp:227
-msgid "TeX/LaTeX"
-msgstr "டெக்ச்/லேடெக்ச்"
-
-#: po/wxstd.po.cpp:228
-msgid "UNIX Configuration"
-msgstr "யுனிக்சு உள்ளமைவு"
-
-#: po/wxstd.po.cpp:229
-msgid "UNIX Shell Script"
-msgstr "யுனிக்சு ஓடு கைஉரை"
-
 #: po/wxstd.po.cpp:23
 msgid "Paper size"
 msgstr "காகித அளவு"
-
-#: po/wxstd.po.cpp:230
-msgid "Verilog"
-msgstr "வெரிலாக்"
-
-#: po/wxstd.po.cpp:231
-msgid "VHDL"
-msgstr "விஎச்டிஎல்"
-
-#: po/wxstd.po.cpp:232
-msgid "Visual Basic"
-msgstr "காட்சி அடிப்படை"
-
-#: po/wxstd.po.cpp:233
-msgid "Windows Registry File"
-msgstr "சாளரங்கள் பதிவு கோப்பு"
-
-#: po/wxstd.po.cpp:234
-msgid "wxMEdit Syntax"
-msgstr "சாஃபிதிருத்தி தொடரியல்"
-
-#: po/wxstd.po.cpp:235
-msgid "x86 Assembly"
-msgstr "எஃசு86 சட்டசபை"
-
-#: po/wxstd.po.cpp:236
-msgid "XML"
-msgstr "நீகுமொ"
 
 #: po/wxstd.po.cpp:24
 msgid "Portrait"
@@ -640,10 +157,6 @@ msgstr "நிறத்தில் அச்சிடு"
 #: po/wxstd.po.cpp:29
 msgid "Print spooling"
 msgstr "அச்சு சுழற்சி"
-
-#: po/wxstd.po.cpp:3
-msgid "OK"
-msgstr "சரி"
 
 #: po/wxstd.po.cpp:30
 msgid "Print to File"
@@ -685,11 +198,7 @@ msgstr "அமைவு..."
 msgid "Status:"
 msgstr "நிலை:"
 
-#: po/wxstd.po.cpp:4 src/dialog/wxm_sort_dialog.cpp:70
-msgid "Cancel"
-msgstr "ரத்துசெய்"
-
-#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:133
+#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:137
 msgid "To:"
 msgstr "இதற்கு:"
 
@@ -722,14 +231,9 @@ msgstr "எண்"
 msgid "String"
 msgstr "சரம்"
 
-#: po/wxstd.po.cpp:49 src/wxmedit_frame.cpp:1983
+#: po/wxstd.po.cpp:49 src/wxmedit_frame.cpp:2001
 msgid "Comment"
 msgstr "கருத்து"
-
-#: po/wxstd.po.cpp:5
-#, c-format
-msgid "File '%s' already exists, do you really want to overwrite it?"
-msgstr "'%s' கோப்பு ஏற்கனவே உள்ளது, நீங்கள் அதை மேலெழுத விரும்புகிறீர்களா?"
 
 #: po/wxstd.po.cpp:50
 msgid "Directive"
@@ -766,10 +270,6 @@ msgstr "அக்வா"
 #: po/wxstd.po.cpp:59
 msgid "Aquamarine"
 msgstr "அக்வாமரைன்"
-
-#: po/wxstd.po.cpp:6 src/dialog/wxm_word_count_dialog.cpp:114
-msgid "&Close"
-msgstr "மூடு (&C)"
 
 #: po/wxstd.po.cpp:60
 msgid "Azure"
@@ -811,10 +311,6 @@ msgstr "பரிகட்டை"
 msgid "CadetBlue"
 msgstr "கேடட்நீலம்"
 
-#: po/wxstd.po.cpp:7
-msgid "&Goto..."
-msgstr "இங்கேசெல்... (&G)"
-
 #: po/wxstd.po.cpp:70
 msgid "Chartreuse"
 msgstr "அட்டவணைமறுபயன்"
@@ -854,10 +350,6 @@ msgstr "கருப்புசியன்"
 #: po/wxstd.po.cpp:79
 msgid "DarkGoldenRod"
 msgstr "கருந்தங்கரோட்"
-
-#: po/wxstd.po.cpp:8
-msgid "Goto Page"
-msgstr "பக்கத்திற்கு செல்"
 
 #: po/wxstd.po.cpp:80
 msgid "DarkGray"
@@ -899,11 +391,6 @@ msgstr "கருங்கடல்பச்சை"
 msgid "DarkSlateBlue"
 msgstr "கரும்பலகைநீலம்"
 
-#: po/wxstd.po.cpp:9
-#, c-format
-msgid "Enter a page number between %d and %d:"
-msgstr "%d மற்றும் %d க்கு இடையில் ஒரு பக்க எண்ணை உள்ளிடவும்:"
-
 #: po/wxstd.po.cpp:90
 msgid "DarkSlateGray"
 msgstr "கரும்பலகைசாம்பல்"
@@ -944,6 +431,550 @@ msgstr "ஃபெல்ட்ச்பார்"
 msgid "FireBrick"
 msgstr "தீகல்"
 
+#: po/wxstd.po.cpp:100
+msgid "FloralWhite"
+msgstr "மலர்வெள்ளை"
+
+#: po/wxstd.po.cpp:101
+msgid "ForestGreen"
+msgstr "வனப்பகுதிபச்சை"
+
+#: po/wxstd.po.cpp:102
+msgid "Fuchsia"
+msgstr "ஃபுச்ச்சியா"
+
+#: po/wxstd.po.cpp:103
+msgid "Gainsboro"
+msgstr "கெய்ன்ச்போரோ"
+
+#: po/wxstd.po.cpp:104
+msgid "GhostWhite"
+msgstr "பேய்வெள்ளை"
+
+#: po/wxstd.po.cpp:105
+msgid "Gold"
+msgstr "தங்கம்"
+
+#: po/wxstd.po.cpp:106
+msgid "GoldenRod"
+msgstr "தங்கரோட்"
+
+#: po/wxstd.po.cpp:107
+msgid "Gray"
+msgstr "சாம்பல்"
+
+#: po/wxstd.po.cpp:108
+msgid "Green"
+msgstr "பச்சை"
+
+#: po/wxstd.po.cpp:109
+msgid "GreenYellow"
+msgstr "பச்சைமஞ்சள்"
+
+#: po/wxstd.po.cpp:110
+msgid "HoneyDew"
+msgstr "அனிட்யூ"
+
+#: po/wxstd.po.cpp:111
+msgid "HotPink"
+msgstr "சூடானஇளஞ்சிவப்பு"
+
+#: po/wxstd.po.cpp:112
+msgid "IndianRed"
+msgstr "இந்தியன்சிவப்பு"
+
+#: po/wxstd.po.cpp:113
+msgid "Indigo"
+msgstr "இண்டிகோ"
+
+#: po/wxstd.po.cpp:114
+msgid "Ivory"
+msgstr "தந்தம்"
+
+#: po/wxstd.po.cpp:115
+msgid "Khaki"
+msgstr "காக்கி"
+
+#: po/wxstd.po.cpp:116
+msgid "Lavender"
+msgstr "லாவெண்டர்"
+
+#: po/wxstd.po.cpp:117
+msgid "LavenderBlush"
+msgstr "லாவெண்டர்பிளச்"
+
+#: po/wxstd.po.cpp:118
+msgid "LawnGreen"
+msgstr "லாங்பச்சை"
+
+#: po/wxstd.po.cpp:119
+msgid "LemonChiffon"
+msgstr "எலுமிச்சைஃபோன்"
+
+#: po/wxstd.po.cpp:120
+msgid "LightBlue"
+msgstr "மெல்லியநீலம்"
+
+#: po/wxstd.po.cpp:121
+msgid "LightCoral"
+msgstr "ஒளிரும்கோரல்"
+
+#: po/wxstd.po.cpp:122
+msgid "LightCyan"
+msgstr "மெல்லியசியன்"
+
+#: po/wxstd.po.cpp:123
+msgid "LightGoldenRodYellow"
+msgstr "மெல்லியதங்கரோட்மஞ்சள்"
+
+#: po/wxstd.po.cpp:124
+msgid "LightGreen"
+msgstr "மெல்லியபச்சை"
+
+#: po/wxstd.po.cpp:125
+msgid "LightGrey"
+msgstr "மெல்லியசாம்பல்"
+
+#: po/wxstd.po.cpp:126
+msgid "LightPink"
+msgstr "மெல்லியஇளஞ்சிவப்பு"
+
+#: po/wxstd.po.cpp:127
+msgid "LightSalmon"
+msgstr "மெல்லியசால்மன்"
+
+#: po/wxstd.po.cpp:128
+msgid "LightSeaGreen"
+msgstr "மெல்லியவான்பச்சை"
+
+#: po/wxstd.po.cpp:129
+msgid "LightSkyBlue"
+msgstr "மெல்லியவான்நீலம்"
+
+#: po/wxstd.po.cpp:130
+msgid "LightSlateBlue"
+msgstr "மெல்லியபலகைநீலம்"
+
+#: po/wxstd.po.cpp:131
+msgid "LightSlateGray"
+msgstr "மெல்லியபலகைசாம்பல்"
+
+#: po/wxstd.po.cpp:132
+msgid "LightSteelBlue"
+msgstr "இளஇரும்பு நீலம்"
+
+#: po/wxstd.po.cpp:133
+msgid "LightYellow"
+msgstr "வெளிர்மஞ்சள்"
+
+#: po/wxstd.po.cpp:134
+msgid "Lime"
+msgstr "சுண்ணாம்பு"
+
+#: po/wxstd.po.cpp:135
+msgid "LimeGreen"
+msgstr "இளம்பச்சை"
+
+#: po/wxstd.po.cpp:136
+msgid "Linen"
+msgstr "கைத்தறி"
+
+#: po/wxstd.po.cpp:137
+msgid "Magenta"
+msgstr "மெசந்தா"
+
+#: po/wxstd.po.cpp:138
+msgid "Maroon"
+msgstr "மெரூன்"
+
+#: po/wxstd.po.cpp:139
+msgid "MediumAquaMarine"
+msgstr "நடுத்தரஅக்வாமரைன்"
+
+#: po/wxstd.po.cpp:140
+msgid "MediumBlue"
+msgstr "நடுத்தரநீலம்"
+
+#: po/wxstd.po.cpp:141
+msgid "MediumOrchid"
+msgstr "நடுத்தரஆர்கிட்"
+
+#: po/wxstd.po.cpp:142
+msgid "MediumPurple"
+msgstr "நடுத்தரகத்தரி"
+
+#: po/wxstd.po.cpp:143
+msgid "MediumSeaGreen"
+msgstr "நடுத்தரகடல்பச்சை"
+
+#: po/wxstd.po.cpp:144
+msgid "MediumSlateBlue"
+msgstr "நடுத்தரபலகை நீலம்"
+
+#: po/wxstd.po.cpp:145
+msgid "MediumSpringGreen"
+msgstr "நடுத்தரஇலை பச்சை"
+
+#: po/wxstd.po.cpp:146
+msgid "MediumTurquoise"
+msgstr "நடுத்தரடர்க்கைச்"
+
+#: po/wxstd.po.cpp:147
+msgid "MediumVioletRed"
+msgstr "நடுத்தரகத்தரிசிவப்பு"
+
+#: po/wxstd.po.cpp:148
+msgid "MidnightBlue"
+msgstr "யாமநீலம்"
+
+#: po/wxstd.po.cpp:149
+msgid "MintCream"
+msgstr "புதினாகிரீம்"
+
+#: po/wxstd.po.cpp:150
+msgid "MistyRose"
+msgstr "மிச்டிரோச்"
+
+#: po/wxstd.po.cpp:151
+msgid "Moccasin"
+msgstr "மொக்கசின்"
+
+#: po/wxstd.po.cpp:152
+msgid "NavajoWhite"
+msgstr "நவாசோவெள்ளை"
+
+#: po/wxstd.po.cpp:153
+msgid "Navy"
+msgstr "கடற்படை"
+
+#: po/wxstd.po.cpp:154
+msgid "OldLace"
+msgstr "பழையலேச்"
+
+#: po/wxstd.po.cpp:155
+msgid "Olive"
+msgstr "ஆலிவ்"
+
+#: po/wxstd.po.cpp:156
+msgid "OliveDrab"
+msgstr "ஆலிவோட்ராப்"
+
+#: po/wxstd.po.cpp:157
+msgid "Orange"
+msgstr "ஆரஞ்சு"
+
+#: po/wxstd.po.cpp:158
+msgid "OrangeRed"
+msgstr "ஆரஞ்சுசிவப்பு"
+
+#: po/wxstd.po.cpp:159
+msgid "Orchid"
+msgstr "ஆர்க்கிட்"
+
+#: po/wxstd.po.cpp:160
+msgid "PaleGoldenRod"
+msgstr "வெளிர்தங்கரோட்"
+
+#: po/wxstd.po.cpp:161
+msgid "PaleGreen"
+msgstr "வெளிர் பச்சை"
+
+#: po/wxstd.po.cpp:162
+msgid "PaleTurquoise"
+msgstr "வெளுத்தடர்க்கைச்"
+
+#: po/wxstd.po.cpp:163
+msgid "PaleVioletRed"
+msgstr "வெளுத்தகத்தரிசிவப்பு"
+
+#: po/wxstd.po.cpp:164
+msgid "PapayaWhip"
+msgstr "பப்பாளி"
+
+#: po/wxstd.po.cpp:165
+msgid "PeachPuff"
+msgstr "பீச்ச்பஃப்"
+
+#: po/wxstd.po.cpp:166
+msgid "Peru"
+msgstr "பெரு"
+
+#: po/wxstd.po.cpp:167
+msgid "Pink"
+msgstr "இளஞ்சிவப்பு"
+
+#: po/wxstd.po.cpp:168
+msgid "Plum"
+msgstr "பிளம்"
+
+#: po/wxstd.po.cpp:169
+msgid "PowderBlue"
+msgstr "தூள்நீலம்"
+
+#: po/wxstd.po.cpp:170
+msgid "Purple"
+msgstr "ஊதா"
+
+#: po/wxstd.po.cpp:171
+msgid "Red"
+msgstr "சிவப்பு"
+
+#: po/wxstd.po.cpp:172
+msgid "RosyBrown"
+msgstr "ரோசிபழுப்பு"
+
+#: po/wxstd.po.cpp:173
+msgid "RoyalBlue"
+msgstr "ராயல்நீலம்"
+
+#: po/wxstd.po.cpp:174
+msgid "SaddleBrown"
+msgstr "சாடில்பழுப்பு"
+
+#: po/wxstd.po.cpp:175
+msgid "Salmon"
+msgstr "சால்மன்"
+
+#: po/wxstd.po.cpp:176
+msgid "SandyBrown"
+msgstr "சாண்ட்பழுப்பு"
+
+#: po/wxstd.po.cpp:177
+msgid "SeaGreen"
+msgstr "கடல்பச்சை"
+
+#: po/wxstd.po.cpp:178
+msgid "SeaShell"
+msgstr "கடலோடு"
+
+#: po/wxstd.po.cpp:179
+msgid "Sienna"
+msgstr "சியன்னா"
+
+#: po/wxstd.po.cpp:180
+msgid "Silver"
+msgstr "வெள்ளி"
+
+#: po/wxstd.po.cpp:181
+msgid "SkyBlue"
+msgstr "வான்நீலம்"
+
+#: po/wxstd.po.cpp:182
+msgid "SlateBlue"
+msgstr "பலகைநீலம்"
+
+#: po/wxstd.po.cpp:183
+msgid "SlateGray"
+msgstr "பலகைசாம்பல்"
+
+#: po/wxstd.po.cpp:184
+msgid "Snow"
+msgstr "பனி"
+
+#: po/wxstd.po.cpp:185
+msgid "SpringGreen"
+msgstr "இலைபச்சை"
+
+#: po/wxstd.po.cpp:186
+msgid "SteelBlue"
+msgstr "இரும்புநீலம்"
+
+#: po/wxstd.po.cpp:187
+msgid "Tan"
+msgstr "டான்"
+
+#: po/wxstd.po.cpp:188
+msgid "Teal"
+msgstr "டீல்"
+
+#: po/wxstd.po.cpp:189
+msgid "Thistle"
+msgstr "திச்டில்"
+
+#: po/wxstd.po.cpp:190
+msgid "Tomato"
+msgstr "தக்காளி"
+
+#: po/wxstd.po.cpp:191
+msgid "Turquoise"
+msgstr "டர்க்கைச்"
+
+#: po/wxstd.po.cpp:192
+msgid "Violet"
+msgstr "கத்தரி"
+
+#: po/wxstd.po.cpp:193
+msgid "VioletRed"
+msgstr "கத்தரிசிவப்பு"
+
+#: po/wxstd.po.cpp:194
+msgid "Wheat"
+msgstr "கோதுமை"
+
+#: po/wxstd.po.cpp:195
+msgid "White"
+msgstr "வெள்ளை"
+
+#: po/wxstd.po.cpp:196
+msgid "WhiteSmoke"
+msgstr "வெள்ளைபுகை"
+
+#: po/wxstd.po.cpp:197
+msgid "Yellow"
+msgstr "மஞ்சள்"
+
+#: po/wxstd.po.cpp:198
+msgid "YellowGreen"
+msgstr "மஞ்சள்பச்சை"
+
+#: po/wxstd.po.cpp:200
+msgid "Plain Text"
+msgstr "சாதாரண எழுத்து"
+
+#: po/wxstd.po.cpp:201
+msgid "AngelScript"
+msgstr "ஏஞ்சல்கைஉரை"
+
+#: po/wxstd.po.cpp:202
+msgid "ASCII Art"
+msgstr "தபஅநிகு கலை"
+
+#: po/wxstd.po.cpp:203
+msgid "ASP(VBScript)"
+msgstr "ஏஎச்பி (விபிகைஉரை)"
+
+#: po/wxstd.po.cpp:204
+msgid "awk"
+msgstr "எடபல்யுகே"
+
+#: po/wxstd.po.cpp:205
+msgid "C#"
+msgstr "சி#"
+
+#: po/wxstd.po.cpp:206
+msgid "C/C++"
+msgstr "சி/சி++"
+
+#: po/wxstd.po.cpp:207
+msgid "CSS"
+msgstr "சிஎச்எச்"
+
+#: po/wxstd.po.cpp:208
+msgid "D"
+msgstr "டி"
+
+#: po/wxstd.po.cpp:209
+msgid "diff/patch"
+msgstr "வேறுபாடு/இணைப்பு"
+
+#: po/wxstd.po.cpp:210
+msgid "DOS Batch"
+msgstr "வஇமு தொகுதி"
+
+#: po/wxstd.po.cpp:211
+msgid "Flash ActionScript"
+msgstr "ஒளிரும் ஆக்சன்கைஉரை"
+
+#: po/wxstd.po.cpp:212
+msgid "Fortran 90"
+msgstr "ஃபோர்ட்ரான் 90"
+
+#: po/wxstd.po.cpp:213
+msgid "FreeBASIC"
+msgstr "இலவசஅடிப்படை"
+
+#: po/wxstd.po.cpp:214
+msgid "HTML"
+msgstr "உஉகுமொ"
+
+#: po/wxstd.po.cpp:215
+msgid "Java"
+msgstr "சாவா"
+
+#: po/wxstd.po.cpp:216
+msgid "JavaScript"
+msgstr "சாவாகைஉரை"
+
+#: po/wxstd.po.cpp:217
+msgid "JavaScript in HTML"
+msgstr "உஉகுமொ இல் சாவாகைஉரை"
+
+#: po/wxstd.po.cpp:218
+msgid "JSP"
+msgstr "சேஎச்பி"
+
+#: po/wxstd.po.cpp:219
+msgid "Lua"
+msgstr "லுவா"
+
+#: po/wxstd.po.cpp:220
+msgid "Pascal/Delphi"
+msgstr "பாச்கல்/டெல்பி"
+
+#: po/wxstd.po.cpp:221
+msgid "Perl"
+msgstr "பெர்ல்"
+
+#: po/wxstd.po.cpp:222
+msgid "PHP"
+msgstr "பிஎச்பி"
+
+#: po/wxstd.po.cpp:223
+msgid "Python"
+msgstr "பைதான்"
+
+#: po/wxstd.po.cpp:224
+msgid "Ruby"
+msgstr "ரூபி"
+
+#: po/wxstd.po.cpp:225
+msgid "SQL"
+msgstr "கவிமொ"
+
+#: po/wxstd.po.cpp:226
+msgid "Squirrel"
+msgstr "அணில்"
+
+#: po/wxstd.po.cpp:227
+msgid "TeX/LaTeX"
+msgstr "டெக்ச்/லேடெக்ச்"
+
+#: po/wxstd.po.cpp:228
+msgid "UNIX Configuration"
+msgstr "யுனிக்சு உள்ளமைவு"
+
+#: po/wxstd.po.cpp:229
+msgid "UNIX Shell Script"
+msgstr "யுனிக்சு ஓடு கைஉரை"
+
+#: po/wxstd.po.cpp:230
+msgid "Verilog"
+msgstr "வெரிலாக்"
+
+#: po/wxstd.po.cpp:231
+msgid "VHDL"
+msgstr "விஎச்டிஎல்"
+
+#: po/wxstd.po.cpp:232
+msgid "Visual Basic"
+msgstr "காட்சி அடிப்படை"
+
+#: po/wxstd.po.cpp:233
+msgid "Windows Registry File"
+msgstr "சாளரங்கள் பதிவு கோப்பு"
+
+#: po/wxstd.po.cpp:234
+msgid "wxDEdit Syntax"
+msgstr "சாஃபிதிருத்தி தொடரியல்"
+
+#: po/wxstd.po.cpp:235
+msgid "x86 Assembly"
+msgstr "எஃசு86 சட்டசபை"
+
+#: po/wxstd.po.cpp:236
+msgid "XML"
+msgstr "நீகுமொ"
+
 #: src/dialog/wxm_conv_enc_dialog.cpp:54
 msgid "Convert Encoding"
 msgstr "குறியாக்கத்தை மாற்று"
@@ -953,11 +984,11 @@ msgid "New Encoding:"
 msgstr "புதிய குறியாக்கம்:"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:67
-#: src/dialog/wxmedit_options_dialog.cpp:513 src/wxmedit_frame.cpp:2961
-#: src/wxmedit_frame.cpp:2975 src/wxmedit_frame.cpp:2992
-#: src/wxmedit_frame.cpp:3008 src/wxmedit_frame.cpp:3032
-#: src/wxmedit_frame.cpp:3046 src/wxmedit_frame.cpp:3152
-#: src/wxmedit_frame.cpp:3168
+#: src/dialog/wxmedit_options_dialog.cpp:513 src/wxmedit_frame.cpp:2980
+#: src/wxmedit_frame.cpp:2994 src/wxmedit_frame.cpp:3011
+#: src/wxmedit_frame.cpp:3027 src/wxmedit_frame.cpp:3051
+#: src/wxmedit_frame.cpp:3065 src/wxmedit_frame.cpp:3171
+#: src/wxmedit_frame.cpp:3187
 msgid "None"
 msgstr "எதுவுமில்லை"
 
@@ -986,7 +1017,7 @@ msgid "Addtional Option"
 msgstr "கூடுதல் விருப்பங்கள்"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:78
-#: src/dialog/wxm_enumeration_dialog.cpp:533
+#: src/dialog/wxm_enumeration_dialog.cpp:530
 #: src/dialog/wxm_file_association_dialog.cpp:355
 #: src/dialog/wxm_highlighting_dialog.cpp:523
 #: src/dialog/wxmedit_about_dialog.cpp:100
@@ -995,7 +1026,7 @@ msgid "&OK"
 msgstr "சரி (&O)"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:80
-#: src/dialog/wxm_enumeration_dialog.cpp:536
+#: src/dialog/wxm_enumeration_dialog.cpp:533
 #: src/dialog/wxm_file_association_dialog.cpp:357
 #: src/dialog/wxm_highlighting_dialog.cpp:525
 #: src/dialog/wxm_purge_histories_dialog.cpp:87
@@ -1004,60 +1035,60 @@ msgstr "சரி (&O)"
 msgid "&Cancel"
 msgstr "ரத்துசெய் (&C)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:392 src/wxmedit_frame.cpp:1976
+#: src/dialog/wxm_enumeration_dialog.cpp:389 src/wxmedit_frame.cpp:1994
 msgid "Insert Ordered Sequence"
 msgstr "ஒழுங்கான வரிசையைச் செருகு"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:395
+#: src/dialog/wxm_enumeration_dialog.cpp:392
 msgid "Sequence"
 msgstr "வரிசை"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:398
+#: src/dialog/wxm_enumeration_dialog.cpp:395
 msgid "&Initial Number"
 msgstr "ஆரம்ப எண் (&I)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:400
-#: src/dialog/wxm_enumeration_dialog.cpp:406
-#: src/dialog/wxm_enumeration_dialog.cpp:412
+#: src/dialog/wxm_enumeration_dialog.cpp:397
+#: src/dialog/wxm_enumeration_dialog.cpp:403
+#: src/dialog/wxm_enumeration_dialog.cpp:409
 msgid ":"
 msgstr ":"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:404
+#: src/dialog/wxm_enumeration_dialog.cpp:401
 msgid "Step"
 msgstr "படி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:410
+#: src/dialog/wxm_enumeration_dialog.cpp:407
 msgid "Final Number"
 msgstr "இறுதி எண்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:418
-#: src/dialog/wxm_enumeration_dialog.cpp:429
-#: src/dialog/wxm_enumeration_dialog.cpp:439
+#: src/dialog/wxm_enumeration_dialog.cpp:415
+#: src/dialog/wxm_enumeration_dialog.cpp:426
+#: src/dialog/wxm_enumeration_dialog.cpp:436
 msgid "1"
 msgstr "1"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:424
-#: src/dialog/wxm_enumeration_dialog.cpp:584
+#: src/dialog/wxm_enumeration_dialog.cpp:421
+#: src/dialog/wxm_enumeration_dialog.cpp:581
 msgid "+"
 msgstr "+"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:425
-#: src/dialog/wxm_enumeration_dialog.cpp:585
+#: src/dialog/wxm_enumeration_dialog.cpp:422
+#: src/dialog/wxm_enumeration_dialog.cpp:582
 msgid "-"
 msgstr "-"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:426
-#: src/dialog/wxm_enumeration_dialog.cpp:586
+#: src/dialog/wxm_enumeration_dialog.cpp:423
+#: src/dialog/wxm_enumeration_dialog.cpp:583
 msgid "*"
 msgstr "*"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:427
-#: src/dialog/wxm_enumeration_dialog.cpp:587
+#: src/dialog/wxm_enumeration_dialog.cpp:424
+#: src/dialog/wxm_enumeration_dialog.cpp:584
 msgid "/"
 msgstr "/"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:435
-#: src/dialog/wxm_enumeration_dialog.cpp:496
+#: src/dialog/wxm_enumeration_dialog.cpp:432
+#: src/dialog/wxm_enumeration_dialog.cpp:493
 #: src/dialog/wxm_highlighting_dialog.cpp:46
 #: src/dialog/wxm_highlighting_dialog.cpp:584
 #: src/dialog/wxm_highlighting_dialog.cpp:664
@@ -1065,91 +1096,91 @@ msgstr "/"
 msgid "(Automatic)"
 msgstr "(தானியங்கி)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:436
-#: src/dialog/wxm_enumeration_dialog.cpp:579
-#: src/dialog/wxm_enumeration_dialog.cpp:841
+#: src/dialog/wxm_enumeration_dialog.cpp:433
+#: src/dialog/wxm_enumeration_dialog.cpp:576
+#: src/dialog/wxm_enumeration_dialog.cpp:838
 msgid "<="
 msgstr "<="
 
-#: src/dialog/wxm_enumeration_dialog.cpp:437
-#: src/dialog/wxm_enumeration_dialog.cpp:580
-#: src/dialog/wxm_enumeration_dialog.cpp:842
+#: src/dialog/wxm_enumeration_dialog.cpp:434
+#: src/dialog/wxm_enumeration_dialog.cpp:577
+#: src/dialog/wxm_enumeration_dialog.cpp:839
 msgid "<"
 msgstr "<"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:447
+#: src/dialog/wxm_enumeration_dialog.cpp:444
 msgid "Preview of First 10000 Lines"
 msgstr "முதல் 10000 வரிகளின் முன்னோட்டம்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:453
+#: src/dialog/wxm_enumeration_dialog.cpp:450
 msgid "Format"
 msgstr "வடிவம்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:455
+#: src/dialog/wxm_enumeration_dialog.cpp:452
 msgid "&Numbering System:"
 msgstr "எண் முறை: (&N)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:461
+#: src/dialog/wxm_enumeration_dialog.cpp:458
 msgid "He&x"
 msgstr "பதின்ம (&x)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:463
+#: src/dialog/wxm_enumeration_dialog.cpp:460
 msgid "&Dec"
 msgstr "பத்து (&D)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:466
+#: src/dialog/wxm_enumeration_dialog.cpp:463
 msgid "Oc&t"
 msgstr "எண்ம (&t)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:468
+#: src/dialog/wxm_enumeration_dialog.cpp:465
 msgid "&Bin"
 msgstr "தொட்டி (&B)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:472
+#: src/dialog/wxm_enumeration_dialog.cpp:469
 msgid "&Uppercase"
 msgstr "மேல்வழக்கு (&U)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:476
+#: src/dialog/wxm_enumeration_dialog.cpp:473
 msgid "Lowercas&e"
 msgstr "கீழ்வழக்கு (&e)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:481
+#: src/dialog/wxm_enumeration_dialog.cpp:478
 msgid "&Halfwidth"
 msgstr "பாதி அகலம் (&H)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:484
+#: src/dialog/wxm_enumeration_dialog.cpp:481
 msgid "&Fullwidth"
 msgstr "முழு அகலம் (&F)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:488
+#: src/dialog/wxm_enumeration_dialog.cpp:485
 msgid "Use &Grouping Separator"
 msgstr "குழு பிரிப்பான் பயன்படுத்தவும் (&G)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:493
+#: src/dialog/wxm_enumeration_dialog.cpp:490
 msgid "&Length (Characters):"
 msgstr "நீளம் (எழுத்துக்கள்): (&L)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:500
+#: src/dialog/wxm_enumeration_dialog.cpp:497
 msgid "&Alignment:"
 msgstr "சீரமைப்பு: (&A)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:503
+#: src/dialog/wxm_enumeration_dialog.cpp:500
 msgid "Right"
 msgstr "வலது"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:504
+#: src/dialog/wxm_enumeration_dialog.cpp:501
 msgid "Left"
 msgstr "இடது"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:509
+#: src/dialog/wxm_enumeration_dialog.cpp:506
 msgid "&Padding:"
 msgstr "திணிப்பு: (&P)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:512
+#: src/dialog/wxm_enumeration_dialog.cpp:509
 msgid "Blank Space"
 msgstr "வெற்றிடம்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:513
+#: src/dialog/wxm_enumeration_dialog.cpp:510
 #: src/dialog/wxmedit_options_dialog.cpp:427
 #: src/dialog/wxmedit_options_dialog.cpp:433
 #: src/dialog/wxmedit_options_dialog.cpp:439
@@ -1159,174 +1190,173 @@ msgstr "வெற்றிடம்"
 msgid "0"
 msgstr "0"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:518
+#: src/dialog/wxm_enumeration_dialog.cpp:515
 msgid "P&refix:"
 msgstr "முன்னொட்டு: (&r)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:525
+#: src/dialog/wxm_enumeration_dialog.cpp:522
 msgid "Po&stfix:"
 msgstr "பின்னொட்டு: (&s)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:581
-#: src/dialog/wxm_enumeration_dialog.cpp:836
+#: src/dialog/wxm_enumeration_dialog.cpp:578
+#: src/dialog/wxm_enumeration_dialog.cpp:833
 msgid ">="
 msgstr ">="
 
-#: src/dialog/wxm_enumeration_dialog.cpp:582
-#: src/dialog/wxm_enumeration_dialog.cpp:837
+#: src/dialog/wxm_enumeration_dialog.cpp:579
+#: src/dialog/wxm_enumeration_dialog.cpp:834
 msgid ">"
 msgstr ">"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:613
+#: src/dialog/wxm_enumeration_dialog.cpp:610
 msgid "Default (Latin)"
 msgstr "இயல்புநிலை (லத்தீன்)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:614 src/xm/ublock_des.cpp:37
+#: src/dialog/wxm_enumeration_dialog.cpp:611 src/xm/ublock_des.cpp:37
 msgid "Arabic"
 msgstr "அரபு"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:615 src/xm/ublock_des.cpp:35
+#: src/dialog/wxm_enumeration_dialog.cpp:612 src/xm/ublock_des.cpp:35
 msgid "Armenian"
 msgstr "ஆர்மீனியன்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:616 src/xm/ublock_des.cpp:41
+#: src/dialog/wxm_enumeration_dialog.cpp:613 src/xm/ublock_des.cpp:41
 msgid "Bengali"
 msgstr "பெங்காலி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:617
+#: src/dialog/wxm_enumeration_dialog.cpp:614
 msgid "Chinese Digits"
 msgstr "சீன இலக்கங்கள்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:618
+#: src/dialog/wxm_enumeration_dialog.cpp:615
 msgid "Chinese Simplified"
 msgstr "சீன எளிமைப்படுத்தப்பட்டது"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:619
+#: src/dialog/wxm_enumeration_dialog.cpp:616
 msgid "Chinese Simplified Financial"
 msgstr "சீன எளிமைப்படுத்தப்பட்ட நிதி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:620
+#: src/dialog/wxm_enumeration_dialog.cpp:617
 msgid "Chinese Traditional"
 msgstr "சீன பாரம்பரிய"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:621
+#: src/dialog/wxm_enumeration_dialog.cpp:618
 msgid "Chinese Traditional Financial"
 msgstr "சீன பாரம்பரிய நிதி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:622 src/xm/ublock_des.cpp:40
+#: src/dialog/wxm_enumeration_dialog.cpp:619 src/xm/ublock_des.cpp:40
 msgid "Devanagari"
 msgstr "தேவநாகரி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:623 src/xm/ublock_des.cpp:56
+#: src/dialog/wxm_enumeration_dialog.cpp:620 src/xm/ublock_des.cpp:56
 msgid "Ethiopic"
 msgstr "எத்தியோபிக்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:624 src/xm/ublock_des.cpp:54
+#: src/dialog/wxm_enumeration_dialog.cpp:621 src/xm/ublock_des.cpp:54
 msgid "Georgian"
 msgstr "சார்சியன்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:625
+#: src/dialog/wxm_enumeration_dialog.cpp:622
 msgid "Greek"
 msgstr "கிரேக்கம்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:626 src/xm/ublock_des.cpp:43
+#: src/dialog/wxm_enumeration_dialog.cpp:623 src/xm/ublock_des.cpp:43
 msgid "Gujarati"
 msgstr "குசராத்தி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:627 src/xm/ublock_des.cpp:42
+#: src/dialog/wxm_enumeration_dialog.cpp:624 src/xm/ublock_des.cpp:42
 msgid "Gurmukhi"
 msgstr "குர்முகி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:628 src/xm/ublock_des.cpp:36
+#: src/dialog/wxm_enumeration_dialog.cpp:625 src/xm/ublock_des.cpp:36
 msgid "Hebrew"
 msgstr "எபிரேய"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:629
+#: src/dialog/wxm_enumeration_dialog.cpp:626
 msgid "Japanese"
 msgstr "சப்பானிய"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:630
+#: src/dialog/wxm_enumeration_dialog.cpp:627
 msgid "Japanese Financial"
 msgstr "சப்பானிய நிதி"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:631 src/xm/ublock_des.cpp:47
+#: src/dialog/wxm_enumeration_dialog.cpp:628 src/xm/ublock_des.cpp:47
 msgid "Kannada"
 msgstr "கன்னடா"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:632 src/xm/ublock_des.cpp:61
+#: src/dialog/wxm_enumeration_dialog.cpp:629 src/xm/ublock_des.cpp:61
 msgid "Khmer"
 msgstr "கெமர்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:633 src/xm/ublock_des.cpp:51
+#: src/dialog/wxm_enumeration_dialog.cpp:630 src/xm/ublock_des.cpp:51
 msgid "Lao"
 msgstr "லாவோ"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:634 src/xm/ublock_des.cpp:48
+#: src/dialog/wxm_enumeration_dialog.cpp:631 src/xm/ublock_des.cpp:48
 msgid "Malayalam"
 msgstr "மலையாளம்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:635 src/xm/ublock_des.cpp:53
+#: src/dialog/wxm_enumeration_dialog.cpp:632 src/xm/ublock_des.cpp:53
 msgid "Myanmar"
 msgstr "மியான்மர்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:636 src/xm/ublock_des.cpp:44
+#: src/dialog/wxm_enumeration_dialog.cpp:633 src/xm/ublock_des.cpp:44
 msgid "Oriya"
 msgstr "ஓரியா"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:637
+#: src/dialog/wxm_enumeration_dialog.cpp:634
 msgid "Perso-Arabic"
 msgstr "பெர்சோ-அரபு"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:638 src/xm/ublock_des.cpp:45
+#: src/dialog/wxm_enumeration_dialog.cpp:635 src/xm/ublock_des.cpp:45
 msgid "Tamil"
 msgstr "தமிழ்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:639
+#: src/dialog/wxm_enumeration_dialog.cpp:636
 msgid "Tamil Digits"
 msgstr "தமிழ் இலக்கங்கள்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:640 src/xm/ublock_des.cpp:46
+#: src/dialog/wxm_enumeration_dialog.cpp:637 src/xm/ublock_des.cpp:46
 msgid "Telugu"
 msgstr "தெலுங்கு"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:641 src/xm/ublock_des.cpp:52
+#: src/dialog/wxm_enumeration_dialog.cpp:638 src/xm/ublock_des.cpp:52
 msgid "Tibetan"
 msgstr "திபெத்திய"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:642 src/xm/ublock_des.cpp:50
+#: src/dialog/wxm_enumeration_dialog.cpp:639 src/xm/ublock_des.cpp:50
 msgid "Thai"
 msgstr "தாய்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:643 src/xm/ublock_des.cpp:184
+#: src/dialog/wxm_enumeration_dialog.cpp:640 src/xm/ublock_des.cpp:184
 msgid "Vai"
 msgstr "வாய்"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:657
+#: src/dialog/wxm_enumeration_dialog.cpp:654
 #, c-format
 msgid "%s is Not a Number."
 msgstr "%s ஒரு எண் அல்ல."
 
-#: src/dialog/wxm_enumeration_dialog.cpp:663
+#: src/dialog/wxm_enumeration_dialog.cpp:660
 #, c-format
 msgid "%s should not less than %lld."
 msgstr "%s %lld க்கு குறைவாக இருக்கக்கூடாது."
 
-#: src/dialog/wxm_enumeration_dialog.cpp:754
+#: src/dialog/wxm_enumeration_dialog.cpp:751
 msgid "Wrong Input"
 msgstr "தவறான உள்ளீடு"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:803
+#: src/dialog/wxm_enumeration_dialog.cpp:800
 #, c-format
 msgid "Note: This numbering system can only represent the range of 1-%lld.\n"
 msgstr "குறிப்பு: இந்த எண் அமைப்பு 1-%lld வரம்பை மட்டுமே குறிக்கும்.\n"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:804
+#: src/dialog/wxm_enumeration_dialog.cpp:801
 msgid ""
 "Numbers out of range will be represent in Latin numbering system with "
 "grouping separator."
 msgstr ""
-"வரம்பிற்கு வெளியே உள்ள எண்கள் குழு பிரிப்பான் மூலம் லத்தீன் எண் அமைப்பில் "
-"வடிவமைக்கப்படும்."
+"வரம்பிற்கு வெளியே உள்ள எண்கள் குழு பிரிப்பான் மூலம் லத்தீன் எண் அமைப்பில் வடிவமைக்கப்படும்."
 
 #: src/dialog/wxm_file_association_dialog.cpp:324
 msgid "File Type Associations"
@@ -1352,28 +1382,32 @@ msgstr "முன் வரையறுக்கப்பட்ட கோப்�
 msgid "<- Add Custom File Type"
 msgstr "<- தனிப்பயன் கோப்பு வகையைச் சேர்"
 
+#: src/dialog/wxm_find_in_files_dialog.cpp:96
+msgid "Automatic Detection"
+msgstr "தானியங்கி கண்டறிதல்"
+
 #: src/dialog/wxm_find_in_files_dialog.cpp:109
 msgid "Find/Replace In Files"
 msgstr "கோப்புகளில் தேடு/மாற்று"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:118
-#: src/dialog/wxm_search_replace_dialog.cpp:113
+#: src/dialog/wxm_search_replace_dialog.cpp:114
 #: src/dialog/wxm_sort_dialog.cpp:58
 msgid "&Case Sensitive"
 msgstr "வழக்கு உணர்திறன் (&C)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:121
-#: src/dialog/wxm_search_replace_dialog.cpp:116
+#: src/dialog/wxm_search_replace_dialog.cpp:117
 msgid "&Whole Word Only"
 msgstr "முழு சொல் மட்டுமே (&W)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:124
-#: src/dialog/wxm_search_replace_dialog.cpp:119
+#: src/dialog/wxm_search_replace_dialog.cpp:120
 msgid "Use Regular E&xpressions"
 msgstr "வழக்கமான வெளிப்பாடுகளைப் பயன்படுத்துங்கள் (&x)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:127
-#: src/dialog/wxm_search_replace_dialog.cpp:122
+#: src/dialog/wxm_search_replace_dialog.cpp:123
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "பதின்ம சரம் தேடு (எடுத்துக்காட்டு: BE 00 3A அல்லது BE003A) (&H)"
 
@@ -1386,7 +1420,7 @@ msgid "&Find"
 msgstr "தேடு (&F)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:138
-#: src/dialog/wxm_search_replace_dialog.cpp:148
+#: src/dialog/wxm_search_replace_dialog.cpp:152
 msgid "&Replace"
 msgstr "மாற்று (&R)"
 
@@ -1395,7 +1429,7 @@ msgid "&Enable Replace"
 msgstr "மாற்றம் இயக்கு (&E)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:143
-#: src/dialog/wxm_search_replace_dialog.cpp:154
+#: src/dialog/wxm_search_replace_dialog.cpp:158
 msgid "Close"
 msgstr "மூடு"
 
@@ -1432,12 +1466,12 @@ msgid "Include Subdirectories"
 msgstr "துணை அடைவுகளைச் சேர்"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:210
-#: src/dialog/wxm_search_replace_dialog.cpp:190
+#: src/dialog/wxm_search_replace_dialog.cpp:195
 msgid "WxBitmapButtonRecentFindText"
 msgstr "சாஃஇருமவரைபடபட்டன்அண்மைகாலதேடுஉரை"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:221
-#: src/dialog/wxm_search_replace_dialog.cpp:201
+#: src/dialog/wxm_search_replace_dialog.cpp:206
 msgid "WxBitmapButtonRecentReplaceText"
 msgstr "சாஃஇருமவரைபடபட்டன்அண்மைகாலஉரையைமாற்று"
 
@@ -1478,22 +1512,6 @@ msgstr "இரும கோப்பு பொருந்துகிறது"
 msgid "%d results"
 msgstr "%d முடிவுகள்"
 
-#: src/dialog/wxm_find_in_files_dialog.cpp:96
-msgid "Automatic Detection"
-msgstr "தானியங்கி கண்டறிதல்"
-
-#: src/dialog/wxm_highlighting_dialog.cpp:1041
-msgid "Cannot load this scheme."
-msgstr "இந்த திட்டத்தை ஏற்ற முடியாது."
-
-#: src/dialog/wxm_highlighting_dialog.cpp:1061
-msgid "Cannot save to the scheme."
-msgstr "திட்டத்தை சேமிக்க முடியாது."
-
-#: src/dialog/wxm_highlighting_dialog.cpp:1080
-msgid "Cannot delete this scheme."
-msgstr "இந்த திட்டத்தை நீக்க முடியாது."
-
 #: src/dialog/wxm_highlighting_dialog.cpp:450
 msgid "Syntax Highlighting Settings"
 msgstr "தொடரியல் முன்னிலைப்படுத்தும் அமைப்புகள்"
@@ -1514,7 +1532,7 @@ msgstr "ஏற்றவும் (&L)"
 msgid "&Save"
 msgstr "சேமி (&S)"
 
-#: src/dialog/wxm_highlighting_dialog.cpp:469 src/wxmedit_frame.cpp:1125
+#: src/dialog/wxm_highlighting_dialog.cpp:469 src/wxmedit_frame.cpp:1142
 msgid "&Delete"
 msgstr "அழி (&D)"
 
@@ -1550,6 +1568,18 @@ msgstr "பின்னணி நிறம்"
 #: src/dialog/wxm_highlighting_dialog.cpp:510
 msgid "WxStaticTextBCName"
 msgstr "சாஃநிலையானஉரைபிநிபெயர்"
+
+#: src/dialog/wxm_highlighting_dialog.cpp:1041
+msgid "Cannot load this scheme."
+msgstr "இந்த திட்டத்தை ஏற்ற முடியாது."
+
+#: src/dialog/wxm_highlighting_dialog.cpp:1061
+msgid "Cannot save to the scheme."
+msgstr "திட்டத்தை சேமிக்க முடியாது."
+
+#: src/dialog/wxm_highlighting_dialog.cpp:1080
+msgid "Cannot delete this scheme."
+msgstr "இந்த திட்டத்தை நீக்க முடியாது."
 
 #: src/dialog/wxm_purge_histories_dialog.cpp:56
 msgid "Purge Histories"
@@ -1595,107 +1625,111 @@ msgstr "அண்மைக்கால தேடல் வடிப்பான�
 msgid "&Purge"
 msgstr "களையெடுப்பு (&P)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:107
+#: src/dialog/wxm_search_replace_dialog.cpp:108
 msgid "&Move Focus to Editor Window"
 msgstr "திருத்தி சாளரத்தில் கவனம் செலுத்தவும் (&M)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:110
+#: src/dialog/wxm_search_replace_dialog.cpp:111
 msgid "Wrap aroun&d"
 msgstr "சுற்றி மடி (&d)"
 
 #: src/dialog/wxm_search_replace_dialog.cpp:126
+msgid "Hi&ghlight All Matches"
+msgstr ""
+
+#: src/dialog/wxm_search_replace_dialog.cpp:130
 msgid "Search In &Selection"
 msgstr "தேர்வில் தேடு  (&S)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:141 src/wxmedit_frame.cpp:1198
+#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1210
 msgid "Find &Next"
 msgstr "அடுத்ததை தேடு (&N)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:144 src/wxmedit_frame.cpp:1199
+#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1211
 msgid "Find &Previous"
 msgstr "முந்தையது தேடு (&P)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:146
+#: src/dialog/wxm_search_replace_dialog.cpp:150
 msgid "C&ount"
 msgstr "எண்ணிக்கை (&o)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:150
+#: src/dialog/wxm_search_replace_dialog.cpp:154
 msgid "Replace &All"
 msgstr "அனைத்தையும் மாற்று (&A)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:152
+#: src/dialog/wxm_search_replace_dialog.cpp:156
 msgid "&Replace >>"
 msgstr "மாற்று >> (&R)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:313
+#: src/dialog/wxm_search_replace_dialog.cpp:320
 msgid "End of selection reached, search from beginning."
 msgstr "தேர்வு முடிவடைந்தது, ஆரம்பத்திலிருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:314
+#: src/dialog/wxm_search_replace_dialog.cpp:321
 msgid "End of file reached, search from beginning."
 msgstr "கோப்பின் முடிவை அடைந்தது, ஆரம்பத்தில் இருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:322
-#: src/dialog/wxm_search_replace_dialog.cpp:413
-#: src/dialog/wxm_search_replace_dialog.cpp:693
-#: src/dialog/wxm_search_replace_dialog.cpp:785
-#: src/dialog/wxm_search_replace_dialog.cpp:843
+#: src/dialog/wxm_search_replace_dialog.cpp:329
+#: src/dialog/wxm_search_replace_dialog.cpp:422
+#: src/dialog/wxm_search_replace_dialog.cpp:706
+#: src/dialog/wxm_search_replace_dialog.cpp:800
+#: src/dialog/wxm_search_replace_dialog.cpp:860
 msgid "The value of 'From' is incorrect."
 msgstr "'இருந்து' இன் மதிப்பு தவறானது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:327
-#: src/dialog/wxm_search_replace_dialog.cpp:418
-#: src/dialog/wxm_search_replace_dialog.cpp:698
-#: src/dialog/wxm_search_replace_dialog.cpp:790
-#: src/dialog/wxm_search_replace_dialog.cpp:848
+#: src/dialog/wxm_search_replace_dialog.cpp:334
+#: src/dialog/wxm_search_replace_dialog.cpp:427
+#: src/dialog/wxm_search_replace_dialog.cpp:711
+#: src/dialog/wxm_search_replace_dialog.cpp:805
+#: src/dialog/wxm_search_replace_dialog.cpp:865
 msgid "The value of 'To' is incorrect."
 msgstr "'இதற்கு' இன் மதிப்பு தவறானது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:370
-#: src/dialog/wxm_search_replace_dialog.cpp:461
-#: src/dialog/wxm_search_replace_dialog.cpp:747
+#: src/dialog/wxm_search_replace_dialog.cpp:377
+#: src/dialog/wxm_search_replace_dialog.cpp:470
+#: src/dialog/wxm_search_replace_dialog.cpp:760
 msgid "Cannot find the matched string."
 msgstr "பொருந்திய சரத்தை கண்டுபிடிக்க முடியவில்லை."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:404
+#: src/dialog/wxm_search_replace_dialog.cpp:413
 msgid "Beginning of selection reached, search from end."
 msgstr "தேர்வின் ஆரம்பம், முடிவில் இருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:405
+#: src/dialog/wxm_search_replace_dialog.cpp:414
 msgid "Beginning of file reached, search from end."
 msgstr "கோப்பின் ஆரம்பம், முடிவில் இருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:683
+#: src/dialog/wxm_search_replace_dialog.cpp:696
 msgid "End of selection reached, replace from beginning."
 msgstr "தேர்வின் முடிவு எட்டப்பட்டது, ஆரம்பத்தில் இருந்து மாற்று."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:684
+#: src/dialog/wxm_search_replace_dialog.cpp:697
 msgid "End of file reached, replace from beginning."
 msgstr "கோப்பின் முடிவு, தொடக்கத்திலிருந்து மாற்று."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:741
+#: src/dialog/wxm_search_replace_dialog.cpp:754
 msgid "Cannot find the matched string. Replace is finished."
 msgstr "பொருந்திய சரத்தை கண்டுபிடிக்க முடியவில்லை. மாற்றம் முடிந்தது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:807
+#: src/dialog/wxm_search_replace_dialog.cpp:822
 #, c-format
 msgid "'%s' was found %d times."
 msgstr "'%s' %d முறை காணப்பட்டது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:866
+#: src/dialog/wxm_search_replace_dialog.cpp:883
 msgid "Cannot find any matched string."
 msgstr "பொருந்திய எந்த சரத்தையும் கண்டுபிடிக்க முடியவில்லை."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:868
+#: src/dialog/wxm_search_replace_dialog.cpp:885
 #, c-format
 msgid "%d string(s) were replaced."
 msgstr "%d சரம்(கள்) மாற்றப்பட்டன."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:911
+#: src/dialog/wxm_search_replace_dialog.cpp:928
 msgid "Search"
 msgstr "தேடல்"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:933 src/wxmedit_frame.cpp:1990
+#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2008
 msgid "Replace"
 msgstr "மாற்று"
 
@@ -1723,9 +1757,17 @@ msgstr "எண் வரிசை (&N)"
 msgid "&Remove Duplicates"
 msgstr "நகல்களை அகற்று (&R)"
 
-#: src/dialog/wxm_sort_dialog.cpp:68 src/wxmedit_frame.cpp:1185
+#: src/dialog/wxm_sort_dialog.cpp:68 src/wxmedit_frame.cpp:1197
 msgid "&Sort"
 msgstr "வரிசைப்படுத்து (&S)"
+
+#: src/dialog/wxm_word_count_dialog.cpp:68
+msgid "Word Count"
+msgstr "சொல் எண்ணிக்கை"
+
+#: src/dialog/wxm_word_count_dialog.cpp:71
+msgid "Lines"
+msgstr "வரிகள்"
 
 #: src/dialog/wxm_word_count_dialog.cpp:73
 #: src/dialog/wxm_word_count_dialog.cpp:77
@@ -1738,27 +1780,6 @@ msgstr "வரிசைப்படுத்து (&S)"
 #: src/dialog/wxm_word_count_dialog.cpp:105
 msgid "999999"
 msgstr "999999"
-
-#: src/dialog/wxm_word_count_dialog.cpp:103
-msgid "Fullwidth Characters (without East Asian Ambiguous Width Characters)"
-msgstr ""
-"முழு அகல எழுத்துக்கள் (கிழக்கு ஆசிய தெளிவற்ற அகல எழுத்துக்கள் இல்லாமல்)"
-
-#: src/dialog/wxm_word_count_dialog.cpp:110
-msgid "Detail Information of Characters:"
-msgstr "எழுத்துக்களின் விவரம் தகவல்:"
-
-#: src/dialog/wxm_word_count_dialog.cpp:131
-msgid "Word Count (Selected Text)"
-msgstr "சொல் எண்ணிக்கை (தேர்ந்தெடுக்கப்பட்ட உரை)"
-
-#: src/dialog/wxm_word_count_dialog.cpp:68
-msgid "Word Count"
-msgstr "சொல் எண்ணிக்கை"
-
-#: src/dialog/wxm_word_count_dialog.cpp:71
-msgid "Lines"
-msgstr "வரிகள்"
 
 #: src/dialog/wxm_word_count_dialog.cpp:75
 msgid "Words"
@@ -1788,8 +1809,20 @@ msgstr "கட்டுப்படுத்தும் எழுத்து�
 msgid "Fullwidth Characters (with East Asian Ambiguous Width Characters)"
 msgstr "முழு அகல எழுத்துக்கள் (கிழக்கு ஆசிய தெளிவற்ற அகல எழுத்துக்களுடன்)"
 
+#: src/dialog/wxm_word_count_dialog.cpp:103
+msgid "Fullwidth Characters (without East Asian Ambiguous Width Characters)"
+msgstr "முழு அகல எழுத்துக்கள் (கிழக்கு ஆசிய தெளிவற்ற அகல எழுத்துக்கள் இல்லாமல்)"
+
+#: src/dialog/wxm_word_count_dialog.cpp:110
+msgid "Detail Information of Characters:"
+msgstr "எழுத்துக்களின் விவரம் தகவல்:"
+
+#: src/dialog/wxm_word_count_dialog.cpp:131
+msgid "Word Count (Selected Text)"
+msgstr "சொல் எண்ணிக்கை (தேர்ந்தெடுக்கப்பட்ட உரை)"
+
 #: src/dialog/wxmedit_about_dialog.cpp:63
-msgid "About wxMEdit"
+msgid "About wxDEdit"
 msgstr "சாஃபிதிருத்தி பற்றி"
 
 #: src/dialog/wxmedit_about_dialog.cpp:94
@@ -1803,24 +1836,6 @@ msgstr "உரிமம்"
 #: src/dialog/wxmedit_about_dialog.cpp:96
 msgid "Credits"
 msgstr "வரவு"
-
-#: src/dialog/wxmedit_options_dialog.cpp:1152
-#, c-format
-msgid "Invalid value of \"%s\""
-msgstr "\"%s\" இன் தவறான மதிப்பு"
-
-#: src/dialog/wxmedit_options_dialog.cpp:1244
-msgid "Cannot assign key to this item"
-msgstr "இந்த உருப்படிக்கு விசையை ஒதுக்க முடியாது"
-
-#: src/dialog/wxmedit_options_dialog.cpp:1338
-msgid "This key is not assigned"
-msgstr "இந்த விசை ஒதுக்கப்படவில்லை"
-
-#: src/dialog/wxmedit_options_dialog.cpp:1362
-#, c-format
-msgid "This key is assigned to [%s]"
-msgstr "இந்த விசை [%s] க்கு ஒதுக்கப்பட்டுள்ளது"
 
 #: src/dialog/wxmedit_options_dialog.cpp:365
 msgid "Options"
@@ -1839,25 +1854,24 @@ msgid "Check for new versions including &prereleases"
 msgstr "முன்வெளியீடு உள்ளிட்ட புதிய பதிப்புகளைச் சரிபார் (&p)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:388
-msgid "Language of User Interface (must restart wxMEdit)"
+msgid "Language of User Interface (must restart wxDEdit)"
 msgstr "பயனர் இடைமுகத்தின் மொழி (சாஃபிதிருத்தி ஐ மறுதொடக்கம் செய்ய வேண்டும்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:395
 msgid "Always use this encoding to open file (without encoding detection)"
 msgstr ""
-"கோப்பைத் திறக்க எப்போதும் இந்த குறியாக்கத்தைப் பயன்படுத்தவும் (குறியாக்கம் "
-"கண்டறிதல் இல்லாமல்)"
+"கோப்பைத் திறக்க எப்போதும் இந்த குறியாக்கத்தைப் பயன்படுத்தவும் (குறியாக்கம் கண்டறிதல் இல்லாமல்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:402
 msgid ""
-"Use this encoding to create new file or when wxMEdit cannot determine the "
+"Use this encoding to create new file or when wxDEdit cannot determine the "
 "encoding of existing file"
 msgstr ""
-"புதிய கோப்பை உருவாக்க இந்த குறியாக்கத்தைப் பயன்படுத்தவும் அல்லது சாஃபிதிருத்தி இல்"
-"இருக்கும் கோப்பின் குறியாக்கத்தை தீர்மானிக்க முடியாது"
+"புதிய கோப்பை உருவாக்க இந்த குறியாக்கத்தைப் பயன்படுத்தவும் அல்லது சாஃபிதிருத்தி "
+"இல்இருக்கும் கோப்பின் குறியாக்கத்தை தீர்மானிக்க முடியாது"
 
 #: src/dialog/wxmedit_options_dialog.cpp:406
-msgid "Single Instance (must restart wxMEdit)"
+msgid "Single Instance (must restart wxDEdit)"
 msgstr "ஒற்றை நிகழ்வு (சாஃபிதிருத்தியை மறுதொடக்கம் செய்ய வேண்டும்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:409
@@ -1873,9 +1887,8 @@ msgid "Restore previous caret position when files are opened"
 msgstr "கோப்புகள் திறக்கப்படும் போது முந்தைய செங்குத்து கோடு நிலையை மீட்டெடு"
 
 #: src/dialog/wxmedit_options_dialog.cpp:429
-msgid "Max line length before Line-Wrap (must restart wxMEdit)"
-msgstr ""
-"வரி மடிப்புக்கு முன் அதிகபட்ச வரி நீளம் (சாஃபிதிருத்தி மறுதொடக்கம் செய்ய வேண்டும்)"
+msgid "Max line length before Line-Wrap (must restart wxDEdit)"
+msgstr "வரி மடிப்புக்கு முன் அதிகபட்ச வரி நீளம் (சாஃபிதிருத்தி மறுதொடக்கம் செய்ய வேண்டும்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:435
 msgid "Columns of Wrap-By-Column"
@@ -1911,8 +1924,7 @@ msgstr "கட்டுப்பாடு விசையை அழுத்த�
 
 #: src/dialog/wxmedit_options_dialog.cpp:467
 msgid "Paste text from clipboard when pressing middle mouse button"
-msgstr ""
-"நடுத்தர சுட்டி பொத்தானை அழுத்தும்போது இடைநிலைப் பலகையிலிருந்து உரையை ஒட்டவும்"
+msgstr "நடுத்தர சுட்டி பொத்தானை அழுத்தும்போது இடைநிலைப் பலகையிலிருந்து உரையை ஒட்டவும்"
 
 #: src/dialog/wxmedit_options_dialog.cpp:471
 msgid "Behavior of copying in hex editing area:"
@@ -1920,10 +1932,9 @@ msgstr "பதின்ம திருத்தல் பகுதியில�
 
 #: src/dialog/wxmedit_options_dialog.cpp:477
 msgid "Treat clipboard text as Hex String when pasting in hex area:"
-msgstr ""
-"பதின்ம பகுதியில் ஒட்டும்போது இடைநிலைப் பலகை உரையை பதின்ம சரமாக கருதுங்கள்:"
+msgstr "பதின்ம பகுதியில் ஒட்டும்போது இடைநிலைப் பலகை உரையை பதின்ம சரமாக கருதுங்கள்:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:490 src/wxmedit_frame.cpp:2004
+#: src/dialog/wxmedit_options_dialog.cpp:490 src/wxmedit_frame.cpp:2022
 msgid "Text Mode"
 msgstr "உரை பயன்முறை"
 
@@ -1951,7 +1962,7 @@ msgstr "தாவல் எழுத்து அச்சிடு"
 msgid "Print Space Char"
 msgstr "இடைவெளி எழுத்து அச்சிடு"
 
-#: src/dialog/wxmedit_options_dialog.cpp:510 src/wxmedit_frame.cpp:2006
+#: src/dialog/wxmedit_options_dialog.cpp:510 src/wxmedit_frame.cpp:2024
 msgid "Hex Mode"
 msgstr "பதின்ம பயன்முறை"
 
@@ -2033,17 +2044,16 @@ msgid "Show the Key in Menu"
 msgstr "பட்டியலில் விசையைக் காட்டு"
 
 #: src/dialog/wxmedit_options_dialog.cpp:618
-msgid "Reset all keys to default (must restart wxMEdit)"
+msgid "Reset all keys to default (must restart wxDEdit)"
 msgstr ""
-"அனைத்து விசைகளையும் இயல்புநிலைக்கு மீட்டமை (சாஃபிதிருத்தியை மறுதொடக்கம் "
-"செய்ய வேண்டும்)"
+"அனைத்து விசைகளையும் இயல்புநிலைக்கு மீட்டமை (சாஃபிதிருத்தியை மறுதொடக்கம் செய்ய வேண்டும்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:631
 msgid ""
-"Do not save settings to wxmedit.cfg when wxMEdit closed (this session only)"
+"Do not save settings to wxdedit.cfg when wxDEdit closed (this session only)"
 msgstr ""
-"சாஃபிதிருத்தி மூடும்போது அமைப்புகளை சாஃபிதிருத்தி.cfg க்கு சேமிக்க வேண்டாம் (இந்த அமர்வு"
-"மட்டும்)"
+"சாஃபிதிருத்தி மூடும்போது அமைப்புகளை சாஃபிதிருத்தி.cfg க்கு சேமிக்க வேண்டாம் (இந்த "
+"அமர்வுமட்டும்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:638
 msgid "Max file size to load as a text file"
@@ -2115,16 +2125,16 @@ msgid "[%t] &Time"
 msgstr "[%t] நேரம் (&T)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:714
-msgid "[%Y/%m/%d %I:%M:%s %p] 2007/02/24 08:30:55 AM"
-msgstr "[%Y/%m/%d %I:%M:%s %p] 2007/02/24 08:30:55 AM"
+msgid "[%Y/%m/%d %I:%M:%S %p] 2007/02/24 08:30:55 AM"
+msgstr ""
 
 #: src/dialog/wxmedit_options_dialog.cpp:715
 msgid "[%d/%m/%Y] 24/02/2007"
 msgstr "[%d/%m/%Y] 24/02/2007"
 
 #: src/dialog/wxmedit_options_dialog.cpp:716
-msgid "[%a, %d %b %Y %H:%M:%s %z] RFC822 timestamp"
-msgstr "[%a, %d %b %Y %H:%M:%s %z] ஆர்எஃப்சி822 நேர முத்திரை"
+msgid "[%a, %d %b %Y %H:%M:%S %z] RFC822 timestamp"
+msgstr ""
 
 #: src/dialog/wxmedit_options_dialog.cpp:718
 #, c-format
@@ -2182,16 +2192,14 @@ msgstr "[%p] தற்போதைய வட்டாரத்தின் வ�
 
 #: src/dialog/wxmedit_options_dialog.cpp:730
 #, c-format
-msgid "[%s] Second as decimal number (00 - 59)"
-msgstr "[%s] நொடிகள் பத்து எண்ணாக (00 - 59)"
+msgid "[%S] Second as decimal number (00 - 59)"
+msgstr ""
 
 #: src/dialog/wxmedit_options_dialog.cpp:731
 msgid ""
 "[%U] Week of year as decimal number, with Sunday as first day of week (00 - "
 "53)"
-msgstr ""
-"[%U] ஆண்டின் வாரம் பத்து எண்ணாக, ஞாயிற்றுக்கிழமை வாரத்தின் முதல் நாளாக (00"
-"- 53)"
+msgstr "[%U] ஆண்டின் வாரம் பத்து எண்ணாக, ஞாயிற்றுக்கிழமை வாரத்தின் முதல் நாளாக (00- 53)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:732
 msgid "[%w] Weekday as decimal number (0 - 6; Sunday is 0)"
@@ -2242,19 +2250,19 @@ msgstr "கணினி இயல்புநிலை"
 
 #: src/dialog/wxmedit_options_dialog.cpp:776
 msgid ""
-"Add wxMEdit to the RightClickMenu of Explorer(Deselect to Remove the Entry "
+"Add wxDEdit to the RightClickMenu of Explorer(Deselect to Remove the Entry "
 "from Windows Registry)"
 msgstr ""
-"உலாவியின் வலது சொடுக்கபட்டியலில் சாஃபிதிருத்தி ஐச் சேர் (சாளரங்கள் "
-"பதிவேட்டில் இருந்து உள்ளீட்டை அகற்ற தேர்வு செய்யுங்கள்)"
+"உலாவியின் வலது சொடுக்கபட்டியலில் சாஃபிதிருத்தி ஐச் சேர் (சாளரங்கள் பதிவேட்டில் இருந்து "
+"உள்ளீட்டை அகற்ற தேர்வு செய்யுங்கள்)"
 
 #: src/dialog/wxmedit_options_dialog.cpp:780
 msgid ""
 "Place configuration files into application data directory of current user "
-"(%APPDATA%\\wxmedit) rather than wxMEdit executable directory"
+"(%APPDATA%\\wxdedit) rather than wxDEdit executable directory"
 msgstr ""
-"சாஃபிதிருத்தி இயங்கக்கூடிய கோப்பகத்தை விட தற்போதைய பயனரின் (%appData%\\சாஃபிதிருத்தி) "
-"பயன்பாட்டு தரவு கோப்பகத்தில் உள்ளமைவு கோப்புகளை வைக்கவும்"
+"சாஃபிதிருத்தி இயங்கக்கூடிய கோப்பகத்தை விட தற்போதைய பயனரின் (%appData%"
+"\\சாஃபிதிருத்தி) பயன்பாட்டு தரவு கோப்பகத்தில் உள்ளமைவு கோப்புகளை வைக்கவும்"
 
 #: src/dialog/wxmedit_options_dialog.cpp:796
 msgid "Commands"
@@ -2268,32 +2276,27 @@ msgstr "பட்டியல்"
 msgid "Editor"
 msgstr "ஆசிரியர்"
 
+#: src/dialog/wxmedit_options_dialog.cpp:1152
+#, c-format
+msgid "Invalid value of \"%s\""
+msgstr "\"%s\" இன் தவறான மதிப்பு"
+
+#: src/dialog/wxmedit_options_dialog.cpp:1244
+msgid "Cannot assign key to this item"
+msgstr "இந்த உருப்படிக்கு விசையை ஒதுக்க முடியாது"
+
+#: src/dialog/wxmedit_options_dialog.cpp:1338
+msgid "This key is not assigned"
+msgstr "இந்த விசை ஒதுக்கப்படவில்லை"
+
+#: src/dialog/wxmedit_options_dialog.cpp:1362
+#, c-format
+msgid "This key is assigned to [%s]"
+msgstr "இந்த விசை [%s] க்கு ஒதுக்கப்பட்டுள்ளது"
+
 #: src/mad_utils.cpp:248
 msgid "The input string is not a valid Hex-String:"
 msgstr "உள்ளீட்டு சரம் செல்லுபடியாகும் பதின்ம-சரம் அல்ல:"
-
-#: src/wxm/edit/inframe.cpp:1010
-msgid "This file has been changed by another application."
-msgstr "இந்த கோப்பு மற்றொரு பயன்பாட்டால் மாற்றப்பட்டுள்ளது."
-
-#: src/wxm/edit/inframe.cpp:1011
-msgid "Do you want to reload it?"
-msgstr "அதை மீண்டும் ஏற்ற விரும்புகிறீர்களா?"
-
-#: src/wxm/edit/inframe.cpp:1033
-#, c-format
-msgid ""
-"Do you want to continue?\n"
-"The file size is %s bytes.\n"
-"It may take long time and large memories to convert to Text/Column Mode."
-msgstr ""
-"நீங்கள் தொடர விரும்புகிறீர்களா?\n"
-"கோப்பு அளவு %s பைட்டுகள்.\n"
-"உரை/நெடுவரிசை பயன்முறைக்கு மாற்ற நீண்ட நேரம் மற்றும் பெரிய நினைவுகள் ஆகலாம்."
-
-#: src/wxm/edit/inframe.cpp:1033
-msgid "Hex Mode to Text/Column Mode"
-msgstr "உரை/நெடுவரிசை பயன்முறைக்கு பதின்ம பயன்முறை"
 
 #: src/wxm/edit/inframe.cpp:121
 msgid "INS"
@@ -2314,13 +2317,13 @@ msgstr "வரி: %s/ %s"
 
 #: src/wxm/edit/inframe.cpp:156
 #, c-format
-msgid "(Sub: %s)"
-msgstr "(துணை: %s)"
+msgid " (Sub: %s)"
+msgstr ""
 
 #: src/wxm/edit/inframe.cpp:157
 #, c-format
-msgid "Col: %s"
-msgstr "நெடு: %s"
+msgid " Col: %s"
+msgstr ""
 
 #: src/wxm/edit/inframe.cpp:161
 #, c-format
@@ -2329,17 +2332,40 @@ msgstr "எழுத்துநிலை: %s/ %s"
 
 #: src/wxm/edit/inframe.cpp:162
 #, c-format
-msgid "(%s)"
-msgstr "(%s)"
+msgid " (%s)"
+msgstr ""
 
 #: src/wxm/edit/inframe.cpp:165
 #, c-format
 msgid "SelSize: %s"
 msgstr "தேர்வுஅளவு: %s"
 
-#: src/wxm/edit/inframe.cpp:976
+#: src/wxm/edit/inframe.cpp:1002
 msgid "Do you want to discard changes?"
 msgstr "மாற்றங்களை நிராகரிக்க விரும்புகிறீர்களா?"
+
+#: src/wxm/edit/inframe.cpp:1036
+msgid "This file has been changed by another application."
+msgstr "இந்த கோப்பு மற்றொரு பயன்பாட்டால் மாற்றப்பட்டுள்ளது."
+
+#: src/wxm/edit/inframe.cpp:1037
+msgid "Do you want to reload it?"
+msgstr "அதை மீண்டும் ஏற்ற விரும்புகிறீர்களா?"
+
+#: src/wxm/edit/inframe.cpp:1059
+#, c-format
+msgid ""
+"Do you want to continue?\n"
+"The file size is %s bytes.\n"
+"It may take long time and large memories to convert to Text/Column Mode."
+msgstr ""
+"நீங்கள் தொடர விரும்புகிறீர்களா?\n"
+"கோப்பு அளவு %s பைட்டுகள்.\n"
+"உரை/நெடுவரிசை பயன்முறைக்கு மாற்ற நீண்ட நேரம் மற்றும் பெரிய நினைவுகள் ஆகலாம்."
+
+#: src/wxm/edit/inframe.cpp:1059
+msgid "Hex Mode to Text/Column Mode"
+msgstr "உரை/நெடுவரிசை பயன்முறைக்கு பதின்ம பயன்முறை"
 
 #: src/wxm/recent_list.cpp:111
 msgid "[EMPTY]"
@@ -2363,40 +2389,40 @@ msgstr ""
 msgid "The format of '%s' is invalid."
 msgstr "'%s' இன் வடிவம் தவறானது."
 
-#: src/wxm/update.cpp:102
+#: src/wxm/update.cpp:95
 msgid "Cannot check for new version!"
 msgstr "புதிய பதிப்பை சரிபார்க்க முடியாது!"
 
-#: src/wxm/update.cpp:109
-msgid "wxMEdit is already the newest version."
+#: src/wxm/update.cpp:102
+msgid "wxDEdit is already the newest version."
 msgstr "சாஃபிதிருத்தி ஏற்கனவே புதிய பதிப்பாகும்."
 
-#: src/wxm/update.cpp:117
-msgid "wxMEdit - New version available"
+#: src/wxm/update.cpp:110
+msgid "wxDEdit - New version available"
 msgstr "சாஃபிதிருத்தி - புதிய பதிப்பு கிடைக்கிறது"
 
-#: src/wxm/update.cpp:118
+#: src/wxm/update.cpp:111
 #, c-format
 msgid ""
-"wxMEdit %s is available. \n"
+"wxDEdit %s is available. \n"
 "Click OK to open the download page."
 msgstr ""
 "சாஃபிதிருத்தி %s கிடைக்கிறது.\n"
 "பதிவிறக்க பக்கத்தைத் திறக்க சரி என்பதைக் சொடுக்கவும்."
 
-#: src/wxm/update.cpp:183
+#: src/wxm/update.cpp:176
 msgid "every day"
 msgstr "தினமும்"
 
-#: src/wxm/update.cpp:184
+#: src/wxm/update.cpp:177
 msgid "every week"
 msgstr "ஒவ்வொரு வாரமும்"
 
-#: src/wxm/update.cpp:185
+#: src/wxm/update.cpp:178
 msgid "every month"
 msgstr "ஒவ்வொரு திங்களும்"
 
-#: src/wxm/update.cpp:186
+#: src/wxm/update.cpp:179
 msgid "never"
 msgstr "ஒருபோதும்"
 
@@ -2433,7 +2459,7 @@ msgid "Always"
 msgstr "எப்போதும்"
 
 #: src/wxm_printout.h:30
-msgid "wxMEdit Printout"
+msgid "wxDEdit Printout"
 msgstr "சாஃபிதிருத்தி அச்சிடு"
 
 #: src/wxmedit/wxm_lines.cpp:42
@@ -2456,1441 +2482,1462 @@ msgstr "வரிமுடிவு இல்லை"
 msgid "Invalid Unicode Characters"
 msgstr "தவறான ஒருங்குறி எழுத்துக்கள்"
 
-#: src/wxmedit/wxmedit_basic.cpp:1614 src/wxmedit/wxmedit_basic.cpp:1677
-#: src/wxmedit_frame.cpp:2649
+#: src/wxmedit/wxmedit_basic.cpp:1620 src/wxmedit/wxmedit_basic.cpp:1685
+#: src/wxmedit_frame.cpp:2668
 msgid "The Parent Directory of this file does not exist:"
 msgstr "இந்த கோப்பின் பெற்றோர் அடைவு இல்லை:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1697
+#: src/wxmedit/wxmedit_basic.cpp:1705
 msgid "Cannot save this file:"
 msgstr "இந்த கோப்பை சேமிக்க முடியாது:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1725
+#: src/wxmedit/wxmedit_basic.cpp:1733
 msgid "Do you want to save this file?"
 msgstr "இந்த கோப்பை சேமிக்க விரும்புகிறீர்களா?"
 
-#: src/wxmedit/wxmedit_basic.cpp:1736
+#: src/wxmedit/wxmedit_basic.cpp:1744
 msgid "Save File As"
 msgstr "கோப்பை சேமி"
 
-#: src/wxmedit/wxmedit_basic.cpp:1740 src/wxmedit_frame.cpp:1961
+#: src/wxmedit/wxmedit_basic.cpp:1748 src/wxmedit_frame.cpp:1979
 msgid "Save File"
 msgstr "கோப்பை சேமி"
 
-#: src/wxmedit_frame.cpp:1077
+#: src/wxmedit_frame.cpp:203
+msgid "Creator of wxDEdit"
+msgstr "பித்துதிருத்தியை உருவாக்கியவர்"
+
+#: src/wxmedit_frame.cpp:204 src/wxmedit_frame.cpp:205
+msgid "Current maintainer of wxMEdit"
+msgstr "சாஃபிதிருத்தியின் தற்போதைய பராமரிப்பாளர்"
+
+#: src/wxmedit_frame.cpp:206
+msgid "Creator of MadEdit"
+msgstr "பித்துதிருத்தியை உருவாக்கியவர்"
+
+#: src/wxmedit_frame.cpp:207
+msgid "Translator for Japanese"
+msgstr "சப்பானிய மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:208
+msgid "Translator for Italian"
+msgstr "இத்தாலிய மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:209
+msgid "Translator for Spanish"
+msgstr "ச்பானிச் மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:210 src/wxmedit_frame.cpp:211
+msgid "Translator for Traditional Chinese"
+msgstr "பாரம்பரிய சீன மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:212 src/wxmedit_frame.cpp:214
+msgid "Translator for Russian"
+msgstr "ரச்ய மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:215
+msgid "Translator for German"
+msgstr "செர்மன் மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:216
+msgid "Translator for Polish"
+msgstr "போலந்து மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:217
+msgid "Translator for French"
+msgstr "பிரஞ்சு மொழிபெயர்ப்பாளர்"
+
+#: src/wxmedit_frame.cpp:218 src/wxmedit_frame.cpp:219
+#: src/wxmedit_frame.cpp:220 src/wxmedit_frame.cpp:221
+#: src/wxmedit_frame.cpp:222 src/wxmedit_frame.cpp:223
+#: src/wxmedit_frame.cpp:224
+msgid "Patch submitter for wxMEdit/MadEdit"
+msgstr "சாஃபிதிருத்தி/பித்துதிருத்திக்கான ஒட்டு சமர்ப்பிப்பாளர்"
+
+#: src/wxmedit_frame.cpp:225
+msgid "Creator of Gentoo package wxmedit"
+msgstr "சென்டூ சாஃபிதிருத்தி தொகுப்பை உருவாக்கியவர்"
+
+#: src/wxmedit_frame.cpp:226
+msgid "Creator of wxmedit package in AUR"
+msgstr "அவுரில் சாஃபிதிருத்தி தொகுப்பை உருவாக்கியவர்"
+
+#: src/wxmedit_frame.cpp:227
+msgid "Maintainer of wxmedit package in AUR"
+msgstr "அவுரில் சாஃபிதிருத்தி தொகுப்பை பராமரிப்பவர்"
+
+#: src/wxmedit_frame.cpp:1102
 msgid "&File"
 msgstr "கோப்பு (&F)"
 
-#: src/wxmedit_frame.cpp:1078
+#: src/wxmedit_frame.cpp:1103
 msgid "&New File"
 msgstr "புதிய கோப்பு (&N)"
 
-#: src/wxmedit_frame.cpp:1078
+#: src/wxmedit_frame.cpp:1103
 msgid "Create a new file"
 msgstr "புதிய கோப்பை உருவாக்கவும்"
 
-#: src/wxmedit_frame.cpp:1079
+#: src/wxmedit_frame.cpp:1104
 msgid "&Open File..."
 msgstr "கோப்பு திற... (&O)"
 
-#: src/wxmedit_frame.cpp:1079
+#: src/wxmedit_frame.cpp:1104
 msgid "Open an existing file"
 msgstr "ஏற்கனவே உள்ள கோப்பைத் திற"
 
-#: src/wxmedit_frame.cpp:1081
+#: src/wxmedit_frame.cpp:1106
 msgid "&Save File"
 msgstr "கோப்பை சேமி (&S)"
 
-#: src/wxmedit_frame.cpp:1081
+#: src/wxmedit_frame.cpp:1106
 msgid "Save the file"
 msgstr "கோப்பைச் சேமி"
 
-#: src/wxmedit_frame.cpp:1082
+#: src/wxmedit_frame.cpp:1107
 msgid "Save &As..."
 msgstr "என சேமி... (&A)"
 
-#: src/wxmedit_frame.cpp:1082
+#: src/wxmedit_frame.cpp:1107
 msgid "Save the file with a new name"
 msgstr "புதிய பெயருடன் கோப்பை சேமி"
 
-#: src/wxmedit_frame.cpp:1083
+#: src/wxmedit_frame.cpp:1108
 msgid "Sa&ve All"
 msgstr "அனைத்தையும் சேமி (&v)"
 
-#: src/wxmedit_frame.cpp:1083
+#: src/wxmedit_frame.cpp:1108
 msgid "Save all files"
 msgstr "எல்லா கோப்புகளையும் சேமி"
 
-#: src/wxmedit_frame.cpp:1085
+#: src/wxmedit_frame.cpp:1110
 msgid "&Reload File"
 msgstr "மீண்டும் ஏற்றவும் (&R)"
 
-#: src/wxmedit_frame.cpp:1085
+#: src/wxmedit_frame.cpp:1110
 msgid "Reload the file"
 msgstr "கோப்பை மீண்டும் ஏற்றவும்"
 
-#: src/wxmedit_frame.cpp:1087
+#: src/wxmedit_frame.cpp:1112
 msgid "&Close File"
 msgstr "கோப்பை மூடு (&C)"
 
-#: src/wxmedit_frame.cpp:1087
+#: src/wxmedit_frame.cpp:1112
 msgid "Close the file"
 msgstr "கோப்பை மூடு"
 
-#: src/wxmedit_frame.cpp:1088
+#: src/wxmedit_frame.cpp:1113
 msgid "C&lose All"
 msgstr "அனைத்தையும் மூடு (&l)"
 
-#: src/wxmedit_frame.cpp:1088
+#: src/wxmedit_frame.cpp:1113
 msgid "Close all files"
 msgstr "எல்லா கோப்புகளையும் மூடு"
 
-#: src/wxmedit_frame.cpp:1089
+#: src/wxmedit_frame.cpp:1114
 msgid "Close All under &Folder..."
 msgstr "கோப்புறையின் கீழ் அனைத்தையும் மூடு... (&F)"
 
-#: src/wxmedit_frame.cpp:1089
+#: src/wxmedit_frame.cpp:1114
 msgid "Close all files in given folder and in all the subfolders"
 msgstr ""
-"கொடுக்கப்பட்ட கோப்புறையிலும் அனைத்து துணை கோப்புறைகளிலும் எல்லா "
-"கோப்புகளையும் மூடு"
+"கொடுக்கப்பட்ட கோப்புறையிலும் அனைத்து துணை கோப்புறைகளிலும் எல்லா கோப்புகளையும் மூடு"
 
-#: src/wxmedit_frame.cpp:1090
+#: src/wxmedit_frame.cpp:1115
 msgid "Close &More"
 msgstr "மேலும் மூடு (&M)"
 
-#: src/wxmedit_frame.cpp:1091
+#: src/wxmedit_frame.cpp:1116
 msgid "Close All &BUT This"
 msgstr "அனைத்தையும் மூடு ஆனால் இது (&B)"
 
-#: src/wxmedit_frame.cpp:1091
+#: src/wxmedit_frame.cpp:1116
 msgid "Close all files except the current one"
 msgstr "தற்போதைய ஒன்றைத் தவிர அனைத்து கோப்புகளையும் மூடு"
 
-#: src/wxmedit_frame.cpp:1092
+#: src/wxmedit_frame.cpp:1117
 msgid "Close All To The &Left"
 msgstr "அனைத்தையும் இடதுபுறம் மூடு (&L)"
 
-#: src/wxmedit_frame.cpp:1092
+#: src/wxmedit_frame.cpp:1117
 msgid "Close all files at the left side of current one"
 msgstr "தற்போதைய ஒன்றின் இடது பக்கத்தில் எல்லா கோப்புகளையும் மூடு"
 
-#: src/wxmedit_frame.cpp:1093
+#: src/wxmedit_frame.cpp:1118
 msgid "Close All To The &Right"
 msgstr "அனைத்தையும் வலதுபுறம் மூடு (&R)"
 
-#: src/wxmedit_frame.cpp:1093
+#: src/wxmedit_frame.cpp:1118
 msgid "Close all files at the right side of current one"
 msgstr "தற்போதைய ஒன்றின் வலது பக்கத்தில் எல்லா கோப்புகளையும் மூடு"
 
-#: src/wxmedit_frame.cpp:1095
+#: src/wxmedit_frame.cpp:1120
 msgid "Copy File Pat&h"
 msgstr "கோப்பு பாதையை நகலெடு (&h)"
 
-#: src/wxmedit_frame.cpp:1096
+#: src/wxmedit_frame.cpp:1121
 msgid "Copy &Full Path"
 msgstr "நகல் முழு பாதை (&F)"
 
-#: src/wxmedit_frame.cpp:1096
+#: src/wxmedit_frame.cpp:1121
 msgid "Copy full file path to clipboard"
 msgstr "இடைநிலைப் பலகைக்கு முழு கோப்பு பாதையை நகலெடு"
 
-#: src/wxmedit_frame.cpp:1097
+#: src/wxmedit_frame.cpp:1122
 msgid "Copy File &Name"
 msgstr "கோப்பு பெயரை நகலெடு (&N)"
 
-#: src/wxmedit_frame.cpp:1097
+#: src/wxmedit_frame.cpp:1122
 msgid "Copy file name to clipboard"
 msgstr "கோப்பு பெயரை இடைநிலைப் பலகைக்கு நகலெடு"
 
-#: src/wxmedit_frame.cpp:1098
+#: src/wxmedit_frame.cpp:1123
 msgid "Copy Containing &Directory"
 msgstr "கொள்கலன் கோப்பகத்தை நகலெடு (&D)"
 
-#: src/wxmedit_frame.cpp:1098
+#: src/wxmedit_frame.cpp:1123
 msgid "Copy containing directory to clipboard"
 msgstr "இடைநிலைப் பலகைக்கு கோப்பகத்தைக் கொண்ட நகல்"
 
-#: src/wxmedit_frame.cpp:1100
+#: src/wxmedit_frame.cpp:1125
 msgid "Page Set&up..."
 msgstr "பக்கம் அமைப்பு... (&u)"
 
-#: src/wxmedit_frame.cpp:1100
+#: src/wxmedit_frame.cpp:1125
 msgid "Setup the pages for printing"
 msgstr "அச்சிடுவதற்கான பக்கங்களை அமை"
 
-#: src/wxmedit_frame.cpp:1101
-msgid "Preview the result of printing"
-msgstr "அச்சிடும் முடிவை முன்னோட்டமிடு"
-
-#: src/wxmedit_frame.cpp:1101
+#: src/wxmedit_frame.cpp:1126
 msgid "Print Previe&w..."
 msgstr "அச்சு முன்னோட்டம்... (&w)"
 
-#: src/wxmedit_frame.cpp:1102
+#: src/wxmedit_frame.cpp:1126
+msgid "Preview the result of printing"
+msgstr "அச்சிடும் முடிவை முன்னோட்டமிடு"
+
+#: src/wxmedit_frame.cpp:1127
 msgid "&Print..."
 msgstr "அச்சிடு... (&P)"
 
-#: src/wxmedit_frame.cpp:1102
+#: src/wxmedit_frame.cpp:1127
 msgid "Print the file"
 msgstr "கோப்பை அச்சிடு"
 
-#: src/wxmedit_frame.cpp:1104
+#: src/wxmedit_frame.cpp:1129
 msgid "Recent Files"
 msgstr "அண்மைக்கால கோப்புகள்"
 
-#: src/wxmedit_frame.cpp:1106
+#: src/wxmedit_frame.cpp:1131
 msgid "E&xit"
 msgstr "வெளியேறு (&x)"
 
-#: src/wxmedit_frame.cpp:1106
-msgid "Quit wxMEdit"
+#: src/wxmedit_frame.cpp:1131
+msgid "Quit wxDEdit"
 msgstr "சாஃபிதிருத்தியை விட்டு வெளியேறவும்"
 
-#: src/wxmedit_frame.cpp:1109
+#: src/wxmedit_frame.cpp:1134
 msgid "&Edit"
 msgstr "திருத்து (&E)"
 
-#: src/wxmedit_frame.cpp:1110
+#: src/wxmedit_frame.cpp:1135
 msgid "&Undo"
 msgstr "செயல்தவிர் (&U)"
 
-#: src/wxmedit_frame.cpp:1110
+#: src/wxmedit_frame.cpp:1135
 msgid "Undo the last action"
 msgstr "கடைசி நடவடிக்கையை செயல்தவிர்"
 
-#: src/wxmedit_frame.cpp:1112
+#: src/wxmedit_frame.cpp:1136
 msgid "&Redo"
 msgstr "மீண்டும்செய் (&R)"
 
-#: src/wxmedit_frame.cpp:1118
+#: src/wxmedit_frame.cpp:1136
 msgid "Redo the previously undone action"
 msgstr "முன்னர் செயல்தவிர்க்காத செயலை மீண்டும் செய்"
 
-#: src/wxmedit_frame.cpp:1121
+#: src/wxmedit_frame.cpp:1138
 msgid "Cu&t"
 msgstr "வெட்டு (&t)"
 
-#: src/wxmedit_frame.cpp:1121
+#: src/wxmedit_frame.cpp:1138
 msgid "Cut the selection and put it on the Clipboard"
 msgstr "தேர்வை வெட்டி இடைநிலைப் பலகையில் வைக்கவும்"
 
-#: src/wxmedit_frame.cpp:1122
+#: src/wxmedit_frame.cpp:1139
 msgid "&Copy"
 msgstr "நகலெடு (&C)"
 
-#: src/wxmedit_frame.cpp:1122
+#: src/wxmedit_frame.cpp:1139
 msgid "Copy the selection and put it on the Clipboard"
 msgstr "தேர்வை நகலெடுத்து இடைநிலைப் பலகையில் வைக்கவும்"
 
-#: src/wxmedit_frame.cpp:1123
+#: src/wxmedit_frame.cpp:1140
 msgid "&Paste"
 msgstr "ஒட்டு (&P)"
 
-#: src/wxmedit_frame.cpp:1123
+#: src/wxmedit_frame.cpp:1140
 msgid "Insert data from the Clipboard"
 msgstr "இடைநிலைப் பலகையிலிருந்து தரவைச் செருகு"
 
-#: src/wxmedit_frame.cpp:1124
-msgid "Overwrite data from the Clipboard"
-msgstr "இடைநிலைப் பலகையிலிருந்து தரவை மேலெழுதவும்"
-
-#: src/wxmedit_frame.cpp:1124
+#: src/wxmedit_frame.cpp:1141
 msgid "Paste with Over&writing"
 msgstr "மேலெழுதுதல் மூலம் ஒட்டவும் (&w)"
 
-#: src/wxmedit_frame.cpp:1125
+#: src/wxmedit_frame.cpp:1141
+msgid "Overwrite data from the Clipboard"
+msgstr "இடைநிலைப் பலகையிலிருந்து தரவை மேலெழுதவும்"
+
+#: src/wxmedit_frame.cpp:1142
 msgid "Delete data"
 msgstr "தரவை நீக்கு"
 
-#: src/wxmedit_frame.cpp:1127
+#: src/wxmedit_frame.cpp:1144
 msgid "Cut L&ine"
 msgstr "வரியை வெட்டு (&i)"
 
-#: src/wxmedit_frame.cpp:1127
+#: src/wxmedit_frame.cpp:1144
 msgid "Cut the selected lines and put it on the Clipboard"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரிகளை வெட்டி இடைநிலைப் பலகையில் வைக்கவும்"
 
-#: src/wxmedit_frame.cpp:1129
+#: src/wxmedit_frame.cpp:1145
 msgid "Delete &Line"
 msgstr "வரியை நீக்கு (&L)"
 
-#: src/wxmedit_frame.cpp:1135
+#: src/wxmedit_frame.cpp:1145
 msgid "Delete the selected lines"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரிகளை நீக்கவும்"
 
-#: src/wxmedit_frame.cpp:1138
+#: src/wxmedit_frame.cpp:1147
 msgid "Select &All"
 msgstr "அனைத்தையும் தேர்ந்தெடு (&A)"
 
-#: src/wxmedit_frame.cpp:1138
+#: src/wxmedit_frame.cpp:1147
 msgid "Select all data"
 msgstr "எல்லா தரவையும் தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1141
+#: src/wxmedit_frame.cpp:1150
 msgid "Insert Ta&b Char"
 msgstr "தாவல் எழுத்தை செருகு (&b)"
 
-#: src/wxmedit_frame.cpp:1147
+#: src/wxmedit_frame.cpp:1156
 msgid "Insert a Tab char at current position"
 msgstr "தற்போதைய நிலையில் ஒரு தாவல் எழுத்தை செருகு"
 
-#: src/wxmedit_frame.cpp:1149
+#: src/wxmedit_frame.cpp:1158
 msgid "Insert Dat&e and Time"
 msgstr "தேதி மற்றும் நேரத்தை செருகு (&e)"
 
-#: src/wxmedit_frame.cpp:1149
+#: src/wxmedit_frame.cpp:1158
 msgid "Insert date and time at current position"
 msgstr "தற்போதைய நிலையில் தேதி மற்றும் நேரத்தை செருகு"
 
-#: src/wxmedit_frame.cpp:1150
+#: src/wxmedit_frame.cpp:1159
 msgid "Insert &Ordered Sequence..."
 msgstr "வரிசைப்படுத்தப்பட்ட வரிசை செருகு... (&O)"
 
-#: src/wxmedit_frame.cpp:1150
+#: src/wxmedit_frame.cpp:1159
 msgid ""
 "Insert ordered sequence with certain format in specified numbering system"
-msgstr ""
-"குறிப்பிட்ட எண் அமைப்பில் சில வடிவத்துடன் வரிசைப்படுத்தப்பட்ட வரிசையை "
-"செருகு"
+msgstr "குறிப்பிட்ட எண் அமைப்பில் சில வடிவத்துடன் வரிசைப்படுத்தப்பட்ட வரிசையை செருகு"
 
-#: src/wxmedit_frame.cpp:1153
+#: src/wxmedit_frame.cpp:1161
+msgid "Co&mplete Word"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1161
+msgid "Show the word completion list (words in the file and syntax keywords)"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1162
+#, fuzzy
+msgid "Auto-Complete While T&yping"
+msgstr "தானாக முழுமை எழுத்து இணை"
+
+#: src/wxmedit_frame.cpp:1162
+msgid "Show the word completion list automatically after typing 3 characters"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1165
 msgid "Colum&n"
 msgstr "நெடுவரிசை (&n)"
 
-#: src/wxmedit_frame.cpp:1154
+#: src/wxmedit_frame.cpp:1166
 msgid "Column &Align"
 msgstr "நெடுவரிசை சீரமை (&A)"
 
-#: src/wxmedit_frame.cpp:1154
+#: src/wxmedit_frame.cpp:1166
 msgid "Delete spaces at the right of column selection"
 msgstr "நெடுவரிசை தேர்வின் வலதுபுறத்தில் இடைவெளிகளை நீக்கு"
 
-#: src/wxmedit_frame.cpp:1155
+#: src/wxmedit_frame.cpp:1167
 msgid "Column &Paste"
 msgstr "நெடுவரிசை ஒட்டு (&P)"
 
-#: src/wxmedit_frame.cpp:1155
+#: src/wxmedit_frame.cpp:1167
 msgid "Paste in each line of column selection"
 msgstr "நெடுவரிசை தேர்வின் ஒவ்வொரு வரியிலும் ஒட்டவும்"
 
-#: src/wxmedit_frame.cpp:1158
+#: src/wxmedit_frame.cpp:1170
 msgid "Ad&vanced"
 msgstr "மேம்படுத்தபட்ட (&v)"
 
-#: src/wxmedit_frame.cpp:1159
+#: src/wxmedit_frame.cpp:1171
 msgid "Copy As &Hex String"
 msgstr "பதின்ம சரம் என நகலெடு (&H)"
 
-#: src/wxmedit_frame.cpp:1159
+#: src/wxmedit_frame.cpp:1171
 msgid "Copy the selection as hex-string"
 msgstr "தேர்வை பதின்ம-சரம் என நகலெடு"
 
-#: src/wxmedit_frame.cpp:1160
+#: src/wxmedit_frame.cpp:1172
 msgid "Copy As He&x String with Space"
 msgstr "பதின்ம சரம் இடைவெளியுடன் நகலெடு (&x)"
 
-#: src/wxmedit_frame.cpp:1160
+#: src/wxmedit_frame.cpp:1172
 msgid "Copy the selection as hex-string with space"
 msgstr "தேர்வை இடைவெளியுடன் பதின்ம-சரம் என நகலெடு"
 
-#: src/wxmedit_frame.cpp:1162
+#: src/wxmedit_frame.cpp:1174
 msgid "&Increase Indent"
 msgstr "உள்தள்ளலை அதிகரி (&I)"
 
-#: src/wxmedit_frame.cpp:1162
+#: src/wxmedit_frame.cpp:1174
 msgid "Increase the indent of seleted lines"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரிகளின் உள்தள்ளலை அதிகரி"
 
-#: src/wxmedit_frame.cpp:1163
+#: src/wxmedit_frame.cpp:1175
 msgid "&Decrease Indent"
 msgstr "உள்தள்ளல் குறைவு (&D)"
 
-#: src/wxmedit_frame.cpp:1163
+#: src/wxmedit_frame.cpp:1175
 msgid "Decrease the indent of seleted lines"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரிகளின் உள்தள்ளலைக் குறை"
 
-#: src/wxmedit_frame.cpp:1165
+#: src/wxmedit_frame.cpp:1177
 msgid "&Comment"
 msgstr "கருத்து (&C)"
 
-#: src/wxmedit_frame.cpp:1165
+#: src/wxmedit_frame.cpp:1177
 msgid "Comment out the selected lines"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரிகளை கருத்தாக்கு"
 
-#: src/wxmedit_frame.cpp:1166
+#: src/wxmedit_frame.cpp:1178
 msgid "&Uncomment"
 msgstr "கருத்துநீக்கு (&U)"
 
-#: src/wxmedit_frame.cpp:1166
+#: src/wxmedit_frame.cpp:1178
 msgid "Uncomment the selected lines"
 msgstr "தேர்ந்தெடுக்கப்பட்ட வரிகளை கருத்துநீக்குங்கள்"
 
-#: src/wxmedit_frame.cpp:1168
-msgid "Convert WordWraps to NewLine chars in the file or selection"
-msgstr ""
-"கோப்பு அல்லது தேர்வில் வரிமடிப்புகளை புதியவரி எழுத்துகளுக்கு மாற்று"
-
-#: src/wxmedit_frame.cpp:1168
+#: src/wxmedit_frame.cpp:1180
 msgid "WordWraps To NewLine Chars"
 msgstr "புதியவரி எழுத்துகளுக்கு வரிமடிப்புகள்"
 
-#: src/wxmedit_frame.cpp:1169
-msgid "Convert NewLine chars to WordWraps in the selection"
-msgstr "தேர்வில் புதியவரி எழுத்துக்களை வரிமடிப்புகளாக மாற்று"
+#: src/wxmedit_frame.cpp:1180
+msgid "Convert WordWraps to NewLine chars in the file or selection"
+msgstr "கோப்பு அல்லது தேர்வில் வரிமடிப்புகளை புதியவரி எழுத்துகளுக்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1169
+#: src/wxmedit_frame.cpp:1181
 msgid "NewLine Chars To WordWraps"
 msgstr "வரிமடிப்புகளுக்கு புதியவரி எழுத்துக்கள்"
 
-#: src/wxmedit_frame.cpp:1171
-msgid "Convert the selection to uppercase"
-msgstr "தேர்வை பெரிய எழுத்துக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1181
+msgid "Convert NewLine chars to WordWraps in the selection"
+msgstr "தேர்வில் புதியவரி எழுத்துக்களை வரிமடிப்புகளாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1171
+#: src/wxmedit_frame.cpp:1183
 msgid "To U&pperCase"
 msgstr "பெரிய எழுத்துக்கு (&p)"
 
-#: src/wxmedit_frame.cpp:1172
-msgid "Convert the selection to lowercase"
-msgstr "தேர்வை சிறிய எழுத்துக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1183
+msgid "Convert the selection to uppercase"
+msgstr "தேர்வை பெரிய எழுத்துக்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1172
+#: src/wxmedit_frame.cpp:1184
 msgid "To L&owerCase"
 msgstr "சிறிய எழுத்துக்கு (&o)"
 
-#: src/wxmedit_frame.cpp:1173
+#: src/wxmedit_frame.cpp:1184
+msgid "Convert the selection to lowercase"
+msgstr "தேர்வை சிறிய எழுத்துக்கு மாற்று"
+
+#: src/wxmedit_frame.cpp:1185
 msgid "Inver&t Case"
 msgstr "தலைகீழ் வழக்கு (&t)"
 
-#: src/wxmedit_frame.cpp:1173
+#: src/wxmedit_frame.cpp:1185
 msgid "Invert the case of the selection"
 msgstr "தேர்வின் வழக்கை தலைகீழாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1175
-msgid "Convert the selection to halfwidth"
-msgstr "தேர்வை பாதி அகலமாக மாற்று"
-
-#: src/wxmedit_frame.cpp:1175
+#: src/wxmedit_frame.cpp:1187
 msgid "To H&alfwidth"
 msgstr "பாதி அகலமாக (&a)"
 
-#: src/wxmedit_frame.cpp:1176
-msgid "Convert the selection to halfwidth by options"
-msgstr "விருப்பங்கள் மூலம் தேர்வை பாதி அகலமாக மாற்று"
+#: src/wxmedit_frame.cpp:1187
+msgid "Convert the selection to halfwidth"
+msgstr "தேர்வை பாதி அகலமாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1176 src/wxmedit_frame.cpp:3828
+#: src/wxmedit_frame.cpp:1188 src/wxmedit_frame.cpp:3847
 msgid "To Halfwidth by Options..."
 msgstr "விருப்பங்களால் பாதி அகலம்..."
 
-#: src/wxmedit_frame.cpp:1177
-msgid "Convert the selection to fullwidth"
-msgstr "தேர்வை முழு அகலத்துக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1188
+msgid "Convert the selection to halfwidth by options"
+msgstr "விருப்பங்கள் மூலம் தேர்வை பாதி அகலமாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1177
+#: src/wxmedit_frame.cpp:1189
 msgid "To &Fullwidth"
 msgstr "முழு அகலமாக (&F)"
 
-#: src/wxmedit_frame.cpp:1178
-msgid "Convert the selection to fullwidth by options"
-msgstr "விருப்பங்களால் தேர்வை முழு அகலத்துக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1189
+msgid "Convert the selection to fullwidth"
+msgstr "தேர்வை முழு அகலத்துக்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1178 src/wxmedit_frame.cpp:3871
+#: src/wxmedit_frame.cpp:1190 src/wxmedit_frame.cpp:3890
 msgid "To Fullwidth by Options..."
 msgstr "விருப்பங்களால் முழு அகலத்திற்கு..."
 
-#: src/wxmedit_frame.cpp:1180
-msgid "Convert Tab chars to Space chars in the selection"
-msgstr "தாவல் எழுத்தை தேர்வில் இடைவெளி எழுத்துகளுக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1190
+msgid "Convert the selection to fullwidth by options"
+msgstr "விருப்பங்களால் தேர்வை முழு அகலத்துக்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1180
+#: src/wxmedit_frame.cpp:1192
 msgid "Tab Chars To Space Chars"
 msgstr "தாவல் எழுத்துக்களை இடைவெளி எழுத்துக்களாக"
 
-#: src/wxmedit_frame.cpp:1181
-msgid "Convert Space chars to Tab chars in the selection"
-msgstr "தேர்வில் இடைவெளி எழுத்துக்களை தாவல் எழுத்துகளுக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1192
+msgid "Convert Tab chars to Space chars in the selection"
+msgstr "தாவல் எழுத்தை தேர்வில் இடைவெளி எழுத்துகளுக்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1181
+#: src/wxmedit_frame.cpp:1193
 msgid "Space Chars To Tab Chars"
 msgstr "இடைவெளி எழுத்துக்களை தாவல் எழுத்துக்களாக"
 
-#: src/wxmedit_frame.cpp:1183
+#: src/wxmedit_frame.cpp:1193
+msgid "Convert Space chars to Tab chars in the selection"
+msgstr "தேர்வில் இடைவெளி எழுத்துக்களை தாவல் எழுத்துகளுக்கு மாற்று"
+
+#: src/wxmedit_frame.cpp:1195
 msgid "Tri&m Trailing Spaces"
 msgstr "ஒழுங்கமை பின்தங்கிய இடைவெளிகள் (&m)"
 
-#: src/wxmedit_frame.cpp:1183
+#: src/wxmedit_frame.cpp:1195
 msgid "Trim trailing spaces at the end of lines"
 msgstr "வரிமுடிவுகளில் பின்தங்கிய இடைவெளிகளை ஒழுங்கமை"
 
-#: src/wxmedit_frame.cpp:1186
+#: src/wxmedit_frame.cpp:1198
 msgid "Sort Lines (&Ascending)"
 msgstr "வரிகளை வரிசைப்படுத்து (ஏறுதல்) (&A)"
 
-#: src/wxmedit_frame.cpp:1186
+#: src/wxmedit_frame.cpp:1198
 msgid "Sort the selected or all lines in ascending order"
-msgstr ""
-"தேர்ந்தெடுக்கப்பட்ட அல்லது அனைத்து வரிகளையும் ஏறுவரிசை வரிசையில் "
-"வரிசைப்படுத்து"
+msgstr "தேர்ந்தெடுக்கப்பட்ட அல்லது அனைத்து வரிகளையும் ஏறுவரிசை வரிசையில் வரிசைப்படுத்து"
 
-#: src/wxmedit_frame.cpp:1187
+#: src/wxmedit_frame.cpp:1199
 msgid "Sort Lines (&Descending)"
 msgstr "வரிகளை வரிசைப்படுத்து (இறங்கு) (&D)"
 
-#: src/wxmedit_frame.cpp:1187
+#: src/wxmedit_frame.cpp:1199
 msgid "Sort the selected or all lines in descending order"
-msgstr ""
-"தேர்ந்தெடுக்கப்பட்ட அல்லது அனைத்து வரிகளையும் இறங்கு வரிசையில் "
-"வரிசைப்படுத்து"
+msgstr "தேர்ந்தெடுக்கப்பட்ட அல்லது அனைத்து வரிகளையும் இறங்கு வரிசையில் வரிசைப்படுத்து"
 
-#: src/wxmedit_frame.cpp:1189
+#: src/wxmedit_frame.cpp:1201
 msgid "Sort Lines (A&scending, CaseSensitive)"
 msgstr "வரிகளை வரிசைப்படுத்து (ஏறுதல், வழக்கு உணர்திறன்) (&s)"
 
-#: src/wxmedit_frame.cpp:1189
+#: src/wxmedit_frame.cpp:1201
 msgid "Sort lines in ascending order and with case-sensitive"
-msgstr ""
-"ஏறும் வரிசையில் மற்றும் வழக்கு-உணர்திறன் கொண்ட வரிகளை வரிசைப்படுத்து"
+msgstr "ஏறும் வரிசையில் மற்றும் வழக்கு-உணர்திறன் கொண்ட வரிகளை வரிசைப்படுத்து"
 
-#: src/wxmedit_frame.cpp:1190
+#: src/wxmedit_frame.cpp:1202
 msgid "Sort Lines (D&escending, CaseSensitive)"
 msgstr "வரிகளை வரிசைப்படுத்து (இறங்கு, வழக்கு உணர்திறன்) (&e)"
 
-#: src/wxmedit_frame.cpp:1190
+#: src/wxmedit_frame.cpp:1202
 msgid "Sort lines in descending order and with case-sensitive"
-msgstr ""
-"இறங்கு வரிசையில் மற்றும் வழக்கு-உணர்திறன் கொண்ட வரிகளை வரிசைப்படுத்து"
+msgstr "இறங்கு வரிசையில் மற்றும் வழக்கு-உணர்திறன் கொண்ட வரிகளை வரிசைப்படுத்து"
 
-#: src/wxmedit_frame.cpp:1192
+#: src/wxmedit_frame.cpp:1204
 msgid "Sort Lines by &Current Options"
 msgstr "தற்போதைய விருப்பங்களின்படி வரிகளை வரிசைப்படுத்து (&C)"
 
-#: src/wxmedit_frame.cpp:1192
+#: src/wxmedit_frame.cpp:1204
 msgid "Sort the selected or all lines by using current options"
 msgstr ""
-"தற்போதைய விருப்பங்களைப் பயன்படுத்தி தேர்ந்தெடுக்கப்பட்ட அல்லது அனைத்து "
-"வரிகளையும் வரிசைப்படுத்து"
+"தற்போதைய விருப்பங்களைப் பயன்படுத்தி தேர்ந்தெடுக்கப்பட்ட அல்லது அனைத்து வரிகளையும் "
+"வரிசைப்படுத்து"
 
-#: src/wxmedit_frame.cpp:1193
-msgid "Set the sort options"
-msgstr "வரிசை விருப்பங்களை அமை"
-
-#: src/wxmedit_frame.cpp:1193
+#: src/wxmedit_frame.cpp:1205
 msgid "Sort &Options..."
 msgstr "வரிசை விருப்பங்கள்... (&O)"
 
-#: src/wxmedit_frame.cpp:1196
+#: src/wxmedit_frame.cpp:1205
+msgid "Set the sort options"
+msgstr "வரிசை விருப்பங்களை அமை"
+
+#: src/wxmedit_frame.cpp:1208
 msgid "&Search"
 msgstr "தேடு (&S)"
 
-#: src/wxmedit_frame.cpp:1197
+#: src/wxmedit_frame.cpp:1209
 msgid "&Find..."
 msgstr "தேடு... (&F)"
 
-#: src/wxmedit_frame.cpp:1197
+#: src/wxmedit_frame.cpp:1209
 msgid "Find a string"
 msgstr "ஒரு சரம் தேடு"
 
-#: src/wxmedit_frame.cpp:1198
+#: src/wxmedit_frame.cpp:1210
 msgid "Find next occurrence"
 msgstr "அடுத்த நிகழ்வைக் கண்டறி"
 
-#: src/wxmedit_frame.cpp:1199
+#: src/wxmedit_frame.cpp:1211
 msgid "Find previous occurrence"
 msgstr "முந்தைய நிகழ்வைக் கண்டறி"
 
-#: src/wxmedit_frame.cpp:1201
+#: src/wxmedit_frame.cpp:1213
 msgid "&Replace..."
 msgstr "மாற்று... (&R)"
 
-#: src/wxmedit_frame.cpp:1201
+#: src/wxmedit_frame.cpp:1213
 msgid "Replace a string"
 msgstr "ஒரு சரத்தை மாற்று"
 
-#: src/wxmedit_frame.cpp:1203
+#: src/wxmedit_frame.cpp:1215
 msgid "Fin&d/Replace in Files..."
 msgstr "கோப்புகளில் தேடு/மாற்று... (&d)"
 
-#: src/wxmedit_frame.cpp:1203
+#: src/wxmedit_frame.cpp:1215
 msgid "Find or replace a string in files"
 msgstr "கோப்புகளில் ஒரு சரத்தை தேடு அல்லது மாற்று"
 
-#: src/wxmedit_frame.cpp:1204
+#: src/wxmedit_frame.cpp:1216
 msgid "&Show/Hide the Results of Find/Replace in Files"
 msgstr "கோப்புகளில் தேடு/மாற்றுவதற்கான முடிவுகளைக் காட்டு/மறை (&S)"
 
-#: src/wxmedit_frame.cpp:1204
+#: src/wxmedit_frame.cpp:1216
 msgid "Show or hide the results of find or replace a string in files"
 msgstr ""
-"கோப்புகளில் ஒரு சரத்தை தேடுவது அல்லது மாற்றுவதற்கான முடிவுகளைக் "
-"காட்டு அல்லது மறை"
+"கோப்புகளில் ஒரு சரத்தை தேடுவது அல்லது மாற்றுவதற்கான முடிவுகளைக் காட்டு அல்லது மறை"
 
-#: src/wxmedit_frame.cpp:1206
+#: src/wxmedit_frame.cpp:1218
 msgid "&Go To Line..."
 msgstr "வரிக்குச் செல்... (&G)"
 
-#: src/wxmedit_frame.cpp:1206
+#: src/wxmedit_frame.cpp:1218
 msgid "Go to the specified line"
 msgstr "குறிப்பிட்ட வரிக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1207
+#: src/wxmedit_frame.cpp:1219
 msgid "G&o To Position..."
 msgstr "நிலைக்கு செல்... (&o)"
 
-#: src/wxmedit_frame.cpp:1207
+#: src/wxmedit_frame.cpp:1219
 msgid "Go to the specified position"
 msgstr "குறிப்பிட்ட நிலைக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1209
+#: src/wxmedit_frame.cpp:1221
 msgid "Go To L&eft Brace"
 msgstr "இடது அடைப்புக்குறிப்புக்குச் செல் (&e)"
 
-#: src/wxmedit_frame.cpp:1209
+#: src/wxmedit_frame.cpp:1221
 msgid "Go to left brace"
 msgstr "இடது அடைப்புக்குறிப்புக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1210
+#: src/wxmedit_frame.cpp:1222
 msgid "Go To R&ight Brace"
 msgstr "வலது அடைப்புக்குறிப்புக்குச் செல் (&i)"
 
-#: src/wxmedit_frame.cpp:1210
+#: src/wxmedit_frame.cpp:1222
 msgid "Go to right brace"
 msgstr "வலது அடைப்புக்குறிப்புக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1213
-msgid "Toggle bookmark at current line"
-msgstr "தற்போதைய வரியில் புத்தக்குறியை மாற்று"
-
-#: src/wxmedit_frame.cpp:1213 src/wxmedit_frame.cpp:1993
+#: src/wxmedit_frame.cpp:1225 src/wxmedit_frame.cpp:2011
 msgid "Toggle Bookmark"
 msgstr "புத்தக்குறியை மாற்று"
 
-#: src/wxmedit_frame.cpp:1214
-msgid "Go to the next bookmark"
-msgstr "அடுத்த புத்தக்குறிக்குச் செல்"
+#: src/wxmedit_frame.cpp:1225
+msgid "Toggle bookmark at current line"
+msgstr "தற்போதைய வரியில் புத்தக்குறியை மாற்று"
 
-#: src/wxmedit_frame.cpp:1214 src/wxmedit_frame.cpp:1994
+#: src/wxmedit_frame.cpp:1226 src/wxmedit_frame.cpp:2012
 msgid "Go To Next Bookmark"
 msgstr "அடுத்த புத்தக்குறிக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1215
-msgid "Go to the previous bookmark"
-msgstr "முந்தைய புத்தக்குறிக்குச் செல்"
+#: src/wxmedit_frame.cpp:1226
+msgid "Go to the next bookmark"
+msgstr "அடுத்த புத்தக்குறிக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1215 src/wxmedit_frame.cpp:1995
+#: src/wxmedit_frame.cpp:1227 src/wxmedit_frame.cpp:2013
 msgid "Go To Previous Bookmark"
 msgstr "முந்தைய புத்தக்குறிக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1216
-msgid "Clear all bookmarks from current file"
-msgstr "தற்போதைய கோப்பிலிருந்து அனைத்து புத்தக்குறிகளையும் அழி"
+#: src/wxmedit_frame.cpp:1227
+msgid "Go to the previous bookmark"
+msgstr "முந்தைய புத்தக்குறிக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1216 src/wxmedit_frame.cpp:1996
+#: src/wxmedit_frame.cpp:1228 src/wxmedit_frame.cpp:2014
 msgid "Clear All Bookmarks"
 msgstr "அனைத்து புத்தக்குறிகளையும் அழி"
 
-#: src/wxmedit_frame.cpp:1219
+#: src/wxmedit_frame.cpp:1228
+msgid "Clear all bookmarks from current file"
+msgstr "தற்போதைய கோப்பிலிருந்து அனைத்து புத்தக்குறிகளையும் அழி"
+
+#: src/wxmedit_frame.cpp:1231
 msgid "&View"
 msgstr "காண்க (&V)"
 
-#: src/wxmedit_frame.cpp:1220 src/wxmedit_frame.cpp:2954
-#: src/wxmedit_frame.cpp:2961
+#: src/wxmedit_frame.cpp:1232 src/wxmedit_frame.cpp:2973
+#: src/wxmedit_frame.cpp:2980
 msgid "Encoding: "
 msgstr "குறியாக்கம்:"
 
-#: src/wxmedit_frame.cpp:1221
+#: src/wxmedit_frame.cpp:1233
 msgid "All "
 msgstr "அனைத்தும்"
 
-#: src/wxmedit_frame.cpp:1223 src/wxmedit_frame.cpp:2970
-#: src/wxmedit_frame.cpp:2975
+#: src/wxmedit_frame.cpp:1235 src/wxmedit_frame.cpp:2989
+#: src/wxmedit_frame.cpp:2994
 msgid "Syntax Type: "
 msgstr "தொடரியல் வகை:"
 
-#: src/wxmedit_frame.cpp:1225 src/wxmedit_frame.cpp:2987
-#: src/wxmedit_frame.cpp:2992
+#: src/wxmedit_frame.cpp:1237 src/wxmedit_frame.cpp:3006
+#: src/wxmedit_frame.cpp:3011
 msgid "Font Name: "
 msgstr "எழுத்துரு பெயர்:"
 
-#: src/wxmedit_frame.cpp:1226
+#: src/wxmedit_frame.cpp:1238
 msgid "[@]"
 msgstr "[@]"
 
-#: src/wxmedit_frame.cpp:1227
+#: src/wxmedit_frame.cpp:1239
 msgid "[ABCDE]"
 msgstr "[ABCDE]"
 
-#: src/wxmedit_frame.cpp:1228
+#: src/wxmedit_frame.cpp:1240
 msgid "[FGHIJ]"
 msgstr "[FGHIJ]"
 
-#: src/wxmedit_frame.cpp:1229
+#: src/wxmedit_frame.cpp:1241
 msgid "[KLMNO]"
 msgstr "[KLMNO]"
 
-#: src/wxmedit_frame.cpp:1230
+#: src/wxmedit_frame.cpp:1242
 msgid "[PQRST]"
 msgstr "[PQRST]"
 
-#: src/wxmedit_frame.cpp:1231
+#: src/wxmedit_frame.cpp:1243
 msgid "[UVWXYZ]"
 msgstr "[UVWXYZ]"
 
-#: src/wxmedit_frame.cpp:1232
+#: src/wxmedit_frame.cpp:1244
 msgid "[other]"
 msgstr "[மற்ற]"
 
-#: src/wxmedit_frame.cpp:1234 src/wxmedit_frame.cpp:3003
-#: src/wxmedit_frame.cpp:3008
+#: src/wxmedit_frame.cpp:1246 src/wxmedit_frame.cpp:3022
+#: src/wxmedit_frame.cpp:3027
 msgid "Font Size: "
 msgstr "எழுத்துரு அளவு:"
 
-#: src/wxmedit_frame.cpp:1235
+#: src/wxmedit_frame.cpp:1247
 msgid "Set font point-size"
 msgstr "எழுத்துரு புள்ளி-அளவை அமை"
 
-#: src/wxmedit_frame.cpp:1308
-msgid "Change font settings"
-msgstr "எழுத்துரு அமைப்புகளை மாற்று"
-
-#: src/wxmedit_frame.cpp:1308
+#: src/wxmedit_frame.cpp:1320
 msgid "Set Font..."
 msgstr "எழுத்துரு அமை..."
 
-#: src/wxmedit_frame.cpp:1309
+#: src/wxmedit_frame.cpp:1320
+msgid "Change font settings"
+msgstr "எழுத்துரு அமைப்புகளை மாற்று"
+
+#: src/wxmedit_frame.cpp:1321
 msgid "&Fixed Width Mode"
 msgstr "நிலையான அகல பயன்முறை (&F)"
 
-#: src/wxmedit_frame.cpp:1309
+#: src/wxmedit_frame.cpp:1321
 msgid "Set/Unset the font with Fixed Width"
 msgstr "நிலையான அகலத்துடன் எழுத்துருவை அமை/நீக்கு"
 
-#: src/wxmedit_frame.cpp:1312 src/wxmedit_frame.cpp:3027
-#: src/wxmedit_frame.cpp:3032
+#: src/wxmedit_frame.cpp:1324 src/wxmedit_frame.cpp:3046
+#: src/wxmedit_frame.cpp:3051
 msgid "Tab Column: "
 msgstr "தாவல் நெடுவரிசை:"
 
-#: src/wxmedit_frame.cpp:1313
+#: src/wxmedit_frame.cpp:1325
 msgid "Set column of Tab char"
 msgstr "தாவல் எழுத்தின் நெடுவரிசையை அமை"
 
-#: src/wxmedit_frame.cpp:1331 src/wxmedit_frame.cpp:3041
-#: src/wxmedit_frame.cpp:3046
+#: src/wxmedit_frame.cpp:1343 src/wxmedit_frame.cpp:3060
+#: src/wxmedit_frame.cpp:3065
 msgid "Line Spacing: "
 msgstr "வரி இடைவெளி:"
 
-#: src/wxmedit_frame.cpp:1332
+#: src/wxmedit_frame.cpp:1344
 msgid "Set line spacing"
 msgstr "வரி இடைவெளியை அமை"
 
-#: src/wxmedit_frame.cpp:1365
+#: src/wxmedit_frame.cpp:1377
 msgid "&No Wrap"
 msgstr "மடிப்பு இல்லை (&N)"
 
-#: src/wxmedit_frame.cpp:1365
+#: src/wxmedit_frame.cpp:1377
 msgid "Do not wrap lines"
 msgstr "வரிகளை மடிக்க வேண்டாம்"
 
-#: src/wxmedit_frame.cpp:1366
+#: src/wxmedit_frame.cpp:1378
 msgid "Wrap By &Window"
 msgstr "சாளரத்தால் மடி (&W)"
 
-#: src/wxmedit_frame.cpp:1366
+#: src/wxmedit_frame.cpp:1378
 msgid "Wrap the lines by the window width"
 msgstr "சாளர அகலத்தால் வரிகளை மடி"
 
-#: src/wxmedit_frame.cpp:1367
+#: src/wxmedit_frame.cpp:1379
 msgid "Wrap By Column"
 msgstr "நெடுவரிசை மூலம் மடி"
 
-#: src/wxmedit_frame.cpp:1367
+#: src/wxmedit_frame.cpp:1379
 msgid "Wrap the lines by the specified Max Columns"
 msgstr "குறிப்பிட்ட அதிகபட்ச நெடுவரிசைகளால் வரிகளை மடி"
 
-#: src/wxmedit_frame.cpp:1369
+#: src/wxmedit_frame.cpp:1381
 msgid "Display &Bookmark"
 msgstr "புத்தக்குறி காண்பி (&B)"
 
-#: src/wxmedit_frame.cpp:1369
+#: src/wxmedit_frame.cpp:1381
 msgid "Display the Bookmarks"
 msgstr "புத்தக்குறிகளைக் காண்பி"
 
-#: src/wxmedit_frame.cpp:1370
+#: src/wxmedit_frame.cpp:1382
 msgid "&Display Line Number"
 msgstr "வரி எண் காண்பி (&D)"
 
-#: src/wxmedit_frame.cpp:1370
+#: src/wxmedit_frame.cpp:1382
 msgid "Display the Line Numbers"
 msgstr "வரி எண்களைக் காண்பி"
 
-#: src/wxmedit_frame.cpp:1371
+#: src/wxmedit_frame.cpp:1383
 msgid "Show End Of Line"
 msgstr "வரிமுடிவைக் காட்டு"
 
-#: src/wxmedit_frame.cpp:1371
+#: src/wxmedit_frame.cpp:1383
 msgid "Show the sign of EndOfLine"
 msgstr "வரிமுடிவின் அடையாளத்தைக் காட்டு"
 
-#: src/wxmedit_frame.cpp:1372
+#: src/wxmedit_frame.cpp:1384
 msgid "Show Tab Char"
 msgstr "தாவல் எழுத்து காட்டு"
 
-#: src/wxmedit_frame.cpp:1372
+#: src/wxmedit_frame.cpp:1384
 msgid "Show the sign of Tab char"
 msgstr "தாவல் எழுத்தின் அடையாளத்தைக் காட்டு"
 
-#: src/wxmedit_frame.cpp:1373
+#: src/wxmedit_frame.cpp:1385
 msgid "Show Space Char"
 msgstr "இடைவெளி எழுத்து காட்டு"
 
-#: src/wxmedit_frame.cpp:1373
+#: src/wxmedit_frame.cpp:1385
 msgid "Show the sign of Space char"
 msgstr "இடைவெளி எழுத்தின் அடையாளத்தைக் காட்டு"
 
-#: src/wxmedit_frame.cpp:1374
+#: src/wxmedit_frame.cpp:1386
 msgid "Mark Active Line"
 msgstr "செயலில் உள்ள வரியைக் குறி"
 
-#: src/wxmedit_frame.cpp:1374
+#: src/wxmedit_frame.cpp:1386
 msgid "Mark the current line"
 msgstr "தற்போதைய வரியைக் குறி"
 
-#: src/wxmedit_frame.cpp:1375
+#: src/wxmedit_frame.cpp:1387
 msgid "Mark Brace Pair"
 msgstr "அடைப்புக்குறிப்பு இணைக் குறி"
 
-#: src/wxmedit_frame.cpp:1375
+#: src/wxmedit_frame.cpp:1387
 msgid "Mark the BracePair under the caret"
 msgstr "செங்குத்து கோட்டின் கீழ் அடைப்புக்குறிப்புஇணைக் குறி"
 
-#: src/wxmedit_frame.cpp:1377
+#: src/wxmedit_frame.cpp:1389
+#, fuzzy
+msgid "Toggle F&old"
+msgstr "சாளரத்தை மாற்று (&T)"
+
+#: src/wxmedit_frame.cpp:1389
+msgid "Collapse or expand the block at the caret"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1390
+msgid "Fold A&ll"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1390
+#, fuzzy
+msgid "Collapse all foldable blocks"
+msgstr "எல்லா கோப்புகளையும் மூடு"
+
+#: src/wxmedit_frame.cpp:1391
+msgid "&Unfold All"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1391
+msgid "Expand all collapsed blocks"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1393
 msgid "&Text Mode"
 msgstr "உரை பயன்முறை (&T)"
 
-#: src/wxmedit_frame.cpp:1377
+#: src/wxmedit_frame.cpp:1393
 msgid "Change the editing mode to Text-Mode"
 msgstr "திருத்தி பயன்முறையை உரை-பயன்முறையாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1378
+#: src/wxmedit_frame.cpp:1394
 msgid "&Column Mode"
 msgstr "நெடுவரிசை பயன்முறை (&C)"
 
-#: src/wxmedit_frame.cpp:1378
+#: src/wxmedit_frame.cpp:1394
 msgid "Change the editing mode to Column-Mode"
 msgstr "திருத்தி பயன்முறையை நெடுவரிசை-பயன்முறையாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1379
+#: src/wxmedit_frame.cpp:1395
 msgid "&Hex Mode"
 msgstr "பதின்ம பயன்முறை (&H)"
 
-#: src/wxmedit_frame.cpp:1379
+#: src/wxmedit_frame.cpp:1395
 msgid "Change the editing mode to Hex-Mode"
 msgstr "திருத்தி பயன்முறையை பதின்ம-பயன்முறையில் மாற்று"
 
-#: src/wxmedit_frame.cpp:1382
+#: src/wxmedit_frame.cpp:1398
 msgid "&Tools"
 msgstr "கருவிகள் (&T)"
 
-#: src/wxmedit_frame.cpp:1383
+#: src/wxmedit_frame.cpp:1399
 msgid "&Options..."
 msgstr "விருப்பங்கள்... (&O)"
 
-#: src/wxmedit_frame.cpp:1383
+#: src/wxmedit_frame.cpp:1399
 msgid "Change the configuration"
 msgstr "உள்ளமைவை மாற்று"
 
-#: src/wxmedit_frame.cpp:1384
+#: src/wxmedit_frame.cpp:1400
 msgid "&Syntax Highlighting Settings..."
 msgstr "தொடரியல் முன்னிலைப்படுத்தும் அமைப்புகள்... (&S)"
 
-#: src/wxmedit_frame.cpp:1384
+#: src/wxmedit_frame.cpp:1400
 msgid "Change syntax highlighting settings"
 msgstr "தொடரியல் முன்னிலைப்படுத்தும் அமைப்புகளை மாற்று"
 
-#: src/wxmedit_frame.cpp:1386
+#: src/wxmedit_frame.cpp:1402
 msgid "&File Type Associations..."
 msgstr "கோப்பு வகை பதிவுகள்... (&F)"
 
-#: src/wxmedit_frame.cpp:1386 src/wxmedit_frame.cpp:1388
+#: src/wxmedit_frame.cpp:1402 src/wxmedit_frame.cpp:1404
 msgid "Change file type associations"
 msgstr "கோப்பு வகை பதிவுகளை மாற்று"
 
-#: src/wxmedit_frame.cpp:1388
+#: src/wxmedit_frame.cpp:1404
 msgid "&Purge Histories..."
 msgstr "வரலாற்றை தூய்மைப்படுத்துங்கள்... (&P)"
 
-#: src/wxmedit_frame.cpp:1390 src/wxmedit_frame.cpp:3126
+#: src/wxmedit_frame.cpp:1406 src/wxmedit_frame.cpp:3145
 msgid "Has Unicode BOM (Byte-Order Mark)"
 msgstr "ஒருங்குறி பைமுகு (பைட்-முறை குறி) உள்ளது"
 
-#: src/wxmedit_frame.cpp:1391
+#: src/wxmedit_frame.cpp:1407
 msgid "Add/Remove BOM"
 msgstr "பைமுகு ஐச் சேர்/அகற்று"
 
-#: src/wxmedit_frame.cpp:1391
+#: src/wxmedit_frame.cpp:1407
 msgid "Add/Remove Unicode BOM"
 msgstr "ஒருங்குறி பைமுகு சேர்/அகற்று"
 
-#: src/wxmedit_frame.cpp:1393 src/wxmedit_frame.cpp:3141
+#: src/wxmedit_frame.cpp:1409 src/wxmedit_frame.cpp:3160
 msgid "NewLine Char (File Format): "
 msgstr "புதியவரி எழுத்து (கோப்பு வடிவம்):"
 
-#: src/wxmedit_frame.cpp:1394
+#: src/wxmedit_frame.cpp:1410
 msgid "Convert To CRLF/0D0A (Windows/&DOS)"
 msgstr "வதிவஉ/0D0A (சாளரங்கள்/வமுஇ)ஆக மாற்று (&D)"
 
-#: src/wxmedit_frame.cpp:1394
+#: src/wxmedit_frame.cpp:1410
 msgid "Convert the file format to Windows/DOS format"
 msgstr "கோப்பு வடிவமைப்பை சாளரங்கள்/வமுஇ வடிவத்திற்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1395
+#: src/wxmedit_frame.cpp:1411
 msgid "Convert To CR/0D (Classic &Mac OS)"
 msgstr "வதி/0D க்கு மாற்று (பாரம்பரிய மேக்) (&M)"
 
-#: src/wxmedit_frame.cpp:1395
+#: src/wxmedit_frame.cpp:1411
 msgid "Convert the file format to classic Mac OS format"
 msgstr "கோப்பு வடிவமைப்பை பாரம்பரிய மேக் இயக்க வடிவத்திற்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1396
+#: src/wxmedit_frame.cpp:1412
 msgid "Convert To LF/0A (&UNIX/macOS)"
 msgstr "வஉ/0A (&யுனிக்சு/மேக்) ஆக மாற்று"
 
-#: src/wxmedit_frame.cpp:1396
+#: src/wxmedit_frame.cpp:1412
 msgid "Convert the file format to UNIX/macOS format"
 msgstr "கோப்பு வடிவமைப்பை யுனிக்சு/மேக் வடிவத்திற்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1397 src/wxmedit_frame.cpp:3157
+#: src/wxmedit_frame.cpp:1413 src/wxmedit_frame.cpp:3176
 msgid "Press Enter to Insert NewLine Char: "
 msgstr "புதியவரி எழுத்தைச் செருக உள்ளிடை அழுத்தவும்:"
 
-#: src/wxmedit_frame.cpp:1398
-msgid "Insert CR&LF chars when pressing Enter key"
-msgstr "உள்ளிடு விசையை அழுத்தும்போது வதிவஉ எழுத்துக்களைச் செருகு (&L)"
-
-#: src/wxmedit_frame.cpp:1398
+#: src/wxmedit_frame.cpp:1414
 msgid "Insert CRLF/0D0A (Windows/&DOS)"
 msgstr "வதிவஉ/0D0A (சாளரங்கள்/வமுஇ) செருகு (&D)"
 
-#: src/wxmedit_frame.cpp:1399
-msgid "Insert CR char when pressing Enter key"
-msgstr "உள்ளிடு விசையை அழுத்தும்போது வதி எழுத்தைச் செருகு"
+#: src/wxmedit_frame.cpp:1414
+msgid "Insert CR&LF chars when pressing Enter key"
+msgstr "உள்ளிடு விசையை அழுத்தும்போது வதிவஉ எழுத்துக்களைச் செருகு (&L)"
 
-#: src/wxmedit_frame.cpp:1399
+#: src/wxmedit_frame.cpp:1415
 msgid "Insert CR/0D (Classic &Mac OS)"
 msgstr "வதி/0D ஐ செருகு (பாரம்பரிய மேக்) (&M)"
 
-#: src/wxmedit_frame.cpp:1400
-msgid "Insert LF char when pressing Enter key"
-msgstr "உள்ளிடு விசையை அழுத்தும்போது வஉ எழுத்து ஐச் செருகு"
+#: src/wxmedit_frame.cpp:1415
+msgid "Insert CR char when pressing Enter key"
+msgstr "உள்ளிடு விசையை அழுத்தும்போது வதி எழுத்தைச் செருகு"
 
-#: src/wxmedit_frame.cpp:1400
+#: src/wxmedit_frame.cpp:1416
 msgid "Insert LF/0A (&UNIX/macOS)"
 msgstr "வஉ/0A (யுனிக்சு/மேக்) செருகு (&U)"
 
-#: src/wxmedit_frame.cpp:1402
+#: src/wxmedit_frame.cpp:1416
+msgid "Insert LF char when pressing Enter key"
+msgstr "உள்ளிடு விசையை அழுத்தும்போது வஉ எழுத்து ஐச் செருகு"
+
+#: src/wxmedit_frame.cpp:1418
 msgid "Convert File &Encoding..."
 msgstr "கோப்பு குறியாக்கத்தை மாற்று... (&E)"
 
-#: src/wxmedit_frame.cpp:1402
+#: src/wxmedit_frame.cpp:1418
 msgid "Convert to the specified encoding"
 msgstr "குறிப்பிட்ட குறியாக்கத்திற்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1404
+#: src/wxmedit_frame.cpp:1420
 msgid "Convert &Chinese Char"
 msgstr "சீன எழுத்துக்களை மாற்று (&C)"
 
-#: src/wxmedit_frame.cpp:1405
-msgid ""
-"Convert simplified Chinese chars to traditional Chinese chars in the file"
-msgstr ""
-"எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை கோப்பில் உள்ள பாரம்பரிய சீன "
-"எழுத்துக்களாக மாற்று"
-
-#: src/wxmedit_frame.cpp:1405
+#: src/wxmedit_frame.cpp:1421
 msgid "File: Simplified Chinese to &Traditional Chinese"
 msgstr "கோப்பு: பாரம்பரிய சீன முதல் எளிமைப்படுத்தப்பட்ட சீன (&T)"
 
-#: src/wxmedit_frame.cpp:1406
+#: src/wxmedit_frame.cpp:1421
 msgid ""
-"Convert traditional Chinese chars to simplified Chinese chars in the file"
-msgstr ""
-"பாரம்பரிய சீன எழுத்துக்களை கோப்பில் எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை "
-"மாற்று"
+"Convert simplified Chinese chars to traditional Chinese chars in the file"
+msgstr "எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை கோப்பில் உள்ள பாரம்பரிய சீன எழுத்துக்களாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1406
+#: src/wxmedit_frame.cpp:1422
 msgid "File: Traditional Chinese to &Simplified Chinese"
 msgstr "கோப்பு: எளிமைப்படுத்தப்பட்ட சீன மொழிக்கு பாரம்பரிய சீன (&S)"
 
-#: src/wxmedit_frame.cpp:1407
-msgid "Convert Japanese Kanji to traditional Chinese chars in the file"
-msgstr "சப்பானிய காஞ்சியை கோப்பில் பாரம்பரிய சீன எழுத்துக்களாக மாற்று"
+#: src/wxmedit_frame.cpp:1422
+msgid ""
+"Convert traditional Chinese chars to simplified Chinese chars in the file"
+msgstr "பாரம்பரிய சீன எழுத்துக்களை கோப்பில் எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை மாற்று"
 
-#: src/wxmedit_frame.cpp:1407
+#: src/wxmedit_frame.cpp:1423
 msgid "File: Japanese Kanji to Tr&aditional Chinese"
 msgstr "கோப்பு: சப்பானிய காஞ்சி முதல் பாரம்பரிய சீனாவாக (&a)"
 
-#: src/wxmedit_frame.cpp:1408
-msgid "Convert Japanese Kanji to simplified Chinese chars in the file"
-msgstr ""
-"கோப்பில் உள்ள சீன எழுத்துக்களை எளிமைப்படுத்திய சப்பானிய காஞ்சியை மாற்று"
+#: src/wxmedit_frame.cpp:1423
+msgid "Convert Japanese Kanji to traditional Chinese chars in the file"
+msgstr "சப்பானிய காஞ்சியை கோப்பில் பாரம்பரிய சீன எழுத்துக்களாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1408
+#: src/wxmedit_frame.cpp:1424
 msgid "File: Japanese Kanji to Si&mplified Chinese"
 msgstr "கோப்பு: சப்பானிய காஞ்சி முதல் எளிமைப்படுத்தப்பட்ட சீனாவாக (&m)"
 
-#: src/wxmedit_frame.cpp:1409
-msgid "Convert Chinese chars to Japanese Kanji in the file"
-msgstr "சீன எழுத்துக்களை கோப்பில் சப்பானிய காஞ்சிக்கு மாற்று"
+#: src/wxmedit_frame.cpp:1424
+msgid "Convert Japanese Kanji to simplified Chinese chars in the file"
+msgstr "கோப்பில் உள்ள சீன எழுத்துக்களை எளிமைப்படுத்திய சப்பானிய காஞ்சியை மாற்று"
 
-#: src/wxmedit_frame.cpp:1409
+#: src/wxmedit_frame.cpp:1425
 msgid "File: Chinese to &Japanese Kanji"
 msgstr "கோப்பு: சீன முதல் சப்பானிய காஞ்சிக்கு (&J)"
 
-#: src/wxmedit_frame.cpp:1411
+#: src/wxmedit_frame.cpp:1425
+msgid "Convert Chinese chars to Japanese Kanji in the file"
+msgstr "சீன எழுத்துக்களை கோப்பில் சப்பானிய காஞ்சிக்கு மாற்று"
+
+#: src/wxmedit_frame.cpp:1427
 msgid "Clipboard: Simplified Chinese to T&raditional Chinese"
 msgstr "இடைநிலைப் பலகை: பாரம்பரிய சீனர்களுக்கு எளிமைப்படுத்தப்பட்ட சீன (&r)"
 
-#: src/wxmedit_frame.cpp:1411
+#: src/wxmedit_frame.cpp:1427
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the "
 "clipboard"
 msgstr ""
-"எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை இடைநிலைப் பலகையில் பாரம்பரிய சீன "
-"எழுத்துக்களாக மாற்று"
+"எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை இடைநிலைப் பலகையில் பாரம்பரிய சீன எழுத்துக்களாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1412
+#: src/wxmedit_frame.cpp:1428
 msgid "Clipboard: Traditional Chinese to S&implified Chinese"
 msgstr "இடைநிலைப் பலகை: பாரம்பரிய சீனா முதல் எளிமைப்படுத்தப்பட்ட சீனாவாக (&i)"
 
-#: src/wxmedit_frame.cpp:1412
+#: src/wxmedit_frame.cpp:1428
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the "
 "clipboard"
 msgstr ""
-"இடைநிலைப் பலகையில் பாரம்பரிய சீன எழுத்துக்களை எளிமைப்படுத்தப்பட்ட சீன "
-"எழுத்துக்களை மாற்று"
+"இடைநிலைப் பலகையில் பாரம்பரிய சீன எழுத்துக்களை எளிமைப்படுத்தப்பட்ட சீன எழுத்துக்களை மாற்று"
 
-#: src/wxmedit_frame.cpp:1413
+#: src/wxmedit_frame.cpp:1429
 msgid "Clipboard: Japanese Kanji to Tra&ditional Chinese"
 msgstr "இடைநிலைப் பலகை: சப்பானிய காஞ்சி முதல் பாரம்பரிய சீனாவாக (&d)"
 
-#: src/wxmedit_frame.cpp:1413
+#: src/wxmedit_frame.cpp:1429
 msgid "Convert Japanese Kanji to traditional Chinese chars in the clipboard"
-msgstr ""
-"இடைநிலைப் பலகையில் சப்பானிய காஞ்சியை பாரம்பரிய சீன எழுத்துக்களாக மாற்று"
+msgstr "இடைநிலைப் பலகையில் சப்பானிய காஞ்சியை பாரம்பரிய சீன எழுத்துக்களாக மாற்று"
 
-#: src/wxmedit_frame.cpp:1414
+#: src/wxmedit_frame.cpp:1430
 msgid "Clipboard: Japanese Kanji to Sim&plified Chinese"
 msgstr "இடைநிலைப் பலகை: சப்பானிய காஞ்சி முதல் எளிமைப்படுத்திய சீனாவாக  (&p)"
 
-#: src/wxmedit_frame.cpp:1414
+#: src/wxmedit_frame.cpp:1430
 msgid "Convert Japanese Kanji to simplified Chinese chars in the clipboard"
-msgstr ""
-"இடைநிலைப் பலகையில் சீன எழுத்துக்களை எளிமைப்படுத்திய சப்பானிய காஞ்சியை மாற்று"
+msgstr "இடைநிலைப் பலகையில் சீன எழுத்துக்களை எளிமைப்படுத்திய சப்பானிய காஞ்சியை மாற்று"
 
-#: src/wxmedit_frame.cpp:1415
+#: src/wxmedit_frame.cpp:1431
 msgid "Clipboard: Chinese to Japanese &Kanji"
 msgstr "இடைநிலைப் பலகை: சப்பானிய மற்றும் கஞ்சிக்கு சீன (&K)"
 
-#: src/wxmedit_frame.cpp:1415
+#: src/wxmedit_frame.cpp:1431
 msgid "Convert Chinese chars to Japanese Kanji in the clipboard"
 msgstr "இடைநிலைப் பலகையில் சீன எழுத்துக்களை சப்பானிய காஞ்சிக்கு மாற்று"
 
-#: src/wxmedit_frame.cpp:1417
+#: src/wxmedit_frame.cpp:1433
 msgid "&Word Count..."
 msgstr "சொல் எண்ணிக்கை... (&W)"
 
-#: src/wxmedit_frame.cpp:1417
+#: src/wxmedit_frame.cpp:1433
 msgid "Count the words and chars of the file or selection"
 msgstr "கோப்பு அல்லது தேர்வின் சொற்களையும் எழுத்துகளையும் எண்ணுங்கள்"
 
-#: src/wxmedit_frame.cpp:1420
+#: src/wxmedit_frame.cpp:1436
 msgid "&Window"
 msgstr "சாளரம் (&W)"
 
-#: src/wxmedit_frame.cpp:1421
+#: src/wxmedit_frame.cpp:1437
 msgid "&Toggle Window"
 msgstr "சாளரத்தை மாற்று (&T)"
 
-#: src/wxmedit_frame.cpp:1421
+#: src/wxmedit_frame.cpp:1437
 msgid "Switch to the previous active window"
 msgstr "முந்தைய செயலில் உள்ள சாளரத்திற்கு மாறு"
 
-#: src/wxmedit_frame.cpp:1422
+#: src/wxmedit_frame.cpp:1438
 msgid "&Previous Window"
 msgstr "முந்தைய சாளரம் (&P)"
 
-#: src/wxmedit_frame.cpp:1422
+#: src/wxmedit_frame.cpp:1438
 msgid "Activate the previous window"
 msgstr "முந்தைய சாளரத்தை செயல்படுத்து"
 
-#: src/wxmedit_frame.cpp:1423
+#: src/wxmedit_frame.cpp:1439
 msgid "&Next Window"
 msgstr "அடுத்த சாளரம் (&N)"
 
-#: src/wxmedit_frame.cpp:1423
+#: src/wxmedit_frame.cpp:1439
 msgid "Activate the next window"
 msgstr "அடுத்த சாளரத்தை செயல்படுத்து"
 
-#: src/wxmedit_frame.cpp:1426
+#: src/wxmedit_frame.cpp:1442
 msgid "&Help"
 msgstr "உதவி (&H)"
 
-#: src/wxmedit_frame.cpp:1427
+#: src/wxmedit_frame.cpp:1443
 msgid "&Check for updates..."
 msgstr "புதுப்பிப்புகளைச் சரிபார்... (&C)"
 
-#: src/wxmedit_frame.cpp:1427
-msgid "Check for new versions of wxMEdit"
+#: src/wxmedit_frame.cpp:1443
+msgid "Check for new versions of wxDEdit"
 msgstr "சாஃபிதிருத்தி இன் புதிய பதிப்புகளைச் சரிபார்"
 
-#: src/wxmedit_frame.cpp:1428
-msgid "&About wxMEdit..."
+#: src/wxmedit_frame.cpp:1444
+msgid "&About wxDEdit..."
 msgstr "சாஃபிதிருத்தி பற்றி... (&A)"
 
-#: src/wxmedit_frame.cpp:1428
+#: src/wxmedit_frame.cpp:1444
 msgid "Show about dialog"
 msgstr "பற்றி உரையாடலை காட்டு"
 
-#: src/wxmedit_frame.cpp:1432
+#: src/wxmedit_frame.cpp:1448
 msgid "Move caret left one char"
 msgstr "செங்குத்து கோட்டை இடது ஒரு எழுத்து நகர்த்து"
 
-#: src/wxmedit_frame.cpp:1433
+#: src/wxmedit_frame.cpp:1449
 msgid "Move caret right one char"
 msgstr "செங்குத்து கோட்டை வலது ஒரு எழுத்து நகர்த்து"
 
-#: src/wxmedit_frame.cpp:1434
+#: src/wxmedit_frame.cpp:1450
 msgid "Move caret up one line"
 msgstr "செங்குத்து கோட்டை ஒரு வரி மேலே நகர்த்து"
 
-#: src/wxmedit_frame.cpp:1435
+#: src/wxmedit_frame.cpp:1451
 msgid "Move caret down one line"
 msgstr "செங்குத்து கோட்டை ஒரு வரி கீழே நகர்த்து"
 
-#: src/wxmedit_frame.cpp:1436
+#: src/wxmedit_frame.cpp:1452
 msgid "Go to begin of line"
 msgstr "வரியின் தொடக்கத்திற்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1437
+#: src/wxmedit_frame.cpp:1453
 msgid "Go to end of line"
 msgstr "வரிமுடிவுக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1438
+#: src/wxmedit_frame.cpp:1454
 msgid "Go to begin of document"
 msgstr "ஆவணத்தின் தொடங்கத்திற்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1439
+#: src/wxmedit_frame.cpp:1455
 msgid "Go to end of document"
 msgstr "ஆவணத்தின் முடிவுக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1440
+#: src/wxmedit_frame.cpp:1456
 msgid "Go to previous page"
 msgstr "முந்தைய பக்கத்திற்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1441
+#: src/wxmedit_frame.cpp:1457
 msgid "Go to next page"
 msgstr "அடுத்த பக்கத்திற்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1442
+#: src/wxmedit_frame.cpp:1458
 msgid "Go to previous word"
 msgstr "முந்தைய சொல்லுக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1443
+#: src/wxmedit_frame.cpp:1459
 msgid "Go to next word"
 msgstr "அடுத்த சொல்லூக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:1445
+#: src/wxmedit_frame.cpp:1461
 msgid "Move caret left one char and select"
 msgstr "செங்குத்து கோட்டை இடதுபுறமாக நகர்த்தி தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1446
+#: src/wxmedit_frame.cpp:1462
 msgid "Move caret right one char and select"
 msgstr "செங்குத்து கோட்டை வலதுபுறமாக நகர்த்தி தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1447
+#: src/wxmedit_frame.cpp:1463
 msgid "Move caret up one line and select"
 msgstr "செங்குத்து கோட்டை ஒரு வரி மேலே நகர்த்தி தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1448
+#: src/wxmedit_frame.cpp:1464
 msgid "Move caret down one line and select"
 msgstr "செங்குத்து கோட்டை ஒரு வரி கீழே நகர்த்தி தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1449
+#: src/wxmedit_frame.cpp:1465
 msgid "Go to begin of line and select"
 msgstr "வரியின் தொடக்கதிற்கு சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1450
+#: src/wxmedit_frame.cpp:1466
 msgid "Go to end of line and select"
 msgstr "வரிமுடிவுக்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1451
+#: src/wxmedit_frame.cpp:1467
 msgid "Go to begin of document and select"
 msgstr "ஆவணத்தைத் தொடங்கி தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1452
+#: src/wxmedit_frame.cpp:1468
 msgid "Go to end of document and select"
 msgstr "ஆவணத்தின் முடிவுக்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1453
+#: src/wxmedit_frame.cpp:1469
 msgid "Go to previous page and select"
 msgstr "முந்தைய பக்கத்திற்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1454
+#: src/wxmedit_frame.cpp:1470
 msgid "Go to next page and select"
 msgstr "அடுத்த பக்கத்திற்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1455
+#: src/wxmedit_frame.cpp:1471
 msgid "Go to previous word and select"
 msgstr "முந்தைய சொல்லுக்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1456
+#: src/wxmedit_frame.cpp:1472
 msgid "Go to next word and select"
 msgstr "அடுத்த சொல்லுக்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1457
+#: src/wxmedit_frame.cpp:1473
 msgid "Go to left brace and select"
 msgstr "இடது அடைப்புக்குறிப்புக்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1458
+#: src/wxmedit_frame.cpp:1474
 msgid "Go to right brace and select"
 msgstr "வலது அடைப்புக்குறிப்புக்குச் சென்று தேர்ந்தெடு"
 
-#: src/wxmedit_frame.cpp:1460
+#: src/wxmedit_frame.cpp:1476
 msgid "Scroll text up one line"
 msgstr "உரையை ஒரு வரி மேலே உருட்டவும்"
 
-#: src/wxmedit_frame.cpp:1461
+#: src/wxmedit_frame.cpp:1477
 msgid "Scroll text down one line"
 msgstr "உரையை ஒரு வரி கீழே உருட்டவும்"
 
-#: src/wxmedit_frame.cpp:1462
+#: src/wxmedit_frame.cpp:1478
 msgid "Scroll text up one page"
 msgstr "உரையை ஒரு பக்கத்திற்கு மேலே உருட்டவும்"
 
-#: src/wxmedit_frame.cpp:1463
+#: src/wxmedit_frame.cpp:1479
 msgid "Scroll text down one page"
 msgstr "உரையை ஒரு பக்கத்திற்கு கீழே உருட்டவும்"
 
-#: src/wxmedit_frame.cpp:1464
+#: src/wxmedit_frame.cpp:1480
 msgid "Scroll text left"
 msgstr "உரையை உருட்டவும் இடது"
 
-#: src/wxmedit_frame.cpp:1465
+#: src/wxmedit_frame.cpp:1481
 msgid "Scroll text right"
 msgstr "உரையை உருட்டவும் வலது"
 
-#: src/wxmedit_frame.cpp:1467
+#: src/wxmedit_frame.cpp:1483
 msgid "Insert one NewLine char"
 msgstr "ஒரு புதியவரி எழுத்து செருகு"
 
-#: src/wxmedit_frame.cpp:1468
+#: src/wxmedit_frame.cpp:1484
 msgid "Insert one NewLine char without indentation"
 msgstr "உள்தள்ளல் இல்லாமல் ஒரு புதியவரி எழுத்து செருகு"
 
-#: src/wxmedit_frame.cpp:1469
+#: src/wxmedit_frame.cpp:1485
 msgid "Insert one Tab char or indent lines"
 msgstr "ஒரு தாவல் எழுத்து அல்லது உள்தள்ளல் வரிகளைச் செருகு"
 
-#: src/wxmedit_frame.cpp:1470
+#: src/wxmedit_frame.cpp:1486
 msgid "Delete one char to the left of the caret"
 msgstr "செங்குத்து கோட்டின் இடதுபுறத்தில் ஒரு எழுத்தை நீக்கவும்"
 
-#: src/wxmedit_frame.cpp:1472
+#: src/wxmedit_frame.cpp:1488
 msgid "Delete a word left from the caret"
 msgstr "செங்குத்து கோட்டிலிருந்து எஞ்சியிருக்கும் ஒரு சொல்லை நீக்கவும்"
 
-#: src/wxmedit_frame.cpp:1473
+#: src/wxmedit_frame.cpp:1489
 msgid "Delete a word right from the caret"
 msgstr "செங்குத்து கோட்டிலிருந்து ஒரு சொல்லை நீக்கவும்"
 
-#: src/wxmedit_frame.cpp:1475
+#: src/wxmedit_frame.cpp:1491
 msgid "Toggle Insert/Overwrite Mode"
 msgstr "செருகு/மேலெழுதும் பயன்முறையை மாற்று"
 
-#: src/wxmedit_frame.cpp:1959
+#: src/wxmedit_frame.cpp:1977
 msgid "New File"
 msgstr "புதிய கோப்பு"
 
-#: src/wxmedit_frame.cpp:1960 src/wxmedit_frame.cpp:3209
+#: src/wxmedit_frame.cpp:1978 src/wxmedit_frame.cpp:3228
 msgid "Open File"
 msgstr "கோப்பு திற"
 
-#: src/wxmedit_frame.cpp:1962
+#: src/wxmedit_frame.cpp:1980
 msgid "Save All Files"
 msgstr "எல்லா கோப்புகளையும் சேமி"
 
-#: src/wxmedit_frame.cpp:1963
+#: src/wxmedit_frame.cpp:1981
 msgid "Close File"
 msgstr "கோப்பை மூடு"
 
-#: src/wxmedit_frame.cpp:1964
+#: src/wxmedit_frame.cpp:1982
 msgid "Close All Files"
 msgstr "எல்லா கோப்புகளையும் மூடு"
 
-#: src/wxmedit_frame.cpp:1967
+#: src/wxmedit_frame.cpp:1985
 msgid "Undo"
 msgstr "செயல்தவிர்"
 
-#: src/wxmedit_frame.cpp:1968
+#: src/wxmedit_frame.cpp:1986
 msgid "Redo"
 msgstr "மீண்டும்"
 
-#: src/wxmedit_frame.cpp:1971
+#: src/wxmedit_frame.cpp:1989
 msgid "Cut"
 msgstr "வெட்டு"
 
-#: src/wxmedit_frame.cpp:1972
+#: src/wxmedit_frame.cpp:1990
 msgid "Copy"
 msgstr "நகலெடு"
 
-#: src/wxmedit_frame.cpp:1973
+#: src/wxmedit_frame.cpp:1991
 msgid "Paste"
 msgstr "ஒட்டு"
 
-#: src/wxmedit_frame.cpp:1979
+#: src/wxmedit_frame.cpp:1997
 msgid "Increase Indent"
 msgstr "உள்தள்ளலை அதிகரி"
 
-#: src/wxmedit_frame.cpp:1980
+#: src/wxmedit_frame.cpp:1998
 msgid "Decrease Indent"
 msgstr "உள்தள்ளல் குறை"
 
-#: src/wxmedit_frame.cpp:1984
+#: src/wxmedit_frame.cpp:2002
 msgid "Uncomment"
 msgstr "கருத்திநீக்கு"
 
-#: src/wxmedit_frame.cpp:1987
+#: src/wxmedit_frame.cpp:2005
 msgid "Find"
 msgstr "தேடு"
 
-#: src/wxmedit_frame.cpp:1988
+#: src/wxmedit_frame.cpp:2006
 msgid "Find Next"
 msgstr "அடுத்ததை தேடு"
 
-#: src/wxmedit_frame.cpp:1989
+#: src/wxmedit_frame.cpp:2007
 msgid "Find Previous"
 msgstr "முந்தையதைக் தேடு"
 
-#: src/wxmedit_frame.cpp:1999
+#: src/wxmedit_frame.cpp:2017
 msgid "No Line Wrap"
 msgstr "வரி மடிப்பு இல்லை"
 
-#: src/wxmedit_frame.cpp:2000
+#: src/wxmedit_frame.cpp:2018
 msgid "Wrap Lines by Window"
 msgstr "சாளரத்தின் மூலம் வரிகளை மடி"
 
-#: src/wxmedit_frame.cpp:2001
+#: src/wxmedit_frame.cpp:2019
 msgid "Wrap Lines by Max Columns"
 msgstr "அதிகபட்ச நெடுவரிசைகளால் வரிகளை மடி"
 
-#: src/wxmedit_frame.cpp:2005
+#: src/wxmedit_frame.cpp:2023
 msgid "Column Mode"
 msgstr "நெடுவரிசை பயன்முறை"
 
-#: src/wxmedit_frame.cpp:201 src/wxmedit_frame.cpp:202
-msgid "Current maintainer of wxMEdit"
-msgstr "சாஃபிதிருத்தியின் தற்போதைய பராமரிப்பாளர்"
-
-#: src/wxmedit_frame.cpp:2025
+#: src/wxmedit_frame.cpp:2044
 msgid "Find/Replace in Files Results"
 msgstr "கோப்புகளின் முடிவுகளில் தேடு/மாற்று"
 
-#: src/wxmedit_frame.cpp:203
-msgid "Creator of MadEdit"
-msgstr "பித்துதிருத்தியை உருவாக்கியவர்"
-
-#: src/wxmedit_frame.cpp:2033
+#: src/wxmedit_frame.cpp:2052
 msgid "Information Window"
 msgstr "தகவல் சாளரம்"
 
-#: src/wxmedit_frame.cpp:204
-msgid "Translator for Japanese"
-msgstr "சப்பானிய மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:205
-msgid "Translator for Italian"
-msgstr "இத்தாலிய மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:206
-msgid "Translator for Spanish"
-msgstr "ச்பானிச் மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:207 src/wxmedit_frame.cpp:208
-msgid "Translator for Traditional Chinese"
-msgstr "பாரம்பரிய சீன மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:209 src/wxmedit_frame.cpp:211
-msgid "Translator for Russian"
-msgstr "ரச்ய மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:212
-msgid "Translator for German"
-msgstr "செர்மன் மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:213
-msgid "Translator for Polish"
-msgstr "போலந்து மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:214
-msgid "Translator for French"
-msgstr "பிரஞ்சு மொழிபெயர்ப்பாளர்"
-
-#: src/wxmedit_frame.cpp:215 src/wxmedit_frame.cpp:216
-#: src/wxmedit_frame.cpp:217 src/wxmedit_frame.cpp:218
-#: src/wxmedit_frame.cpp:219 src/wxmedit_frame.cpp:220
-#: src/wxmedit_frame.cpp:221
-msgid "Patch submitter for wxMEdit/MadEdit"
-msgstr "சாஃபிதிருத்தி/பித்துதிருத்திக்கான ஒட்டு சமர்ப்பிப்பாளர்"
-
-#: src/wxmedit_frame.cpp:222
-msgid "Creator of Gentoo package wxmedit"
-msgstr "சென்டூ சாஃபிதிருத்தி தொகுப்பை உருவாக்கியவர்"
-
-#: src/wxmedit_frame.cpp:223
-msgid "Creator of wxmedit package in AUR"
-msgstr "அவுரில் சாஃபிதிருத்தி தொகுப்பை உருவாக்கியவர்"
-
-#: src/wxmedit_frame.cpp:224 src/wxmedit_frame.cpp:225
-msgid "Maintainer of wxmedit package in AUR"
-msgstr "அவுரில் சாஃபிதிருத்தி தொகுப்பை பராமரிப்பவர்"
-
-#: src/wxmedit_frame.cpp:2593
+#: src/wxmedit_frame.cpp:2612
 #, c-format
 msgid "NoName%d"
 msgstr "பெயரில்லா%d"
 
-#: src/wxmedit_frame.cpp:2630
+#: src/wxmedit_frame.cpp:2649
 msgid "This is a Directory:"
 msgstr "இது ஒரு அடைவு:"
 
-#: src/wxmedit_frame.cpp:2639
+#: src/wxmedit_frame.cpp:2658
 msgid "This file does not exist:"
 msgstr "இந்த கோப்பு இல்லை:"
 
-#: src/wxmedit_frame.cpp:2657
+#: src/wxmedit_frame.cpp:2676
 msgid "Cannot access this file:"
 msgstr "இந்த கோப்பை அணுக முடியாது:"
 
-#: src/wxmedit_frame.cpp:2696
+#: src/wxmedit_frame.cpp:2715
 msgid "Cannot load this file:"
 msgstr "இந்த கோப்பை ஏற்ற முடியாது:"
 
-#: src/wxmedit_frame.cpp:3130 src/wxmedit_frame.cpp:3136
+#: src/wxmedit_frame.cpp:3149 src/wxmedit_frame.cpp:3155
 msgid "Has No Unicode BOM (Byte-Order Mark)"
 msgstr "ஒருங்குறி பைமுகு இல்லை (பைட்-முறை குறி)"
 
-#: src/wxmedit_frame.cpp:3333
+#: src/wxmedit_frame.cpp:3352
 msgid "Close all files in this foler and in all the subfolers:"
-msgstr ""
-"இந்த கோப்புறையிலும் அனைத்து துணை கோப்புறைகளிலும் உள்ள எல்லா கோப்புகளையும் "
-"மூடு:"
+msgstr "இந்த கோப்புறையிலும் அனைத்து துணை கோப்புறைகளிலும் உள்ள எல்லா கோப்புகளையும் மூடு:"
 
-#: src/wxmedit_frame.cpp:3468
-msgid "Previewing"
-msgstr "முன்னோட்டம்"
-
-#: src/wxmedit_frame.cpp:3468
+#: src/wxmedit_frame.cpp:3487
 msgid ""
 "There was a problem previewing.\n"
 "Perhaps your current printer is not set correctly?"
@@ -3898,15 +3945,15 @@ msgstr ""
 "முன்னோட்டமிடுவதில் சிக்கல் இருந்தது.\n"
 "உங்கள் தற்போதைய அச்சுப்பொறி சரியாக அமைக்கப்படவில்லை?"
 
-#: src/wxmedit_frame.cpp:3472
-msgid "wxMEdit Print Preview"
+#: src/wxmedit_frame.cpp:3487
+msgid "Previewing"
+msgstr "முன்னோட்டம்"
+
+#: src/wxmedit_frame.cpp:3491
+msgid "wxDEdit Print Preview"
 msgstr "சாஃபிதிருத்தி அச்சு முன்னோட்டம்"
 
-#: src/wxmedit_frame.cpp:3497
-msgid "Printing"
-msgstr "அச்சிடுதல்"
-
-#: src/wxmedit_frame.cpp:3497
+#: src/wxmedit_frame.cpp:3516
 msgid ""
 "There was a problem printing.\n"
 "Perhaps your current printer is not set correctly?"
@@ -3914,57 +3961,119 @@ msgstr ""
 "அச்சிடுவதில் சிக்கல் இருந்தது.\n"
 "உங்கள் தற்போதைய அச்சுப்பொறி சரியாக அமைக்கப்படவில்லை?"
 
-#: src/wxmedit_frame.cpp:3825 src/wxmedit_frame.cpp:3868
+#: src/wxmedit_frame.cpp:3516
+msgid "Printing"
+msgstr "அச்சிடுதல்"
+
+#: src/wxmedit_frame.cpp:3844 src/wxmedit_frame.cpp:3887
 msgid "ASCII characters"
 msgstr "தபஅநிகு எழுத்துக்கள்"
 
-#: src/wxmedit_frame.cpp:3825 src/wxmedit_frame.cpp:3868
+#: src/wxmedit_frame.cpp:3844 src/wxmedit_frame.cpp:3887
 msgid "Japanese characters"
 msgstr "சப்பானிய எழுத்துக்கள்"
 
-#: src/wxmedit_frame.cpp:3826 src/wxmedit_frame.cpp:3869
+#: src/wxmedit_frame.cpp:3845 src/wxmedit_frame.cpp:3888
 msgid "Korean characters"
 msgstr "கொரிய கதாபாத்திரங்கள்"
 
-#: src/wxmedit_frame.cpp:3826 src/wxmedit_frame.cpp:3869
+#: src/wxmedit_frame.cpp:3845 src/wxmedit_frame.cpp:3888
 msgid "other characters"
 msgstr "மற்ற எழுத்துக்கள்"
 
-#: src/wxmedit_frame.cpp:3828 src/wxmedit_frame.cpp:3871
+#: src/wxmedit_frame.cpp:3847 src/wxmedit_frame.cpp:3890
 msgid "Choose the characters you want to convert:"
 msgstr "நீங்கள் மாற்ற விரும்பும் எழுத்துக்களைத் தேர்வுசெய்க:"
 
-#: src/wxmedit_frame.cpp:4088
-msgid "Go To Line"
-msgstr "வரிக்குச் செல்"
-
-#: src/wxmedit_frame.cpp:4088
+#: src/wxmedit_frame.cpp:4107
 msgid "Line Number: (you can input HexNumber: 0xNNN)"
 msgstr "வரி எண்: (நீங்கள் பதின்மஎண்ணை உள்ளிடலாம்: 0x௷௷௷)"
 
-#: src/wxmedit_frame.cpp:4113
-msgid "Go To Position"
-msgstr "நிலைக்குச் செல்"
+#: src/wxmedit_frame.cpp:4107
+msgid "Go To Line"
+msgstr "வரிக்குச் செல்"
 
-#: src/wxmedit_frame.cpp:4113
+#: src/wxmedit_frame.cpp:4132
 msgid "Position: (you can input HexNumber: 0xNNN)"
 msgstr "நிலை: (நீங்கள் பதின்மஎண்ணை உள்ளிடலாம்: 0x௷௷௷)"
 
-#: src/wxmedit_frame.cpp:5001
+#: src/wxmedit_frame.cpp:4132
+msgid "Go To Position"
+msgstr "நிலைக்குச் செல்"
+
+#: src/wxmedit_frame.cpp:5051
 msgid "A Cross-platform Text/Hex Editor"
 msgstr "ஒரு குறுக்கு-மேடை உரை/பதின்ம திருத்தி"
 
-#: src/wxmedit_frame.cpp:5003
+#: src/wxmedit_frame.cpp:5053
+#, c-format
+msgid "Based on %s (%s) and MadEdit by Alston Chen."
+msgstr ""
+
+#: src/wxmedit_frame.cpp:5055
 msgid "Press OK to visit our HomePage."
 msgstr "எங்கள் முகப்புப்பக்கத்தைப் பார்வையிட சரி என்பதை அழுத்தவும்."
 
-#: src/wxmedit_frame.cpp:5005
-msgid "wxMEdit, a Cross-platform Text/Hex Editor"
+#: src/wxmedit_frame.cpp:5057
+msgid "wxDEdit, a Cross-platform Text/Hex Editor"
 msgstr "சாஃபிதிருத்தி, ஒரு குறுக்கு-மேடை உரை/பதின்ம திருத்தி"
 
-#: src/wxmedit_frame.cpp:5008
+#: src/wxmedit_frame.cpp:5060
 msgid "Press OK to view the license online version.\n"
 msgstr "உரிமம் இணைய பதிப்பைக் காண சரி என்பதை அழுத்தவும்.\n"
+
+#: src/xm/encoding/encoding.cpp:87 src/xm/encoding/encoding.cpp:190
+msgid "Western European "
+msgstr "மேற்கு ஐரோப்பிய"
+
+#: src/xm/encoding/encoding.cpp:88 src/xm/encoding/encoding.cpp:191
+msgid "Central European "
+msgstr "மத்திய ஐரோப்பிய"
+
+#: src/xm/encoding/encoding.cpp:89 src/xm/encoding/encoding.cpp:192
+msgid "South European "
+msgstr "தெற்கு ஐரோப்பிய"
+
+#: src/xm/encoding/encoding.cpp:90 src/xm/encoding/encoding.cpp:193
+msgid "North European "
+msgstr "வடக்கு ஐரோப்பிய"
+
+#: src/xm/encoding/encoding.cpp:91 src/xm/encoding/encoding.cpp:118
+#: src/xm/encoding/encoding.cpp:119 src/xm/encoding/encoding.cpp:194
+msgid "Cyrillic "
+msgstr "சிரிலிக்"
+
+#: src/xm/encoding/encoding.cpp:92 src/xm/encoding/encoding.cpp:195
+msgid "Arabic "
+msgstr "அரபு"
+
+#: src/xm/encoding/encoding.cpp:93 src/xm/encoding/encoding.cpp:196
+msgid "Greek "
+msgstr "கிரேக்கம்"
+
+#: src/xm/encoding/encoding.cpp:94 src/xm/encoding/encoding.cpp:197
+msgid "Hebrew "
+msgstr "எபிரேய"
+
+#: src/xm/encoding/encoding.cpp:95 src/xm/encoding/encoding.cpp:198
+msgid "Turkish "
+msgstr "துருக்கிய"
+
+#: src/xm/encoding/encoding.cpp:96
+msgid "Nordic "
+msgstr "நோர்டிக்"
+
+#: src/xm/encoding/encoding.cpp:97
+msgid "Thai "
+msgstr "தாய்"
+
+#: src/xm/encoding/encoding.cpp:98 src/xm/encoding/encoding.cpp:199
+msgid "Baltic "
+msgstr "பால்டிக்"
+
+#: src/xm/encoding/encoding.cpp:99
+msgid "Celtic "
+msgstr "செல்டிக்"
 
 #: src/xm/encoding/encoding.cpp:100
 msgid "Western European with Euro "
@@ -4034,11 +4143,6 @@ msgstr "சாளரங்கள்/வமுஇ ஓஇஎம் - லத்த�
 msgid "Windows/DOS OEM - Cyrillic "
 msgstr "சாளரங்கள்/வமுஇ ஓஇஎம் - சிரிலிக்"
 
-#: src/xm/encoding/encoding.cpp:91 src/xm/encoding/encoding.cpp:118
-#: src/xm/encoding/encoding.cpp:119 src/xm/encoding/encoding.cpp:194
-msgid "Cyrillic "
-msgstr "சிரிலிக்"
-
 #: src/xm/encoding/encoding.cpp:121
 msgid "Windows Japanese "
 msgstr "சாளரங்கள் சப்பானிய"
@@ -4087,42 +4191,6 @@ msgstr "ஒருங்குறி 32 இரும பெரிய முடி
 msgid "Other "
 msgstr "மற்றொன்று "
 
-#: src/xm/encoding/encoding.cpp:87 src/xm/encoding/encoding.cpp:190
-msgid "Western European "
-msgstr "மேற்கு ஐரோப்பிய"
-
-#: src/xm/encoding/encoding.cpp:88 src/xm/encoding/encoding.cpp:191
-msgid "Central European "
-msgstr "மத்திய ஐரோப்பிய"
-
-#: src/xm/encoding/encoding.cpp:89 src/xm/encoding/encoding.cpp:192
-msgid "South European "
-msgstr "தெற்கு ஐரோப்பிய"
-
-#: src/xm/encoding/encoding.cpp:90 src/xm/encoding/encoding.cpp:193
-msgid "North European "
-msgstr "வடக்கு ஐரோப்பிய"
-
-#: src/xm/encoding/encoding.cpp:92 src/xm/encoding/encoding.cpp:195
-msgid "Arabic "
-msgstr "அரபு"
-
-#: src/xm/encoding/encoding.cpp:93 src/xm/encoding/encoding.cpp:196
-msgid "Greek "
-msgstr "கிரேக்கம்"
-
-#: src/xm/encoding/encoding.cpp:94 src/xm/encoding/encoding.cpp:197
-msgid "Hebrew "
-msgstr "எபிரேய"
-
-#: src/xm/encoding/encoding.cpp:95 src/xm/encoding/encoding.cpp:198
-msgid "Turkish "
-msgstr "துருக்கிய"
-
-#: src/xm/encoding/encoding.cpp:98 src/xm/encoding/encoding.cpp:199
-msgid "Baltic "
-msgstr "பால்டிக்"
-
 #: src/xm/encoding/encoding.cpp:200
 msgid "East Asian "
 msgstr "கிழக்கு ஆசிய"
@@ -4147,17 +4215,229 @@ msgstr "சாளரங்கள்"
 msgid "OEM "
 msgstr "ஒஇஎம்"
 
-#: src/xm/encoding/encoding.cpp:96
-msgid "Nordic "
-msgstr "நோர்டிக்"
+#: src/xm/ublock_des.cpp:25
+msgid "No_Block"
+msgstr "இல்லை_தொகுப்பு"
 
-#: src/xm/encoding/encoding.cpp:97
-msgid "Thai "
-msgstr "தாய்"
+#: src/xm/ublock_des.cpp:26
+msgid "Basic Latin"
+msgstr "அடிப்படை லத்தீன்"
 
-#: src/xm/encoding/encoding.cpp:99
-msgid "Celtic "
-msgstr "செல்டிக்"
+#: src/xm/ublock_des.cpp:27
+msgid "Latin-1 Supplement"
+msgstr "லத்தீன் -1 துணை"
+
+#: src/xm/ublock_des.cpp:28
+msgid "Latin Extended-A"
+msgstr "லத்தீன் விரிவாக்கப்பட்ட-எ"
+
+#: src/xm/ublock_des.cpp:29
+msgid "Latin Extended-B"
+msgstr "லத்தீன் நீட்டிக்கப்பட்ட-பி"
+
+#: src/xm/ublock_des.cpp:30
+msgid "IPA Extensions"
+msgstr "ஐபிஏ நீட்டிப்புகள்"
+
+#: src/xm/ublock_des.cpp:31
+msgid "Spacing Modifier Letters"
+msgstr "இடைவெளி மாற்றியமைக்கும் எழுத்துக்கள்"
+
+#: src/xm/ublock_des.cpp:32
+msgid "Combining Diacritical Marks"
+msgstr "பேச்சுவழக்கு மதிப்பெண்களை இணைத்தல்"
+
+#: src/xm/ublock_des.cpp:33
+msgid "Greek and Coptic"
+msgstr "கிரேக்கம் மற்றும் காப்டிக்"
+
+#: src/xm/ublock_des.cpp:34
+msgid "Cyrillic"
+msgstr "சிரிலிக்"
+
+#: src/xm/ublock_des.cpp:38
+msgid "Syriac"
+msgstr "சிரியாக்"
+
+#: src/xm/ublock_des.cpp:39
+msgid "Thaana"
+msgstr "தானா"
+
+#: src/xm/ublock_des.cpp:49
+msgid "Sinhala"
+msgstr "சிங்களம்"
+
+#: src/xm/ublock_des.cpp:55
+msgid "Hangul Jamo"
+msgstr "அங்குல் சமோ"
+
+#: src/xm/ublock_des.cpp:57
+msgid "Cherokee"
+msgstr "செரோகி"
+
+#: src/xm/ublock_des.cpp:58
+msgid "Unified Canadian Aboriginal Syllabics"
+msgstr "ஒருங்கிணைந்த கனேடிய பழங்குடி பாடத்திட்டங்கள்"
+
+#: src/xm/ublock_des.cpp:59
+msgid "Ogham"
+msgstr "ஓகாம்"
+
+#: src/xm/ublock_des.cpp:60
+msgid "Runic"
+msgstr "ரூனிக்"
+
+#: src/xm/ublock_des.cpp:62
+msgid "Mongolian"
+msgstr "மங்கோலியன்"
+
+#: src/xm/ublock_des.cpp:63
+msgid "Latin Extended Additional"
+msgstr "லத்தீன் கூடுதல் நீட்டிக்கப்பட்டது"
+
+#: src/xm/ublock_des.cpp:64
+msgid "Greek Extended"
+msgstr "கிரேக்கம் நீட்டிக்கப்பட்டது"
+
+#: src/xm/ublock_des.cpp:65
+msgid "General Punctuation"
+msgstr "பொது நிறுத்தற்குறி"
+
+#: src/xm/ublock_des.cpp:66
+msgid "Superscripts and Subscripts"
+msgstr "மேல்கைஉரைகள் மற்றும் கீழ்கைஉரைகள்"
+
+#: src/xm/ublock_des.cpp:67
+msgid "Currency Symbols"
+msgstr "நாணய சின்னங்கள்"
+
+#: src/xm/ublock_des.cpp:68
+msgid "Combining Diacritical Marks for Symbols"
+msgstr "சின்னங்களுக்கான பேச்சுவழக்கு மதிப்பெண்களை இணைத்தல்"
+
+#: src/xm/ublock_des.cpp:69
+msgid "Letterlike Symbols"
+msgstr "எழுத்து போன்ற சின்னங்கள்"
+
+#: src/xm/ublock_des.cpp:70
+msgid "Number Forms"
+msgstr "எண் படிவங்கள்"
+
+#: src/xm/ublock_des.cpp:71
+msgid "Arrows"
+msgstr "அம்புகள்"
+
+#: src/xm/ublock_des.cpp:72
+msgid "Mathematical Operators"
+msgstr "கணித இயக்கிகள்"
+
+#: src/xm/ublock_des.cpp:73
+msgid "Miscellaneous Technical"
+msgstr "இதர தொழில்நுட்பம்"
+
+#: src/xm/ublock_des.cpp:74
+msgid "Control Pictures"
+msgstr "படங்களை கட்டுப்படுத்து"
+
+#: src/xm/ublock_des.cpp:75
+msgid "Optical Character Recognition"
+msgstr "ஒளியியல் எழுத்து அங்கீகாரம்"
+
+#: src/xm/ublock_des.cpp:76
+msgid "Enclosed Alphanumerics"
+msgstr "மூடப்பட்ட எண்ணெழுத்து"
+
+#: src/xm/ublock_des.cpp:77
+msgid "Box Drawing"
+msgstr "பெட்டி வரைதல்"
+
+#: src/xm/ublock_des.cpp:78
+msgid "Block Elements"
+msgstr "தொகுதி கூறுகள்"
+
+#: src/xm/ublock_des.cpp:79
+msgid "Geometric Shapes"
+msgstr "வடிவியல் வடிவங்கள்"
+
+#: src/xm/ublock_des.cpp:80
+msgid "Miscellaneous Symbols"
+msgstr "இதர சின்னங்கள்"
+
+#: src/xm/ublock_des.cpp:81
+msgid "Dingbats"
+msgstr "டிங்பாட்ச்"
+
+#: src/xm/ublock_des.cpp:82
+msgid "Braille Patterns"
+msgstr "பிரெய்லி வடிவங்கள்"
+
+#: src/xm/ublock_des.cpp:83
+msgid "CJK Radicals Supplement"
+msgstr "சிசேகே தீவிரவாதிகள் துணை"
+
+#: src/xm/ublock_des.cpp:84
+msgid "Kangxi Radicals"
+msgstr "காங்சி தீவிரவாதிகள்"
+
+#: src/xm/ublock_des.cpp:85
+msgid "Ideographic Description Characters"
+msgstr "ஐடியோவரைப்பட விளக்கம் எழுத்துக்கள்"
+
+#: src/xm/ublock_des.cpp:86
+msgid "CJK Symbols and Punctuation"
+msgstr "சிசேகே சின்னங்கள் மற்றும் நிறுத்தற்குறி"
+
+#: src/xm/ublock_des.cpp:87
+msgid "Hiragana"
+msgstr "இரகனா"
+
+#: src/xm/ublock_des.cpp:88
+msgid "Katakana"
+msgstr "கட்டகனா"
+
+#: src/xm/ublock_des.cpp:89
+msgid "Bopomofo"
+msgstr "போபோமோஃபோ"
+
+#: src/xm/ublock_des.cpp:90
+msgid "Hangul Compatibility Jamo"
+msgstr "அங்குல் பொருந்தக்கூடிய சமோ"
+
+#: src/xm/ublock_des.cpp:91
+msgid "Kanbun"
+msgstr "கான்பன்"
+
+#: src/xm/ublock_des.cpp:92
+msgid "Bopomofo Extended"
+msgstr "போபோமோஃபோ நீட்டிக்கப்பட்டது"
+
+#: src/xm/ublock_des.cpp:93
+msgid "Enclosed CJK Letters and Months"
+msgstr "மூடப்பட்ட சிசேகே எழுத்துக்கள் மற்றும் திங்கள்கள்"
+
+#: src/xm/ublock_des.cpp:94
+msgid "CJK Compatibility"
+msgstr "சிசேகே பொருந்தக்கூடிய தன்மை"
+
+#: src/xm/ublock_des.cpp:95
+msgid "CJK Unified Ideographs Extension A"
+msgstr "சிசேகே ஒருங்கிணைந்த ஐடியோவரைபடங்கள் நீட்டிப்பு அ"
+
+#: src/xm/ublock_des.cpp:96
+msgid "CJK Unified Ideographs"
+msgstr "சிசேகே ஒருங்கிணைந்த ஐடியோவரைபடங்கள்"
+
+#: src/xm/ublock_des.cpp:97
+msgid "Yi Syllables"
+msgstr "யி அசைகள்"
+
+#: src/xm/ublock_des.cpp:98
+msgid "Yi Radicals"
+msgstr "யி தீவிரவாதிகள்"
+
+#: src/xm/ublock_des.cpp:99
+msgid "Hangul Syllables"
+msgstr "ஆங்யூல் அசைகள்"
 
 #: src/xm/ublock_des.cpp:100
 msgid "High Surrogates"
@@ -4751,10 +5031,6 @@ msgstr "காகசியன் அல்பேனிய"
 msgid "Coptic Epact Numbers"
 msgstr "காப்டிக் எபாக்ட் எண்கள்"
 
-#: src/xm/ublock_des.cpp:25
-msgid "No_Block"
-msgstr "இல்லை_தொகுப்பு"
-
 #: src/xm/ublock_des.cpp:250
 msgid "Combining Diacritical Marks Extended"
 msgstr "பேச்சுவழக்கு மதிப்பெண்களை இணைப்பது"
@@ -4794,10 +5070,6 @@ msgstr "நேரியல் எ"
 #: src/xm/ublock_des.cpp:259
 msgid "Mahajani"
 msgstr "மஆசனி"
-
-#: src/xm/ublock_des.cpp:26
-msgid "Basic Latin"
-msgstr "அடிப்படை லத்தீன்"
 
 #: src/xm/ublock_des.cpp:260
 msgid "Manichaean"
@@ -4839,10 +5111,6 @@ msgstr "அலங்கார டிங்பாட்கள்"
 msgid "Pahawh Hmong"
 msgstr "பஆவ் அமாங்"
 
-#: src/xm/ublock_des.cpp:27
-msgid "Latin-1 Supplement"
-msgstr "லத்தீன் -1 துணை"
-
 #: src/xm/ublock_des.cpp:270
 msgid "Palmyrene"
 msgstr "பால்மிரீன்"
@@ -4878,10 +5146,6 @@ msgstr "டிரிஊதா"
 #: src/xm/ublock_des.cpp:278
 msgid "Warang Citi"
 msgstr "வார்ங் சிட்டி"
-
-#: src/xm/ublock_des.cpp:28
-msgid "Latin Extended-A"
-msgstr "லத்தீன் விரிவாக்கப்பட்ட-எ"
 
 #: src/xm/ublock_des.cpp:280
 msgid "Ahom"
@@ -4923,10 +5187,6 @@ msgstr "துணை சின்னங்கள் மற்றும் பி
 msgid "Sutton SignWriting"
 msgstr "சுட்டன் கையொப்பமிடுதல்"
 
-#: src/xm/ublock_des.cpp:29
-msgid "Latin Extended-B"
-msgstr "லத்தீன் நீட்டிக்கப்பட்ட-பி"
-
 #: src/xm/ublock_des.cpp:291
 msgid "Adlam"
 msgstr "அட்லாம்"
@@ -4962,10 +5222,6 @@ msgstr "நியூவா"
 #: src/xm/ublock_des.cpp:299
 msgid "Osage"
 msgstr "ஓசேச்"
-
-#: src/xm/ublock_des.cpp:30
-msgid "IPA Extensions"
-msgstr "ஐபிஏ நீட்டிப்புகள்"
 
 #: src/xm/ublock_des.cpp:300
 msgid "Tangut"
@@ -5003,10 +5259,6 @@ msgstr "சிரியாக் துணை"
 msgid "Zanabazar Square"
 msgstr "சனபசார் நாற்கரம்"
 
-#: src/xm/ublock_des.cpp:31
-msgid "Spacing Modifier Letters"
-msgstr "இடைவெளி மாற்றியமைக்கும் எழுத்துக்கள்"
-
 #: src/xm/ublock_des.cpp:311
 msgid "Chess Symbols"
 msgstr "நாற்கரங்கம் சின்னங்கள்"
@@ -5042,10 +5294,6 @@ msgstr "மாயன் எண்கள்"
 #: src/xm/ublock_des.cpp:319
 msgid "Medefaidrin"
 msgstr "மெடெஃபைட்ரின்"
-
-#: src/xm/ublock_des.cpp:32
-msgid "Combining Diacritical Marks"
-msgstr "பேச்சுவழக்கு மதிப்பெண்களை இணைத்தல்"
 
 #: src/xm/ublock_des.cpp:320
 msgid "Old Sogdian"
@@ -5083,10 +5331,6 @@ msgstr "சிறிய கானா நீட்டிப்பு"
 msgid "Symbols and Pictographs Extended-A"
 msgstr "சின்னங்கள் மற்றும் பிகோவரைபடம்கள் விரிவாக்கப்பட்டவை-எ"
 
-#: src/xm/ublock_des.cpp:33
-msgid "Greek and Coptic"
-msgstr "கிரேக்கம் மற்றும் காப்டிக்"
-
 #: src/xm/ublock_des.cpp:330
 msgid "Tamil Supplement"
 msgstr "தமிழ் துணை"
@@ -5122,10 +5366,6 @@ msgstr "மரபு கணக்கிடுவதற்கான சின்�
 #: src/xm/ublock_des.cpp:339
 msgid "Tangut Supplement"
 msgstr "டங்குட் துணை"
-
-#: src/xm/ublock_des.cpp:34
-msgid "Cyrillic"
-msgstr "சிரிலிக்"
 
 #: src/xm/ublock_des.cpp:340
 msgid "Yezidi"
@@ -5207,186 +5447,24 @@ msgstr "காவி"
 msgid "Nag Mundari"
 msgstr "நாக் முண்டாரி"
 
-#: src/xm/ublock_des.cpp:38
-msgid "Syriac"
-msgstr "சிரியாக்"
+#~ msgid "[%Y/%m/%d %I:%M:%s %p] 2007/02/24 08:30:55 AM"
+#~ msgstr "[%Y/%m/%d %I:%M:%s %p] 2007/02/24 08:30:55 AM"
 
-#: src/xm/ublock_des.cpp:39
-msgid "Thaana"
-msgstr "தானா"
+#~ msgid "[%a, %d %b %Y %H:%M:%s %z] RFC822 timestamp"
+#~ msgstr "[%a, %d %b %Y %H:%M:%s %z] ஆர்எஃப்சி822 நேர முத்திரை"
 
-#: src/xm/ublock_des.cpp:49
-msgid "Sinhala"
-msgstr "சிங்களம்"
+#, c-format
+#~ msgid "[%s] Second as decimal number (00 - 59)"
+#~ msgstr "[%s] நொடிகள் பத்து எண்ணாக (00 - 59)"
 
-#: src/xm/ublock_des.cpp:55
-msgid "Hangul Jamo"
-msgstr "அங்குல் சமோ"
+#, c-format
+#~ msgid "(Sub: %s)"
+#~ msgstr "(துணை: %s)"
 
-#: src/xm/ublock_des.cpp:57
-msgid "Cherokee"
-msgstr "செரோகி"
+#, c-format
+#~ msgid "Col: %s"
+#~ msgstr "நெடு: %s"
 
-#: src/xm/ublock_des.cpp:58
-msgid "Unified Canadian Aboriginal Syllabics"
-msgstr "ஒருங்கிணைந்த கனேடிய பழங்குடி பாடத்திட்டங்கள்"
-
-#: src/xm/ublock_des.cpp:59
-msgid "Ogham"
-msgstr "ஓகாம்"
-
-#: src/xm/ublock_des.cpp:60
-msgid "Runic"
-msgstr "ரூனிக்"
-
-#: src/xm/ublock_des.cpp:62
-msgid "Mongolian"
-msgstr "மங்கோலியன்"
-
-#: src/xm/ublock_des.cpp:63
-msgid "Latin Extended Additional"
-msgstr "லத்தீன் கூடுதல் நீட்டிக்கப்பட்டது"
-
-#: src/xm/ublock_des.cpp:64
-msgid "Greek Extended"
-msgstr "கிரேக்கம் நீட்டிக்கப்பட்டது"
-
-#: src/xm/ublock_des.cpp:65
-msgid "General Punctuation"
-msgstr "பொது நிறுத்தற்குறி"
-
-#: src/xm/ublock_des.cpp:66
-msgid "Superscripts and Subscripts"
-msgstr "மேல்கைஉரைகள் மற்றும் கீழ்கைஉரைகள்"
-
-#: src/xm/ublock_des.cpp:67
-msgid "Currency Symbols"
-msgstr "நாணய சின்னங்கள்"
-
-#: src/xm/ublock_des.cpp:68
-msgid "Combining Diacritical Marks for Symbols"
-msgstr "சின்னங்களுக்கான பேச்சுவழக்கு மதிப்பெண்களை இணைத்தல்"
-
-#: src/xm/ublock_des.cpp:69
-msgid "Letterlike Symbols"
-msgstr "எழுத்து போன்ற சின்னங்கள்"
-
-#: src/xm/ublock_des.cpp:70
-msgid "Number Forms"
-msgstr "எண் படிவங்கள்"
-
-#: src/xm/ublock_des.cpp:71
-msgid "Arrows"
-msgstr "அம்புகள்"
-
-#: src/xm/ublock_des.cpp:72
-msgid "Mathematical Operators"
-msgstr "கணித இயக்கிகள்"
-
-#: src/xm/ublock_des.cpp:73
-msgid "Miscellaneous Technical"
-msgstr "இதர தொழில்நுட்பம்"
-
-#: src/xm/ublock_des.cpp:74
-msgid "Control Pictures"
-msgstr "படங்களை கட்டுப்படுத்து"
-
-#: src/xm/ublock_des.cpp:75
-msgid "Optical Character Recognition"
-msgstr "ஒளியியல் எழுத்து அங்கீகாரம்"
-
-#: src/xm/ublock_des.cpp:76
-msgid "Enclosed Alphanumerics"
-msgstr "மூடப்பட்ட எண்ணெழுத்து"
-
-#: src/xm/ublock_des.cpp:77
-msgid "Box Drawing"
-msgstr "பெட்டி வரைதல்"
-
-#: src/xm/ublock_des.cpp:78
-msgid "Block Elements"
-msgstr "தொகுதி கூறுகள்"
-
-#: src/xm/ublock_des.cpp:79
-msgid "Geometric Shapes"
-msgstr "வடிவியல் வடிவங்கள்"
-
-#: src/xm/ublock_des.cpp:80
-msgid "Miscellaneous Symbols"
-msgstr "இதர சின்னங்கள்"
-
-#: src/xm/ublock_des.cpp:81
-msgid "Dingbats"
-msgstr "டிங்பாட்ச்"
-
-#: src/xm/ublock_des.cpp:82
-msgid "Braille Patterns"
-msgstr "பிரெய்லி வடிவங்கள்"
-
-#: src/xm/ublock_des.cpp:83
-msgid "CJK Radicals Supplement"
-msgstr "சிசேகே தீவிரவாதிகள் துணை"
-
-#: src/xm/ublock_des.cpp:84
-msgid "Kangxi Radicals"
-msgstr "காங்சி தீவிரவாதிகள்"
-
-#: src/xm/ublock_des.cpp:85
-msgid "Ideographic Description Characters"
-msgstr "ஐடியோவரைப்பட விளக்கம் எழுத்துக்கள்"
-
-#: src/xm/ublock_des.cpp:86
-msgid "CJK Symbols and Punctuation"
-msgstr "சிசேகே சின்னங்கள் மற்றும் நிறுத்தற்குறி"
-
-#: src/xm/ublock_des.cpp:87
-msgid "Hiragana"
-msgstr "இரகனா"
-
-#: src/xm/ublock_des.cpp:88
-msgid "Katakana"
-msgstr "கட்டகனா"
-
-#: src/xm/ublock_des.cpp:89
-msgid "Bopomofo"
-msgstr "போபோமோஃபோ"
-
-#: src/xm/ublock_des.cpp:90
-msgid "Hangul Compatibility Jamo"
-msgstr "அங்குல் பொருந்தக்கூடிய சமோ"
-
-#: src/xm/ublock_des.cpp:91
-msgid "Kanbun"
-msgstr "கான்பன்"
-
-#: src/xm/ublock_des.cpp:92
-msgid "Bopomofo Extended"
-msgstr "போபோமோஃபோ நீட்டிக்கப்பட்டது"
-
-#: src/xm/ublock_des.cpp:93
-msgid "Enclosed CJK Letters and Months"
-msgstr "மூடப்பட்ட சிசேகே எழுத்துக்கள் மற்றும் திங்கள்கள்"
-
-#: src/xm/ublock_des.cpp:94
-msgid "CJK Compatibility"
-msgstr "சிசேகே பொருந்தக்கூடிய தன்மை"
-
-#: src/xm/ublock_des.cpp:95
-msgid "CJK Unified Ideographs Extension A"
-msgstr "சிசேகே ஒருங்கிணைந்த ஐடியோவரைபடங்கள் நீட்டிப்பு அ"
-
-#: src/xm/ublock_des.cpp:96
-msgid "CJK Unified Ideographs"
-msgstr "சிசேகே ஒருங்கிணைந்த ஐடியோவரைபடங்கள்"
-
-#: src/xm/ublock_des.cpp:97
-msgid "Yi Syllables"
-msgstr "யி அசைகள்"
-
-#: src/xm/ublock_des.cpp:98
-msgid "Yi Radicals"
-msgstr "யி தீவிரவாதிகள்"
-
-#: src/xm/ublock_des.cpp:99
-msgid "Hangul Syllables"
-msgstr "ஆங்யூல் அசைகள்"
+#, c-format
+#~ msgid "(%s)"
+#~ msgstr "(%s)"

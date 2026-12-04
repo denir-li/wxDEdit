@@ -2827,7 +2827,7 @@ bool MadLines::SaveToFile(const wxString& filename, const wxString& tempdir)
     if(!tempdir.IsEmpty())
     {
         wxFileName fn(filename);
-        tempfilename=tempdir+fn.GetFullName()+wxT(".wxMEdit.tmp");
+        tempfilename=tempdir+fn.GetFullName()+wxT(".wxDEdit.tmp");
 
         int id=0;
         while(wxFileExists(tempfilename + wxString::Format(wxT("%d"), id))) ++id;

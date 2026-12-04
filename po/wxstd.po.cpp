@@ -231,6 +231,6 @@ _("Verilog");
 _("VHDL");
 _("Visual Basic");
 _("Windows Registry File");
-_("wxMEdit Syntax");
+_("wxDEdit Syntax");
 _("x86 Assembly");
 _("XML");

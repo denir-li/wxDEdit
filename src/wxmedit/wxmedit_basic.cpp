@@ -1703,7 +1703,7 @@ bool MadEdit::SaveToFile(const wxString &filename)
     if(m_Lines->SaveToFile(filename, tempdir)==false)
     {
         wxMessageDialog dlg(this, wxString(_("Cannot save this file:")) +wxT("\n\n") + filename,
-                            wxT("wxMEdit"), wxOK|wxICON_ERROR );
+                            wxT("wxDEdit"), wxOK|wxICON_ERROR );
         dlg.ShowModal();
 
         return false;
@@ -1731,7 +1731,7 @@ int MadEdit::Save(bool ask, const wxString &title, bool saveas) // return YES, N
     if(m_Modified && ask) //ask the user to save this file
     {
         wxMessageDialog dlg(this, wxString(_("Do you want to save this file?")) +wxT("\n\n") + filename,
-            wxT("wxMEdit"), wxYES_NO|wxCANCEL|wxICON_QUESTION );
+            wxT("wxDEdit"), wxYES_NO|wxCANCEL|wxICON_QUESTION );
 
         ret=dlg.ShowModal();
     }

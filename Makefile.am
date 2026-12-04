@@ -23,12 +23,12 @@ encdet_src =	src/xm/encdet.cpp \
 	src/xm/mad_encdet.cpp \
 	src/xm/mad_encdet.h
 
-bin_PROGRAMS = wxmedit
+bin_PROGRAMS = wxdedit
 check_PROGRAMS = wxmedit_test
 TESTS = wxmedit_test
-wxmedit_LDADD = ${curl_LIBS}
-wxmedit_CXXFLAGS = -DDATA_DIR=\"${datadir}\" ${curl_CFLAGS}
-wxmedit_SOURCES =	$(enc_src) \
+wxdedit_LDADD = ${curl_LIBS}
+wxdedit_CXXFLAGS = -DDATA_DIR=\"${datadir}\" ${curl_CFLAGS}
+wxdedit_SOURCES =	$(enc_src) \
 	$(encdet_src) \
 	src/dialog/wxm_conv_enc_dialog.cpp \
 	src/dialog/wxm_conv_enc_dialog.h \
@@ -148,25 +148,25 @@ wxmedit_test_SOURCES =	$(enc_src) \
 dist_doc_DATA = ChangeLog LICENSE README.txt
 
 appdir = $(datadir)/applications
-app_DATA = wxmedit.desktop
+app_DATA = wxdedit.desktop
 
 pixmapsdir = $(datadir)/pixmaps
-pixmaps_DATA = images/wxmedit_16x16.xpm images/wxmedit_32x32.xpm
+pixmaps_DATA = images/wxdedit_16x16.xpm images/wxdedit_32x32.xpm
 
 icons16dir = $(datadir)/icons/hicolor/16x16/apps
-icons16_DATA = images/16x16/wxmedit.png
+icons16_DATA = images/16x16/wxdedit.png
 
 icons24dir = $(datadir)/icons/hicolor/24x24/apps
-icons24_DATA = images/24x24/wxmedit.png
+icons24_DATA = images/24x24/wxdedit.png
 
 icons32dir = $(datadir)/icons/hicolor/32x32/apps
-icons32_DATA = images/32x32/wxmedit.png
+icons32_DATA = images/32x32/wxdedit.png
 
 icons48dir = $(datadir)/icons/hicolor/48x48/apps
-icons48_DATA = images/48x48/wxmedit.png
+icons48_DATA = images/48x48/wxdedit.png
 
 iconssvgdir = $(datadir)/icons/hicolor/scalable/apps
-iconssvg_DATA = images/scalable/wxmedit.svg
+iconssvg_DATA = images/scalable/wxdedit.svg
 
 install-data-hook:
 	touch $(DESTDIR)$(datadir)/icons/hicolor
@@ -176,6 +176,7 @@ EXTRA_DIST = $(app_DATA) $(pixmaps_DATA) \
 
 noinst_HEADERS =	README.txt \
 	autogen.sh \
+	build-static.sh \
 	src/wxmedit_app.rc \
 	src/dialog/wxm_file_association_dialog.cpp \
 	src/dialog/wxm_file_association_dialog.h \
@@ -206,7 +207,7 @@ noinst_HEADERS =	README.txt \
 	images/icons.png \
 	images/icons.svg \
 	images/indent.xpm \
-	images/mainicon.svg \
+	images/wxdedit-small.svg \
 	images/new.xpm \
 	images/nowrap.xpm \
 	images/null.xpm \
@@ -226,17 +227,17 @@ noinst_HEADERS =	README.txt \
 	images/unindent.xpm \
 	images/wrapbycol.xpm \
 	images/wrapbywin.xpm \
-	images/wxmedit_16x16.xpm \
-	images/wxmedit_24x24.xpm \
-	images/wxmedit_32x32.xpm \
+	images/wxdedit_16x16.xpm \
+	images/wxdedit_24x24.xpm \
+	images/wxdedit_32x32.xpm \
 	images/wxmedit0.xpm \
 	images/wxmedit0.ico \
-	images/wxmedit.ico \
-	images/wxmedit.xpm \
-	po/wxmedit.pot \
+	images/wxdedit.ico \
+	images/wxdedit.xpm \
+	po/wxdedit.pot \
 	po/wxstd.po.cpp
 
 
-DOMAIN = wxmedit
+DOMAIN = wxdedit
 podir = $(top_srcdir)/po
 LINGUAS = @ALL_LINGUAS@

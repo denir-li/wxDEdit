@@ -137,7 +137,7 @@ bool DetectType(wxString type)
 void AddType(wxString type)
 {
 	wxString value;
-	wxString wxmedit_type = wxString(wxT("wxMEdit")) + type;
+	wxString wxmedit_type = wxString(wxT("wxDEdit")) + type;
 
 	boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + type ));
 	if(!pRegKey->Exists())
@@ -198,7 +198,7 @@ void RemoveType(wxString type)
 	if(type.IsEmpty()) return;
 
 	wxString value, old_default;
-	wxString wxmedit_type = wxString(wxT("wxMEdit")) + type;
+	wxString wxmedit_type = wxString(wxT("wxDEdit")) + type;
 
 	boost::scoped_ptr<wxRegKey> pRegKey( new wxRegKey(wxm::s_wxsRegkeyClasses + type) );
 	if(pRegKey->Exists() && pRegKey->HasValue(wxT("Old_Default")))

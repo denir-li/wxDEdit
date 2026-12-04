@@ -68,7 +68,7 @@ private:
 
     wxRect m_nml_rect;
 public:
-    MadEditFrame( wxWindow *parent, wxWindowID id = 1, const wxString &title = wxT("wxMEdit"),
+    MadEditFrame( wxWindow *parent, wxWindowID id = 1, const wxString &title = wxT("wxDEdit"),
         const wxPoint& pos = wxDefaultPosition,
         const wxSize& size = wxDefaultSize,
         long style = MadEditFrame_STYLE);

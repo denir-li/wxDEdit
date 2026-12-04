@@ -27,7 +27,7 @@ class MadPrintout: public wxPrintout
 {
     static int s_PrintoutCount;
 public:
-    MadPrintout(const wxString& title = _("wxMEdit Printout"));
+    MadPrintout(const wxString& title = _("wxDEdit Printout"));
     virtual ~MadPrintout();
 
     virtual void GetPageInfo(int *minPage, int *maxPage, int *pageFrom, int *pageTo) override;

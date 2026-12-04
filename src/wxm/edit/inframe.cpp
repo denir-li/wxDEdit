@@ -204,7 +204,7 @@ void InFrameWXMEdit::DoStatusChanged()
 
 	if (filename.IsEmpty())
 		filename = title;
-	g_MainFrame->SetTitle(wxString(wxT("wxMEdit - [")) + filename + wxString(wxT("] ")));
+	g_MainFrame->SetTitle(wxString(wxT("wxDEdit - [")) + filename + wxString(wxT("] ")));
 
 	wxString encfmt = GetEncodingName();
 
@@ -999,7 +999,7 @@ bool InFrameWXMEdit::Reload()
 
 	if (m_Modified)
 	{
-		wxMessageDialog dlg(this, _("Do you want to discard changes?"), wxT("wxMEdit"), wxYES_NO | wxICON_QUESTION);
+		wxMessageDialog dlg(this, _("Do you want to discard changes?"), wxT("wxDEdit"), wxYES_NO | wxICON_QUESTION);
 		if (dlg.ShowModal() != wxID_YES)
 			return false;
 	}
@@ -1035,7 +1035,7 @@ bool InFrameWXMEdit::ReloadByModificationTime()
 	wxMessageDialog dlg(this,
 		wxString(_("This file has been changed by another application.")) + wxT("\n") +
 		wxString(_("Do you want to reload it?")) + wxT("\n\n") + m_Lines->m_Name,
-		wxT("wxMEdit"), wxYES_NO | wxICON_QUESTION);
+		wxT("wxDEdit"), wxYES_NO | wxICON_QUESTION);
 	if (dlg.ShowModal() != wxID_YES)
 	{
 		return false;

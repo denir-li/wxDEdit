@@ -1,5 +1,5 @@
-# wxMEdit SyntaxFile
-Title=wxMEdit Syntax
+# wxDEdit SyntaxFile
+Title=wxDEdit Syntax
 CaseSensitive=No
 Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
 LineComment=

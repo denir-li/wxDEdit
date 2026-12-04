@@ -1,3 +1,14 @@
+2026-12-04 16:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
+
+	* wxDEdit v1.0 (forked from wxMEdit 3.2):
+	 1. added code folding for C/C++, Java, Shell, DOS Batch, UEFI Shell, Tera Term macro and Procomm Plus ASPECT.
+	 2. added word auto-completion with words in the file and syntax keywords.
+	 3. added highlighting all matches of the searching text.
+	 4. added syntax files: Markdown, JSON, UEFI Shell Script, Tera Term macro, Procomm Plus ASPECT.
+	 5. renamed to wxDEdit, new icon, configuration in ~/.wxdedit.
+	 6. fixed wxWidgets 3.x assertions in Find in Files, saving highlighting schemes and Insert Ordered Sequence.
+	 7. added build-static.sh to build a portable Linux binary.
+
 2023-07-02 23:01:21 +0800 JiaYanwei <wxmedit@gmail.com>
 
 	* wxMEdit v3.2:
