@@ -1,0 +1,12 @@
+///////////////////////////////////////////////////////////////////////////////
+// Description: Version definitions shared by C++ and Windows resources
+// License:     GPLv3
+///////////////////////////////////////////////////////////////////////////////
+#ifndef _WXM_VERSION_H_
+#define _WXM_VERSION_H_
+
+#define WXMEDIT_VERSION         "1.0"
+#define WXMEDIT_VERSION_NUMBERS 1,0,0,0
+#define WXDEDIT_BASED_ON        "wxMEdit 3.2"
+
+#endif // _WXM_VERSION_H_

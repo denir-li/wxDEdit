@@ -203,6 +203,7 @@
 		<headers>../src/wxm/update.h</headers>
 		<sources>../src/wxm/update.cpp</sources>
 		<headers>../src/wxm/utils.h</headers>
+		<headers>../src/wxm/version.h</headers>
 		<sources>../src/wxm/utils.cpp</sources>
 		<headers>../src/wxm/wx_avoid_wxmsw_bug4373.h</headers>
 		<headers>../src/wxm/wx_icu.h</headers>
