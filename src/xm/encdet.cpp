@@ -34,6 +34,11 @@ namespace xm
 struct EncodingChecker
 {
 	virtual bool MatchText(const ubyte* text, size_t len) const = 0;
+	// the text may be the beginning of a longer file
+	virtual bool MatchSample(const ubyte* text, size_t len) const
+	{
+		return MatchText(text, len);
+	}
 	virtual std::string BOM() const = 0;
 	virtual std::string EncodingName() const = 0;
 
@@ -337,6 +342,24 @@ struct UTF8Checker: public EncodingChecker
 		return nonascii;
 	}
 
+	// Only the first bytes of a file are examined for detecting encodings,
+	// so the sample may end in the middle of a multi-byte character; ignore
+	// such an incomplete character at the end.
+	virtual bool MatchSample(const ubyte* str, size_t len) const override
+	{
+		size_t cont = 0;
+		while (cont < 3 && cont < len && (str[len-1-cont] & 0xC0) == 0x80)
+			++cont;
+		if (cont < len)
+		{
+			ubyte lead = str[len-1-cont];
+			size_t need = lead >= 0xF0 ? 4 : lead >= 0xE0 ? 3 : lead >= 0xC0 ? 2 : 1;
+			if (lead >= 0xC0 && need > cont + 1)
+				len -= cont + 1;
+		}
+		return MatchText(str, len);
+	}
+
 	virtual std::string EncodingName() const override
 	{
 		return "UTF-8";
@@ -433,7 +456,7 @@ struct EncodingDetector
 
 		BOOST_FOREACH(const boost::shared_ptr<EncodingChecker> checker, m_checkers)
 		{
-			if (checker->MatchText(text, len))
+			if (checker->MatchSample(text, len))
 				return checker->EncodingName();
 		}
 

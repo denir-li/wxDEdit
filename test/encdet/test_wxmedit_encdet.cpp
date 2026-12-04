@@ -175,3 +175,25 @@ void test_encdet_short_binary()
 	const ubyte gb18030[] = { 0x81, 0x30, 0x81, 0x30 };
 	BOOST_CHECK_EQUAL(xm::DetectEncoding(gb18030, sizeof(gb18030), xm::ENC_MS932, true), xm::ENC_GB18030);
 }
+
+void test_encdet_truncated_utf8()
+{
+	// Only the first bytes of a file are examined; the sample may end in the
+	// middle of a multi-byte character.
+	const std::string text = "# \xE6\xAD\xA3\xE9\xAB\x94\xE4\xB8\xAD\xE6\x96\x87 \xF0\xA0\x80\x80";
+	// from the first complete non-ASCII character on
+	for (size_t len = 5; len <= text.size(); ++len)
+	{
+		bool succ = false;
+		std::string enc;
+		boost::tie(succ, enc) = xm::MatchEncoding((const ubyte*)text.data(), len);
+		BOOST_CHECK_MESSAGE(succ && enc == "UTF-8", "length " << len << ": " << enc);
+	}
+
+	// an invalid sequence before the end is still not UTF-8
+	const std::string invalid = "\xE6\xAD\xA3\xC0\xAF\xE6\xAD";
+	bool succ = false;
+	std::string enc;
+	boost::tie(succ, enc) = xm::MatchEncoding((const ubyte*)invalid.data(), invalid.size());
+	BOOST_CHECK(!(succ && enc == "UTF-8"));
+}

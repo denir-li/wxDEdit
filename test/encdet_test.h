@@ -17,5 +17,6 @@ void test_encdet_wxmedit_bom();
 void test_encdet_wxmedit_iso646();
 void test_encdet_no_match();
 void test_encdet_short_binary();
+void test_encdet_truncated_utf8();
 
 #endif //WXMEDIT_ENCEET_TEST_H
