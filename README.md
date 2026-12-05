@@ -19,7 +19,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 - [Building from source](#building-from-source)
 - [Syntax files, locale files and settings](#syntax-files-locale-files-and-settings)
 - [Version history](#version-history)
-- [License](#license)
+- [License & AI Disclosure](#license--ai-disclosure)
 - [Authors](#authors)
 - [Links](#links)
 
