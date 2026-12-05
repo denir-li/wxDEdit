@@ -33,6 +33,7 @@
 
 // ---- word auto-completion popup ----
 #include <wx/popupwin.h>
+#include <wx/vlbox.h>
 #include <wx/listbox.h>
 #include <unicode/uscript.h>
 #include <algorithm>
@@ -41,23 +42,83 @@
 #include <wx/filename.h>
 #include <wx/tokenzr.h>
 
+// The completion list draws its items itself, so that it uses the colors of the
+// editor (e.g. the Dark scheme) instead of the colors of the system theme.
+class WXMAutoCompleteList : public wxVListBox
+{
+public:
+    WXMAutoCompleteList(wxWindow *parent)
+        : wxVListBox(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE)
+        , m_itemh(16)
+    {}
+
+    void Set(const wxArrayString &items)
+    {
+        m_items = items;
+        SetItemCount(items.GetCount());
+        RefreshAll();
+    }
+    unsigned int GetCount() const { return (unsigned int)m_items.GetCount(); }
+    wxString GetString(unsigned int n) const { return n < m_items.GetCount() ? m_items[n] : wxString(); }
+
+    void SetItemHeight(int h) { m_itemh = h; }
+    void SetColors(const wxColour &fg, const wxColour &bg, const wxColour &selfg, const wxColour &selbg)
+    {
+        m_fg = fg; m_selfg = selfg;
+        SetBackgroundColour(bg);
+        SetSelectionBackground(selbg);
+        Refresh();
+    }
+
+protected:
+    virtual void OnDrawItem(wxDC &dc, const wxRect &rect, size_t n) const override
+    {
+        dc.SetFont(GetFont());
+        dc.SetTextForeground(IsSelected(n) ? m_selfg : m_fg);
+        wxCoord h = dc.GetCharHeight();
+        dc.DrawText(m_items[n], rect.x + 4, rect.y + (rect.height - h) / 2);
+    }
+    virtual wxCoord OnMeasureItem(size_t) const override
+    {
+        return m_itemh;
+    }
+
+private:
+    wxArrayString m_items;
+    wxColour m_fg, m_selfg;
+    int m_itemh;
+};
+
 class WXMAutoCompletePopup : public wxPopupWindow
 {
 public:
     WXMAutoCompletePopup(MadEdit *edit)
         : wxPopupWindow(edit, wxBORDER_SIMPLE), m_edit(edit)
     {
-        m_list = new wxListBox(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, 0, nullptr, wxLB_SINGLE);
+        m_list = new WXMAutoCompleteList(this);
         m_list->Bind(wxEVT_LISTBOX_DCLICK, &WXMAutoCompletePopup::OnDClick, this);
         m_list->Bind(wxEVT_LISTBOX, &WXMAutoCompletePopup::OnClick, this);
     }
-    wxListBox *List() { return m_list; }
+    WXMAutoCompleteList *List() { return m_list; }
 
-    void Fill(const wxArrayString &items, const wxFont &font, const wxPoint &below, int rowheight)
+    void Fill(const wxArrayString &items, const wxFont &font, const wxPoint &below, int rowheight,
+              const wxColour &fg, const wxColour &bg)
     {
+        // selection: the text color as background, unless it is too close to the background
+        wxColour selbg = wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHT);
+        wxColour selfg = wxSystemSettings::GetColour(wxSYS_COLOUR_HIGHLIGHTTEXT);
+        const bool dark = (bg.Red() * 299 + bg.Green() * 587 + bg.Blue() * 114) / 1000 < 128;
+        if(dark)
+        {
+            selbg = wxColour(0x26, 0x4F, 0x78);
+            selfg = *wxWHITE;
+        }
+        // a slightly lighter (dark scheme) or darker (light scheme) background than the editor
+        wxColour listbg = bg.ChangeLightness(dark ? 125 : 97);
+        SetBackgroundColour(listbg);
+        m_list->SetColors(fg, listbg, selfg, selbg);
+
         m_list->SetFont(font);
-        m_list->Set(items);
-        m_list->SetSelection(0);
 
         wxClientDC dc(m_list);
         dc.SetFont(font);
@@ -68,9 +129,15 @@ public:
             if(sz.x > w) w = sz.x;
             if(sz.y > h) h = sz.y;
         }
+        if(h == 0) h = dc.GetCharHeight();
         const int itemh = h + 6;
+        m_list->SetItemHeight(itemh);
+        m_list->Set(items);
+        m_list->SetSelection(0);
+
         const int rows = std::min<int>(int(items.GetCount()), 10);
-        wxSize size(std::max(w + 40, 120), rows * itemh + 6);
+        const int scrollw = int(items.GetCount()) > 10 ? wxSystemSettings::GetMetric(wxSYS_VSCROLL_X) : 0;
+        wxSize size(std::max(w + 16 + scrollw, 120), rows * itemh);
         m_list->SetSize(size);
         SetClientSize(size);
 
@@ -96,7 +163,7 @@ private:
     }
 
     MadEdit   *m_edit;
-    wxListBox *m_list;
+    WXMAutoCompleteList *m_list;
 };
 
 #ifdef __WXMSW__
@@ -11209,7 +11276,7 @@ void MadEdit::ACHide()
 
 void MadEdit::ACMove(int delta)
 {
-    wxListBox *list = m_ACPopup->List();
+    WXMAutoCompleteList *list = m_ACPopup->List();
     int n = int(list->GetCount());
     if(n == 0) return;
     int sel = list->GetSelection() + delta;
@@ -11333,7 +11400,9 @@ void MadEdit::ACUpdate(bool typed, bool manual)
 
     const int x = CachedLineNumberAreaWidth() + m_LeftMarginWidth - m_DrawingXPos + m_CaretPos.xpos - width;
     const int y = (m_CaretPos.rowid - m_TopRow + 1) * m_RowHeight;
-    m_ACPopup->Fill(items, *m_TextFont, ClientToScreen(wxPoint(x, y)), m_RowHeight);
+    MadAttributes *textattr = m_Syntax->GetAttributes(aeText);
+    m_ACPopup->Fill(items, *m_TextFont, ClientToScreen(wxPoint(x, y)), m_RowHeight,
+                    textattr->color, textattr->bgcolor);
     if(!m_ACPopup->IsShown())
         m_ACPopup->Show();
 }
@@ -11343,7 +11412,7 @@ void MadEdit::ACAccept()
     if(m_ACPopup == nullptr)
         return;
 
-    wxListBox *list = m_ACPopup->List();
+    WXMAutoCompleteList *list = m_ACPopup->List();
     int sel = list->GetSelection();
     wxString word = (sel >= 0 && sel < int(list->GetCount())) ? list->GetString(sel) : wxString();
     m_ACPopup->Hide();

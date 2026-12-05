@@ -31,7 +31,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - The number of characters typed before the list pops up can be set in *Tools > Options > Edit* (1–10, default 3).
    - Words of all open files are offered, not only those of the current file (can be turned off in Options).
    - User dictionaries add your own words and phrases (see [Word completion](#word-completion)).
-4. **Dark is the default color scheme.** Syntaxes whose colors you have saved keep them. To return a syntax to the light colors, open *Tools > Syntax Highlighting Settings*, choose the syntax, load the scheme *Default*, and click OK. Keyword colors of the Dark scheme are now readable on its black background.
+4. **Dark is the default color scheme.** Syntaxes whose colors you have saved keep them. To return a syntax to the light colors, open *Tools > Syntax Highlighting Settings*, choose the syntax, load the scheme *Default*, and click OK. Keyword colors of the Dark scheme are now readable on its black background. The word completion list follows the colors of the editor, so it is dark too.
 5. **Fixes**
    - A block comment starting with a quote (Python `"""`) was parsed as a string in the following lines.
    - Under Linux, <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> (Unfold All) did not work and typed `)` instead.

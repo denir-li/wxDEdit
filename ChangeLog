@@ -8,6 +8,7 @@
 	 5. word completion: words of all open files are included (can be turned off in Options).
 	 6. word completion: user dictionaries common.dic (all files) and <syntax>.dic (e.g. python.dic), editable via Edit > Edit Dictionary for Completion.
 	 7. the Dark color scheme is the default for syntaxes without saved colors; keyword colors of Dark are readable on its black background.
+	    The word completion list uses the colors of the editor (dark with the Dark scheme).
 	 8. fixed that a block comment starting with a string character (Python """) was parsed as a string in the next lines.
 	 9. fixed that Shift+Alt+0 (Unfold All) did not work and typed ")" under Linux; Shift+Alt+<key> no longer types characters there.
 
