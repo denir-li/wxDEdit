@@ -29,7 +29,8 @@ HOST=x86_64-w64-mingw32
 ICU_VER=76-1
 ICU_TGZ=icu4c-76_1-src.tgz
 ICU_MAJOR=76
-WX_VER=3.2.6
+# wxWidgets 3.3 is needed for the dark mode of the Windows user interface
+WX_VER=3.3.4
 CURL_VER=8.11.1
 JOBS=${JOBS:-$(nproc)}
 
@@ -85,10 +86,12 @@ if [ ! -s "$PREFIX/lib/libsicudt.a" ] || [ "$(stat -c %s "$PREFIX/lib/libsicudt.
 fi
 
 # --- 3. wxWidgets (MSW) ---
-if [ ! -x "$PREFIX/bin/wx-config" ]; then
+# installed into a prefix of its own, so that WX_VER can be changed
+WX_PREFIX=$PREFIX/wx-$WX_VER
+if [ ! -x "$WX_PREFIX/bin/wx-config" ]; then
   rm -rf "wxWidgets-$WX_VER" && tar xjf "wxWidgets-$WX_VER.tar.bz2"
   ( mkdir -p "wxWidgets-$WX_VER/build-msw" && cd "wxWidgets-$WX_VER/build-msw"
-    ../configure --host=$HOST --prefix="$PREFIX" --disable-shared --with-msw --enable-unicode \
+    ../configure --host=$HOST --prefix="$WX_PREFIX" --disable-shared --with-msw \
         --with-libpng=builtin --with-libjpeg=builtin --with-libtiff=builtin \
         --with-zlib=builtin --with-expat=builtin --with-regex=builtin \
         --without-opengl --disable-webview --disable-mediactrl --disable-tests --without-libcurl
@@ -111,7 +114,7 @@ fi
 [ -e "$PREFIX/include/boost" ] || ln -s /usr/include/boost "$PREFIX/include/boost"
 
 # --- 5. wxDEdit ---
-WXCONFIG="$PREFIX/bin/wx-config"
+WXCONFIG="$WX_PREFIX/bin/wx-config"
 CXXFLAGS="-O2 -std=c++17 $($WXCONFIG --cxxflags) -I$PREFIX/include \
   -DU_STATIC_IMPLEMENTATION -DCURL_STATICLIB -D_UNICODE -DUNICODE -D_SCL_SECURE_NO_WARNINGS \
   -Wno-deprecated-declarations"

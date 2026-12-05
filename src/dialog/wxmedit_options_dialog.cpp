@@ -36,6 +36,9 @@
 #include <wx/aui/auibook.h>
 #include <wx/fileconf.h>
 #include <wx/config.h>
+#ifdef __WXMSW__
+# include <wx/msw/registry.h>   // no longer included by other headers since wxWidgets 3.3
+#endif
 
 #include <boost/foreach.hpp>
 #include <boost/scoped_ptr.hpp>
@@ -395,8 +398,8 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	wxStaticText* StaticTextUITheme = new wxStaticText(Panel1, wxID_ANY, _("Theme of User Interface (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXTUITHEME"));
 	BoxSizerUITheme->Add(StaticTextUITheme, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer41->Add(BoxSizerUITheme, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
-#ifndef __WXGTK__
-	// only GTK provides light/dark variants of the native controls
+#if !defined(__WXGTK__) && !(defined(__WXMSW__) && wxCHECK_VERSION(3, 3, 0))
+	// GTK themes and wxWidgets 3.3 under Windows provide light/dark variants of the native controls
 	BoxSizer41->Hide(BoxSizerUITheme, true);
 #endif
 	BoxSizer40 = new wxBoxSizer(wxHORIZONTAL);

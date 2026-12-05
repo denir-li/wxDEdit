@@ -10,6 +10,7 @@
 	 7. the Dark color scheme is the default for syntaxes without saved colors; keyword colors of Dark are readable on its black background.
 	    The word completion list uses the colors of the editor (dark with the Dark scheme).
 	    Linux: menus, toolbar, tabs, status bar and dialogs use the dark variant of the GTK theme by default (Options > General > Theme of User Interface: Follow the system / Light / Dark).
+	    Windows: the portable build uses wxWidgets 3.3 and its (experimental) dark mode for the same option.
 	 8. fixed that a block comment starting with a string character (Python """) was parsed as a string in the next lines.
 	 9. fixed that Shift+Alt+0 (Unfold All) did not work and typed ")" under Linux; Shift+Alt+<key> no longer types characters there.
 

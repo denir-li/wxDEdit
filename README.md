@@ -31,7 +31,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - The number of characters typed before the list pops up can be set in *Tools > Options > Edit* (1–10, default 3).
    - Words of all open files are offered, not only those of the current file (can be turned off in Options).
    - User dictionaries add your own words and phrases (see [Word completion](#word-completion)).
-4. **Dark is the default color scheme.** Syntaxes whose colors you have saved keep them. To return a syntax to the light colors, open *Tools > Syntax Highlighting Settings*, choose the syntax, load the scheme *Default*, and click OK. Keyword colors of the Dark scheme are now readable on its black background. The word completion list follows the colors of the editor, so it is dark too. Under Linux, the menus, toolbar, tabs, status bar and dialogs use the dark variant of the GTK theme as well; choose *Follow the system*, *Light* or *Dark* in *Tools > Options > General > Theme of User Interface* (takes effect after restarting wxDEdit; the GTK theme must have a dark variant, as Yaru and Adwaita do). Under Windows the user interface keeps the system colors.
+4. **Dark is the default color scheme.** Syntaxes whose colors you have saved keep them. To return a syntax to the light colors, open *Tools > Syntax Highlighting Settings*, choose the syntax, load the scheme *Default*, and click OK. Keyword colors of the Dark scheme are now readable on its black background. The word completion list follows the colors of the editor, so it is dark too. The menus, toolbar, tabs, status bar and dialogs are dark as well; choose *Follow the system*, *Light* or *Dark* in *Tools > Options > General > Theme of User Interface* (takes effect after restarting wxDEdit). Under Linux this uses the dark variant of the GTK theme, which must have one (Yaru and Adwaita do). Under Windows 10/11 it uses the dark mode of wxWidgets 3.3, which is still experimental and has not been tested on real Windows yet.
 5. **Fixes**
    - A block comment starting with a quote (Python `"""`) was parsed as a string in the following lines.
    - Under Linux, <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> (Unfold All) did not work and typed `)` instead.
@@ -131,7 +131,7 @@ sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw3
 ./build-windows.sh
 ```
 
-The script cross-compiles ICU, wxWidgets (MSW), libcurl (Schannel TLS) and wxDEdit with MinGW-w64, and produces a portable folder and a `.zip` archive. `ICU_NATIVE_BUILD` can point to an existing native ICU build tree of the same version (e.g. `~/wxdedit-build/icu/source`) to skip building it again. Install `wine64` to try the result on Linux.
+The script cross-compiles ICU, wxWidgets 3.3 (MSW, needed for the dark mode), libcurl (Schannel TLS) and wxDEdit with MinGW-w64, and produces a portable folder and a `.zip` archive. `ICU_NATIVE_BUILD` can point to an existing native ICU build tree of the same version (e.g. `~/wxdedit-build/icu/source`) to skip building it again. Install `wine64` to try the result on Linux.
 
 ### Regular build with autotools
 
@@ -156,7 +156,7 @@ sudo make install
 
 - MinGW/MinGW-w64 GNU C++ 3.x or later (see `build-windows.sh`), or Visual C++ 2005–2022 through the Bakefile project files
 - [Bakefile](https://bakefile.org/#old-version) 0.2.9–0.2.11 (for the Bakefile build)
-- wxWidgets 2.8/3.0/3.2 with Unicode enabled
+- wxWidgets 2.8/3.0/3.2/3.3 with Unicode enabled (3.3 for the dark user interface)
 - Boost 1.53.0 or later
 - ICU4C 50 or later
 - libcurl 7.15.5 or later

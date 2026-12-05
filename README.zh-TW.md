@@ -31,7 +31,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
    - 可在「工具 > 選項 > 編輯」設定輸入幾個字元後才跳出候選列表（1–10，預設為 3）。
    - 候選字涵蓋所有開啟中的檔案，而不只是目前的檔案（可在選項中關閉）。
    - 可用使用者字典加入自訂的常用字詞（見[單字自動補齊](#單字自動補齊)）。
-4. **預設配色改為 Dark。** 已儲存過配色的語法維持原設定。若想讓某個語法恢復淺色配色，請開啟「工具 > 語法高亮度設定」，選擇該語法後載入 *Default* 配色，再按「確認」。Dark 配色中原本在黑底上看不清楚的關鍵字顏色也一併調整。單字自動補齊的候選字列表也會跟著編輯區的配色顯示為暗色系。在 Linux 上，選單、工具列、分頁、狀態列與對話框也會使用 GTK 佈景主題的深色版本；可在「工具 > 選項 > 一般 > 介面主題」選擇「跟隨系統」、「淺色」或「深色」（重新啟動 wxDEdit 後生效；GTK 佈景主題需提供深色版本，Yaru 與 Adwaita 皆有）。Windows 版的介面仍維持系統配色。
+4. **預設配色改為 Dark。** 已儲存過配色的語法維持原設定。若想讓某個語法恢復淺色配色，請開啟「工具 > 語法高亮度設定」，選擇該語法後載入 *Default* 配色，再按「確認」。Dark 配色中原本在黑底上看不清楚的關鍵字顏色也一併調整。單字自動補齊的候選字列表也會跟著編輯區的配色顯示為暗色系。選單、工具列、分頁、狀態列與對話框也會顯示為深色；可在「工具 > 選項 > 一般 > 介面主題」選擇「跟隨系統」、「淺色」或「深色」（重新啟動 wxDEdit 後生效）。Linux 版使用 GTK 佈景主題的深色版本，佈景主題需提供深色版本（Yaru 與 Adwaita 皆有）；Windows 10/11 版使用 wxWidgets 3.3 的深色模式，此功能仍屬實驗性質，尚未在實機 Windows 上測試。
 5. **問題修正**
    - 以引號開頭的區塊註解（Python 的 `"""`）會讓後續幾行被誤判為字串。
    - Linux 上按 <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>（全部展開）沒有作用，反而輸入了 `)`。
@@ -131,7 +131,7 @@ sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw3
 ./build-windows.sh
 ```
 
-腳本以 MinGW-w64 交叉編譯 ICU、wxWidgets（MSW）、libcurl（Schannel TLS）與 wxDEdit，最後產生免安裝資料夾與 `.zip` 壓縮檔。可用 `ICU_NATIVE_BUILD` 指定一份已編好、相同版本的原生 ICU 編譯目錄（例如 `~/wxdedit-build/icu/source`），省去重新編譯的時間。安裝 `wine64` 後即可在 Linux 上試跑編譯結果。
+腳本以 MinGW-w64 交叉編譯 ICU、wxWidgets 3.3（MSW，深色模式所需）、libcurl（Schannel TLS）與 wxDEdit，最後產生免安裝資料夾與 `.zip` 壓縮檔。可用 `ICU_NATIVE_BUILD` 指定一份已編好、相同版本的原生 ICU 編譯目錄（例如 `~/wxdedit-build/icu/source`），省去重新編譯的時間。安裝 `wine64` 後即可在 Linux 上試跑編譯結果。
 
 ### 以 autotools 一般編譯
 
@@ -156,7 +156,7 @@ sudo make install
 
 - MinGW/MinGW-w64 GNU C++ 3.x 以上（見 `build-windows.sh`），或透過 Bakefile 專案檔使用 Visual C++ 2005–2022
 - [Bakefile](https://bakefile.org/#old-version) 0.2.9–0.2.11（以 Bakefile 編譯時）
-- 啟用 Unicode 的 wxWidgets 2.8/3.0/3.2
+- 啟用 Unicode 的 wxWidgets 2.8/3.0/3.2/3.3（深色介面需 3.3）
 - Boost 1.53.0 以上
 - ICU4C 50 以上
 - libcurl 7.15.5 以上

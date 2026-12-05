@@ -322,10 +322,19 @@ bool MadEditApp::OnInit()
 #endif
 
 
-#ifdef __WXGTK__
+#if defined(__WXGTK__) || (defined(__WXMSW__) && wxCHECK_VERSION(3, 3, 0))
+    // user interface theme: 0 = follow the system, 1 = light, 2 = dark (default)
     long uitheme = 2;
     cfg->Read(wxT("/wxMEdit/UITheme"), &uitheme, 2);
+# ifdef __WXGTK__
     ApplyGtkUITheme(uitheme);
+# else
+    // unofficial dark mode of wxWidgets 3.3 (Windows 10 or later); before any window is created
+    if (uitheme == 2)
+        MSWEnableDarkMode(DarkMode_Always);
+    else if (uitheme == 0)
+        MSWEnableDarkMode(DarkMode_Auto);
+# endif
 #endif
 
     // init locale

@@ -24,6 +24,9 @@
 //(*InternalHeaders(WXMFileAssociationDialog)
 #include <wx/intl.h>
 #include <wx/string.h>
+#ifdef __WXMSW__
+# include <wx/msw/registry.h>   // no longer included by other headers since wxWidgets 3.3
+#endif
 //*)
 // disable 4996 }
 #ifdef _MSC_VER

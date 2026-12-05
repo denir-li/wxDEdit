@@ -180,6 +180,9 @@ void InFrameWXMEdit::DoStatusChanged()
 
 	// check the title is changed or not
 	int selid = GetIdByEdit(this);
+	// not in the notebook yet (called from the constructor): wxWidgets 3.3 asserts on invalid indexes
+	if (selid < 0 || selid >= int(g_MainFrame->m_Notebook->GetPageCount()))
+		return;
 
 	wxString oldtitle = g_MainFrame->m_Notebook->GetPageText(selid);
 

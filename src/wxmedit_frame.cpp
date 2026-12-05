@@ -51,6 +51,9 @@
 #include <wx/dnd.h>
 #include <wx/printdlg.h>
 #include <wx/config.h>
+#ifdef __WXMSW__
+# include <wx/msw/registry.h>   // no longer included by other headers since wxWidgets 3.3
+#endif
 // disable 4996 }
 #ifdef _MSC_VER
 # pragma warning( pop )
@@ -555,7 +558,7 @@ public:
 
 std::list<wxMadAuiNotebook::PageData> wxMadAuiNotebook::GetPagesList()
 {
-    wxAuiNotebookPageArray& pages = m_tabs.GetPages();
+    const wxAuiNotebookPageArray& pages = m_tabs.GetPages();
     size_t i, page_count = pages.GetCount();
 
     list<PageData> pages_list;
@@ -563,7 +566,7 @@ std::list<wxMadAuiNotebook::PageData> wxMadAuiNotebook::GetPagesList()
 
     for (i = 0; i < page_count; ++i)
     {
-        wxAuiNotebookPage& page = pages.Item(i);
+        const wxAuiNotebookPage& page = pages.Item(i);
         InFrameWXMEdit* wxmedit = (InFrameWXMEdit*)page.window;
 
         wxAuiTabCtrl *ctrl;
@@ -1594,7 +1597,13 @@ public:
 
     virtual wxAuiTabArt* Clone() wxOVERRIDE
     {
-        return new WXMTabArt(*this);
+        // copying tab arts is not allowed in wxWidgets 3.3: create a new one
+        WXMTabArt* art = new WXMTabArt;
+        art->SetFlags(m_flags);
+        art->SetNormalFont(m_normalFont);
+        art->SetSelectedFont(m_selectedFont);
+        art->SetMeasuringFont(m_measuringFont);
+        return art;
     }
 
     bool IsDark() const { return m_dark; }
