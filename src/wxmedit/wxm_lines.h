@@ -408,6 +408,11 @@ struct MadLine
     // code folding
     wxInt16                 m_FoldNet = 0;      // depth change of this line
     wxInt16                 m_FoldMin = 0;      // lowest depth reached in this line (<= 0)
+    // indentation folding (FoldIndent=Yes): the fold values of block comments and the
+    // indentation of the line (-1: blank or comment line, -2: inside a block comment)
+    wxInt16                 m_FoldIndent = -1;
+    wxInt8                  m_FoldCNet = 0;
+    wxInt8                  m_FoldCMin = 0;
     bool                    m_FoldHidden = false; // line is hidden inside a collapsed block
     bool                    m_Folded = false;   // this line is the header of a collapsed block
     int                     m_FoldCount = 0;    // number of lines hidden by this header
@@ -559,6 +564,10 @@ private:
     MadLineState Reformat(MadLineIterator iter);
     // reformat lines in [first,last]
     size_t Reformat(MadLineIterator first, MadLineIterator last);
+    // FoldIndent=Yes: indentation of a line for folding (see MadLine::m_FoldIndent)
+    int FoldIndentOf(const UnicodeString &ustr, const MadLineState &state);
+    // FoldIndent=Yes: turn the indentation of all lines into fold depth changes
+    void ComputeIndentFolds();
 
     void DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::CharUnit& cu, ucs4_t prevuc, ucs4_t& lastuc, int& notSpaceCount, size_t& eatUCharCount, int& index, size_t& length, size_t bracepos, int*& bracexpos, int& bracexpos_count, MadLineState& state, MadStringIterator& sit, MadStringIterator& sitend, bool BeginOfLine, MadSyntaxRange* srange);
 

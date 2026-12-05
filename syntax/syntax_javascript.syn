@@ -16,6 +16,9 @@ LineComment=//
 
 BlockComment=/* */
 
+FoldBraces={ } [ ]
+FoldComment=Yes
+
 TextColor=Black
 TextBgColor=White
 TextStyle=

@@ -456,6 +456,21 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	WxCheckBoxAutoCompletePair = new wxCheckBox(Panel2, ID_WXCHECKBOXAUTOCOMPLETEPAIR, _("Auto complete character pair"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXAUTOCOMPLETEPAIR"));
 	WxCheckBoxAutoCompletePair->SetValue(false);
 	BoxSizer42->Add(WxCheckBoxAutoCompletePair, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 5);
+	WxCheckBoxAutoCompletion = new wxCheckBox(Panel2, wxID_ANY, _("Show the word completion list while typing"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXAUTOCOMPLETION"));
+	WxCheckBoxAutoCompletion->SetValue(true);
+	BoxSizer42->Add(WxCheckBoxAutoCompletion, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 5);
+	wxBoxSizer* BoxSizerACMinChars = new wxBoxSizer(wxHORIZONTAL);
+	WxSpinCtrlACMinChars = new wxSpinCtrl(Panel2, wxID_ANY, _T("3"), wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 1, 10, 3, _T("ID_WXSPINCTRLACMINCHARS"));
+#if wxCHECK_VERSION(3, 1, 0)
+	WxSpinCtrlACMinChars->SetMinSize(WxSpinCtrlACMinChars->GetSizeFromTextSize(WxSpinCtrlACMinChars->GetTextExtent(_T("99")).x));
+#endif
+	BoxSizerACMinChars->Add(WxSpinCtrlACMinChars, 0, wxALIGN_CENTER_VERTICAL, 0);
+	wxStaticText* StaticTextACMinChars = new wxStaticText(Panel2, wxID_ANY, _("Characters to type before the list is shown"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXTACMINCHARS"));
+	BoxSizerACMinChars->Add(StaticTextACMinChars, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer42->Add(BoxSizerACMinChars, 0, wxLEFT|wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
+	WxCheckBoxACAllFiles = new wxCheckBox(Panel2, wxID_ANY, _("Include words from all open files in word completion"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXACALLFILES"));
+	WxCheckBoxACAllFiles->SetValue(true);
+	BoxSizer42->Add(WxCheckBoxACAllFiles, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 5);
 	BoxSizer28 = new wxBoxSizer(wxHORIZONTAL);
 	WxCheckBoxMouseSelectToCopy = new wxCheckBox(Panel2, ID_WXCHECKBOXMOUSESELECTTOCOPY, _("Auto copy the mouse-selected text to clipboard"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXMOUSESELECTTOCOPY"));
 	WxCheckBoxMouseSelectToCopy->SetValue(false);
@@ -1017,6 +1032,13 @@ void WXMEditOptionsDialog::LoadOptions(void)
 
 	cfg->Read(wxT("AutoCompletePair"), &bb);
 	WxCheckBoxAutoCompletePair->SetValue(bb);
+
+	cfg->Read(wxT("AutoCompletion"), &bb, true);
+	WxCheckBoxAutoCompletion->SetValue(bb);
+	cfg->Read(wxT("AutoCompletionMinChars"), &ll, 3);
+	WxSpinCtrlACMinChars->SetValue(int(ll < 1 || ll > 10 ? 3 : ll));
+	cfg->Read(wxT("AutoCompletionAllFiles"), &bb, true);
+	WxCheckBoxACAllFiles->SetValue(bb);
 
 	cfg->Read(wxT("MouseSelectToCopy"), &bb);
 	WxCheckBoxMouseSelectToCopy->SetValue(bb);

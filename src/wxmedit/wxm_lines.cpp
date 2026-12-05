@@ -23,6 +23,7 @@
 #endif
 // disable 4996 {
 #include <wx/filename.h>
+#include <algorithm>
 // disable 4996 }
 #ifdef _MSC_VER
 # pragma warning( pop )
@@ -633,6 +634,8 @@ bool MadFileData::Rename(const wxString &name)
 void MadLine::Reset(void)
 {
     m_FoldNet = m_FoldMin = 0;
+    m_FoldIndent = -1;
+    m_FoldCNet = m_FoldCMin = 0;
     m_FoldHidden = m_Folded = false;
     m_FoldCount = 0;
     m_Blocks.clear();
@@ -643,6 +646,8 @@ void MadLine::Reset(void)
 void MadLine::Empty(void)
 {
     m_FoldNet = m_FoldMin = 0;
+    m_FoldIndent = -1;
+    m_FoldCNet = m_FoldCMin = 0;
     m_FoldHidden = m_Folded = false;
     m_FoldCount = 0;
     m_Size = 0;
@@ -1244,6 +1249,21 @@ void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::
             return;
         }
 
+        // check block comment on (before strings, like the highlighter: Python """)
+        if (!m_Syntax->m_BlockCommentOn.empty())
+        {
+            index = (this->*FindString)(ucqueue, m_Syntax->m_BlockCommentOn.begin(), m_Syntax->m_BlockCommentOn.end(), length);
+            if (index != 0 &&    // got
+                // check InRange
+                m_Syntax->IsInRange(state.RangeId, m_Syntax->m_BlockCommentInRange[index - 1]))
+            {
+                state.CommentId = index;
+                //state.CommentOff = false;
+                eatUCharCount = length;
+                return;
+            }
+        }
+
         // check string on
         if (!m_Syntax->m_StringChar.IsEmpty() && m_Syntax->IsInRange(state.RangeId, m_Syntax->m_StringInRange) &&
             (index = m_Syntax->m_StringChar.Find(wxChar(uc)) + 1) != 0)
@@ -1261,21 +1281,6 @@ void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::
             state.Directive = index;
             //eatUCharCount=1;
             return;
-        }
-
-        // check block comment on
-        if (!m_Syntax->m_BlockCommentOn.empty())
-        {
-            index = (this->*FindString)(ucqueue, m_Syntax->m_BlockCommentOn.begin(), m_Syntax->m_BlockCommentOn.end(), length);
-            if (index != 0 &&    // got
-                // check InRange
-                m_Syntax->IsInRange(state.RangeId, m_Syntax->m_BlockCommentInRange[index - 1]))
-            {
-                state.CommentId = index;
-                //state.CommentOff = false;
-                eatUCharCount = length;
-                return;
-            }
         }
 
         // check line comment
@@ -1482,6 +1487,8 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
     if(iter->m_Size == 0)                    // is a empty line
     {
         iter->m_FoldNet = iter->m_FoldMin = 0;
+        iter->m_FoldIndent = -1;
+        iter->m_FoldCNet = iter->m_FoldCMin = 0;
         return iter->m_State;
     }
 
@@ -1587,10 +1594,19 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
                 m_Syntax->ComputeFold(ustr, state, fnet, fmin);
                 iter->m_FoldNet = wxInt16(fnet);
                 iter->m_FoldMin = wxInt16(fmin);
+                if(m_Syntax->m_FoldIndent)
+                {
+                    // the final values are set by ComputeIndentFolds()
+                    iter->m_FoldCNet = wxInt8(fnet);
+                    iter->m_FoldCMin = wxInt8(fmin);
+                    iter->m_FoldIndent = wxInt16(FoldIndentOf(ustr, state));
+                }
             }
             else
             {
                 iter->m_FoldNet = iter->m_FoldMin = 0;
+                iter->m_FoldIndent = -1;
+                iter->m_FoldCNet = iter->m_FoldCMin = 0;
             }
 
             m_line_bi->setText(ustr);
@@ -1873,7 +1889,105 @@ size_t MadLines::Reformat(MadLineIterator first, MadLineIterator last)
     }
     while(bContinue | bStateIsNotOkay);
 
+    if(m_Syntax->m_FoldIndent)
+        ComputeIndentFolds();
+
     return count;
+}
+
+int MadLines::FoldIndentOf(const UnicodeString &ustr, const MadLineState &state)
+{
+    if(state.CommentId != 0 || state.StringId != 0)
+        return -2;                          // continues a block comment or string
+
+    const int tab = std::max(1, int(m_MadEdit->GetTabColumns()));
+    int indent = 0;
+    int32_t i = 0;
+    const int32_t len = ustr.length();
+    for(; i < len; ++i)
+    {
+        UChar c = ustr.charAt(i);
+        if(c == 0x20)
+            ++indent;
+        else if(c == 0x09)
+            indent = (indent / tab + 1) * tab;
+        else
+            break;
+    }
+    if(i >= len || ustr.charAt(i) == 0x0D || ustr.charAt(i) == 0x0A)
+        return -1;                          // blank line
+
+    for(size_t k = 0; k < m_Syntax->m_LineComment.size(); ++k)
+    {
+        const wxString &lc = m_Syntax->m_LineComment[k];
+        if(lc.IsEmpty() || i + int32_t(lc.Len()) > len)
+            continue;
+        bool match = true;
+        for(size_t j = 0; j < lc.Len() && match; ++j)
+            match = (ustr.charAt(i + int32_t(j)) == UChar(wxUniChar(lc[j]).GetValue()));
+        if(match)
+            return -1;                      // comment lines don't affect the blocks
+    }
+    return std::min(indent, 32000);
+}
+
+// A line opens a block when the next code line is indented deeper; the blocks are
+// closed at the end of the last code line before a line that is indented less or
+// equally, so blank lines and comments after a block stay visible.
+void MadLines::ComputeIndentFolds()
+{
+    struct Adder
+    {
+        static void Add(MadLineIterator l, int d)
+        {
+            l->m_FoldNet = wxInt16(l->m_FoldNet + d);
+            if(l->m_FoldNet < l->m_FoldMin)
+                l->m_FoldMin = l->m_FoldNet;
+        }
+    };
+
+    std::vector<int> headers;               // indentation of the open blocks
+    const MadLineIterator end = m_LineList.end();
+    MadLineIterator code = end;             // last code line
+    MadLineIterator carrier = end;          // last code line or block comment line
+    for(MadLineIterator L = m_LineList.begin(); L != end; ++L)
+    {
+        L->m_FoldNet = L->m_FoldCNet;
+        L->m_FoldMin = L->m_FoldCMin;
+
+        const int ind = L->m_FoldIndent;
+        if(ind == -1)
+            continue;
+        if(ind == -2)
+        {
+            if(carrier != end)
+                carrier = L;
+            continue;
+        }
+
+        if(code != end)
+        {
+            if(ind > code->m_FoldIndent)
+            {
+                Adder::Add(code, 1);
+                headers.push_back(code->m_FoldIndent);
+            }
+            else
+            {
+                int closed = 0;
+                while(!headers.empty() && headers.back() >= ind)
+                {
+                    headers.pop_back();
+                    ++closed;
+                }
+                if(closed > 0)
+                    Adder::Add(carrier, -closed);
+            }
+        }
+        code = carrier = L;
+    }
+    if(carrier != end && !headers.empty())
+        Adder::Add(carrier, -int(headers.size()));
 }
 
 void MadLines::RecountLineWidth(void)

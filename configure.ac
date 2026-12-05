@@ -2,7 +2,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ(2.63)
-AC_INIT([wxdedit], [1.0], [https://github.com/denir-li/wxDEdit/issues], [wxdedit], [https://github.com/denir-li/wxDEdit])
+AC_INIT([wxdedit], [1.1], [https://github.com/denir-li/wxDEdit/issues], [wxdedit], [https://github.com/denir-li/wxDEdit])
 AC_CONFIG_SRCDIR([src/wxmedit_app.cpp])
 AC_CONFIG_HEADER([config.h])
 AC_PREFIX_DEFAULT([/usr])

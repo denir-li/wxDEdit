@@ -1,0 +1,76 @@
+# minicom runscript
+# Keywords from the runscript(1) manual page of minicom
+# Labels end with ":"; variables are a-z; $(NAME) is an environment variable
+Title=minicom runscript
+CaseSensitive=Yes
+Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
+EscapeChar=\
+StringChar="
+DirectiveLeading=
+KeywordPrefix=
+SpecialWordPrefix=$
+IndentChar={
+UnindentChar=}
+BracePair=( ) { }
+AutoCompletePair=() {} ""
+
+LineComment=#
+BlockComment=
+
+FoldBraces={ }
+
+TextColor=Black
+TextBgColor=White
+TextStyle=
+
+DelimiterColor=SaddleBrown
+DelimiterBgColor=
+DelimiterStyle=
+
+SpaceColor=Aqua
+SpaceBgColor=
+SpaceStyle=
+
+NumberColor=Blue
+NumberBgColor=
+NumberStyle=
+
+StringColor=Red
+StringBgColor=
+StringStyle=
+
+CommentColor=Teal
+CommentBgColor=
+CommentStyle=
+
+DirectiveColor=Green
+DirectiveBgColor=
+DirectiveStyle=
+
+SpecialWordColor=Navy
+SpecialWordBgColor=
+SpecialWordStyle=
+
+LineNumberColor=White
+LineNumberBgColor=A0A0A0
+LineNumberStyle=
+
+ActiveLineColor=Fuchsia
+
+BookmarkColor=DeepSkyBlue
+BookmarkBgColor=MediumBlue
+
+# User Defined Keywords
+[1.Commands]
+Color=DarkOrange
+BgColor=
+Style=Bold
+InRange=0
+Keyword=expect send goto gosub return exit print set inc dec if timeout verbose sleep break call log
+
+[2.Values]
+Color=DarkMagenta
+BgColor=
+Style=
+InRange=0
+Keyword=on off LOGIN PASS TERM TERMLIN HOME

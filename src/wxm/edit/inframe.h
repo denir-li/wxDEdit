@@ -61,6 +61,7 @@ struct InFrameWXMEdit : public MadEdit
 	bool ReloadByModificationTime();
 
 	InFrameWXMEdit(wxWindow* parent, wxWindowID id, const wxPoint& pos, const wxSize& size, long style);
+	virtual ~InFrameWXMEdit();
 private:
 	virtual void DoSelectionChanged() override;
 	virtual void DoStatusChanged() override;

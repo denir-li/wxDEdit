@@ -46,7 +46,7 @@ Color=DARKORCHID
 BgColor=
 Style=
 [5.Keyword]
-Color=
+Color=LightSalmon
 BgColor=
 Style=
 [6.Keyword]
@@ -58,14 +58,14 @@ Color=Violet
 BgColor=
 Style=
 [8.Keyword]
-Color=INDIGO
+Color=MediumPurple
 BgColor=
 Style= Bold
 [9.Keyword]
-Color=BLACK
+Color=LightGreen
 BgColor=
 Style=
 [a.Keyword]
-Color=BLACK
+Color=Khaki
 BgColor=
 Style=

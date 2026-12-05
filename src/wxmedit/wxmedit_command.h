@@ -255,6 +255,7 @@ enum { // menu id
     menuToggleFold,
     menuCompleteWord,
     menuAutoCompletion,
+    menuEditCompletionDictionary,
     menuFoldAll,
     menuUnfoldAll,
     menuShowEndOfLine,
@@ -535,6 +536,16 @@ public:
             return scit->second->editcmd;
         }
         return ecNone;
+    }
+    // menu id bound to the shortcut, 0 if none
+    int FindMenuId(int flags, int keyCode)
+    {
+        MadKeyBindingMap::iterator scit = m_ShortcutMap->find(Shortcut(flags, keyCode));
+        if(scit != m_ShortcutMap->end())
+        {
+            return scit->second->menuid;
+        }
+        return 0;
     }
 
     // must config->SetPath() before call these functions

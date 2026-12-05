@@ -36,6 +36,10 @@
 #include <wx/listbox.h>
 #include <unicode/uscript.h>
 #include <algorithm>
+#include <map>
+#include <wx/file.h>
+#include <wx/filename.h>
+#include <wx/tokenzr.h>
 
 class WXMAutoCompletePopup : public wxPopupWindow
 {
@@ -8925,12 +8929,34 @@ inline bool IsCharInput(ucs4_t ucs4, int key)
 
 inline bool IsCharFlags(int flags)
 {
+#if defined(__WXGTK__)
+    // AltGr is not reported as Alt under GTK: Alt(+Shift)+key is a shortcut, not typing
+    if ((flags & (wxACCEL_CTRL | wxACCEL_ALT)) == wxACCEL_ALT)
+        return false;
+#endif
     return flags == wxACCEL_NORMAL
 #if defined(__WXMSW__) || wxMAJOR_VERSION == 3
         || (flags & (wxACCEL_CTRL | wxACCEL_ALT)) == (wxACCEL_CTRL | wxACCEL_ALT) || (flags & wxACCEL_SHIFT) != 0
 #endif
         ;
 }
+
+#if defined(__WXGTK__)
+// GTK reports Shift+Alt+0 as ')' with Shift+Alt, so menu shortcuts like "Shift-Alt-0" don't
+// match. Translate the key back to the unshifted key of the same physical key.
+static int UnshiftedKeyCode(const wxKeyEvent& evt)
+{
+    GdkKeymap* keymap = gdk_keymap_get_for_display(gdk_display_get_default());
+    guint keyval = 0;
+    if (!gdk_keymap_translate_keyboard_state(keymap, guint(evt.GetRawKeyFlags()), GdkModifierType(0), 0,
+                                             &keyval, nullptr, nullptr, nullptr))
+        return 0;
+    guint32 uc = gdk_keyval_to_unicode(keyval);
+    if (uc < 0x21 || uc > 0x7E)
+        return 0;
+    return int(wxToupper(wxChar(uc)));
+}
+#endif
 
 void MadEdit::OnChar(wxKeyEvent& evt)
 {
@@ -9027,6 +9053,26 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
         }
         return;
     }
+
+#if defined(__WXGTK__)
+    if ((flags & (wxACCEL_CTRL | wxACCEL_ALT | wxACCEL_SHIFT)) == (wxACCEL_ALT | wxACCEL_SHIFT) &&
+        key > WXK_SPACE && key < WXK_DELETE && !wxIsalpha(key))
+    {
+        int unshifted = UnshiftedKeyCode(evt);
+        int menuid = unshifted != 0 && unshifted != key ? ms_KeyBindings.FindMenuId(flags, unshifted) : 0;
+        if (menuid != 0)
+        {
+            wxCommandEvent menuevt(wxEVT_MENU, menuid);
+            wxWindow* top = wxGetTopLevelParent(this);
+            if (top != nullptr)
+            {
+                ACHide();
+                top->GetEventHandler()->ProcessEvent(menuevt);
+                return;
+            }
+        }
+    }
+#endif
 
     MadEditCommand cmd=ms_KeyBindings.FindCommand(flags, key);
 
@@ -10922,6 +10968,119 @@ void MadEdit::UnfoldAll()
 // Word auto-completion
 //===========================================================================
 bool MadEdit::ms_AutoCompletion = true;
+int  MadEdit::ms_ACMinChars = 3;
+bool MadEdit::ms_ACAllDocuments = true;
+std::vector<MadEdit*> MadEdit::ms_ACDocuments;
+std::vector<wxString> MadEdit::ms_ACDictPaths;
+wxString MadEdit::ms_ACUserDictPath;
+
+void MadEdit::ACRegisterDocument(MadEdit *edit)
+{
+    if(std::find(ms_ACDocuments.begin(), ms_ACDocuments.end(), edit) == ms_ACDocuments.end())
+        ms_ACDocuments.push_back(edit);
+}
+
+void MadEdit::ACUnregisterDocument(MadEdit *edit)
+{
+    ms_ACDocuments.erase(std::remove(ms_ACDocuments.begin(), ms_ACDocuments.end(), edit), ms_ACDocuments.end());
+}
+
+void MadEdit::AddACDictionaryPath(const wxString &dir)
+{
+    wxString d = dir;
+    if(!d.IsEmpty() && !wxFileName::IsPathSeparator(d.Last()))
+        d << wxFileName::GetPathSeparator();
+    for(size_t i = 0; i < ms_ACDictPaths.size(); ++i)
+        if(ms_ACDictPaths[i] == d)
+            return;
+    ms_ACDictPaths.push_back(d);
+}
+
+wxString MadEdit::ACDictionaryName()
+{
+    // syntax_python.syn -> python
+    // m_Title is the English title; the syntax table is looked up by the translated one
+    const wxString l10n_title = wxGetTranslation(m_Syntax->m_Title);
+    wxString file;
+    for(size_t i = 0; i < MadSyntax::GetSyntaxCount() && file.IsEmpty(); ++i)
+        if(MadSyntax::GetSyntaxTitle(i) == l10n_title)
+            file = MadSyntax::GetSyntaxFile(i);
+    wxString name = wxFileName(file).GetName();
+    if(name.StartsWith(wxT("syntax_")))
+        name = name.Mid(7);
+    if(name.IsEmpty())
+    {
+        name = m_Syntax->m_Title.Lower();
+        name.Replace(wxT(" "), wxT("_"));
+    }
+    return name;
+}
+
+// words of <name>.dic in all dictionary folders; the files are re-read when they change
+const std::vector<wxString> &MadEdit::ACDictionaryWords(const wxString &name)
+{
+    struct Dict
+    {
+        std::vector<wxString> words;
+        std::vector<std::pair<wxString, wxLongLong> > files;   // (path, modification time)
+        wxLongLong checked = 0;
+    };
+    static std::map<wxString, Dict> dicts;
+
+    Dict &d = dicts[name];
+    const wxLongLong now = wxGetLocalTimeMillis();
+    if(d.checked != 0 && now - d.checked < 2000)
+        return d.words;
+    d.checked = now;
+
+    std::vector<std::pair<wxString, wxLongLong> > files;
+    std::vector<wxString> dirs = ms_ACDictPaths;
+    if(!ms_ACUserDictPath.IsEmpty())
+        dirs.insert(dirs.begin(), ms_ACUserDictPath);
+    for(size_t i = 0; i < dirs.size(); ++i)
+    {
+        wxString path = dirs[i] + name + wxT(".dic");
+        if(!wxFileExists(path))
+            continue;
+        bool dup = false;
+        for(size_t k = 0; k < files.size() && !dup; ++k)
+            dup = wxFileName(files[k].first).SameAs(wxFileName(path));
+        if(!dup)
+            files.push_back(std::make_pair(path, wxFileName(path).GetModificationTime().GetValue()));
+    }
+    if(files == d.files)
+        return d.words;
+    d.files = files;
+
+    boost::unordered_set<wxString, wxStringHash> seen;
+    d.words.clear();
+    for(size_t i = 0; i < files.size(); ++i)
+    {
+        wxFile f;
+        if(!f.Open(files[i].first) || f.Length() > 16 * 1024 * 1024)
+            continue;
+        std::string buf(size_t(f.Length()), '\0');
+        if(!buf.empty() && f.Read(&buf[0], buf.size()) != ssize_t(buf.size()))
+            continue;
+        if(buf.size() >= 3 && buf.compare(0, 3, "\xEF\xBB\xBF") == 0)
+            buf.erase(0, 3);
+        wxString text = wxString::FromUTF8(buf.data(), buf.size());
+        if(text.IsEmpty() && !buf.empty())
+            text = wxString(buf.data(), wxConvLocal, buf.size());   // not UTF-8: system encoding
+
+        wxStringTokenizer tkz(text, wxT("\r\n"), wxTOKEN_STRTOK);
+        while(tkz.HasMoreTokens())
+        {
+            wxString w = tkz.GetNextToken();
+            w.Trim(true).Trim(false);
+            if(w.IsEmpty() || w[0] == wxT('#') || w.Len() > 256)
+                continue;
+            if(seen.insert(w).second)
+                d.words.push_back(w);
+        }
+    }
+    return d.words;
+}
 
 bool MadEdit::ACIsWordChar(ucs4_t uc)
 {
@@ -11071,7 +11230,8 @@ void MadEdit::ACUpdate(bool typed, bool manual)
     std::vector<ucs4_t> prefix;
     int bytes, width;
     bool wordAfter;
-    if(!ACGetPrefix(prefix, bytes, width, wordAfter) || prefix.size() < (manual ? 1u : 3u))
+    const size_t minchars = manual ? 1u : size_t(std::max(1, ms_ACMinChars));
+    if(!ACGetPrefix(prefix, bytes, width, wordAfter) || prefix.size() < minchars)
     {
         ACHide();
         return;
@@ -11104,12 +11264,39 @@ void MadEdit::ACUpdate(bool typed, bool manual)
     for(; it != m_ACWords.end() && it->first.StartsWith(lpre); ++it)
         add(it->second);
 
+    // words of the other open documents
+    if(ms_ACAllDocuments)
+    {
+        for(size_t d = 0; d < ms_ACDocuments.size(); ++d)
+        {
+            MadEdit *doc = ms_ACDocuments[d];
+            if(doc == this || doc->m_EditMode == emHexMode)
+                continue;
+            if(doc->m_ACIndexStamp != doc->m_ACEditStamp)
+                doc->ACBuildIndex();
+            std::vector<std::pair<wxString, wxString> >::iterator dit =
+                std::lower_bound(doc->m_ACWords.begin(), doc->m_ACWords.end(), std::make_pair(lpre, wxString()));
+            for(; dit != doc->m_ACWords.end() && dit->first.StartsWith(lpre); ++dit)
+                add(dit->second);
+        }
+    }
+
     for(size_t i = 0; i < m_Syntax->m_CustomKeyword.size(); ++i)
     {
         MadKeywordSet &ks = m_Syntax->m_CustomKeyword[i].m_Keywords;
         for(MadKeywordSet::iterator kit = ks.begin(); kit != ks.end(); ++kit)
             if(kit->Len() > pre.Len() && kit->Lower().StartsWith(lpre))
                 add(*kit);
+    }
+
+    // user dictionaries
+    const wxString dictnames[2] = { wxString(wxT("common")), ACDictionaryName() };
+    for(int n = 0; n < 2; ++n)
+    {
+        const std::vector<wxString> &dw = ACDictionaryWords(dictnames[n]);
+        for(size_t k = 0; k < dw.size(); ++k)
+            if(dw[k].Len() > pre.Len() && dw[k].Lower().StartsWith(lpre))
+                add(dw[k]);
     }
 
     auto ci_less = [](const wxString &a, const wxString &b)

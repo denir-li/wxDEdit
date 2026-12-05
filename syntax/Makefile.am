@@ -27,6 +27,7 @@ syntax_DATA =	extension.list \
 	syntax_json.syn \
 	syntax_latex.syn \
 	syntax_markdown.syn \
+	syntax_minicom.syn \
 	syntax_lua.syn \
 	syntax_nfo.syn \
 	syntax_nsh.syn \

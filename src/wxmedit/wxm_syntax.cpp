@@ -107,6 +107,9 @@ void LoadListFile(const wxString &listfile, StringMap &map, bool noCase)
     }
 }
 
+// color scheme used for syntaxes without saved colors (.att file)
+#define WXDEDIT_DEFAULT_SCHEME "Dark"
+
 wxString MadSyntax::s_AttributeFilePath;
 bool MadSyntax::s_Loaded=false;
 
@@ -740,6 +743,11 @@ void MadSyntax::ParseSyntax(const wxString &filename)
             if(value.Lower() == wxT("yes"))
                 m_FoldComment=true;
         }
+        else if(entry == wxT("foldindent"))
+        {
+            if(value.Lower() == wxT("yes"))
+                m_FoldIndent=true;
+        }
         else if(entry == wxT("autocompletepair"))
         {
             wxStringTokenizer tkz(value);
@@ -1073,6 +1081,7 @@ void MadSyntax::Reset()
     m_FoldFirstWordOnly=false;
     m_FoldStatementStart=false;
     m_FoldComment=false;
+    m_FoldIndent=false;
 
     m_CustomRange.clear();
     m_RangeBeginString.clear();
@@ -2316,6 +2325,12 @@ void MadSyntax::LoadAttributes(const wxString &file)
         MadSyntax *att=new MadSyntax(attfile);
         AssignAttributes(att);
         delete att;
+    }
+    else if(file.IsEmpty())
+    {
+        // no colors saved for this syntax: use the default scheme (Dark)
+        if(!s_Loaded) LoadSyntaxFiles();
+        LoadScheme(wxT(WXDEDIT_DEFAULT_SCHEME), this);
     }
 }
 

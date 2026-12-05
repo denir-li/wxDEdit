@@ -85,6 +85,7 @@ InFrameWXMEdit::InFrameWXMEdit(wxWindow* parent, wxWindowID id, const wxPoint& p
 	: MadEdit(new GlobalConfigWriter(), parent, id, pos, size, style), m_auto_searcher(this)
 {
 	m_PrintPageCount = 0;
+	ACRegisterDocument(this);
 
 	long mode;
 	m_Config->Read(wxT("WordWrapMode"), &mode, (long)wwmNoWrap);
@@ -114,6 +115,11 @@ InFrameWXMEdit::InFrameWXMEdit(wxWindow* parent, wxWindowID id, const wxPoint& p
 #ifdef _DEBUG
 	test_HumanReadableFilesize();
 #endif
+}
+
+InFrameWXMEdit::~InFrameWXMEdit()
+{
+	ACUnregisterDocument(this);
 }
 
 wxString InsertModeText(bool insertmode)

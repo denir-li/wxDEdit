@@ -554,6 +554,17 @@ public:
     void RepaintAllNow() { m_RepaintAll = true; Refresh(false); }
     // ---- word auto-completion (document words + syntax keywords) ----
     static bool ms_AutoCompletion;       // auto popup while typing (all editors)
+    static int  ms_ACMinChars;           // characters typed before the automatic popup
+    static bool ms_ACAllDocuments;       // include the words of all open documents
+    // documents whose words can be offered in other documents (editors in the main frame)
+    static void ACRegisterDocument(MadEdit *edit);
+    static void ACUnregisterDocument(MadEdit *edit);
+    // user dictionaries: <dir>/common.dic for all files, <dir>/<syntax>.dic per syntax
+    // (e.g. python.dic for syntax_python.syn); UTF-8, one entry per line, '#' comments
+    static void AddACDictionaryPath(const wxString &dir);
+    static void SetACUserDictionaryPath(const wxString &dir) { ms_ACUserDictPath = dir; }
+    static const wxString &GetACUserDictionaryPath() { return ms_ACUserDictPath; }
+    wxString ACDictionaryName();         // dictionary name of the current syntax
     void ShowAutoCompletion() { ACUpdate(false, true); }   // manual trigger
     void ACAccept();
     void ACHide();
@@ -563,6 +574,10 @@ protected:
     std::vector<std::pair<wxString, wxString> > m_ACWords;   // (lower-cased, original), sorted
     unsigned m_ACEditStamp = 0, m_ACIndexStamp = unsigned(-1);
     wxLongLong m_ACIndexTime = 0;
+    static std::vector<MadEdit*> ms_ACDocuments;
+    static std::vector<wxString> ms_ACDictPaths;
+    static wxString ms_ACUserDictPath;
+    static const std::vector<wxString> &ACDictionaryWords(const wxString &name);
     bool ACIsWordChar(ucs4_t uc);
     bool ACGetPrefix(std::vector<ucs4_t> &prefix, int &bytes, int &width, bool &wordAfter);
     void ACBuildIndex();

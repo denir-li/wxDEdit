@@ -265,6 +265,7 @@ public:
     void OnEditCompleteWord(wxCommandEvent& event);
     void OnEditAutoCompletion(wxCommandEvent& event);
     void OnUpdateUI_MenuEditAutoCompletion(wxUpdateUIEvent& event);
+    void OnEditCompletionDictionary(wxCommandEvent& event);
     void OnViewFoldAll(wxCommandEvent& event);
     void OnViewUnfoldAll(wxCommandEvent& event);
     void OnViewShowEndOfLine(wxCommandEvent& event);

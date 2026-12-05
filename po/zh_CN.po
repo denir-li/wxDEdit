@@ -3,30 +3,15 @@
 # This file is distributed under the same license as wxMEdit.
 # JiaYanwei <wxmedit@gmail.com>, 2013.
 #
-#: src/dialog/wxmedit_options_dialog.cpp:705
-#: src/dialog/wxmedit_options_dialog.cpp:706
-#: src/dialog/wxmedit_options_dialog.cpp:708
-#: src/dialog/wxmedit_options_dialog.cpp:709
-#: src/dialog/wxmedit_options_dialog.cpp:711
-#: src/dialog/wxmedit_options_dialog.cpp:712
-#: src/dialog/wxmedit_options_dialog.cpp:714
-#: src/dialog/wxmedit_options_dialog.cpp:715
-#: src/dialog/wxmedit_options_dialog.cpp:716
-#: src/dialog/wxmedit_options_dialog.cpp:718
-#: src/dialog/wxmedit_options_dialog.cpp:719
 #: src/dialog/wxmedit_options_dialog.cpp:720
 #: src/dialog/wxmedit_options_dialog.cpp:721
-#: src/dialog/wxmedit_options_dialog.cpp:722
 #: src/dialog/wxmedit_options_dialog.cpp:723
 #: src/dialog/wxmedit_options_dialog.cpp:724
-#: src/dialog/wxmedit_options_dialog.cpp:725
 #: src/dialog/wxmedit_options_dialog.cpp:726
 #: src/dialog/wxmedit_options_dialog.cpp:727
-#: src/dialog/wxmedit_options_dialog.cpp:728
 #: src/dialog/wxmedit_options_dialog.cpp:729
 #: src/dialog/wxmedit_options_dialog.cpp:730
 #: src/dialog/wxmedit_options_dialog.cpp:731
-#: src/dialog/wxmedit_options_dialog.cpp:732
 #: src/dialog/wxmedit_options_dialog.cpp:733
 #: src/dialog/wxmedit_options_dialog.cpp:734
 #: src/dialog/wxmedit_options_dialog.cpp:735
@@ -34,11 +19,26 @@
 #: src/dialog/wxmedit_options_dialog.cpp:737
 #: src/dialog/wxmedit_options_dialog.cpp:738
 #: src/dialog/wxmedit_options_dialog.cpp:739
+#: src/dialog/wxmedit_options_dialog.cpp:740
+#: src/dialog/wxmedit_options_dialog.cpp:741
+#: src/dialog/wxmedit_options_dialog.cpp:742
+#: src/dialog/wxmedit_options_dialog.cpp:743
+#: src/dialog/wxmedit_options_dialog.cpp:744
+#: src/dialog/wxmedit_options_dialog.cpp:745
+#: src/dialog/wxmedit_options_dialog.cpp:746
+#: src/dialog/wxmedit_options_dialog.cpp:747
+#: src/dialog/wxmedit_options_dialog.cpp:748
+#: src/dialog/wxmedit_options_dialog.cpp:749
+#: src/dialog/wxmedit_options_dialog.cpp:750
+#: src/dialog/wxmedit_options_dialog.cpp:751
+#: src/dialog/wxmedit_options_dialog.cpp:752
+#: src/dialog/wxmedit_options_dialog.cpp:753
+#: src/dialog/wxmedit_options_dialog.cpp:754
 msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-04 15:49+0800\n"
+"POT-Creation-Date: 2026-12-05 16:16+0800\n"
 "PO-Revision-Date: 2019-05-10 20:15+0800\n"
 "Last-Translator: JiaYanwei <wxmedit@gmail.com>\n"
 "Language-Team: wxMEdit <wxmedit@gmail.com>\n"
@@ -232,7 +232,7 @@ msgstr "数字"
 msgid "String"
 msgstr "字符串"
 
-#: po/wxstd.po.cpp:49 src/wxmedit_frame.cpp:2001
+#: po/wxstd.po.cpp:49 src/wxmedit_frame.cpp:2021
 msgid "Comment"
 msgstr "注释"
 
@@ -985,11 +985,11 @@ msgid "New Encoding:"
 msgstr "新的编码："
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:67
-#: src/dialog/wxmedit_options_dialog.cpp:513 src/wxmedit_frame.cpp:2980
-#: src/wxmedit_frame.cpp:2994 src/wxmedit_frame.cpp:3011
-#: src/wxmedit_frame.cpp:3027 src/wxmedit_frame.cpp:3051
-#: src/wxmedit_frame.cpp:3065 src/wxmedit_frame.cpp:3171
-#: src/wxmedit_frame.cpp:3187
+#: src/dialog/wxmedit_options_dialog.cpp:528 src/wxmedit_frame.cpp:3004
+#: src/wxmedit_frame.cpp:3018 src/wxmedit_frame.cpp:3035
+#: src/wxmedit_frame.cpp:3051 src/wxmedit_frame.cpp:3075
+#: src/wxmedit_frame.cpp:3089 src/wxmedit_frame.cpp:3195
+#: src/wxmedit_frame.cpp:3211
 msgid "None"
 msgstr "无"
 
@@ -1022,7 +1022,7 @@ msgstr "额外的选项"
 #: src/dialog/wxm_file_association_dialog.cpp:355
 #: src/dialog/wxm_highlighting_dialog.cpp:523
 #: src/dialog/wxmedit_about_dialog.cpp:100
-#: src/dialog/wxmedit_options_dialog.cpp:675
+#: src/dialog/wxmedit_options_dialog.cpp:690
 msgid "&OK"
 msgstr "确定(&O)"
 
@@ -1032,11 +1032,11 @@ msgstr "确定(&O)"
 #: src/dialog/wxm_highlighting_dialog.cpp:525
 #: src/dialog/wxm_purge_histories_dialog.cpp:87
 #: src/dialog/wxmedit_about_dialog.cpp:102
-#: src/dialog/wxmedit_options_dialog.cpp:677
+#: src/dialog/wxmedit_options_dialog.cpp:692
 msgid "&Cancel"
 msgstr "取消(&C)"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:389 src/wxmedit_frame.cpp:1994
+#: src/dialog/wxm_enumeration_dialog.cpp:389 src/wxmedit_frame.cpp:2014
 msgid "Insert Ordered Sequence"
 msgstr "插入有序序列"
 
@@ -1186,8 +1186,8 @@ msgstr "空格"
 #: src/dialog/wxmedit_options_dialog.cpp:433
 #: src/dialog/wxmedit_options_dialog.cpp:439
 #: src/dialog/wxmedit_options_dialog.cpp:445
-#: src/dialog/wxmedit_options_dialog.cpp:636
-#: src/dialog/wxmedit_options_dialog.cpp:642
+#: src/dialog/wxmedit_options_dialog.cpp:651
+#: src/dialog/wxmedit_options_dialog.cpp:657
 msgid "0"
 msgstr "0"
 
@@ -1532,7 +1532,7 @@ msgstr "加载(&L)"
 msgid "&Save"
 msgstr "保存(&S)"
 
-#: src/dialog/wxm_highlighting_dialog.cpp:469 src/wxmedit_frame.cpp:1142
+#: src/dialog/wxm_highlighting_dialog.cpp:469 src/wxmedit_frame.cpp:1145
 msgid "&Delete"
 msgstr "删除(&D)"
 
@@ -1641,11 +1641,11 @@ msgstr "标示所有匹配项(&G)"
 msgid "Search In &Selection"
 msgstr "只在选中数据中查找(&S)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1210
+#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1214
 msgid "Find &Next"
 msgstr "查找下一个(&N)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1211
+#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1215
 msgid "Find &Previous"
 msgstr "查找上一个(&P)"
 
@@ -1729,7 +1729,7 @@ msgstr "%d 个字符串已被替换。"
 msgid "Search"
 msgstr "查找"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2008
+#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2028
 msgid "Replace"
 msgstr "替换"
 
@@ -1757,7 +1757,7 @@ msgstr "以数值方式排序(&S)"
 msgid "&Remove Duplicates"
 msgstr "删除重复的(&R)"
 
-#: src/dialog/wxm_sort_dialog.cpp:68 src/wxmedit_frame.cpp:1197
+#: src/dialog/wxm_sort_dialog.cpp:68 src/wxmedit_frame.cpp:1201
 msgid "&Sort"
 msgstr "排序(&S)"
 
@@ -1911,345 +1911,358 @@ msgstr "自动缩进"
 msgid "Auto complete character pair"
 msgstr "自动完成字符配对"
 
-#: src/dialog/wxmedit_options_dialog.cpp:460
+#: src/dialog/wxmedit_options_dialog.cpp:459
+#, fuzzy
+msgid "Show the word completion list while typing"
+msgstr "输入 3 个字符后自动显示补全候选列表"
+
+#: src/dialog/wxmedit_options_dialog.cpp:468
+msgid "Characters to type before the list is shown"
+msgstr ""
+
+#: src/dialog/wxmedit_options_dialog.cpp:471
+msgid "Include words from all open files in word completion"
+msgstr ""
+
+#: src/dialog/wxmedit_options_dialog.cpp:475
 msgid "Auto copy the mouse-selected text to clipboard"
 msgstr "自动将鼠标选中的文本复制到剪贴板中"
 
-#: src/dialog/wxmedit_options_dialog.cpp:463
+#: src/dialog/wxmedit_options_dialog.cpp:478
 msgid "when pressing Ctrl key"
 msgstr "当按着 Ctrl 键时"
 
-#: src/dialog/wxmedit_options_dialog.cpp:467
+#: src/dialog/wxmedit_options_dialog.cpp:482
 msgid "Paste text from clipboard when pressing middle mouse button"
 msgstr "按鼠标中键粘贴剪贴板中的文本"
 
-#: src/dialog/wxmedit_options_dialog.cpp:471
+#: src/dialog/wxmedit_options_dialog.cpp:486
 msgid "Behavior of copying in hex editing area:"
 msgstr "十六进制编辑区复制行为："
 
-#: src/dialog/wxmedit_options_dialog.cpp:477
+#: src/dialog/wxmedit_options_dialog.cpp:492
 msgid "Treat clipboard text as Hex String when pasting in hex area:"
 msgstr "在十六进制编辑区域粘贴时把剪贴板内的数据当作十六进制串："
 
-#: src/dialog/wxmedit_options_dialog.cpp:490 src/wxmedit_frame.cpp:2022
+#: src/dialog/wxmedit_options_dialog.cpp:505 src/wxmedit_frame.cpp:2042
 msgid "Text Mode"
 msgstr "文本模式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:491
+#: src/dialog/wxmedit_options_dialog.cpp:506
 msgid "Print Syntax Highlighter"
 msgstr "打印语法高亮"
 
-#: src/dialog/wxmedit_options_dialog.cpp:494
+#: src/dialog/wxmedit_options_dialog.cpp:509
 msgid "Print Line Number"
 msgstr "打印行号"
 
-#: src/dialog/wxmedit_options_dialog.cpp:497
+#: src/dialog/wxmedit_options_dialog.cpp:512
 msgid "Print Bookmark"
 msgstr "打印书签"
 
-#: src/dialog/wxmedit_options_dialog.cpp:500
+#: src/dialog/wxmedit_options_dialog.cpp:515
 msgid "Print End of Line"
 msgstr "打印行尾符号"
 
-#: src/dialog/wxmedit_options_dialog.cpp:503
+#: src/dialog/wxmedit_options_dialog.cpp:518
 msgid "Print Tab Char"
 msgstr "打印制表符(Tab)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:506
+#: src/dialog/wxmedit_options_dialog.cpp:521
 msgid "Print Space Char"
 msgstr "打印空格"
 
-#: src/dialog/wxmedit_options_dialog.cpp:510 src/wxmedit_frame.cpp:2024
+#: src/dialog/wxmedit_options_dialog.cpp:525 src/wxmedit_frame.cpp:2044
 msgid "Hex Mode"
 msgstr "十六进制模式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:514
+#: src/dialog/wxmedit_options_dialog.cpp:529
 msgid "First Page Only"
 msgstr "只打印在第一页"
 
-#: src/dialog/wxmedit_options_dialog.cpp:515
+#: src/dialog/wxmedit_options_dialog.cpp:530
 msgid "Every Page"
 msgstr "打印在每一页"
 
-#: src/dialog/wxmedit_options_dialog.cpp:517
+#: src/dialog/wxmedit_options_dialog.cpp:532
 msgid "Print Offset Header"
 msgstr "打印 Offset 标头"
 
-#: src/dialog/wxmedit_options_dialog.cpp:522
+#: src/dialog/wxmedit_options_dialog.cpp:537
 msgid "Page Header"
 msgstr "页眉"
 
-#: src/dialog/wxmedit_options_dialog.cpp:523
+#: src/dialog/wxmedit_options_dialog.cpp:538
 msgid "Print Page Header"
 msgstr "打印页眉"
 
-#: src/dialog/wxmedit_options_dialog.cpp:527
-#: src/dialog/wxmedit_options_dialog.cpp:552
+#: src/dialog/wxmedit_options_dialog.cpp:542
+#: src/dialog/wxmedit_options_dialog.cpp:567
 msgid "Left:"
 msgstr "左边："
 
-#: src/dialog/wxmedit_options_dialog.cpp:531
-#: src/dialog/wxmedit_options_dialog.cpp:537
-#: src/dialog/wxmedit_options_dialog.cpp:543
-#: src/dialog/wxmedit_options_dialog.cpp:556
-#: src/dialog/wxmedit_options_dialog.cpp:562
-#: src/dialog/wxmedit_options_dialog.cpp:568
-#: src/dialog/wxmedit_options_dialog.cpp:652
+#: src/dialog/wxmedit_options_dialog.cpp:546
+#: src/dialog/wxmedit_options_dialog.cpp:552
+#: src/dialog/wxmedit_options_dialog.cpp:558
+#: src/dialog/wxmedit_options_dialog.cpp:571
+#: src/dialog/wxmedit_options_dialog.cpp:577
+#: src/dialog/wxmedit_options_dialog.cpp:583
+#: src/dialog/wxmedit_options_dialog.cpp:667
 msgid ">>"
 msgstr ">>"
 
-#: src/dialog/wxmedit_options_dialog.cpp:533
-#: src/dialog/wxmedit_options_dialog.cpp:558
+#: src/dialog/wxmedit_options_dialog.cpp:548
+#: src/dialog/wxmedit_options_dialog.cpp:573
 msgid "Center:"
 msgstr "中间："
 
-#: src/dialog/wxmedit_options_dialog.cpp:539
-#: src/dialog/wxmedit_options_dialog.cpp:564
+#: src/dialog/wxmedit_options_dialog.cpp:554
+#: src/dialog/wxmedit_options_dialog.cpp:579
 msgid "Right:"
 msgstr "右边："
 
-#: src/dialog/wxmedit_options_dialog.cpp:547
+#: src/dialog/wxmedit_options_dialog.cpp:562
 msgid "Page Footer"
 msgstr "页脚"
 
-#: src/dialog/wxmedit_options_dialog.cpp:548
+#: src/dialog/wxmedit_options_dialog.cpp:563
 msgid "Print Page Footer"
 msgstr "打印页脚"
 
-#: src/dialog/wxmedit_options_dialog.cpp:586
+#: src/dialog/wxmedit_options_dialog.cpp:601
 msgid "Hint:"
 msgstr "提示："
 
-#: src/dialog/wxmedit_options_dialog.cpp:594
+#: src/dialog/wxmedit_options_dialog.cpp:609
 msgid "Assigned Keys:"
 msgstr "指定的按键："
 
-#: src/dialog/wxmedit_options_dialog.cpp:600
+#: src/dialog/wxmedit_options_dialog.cpp:615
 msgid "New Key:"
 msgstr "新按键："
 
-#: src/dialog/wxmedit_options_dialog.cpp:608
+#: src/dialog/wxmedit_options_dialog.cpp:623
 msgid "<== Add Key"
 msgstr "<== 添加按键"
 
-#: src/dialog/wxmedit_options_dialog.cpp:610
+#: src/dialog/wxmedit_options_dialog.cpp:625
 msgid "==> Delete Key"
 msgstr "==> 删除按键"
 
-#: src/dialog/wxmedit_options_dialog.cpp:612
+#: src/dialog/wxmedit_options_dialog.cpp:627
 msgid "Show the Key in Menu"
 msgstr "在菜单中显示此按键"
 
-#: src/dialog/wxmedit_options_dialog.cpp:618
+#: src/dialog/wxmedit_options_dialog.cpp:633
 msgid "Reset all keys to default (must restart wxDEdit)"
 msgstr "还原所有按键为原始设置 (需要重启 wxDEdit)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:631
+#: src/dialog/wxmedit_options_dialog.cpp:646
 msgid ""
 "Do not save settings to wxdedit.cfg when wxDEdit closed (this session only)"
 msgstr "退出时不要把选项写回到 wxdedit.cfg (只对本次运行有效)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:638
+#: src/dialog/wxmedit_options_dialog.cpp:653
 msgid "Max file size to load as a text file"
 msgstr "以文本文件方式打开的最大文件长度，超过时以十六进制模式打开"
 
-#: src/dialog/wxmedit_options_dialog.cpp:644
+#: src/dialog/wxmedit_options_dialog.cpp:659
 msgid "Max file size to load whole file into memory"
 msgstr "将整个文件加载到内存的最大文件长度，超过时只会加载一部份的数据"
 
-#: src/dialog/wxmedit_options_dialog.cpp:650
+#: src/dialog/wxmedit_options_dialog.cpp:665
 msgid "Format of Date/Time"
 msgstr "日期、时间的格式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:654
+#: src/dialog/wxmedit_options_dialog.cpp:669
 msgid "Use English instead of current locale"
 msgstr "使用英语而非当前的地区设置"
 
-#: src/dialog/wxmedit_options_dialog.cpp:659
+#: src/dialog/wxmedit_options_dialog.cpp:674
 msgid "Enable dot matching newline in regular expression"
 msgstr "在正则表达式中启用点匹配换行"
 
-#: src/dialog/wxmedit_options_dialog.cpp:667
+#: src/dialog/wxmedit_options_dialog.cpp:682
 msgid "General"
 msgstr "一般"
 
-#: src/dialog/wxmedit_options_dialog.cpp:668
+#: src/dialog/wxmedit_options_dialog.cpp:683
 msgid "Edit"
 msgstr "编辑"
 
-#: src/dialog/wxmedit_options_dialog.cpp:669
+#: src/dialog/wxmedit_options_dialog.cpp:684
 msgid "Print"
 msgstr "打印"
 
-#: src/dialog/wxmedit_options_dialog.cpp:670
+#: src/dialog/wxmedit_options_dialog.cpp:685
 msgid "Keys"
 msgstr "按键"
 
-#: src/dialog/wxmedit_options_dialog.cpp:671
+#: src/dialog/wxmedit_options_dialog.cpp:686
 msgid "Misc"
 msgstr "杂项"
 
-#: src/dialog/wxmedit_options_dialog.cpp:705
+#: src/dialog/wxmedit_options_dialog.cpp:720
 #, c-format
 msgid "[%f] &File Name"
 msgstr "[%f] 文件名(&F)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:706
+#: src/dialog/wxmedit_options_dialog.cpp:721
 #, c-format
 msgid "[%p] &Path Name"
 msgstr "[%p] 完整路径名(&P)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:708
+#: src/dialog/wxmedit_options_dialog.cpp:723
 #, c-format
 msgid "[%n] Page &Number"
 msgstr "[%n] 页号(&N)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:709
+#: src/dialog/wxmedit_options_dialog.cpp:724
 #, c-format
 msgid "[%s] Total Page&s"
 msgstr "[%s] 总页数(&S)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:711
+#: src/dialog/wxmedit_options_dialog.cpp:726
 #, c-format
 msgid "[%d] &Date"
 msgstr "[%d] 日期(&D)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:712
+#: src/dialog/wxmedit_options_dialog.cpp:727
 msgid "[%t] &Time"
 msgstr "[%t] 时间(&T)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:714
+#: src/dialog/wxmedit_options_dialog.cpp:729
 msgid "[%Y/%m/%d %I:%M:%S %p] 2007/02/24 08:30:55 AM"
 msgstr "[%Y/%m/%d %I:%M:%S %p] 2007/02/24 08:30:55 上午"
 
-#: src/dialog/wxmedit_options_dialog.cpp:715
+#: src/dialog/wxmedit_options_dialog.cpp:730
 msgid "[%d/%m/%Y] 24/02/2007"
 msgstr "[%d/%m/%Y] 24/02/2007"
 
-#: src/dialog/wxmedit_options_dialog.cpp:716
+#: src/dialog/wxmedit_options_dialog.cpp:731
 msgid "[%a, %d %b %Y %H:%M:%S %z] RFC822 timestamp"
 msgstr "[%a, %d %b %Y %H:%M:%S %z] RFC822 标准时间格式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:718
+#: src/dialog/wxmedit_options_dialog.cpp:733
 #, c-format
 msgid "[%a] Abbreviated weekday name"
 msgstr "[%a] 星期几的缩写"
 
-#: src/dialog/wxmedit_options_dialog.cpp:719
+#: src/dialog/wxmedit_options_dialog.cpp:734
 #, c-format
 msgid "[%A] Full weekday name"
 msgstr "[%A] 星期几的全写"
 
-#: src/dialog/wxmedit_options_dialog.cpp:720
+#: src/dialog/wxmedit_options_dialog.cpp:735
 msgid "[%b] Abbreviated month name"
 msgstr "[%b] 几月的缩写"
 
-#: src/dialog/wxmedit_options_dialog.cpp:721
+#: src/dialog/wxmedit_options_dialog.cpp:736
 msgid "[%B] Full month name"
 msgstr "[%B] 几月的全写"
 
-#: src/dialog/wxmedit_options_dialog.cpp:722
+#: src/dialog/wxmedit_options_dialog.cpp:737
 #, c-format
 msgid "[%c] Date and time representation appropriate for locale"
 msgstr "[%c] 当前地区设置的日期、时间格式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:723
+#: src/dialog/wxmedit_options_dialog.cpp:738
 #, c-format
 msgid "[%d] Day of month as decimal number (01 - 31)"
 msgstr "[%d] 十进制的月份的天数 (从 01 到 31)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:724
+#: src/dialog/wxmedit_options_dialog.cpp:739
 msgid "[%H] Hour in 24-hour format (00 - 23)"
 msgstr "[%H] 使用24小时制表示小时数 (从 00 到 23)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:725
+#: src/dialog/wxmedit_options_dialog.cpp:740
 msgid "[%I] Hour in 12-hour format (01 - 12)"
 msgstr "[%I] 使用12小时制表示小时数 (从 01 到 12)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:726
+#: src/dialog/wxmedit_options_dialog.cpp:741
 msgid "[%j] Day of year as decimal number (001 - 366)"
 msgstr "[%j] 十进制的年的天数 (从 001 到 366)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:727
+#: src/dialog/wxmedit_options_dialog.cpp:742
 #, c-format
 msgid "[%m] Month as decimal number (01 - 12)"
 msgstr "[%m] 十进制的月份 (从 1 到 12)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:728
+#: src/dialog/wxmedit_options_dialog.cpp:743
 msgid "[%M] Minute as decimal number (00 - 59)"
 msgstr "[%M] 十进制的分钟 (从 00 到 59)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:729
+#: src/dialog/wxmedit_options_dialog.cpp:744
 #, c-format
 msgid "[%p] Current locale's A.M./P.M. indicator for 12-hour clock"
 msgstr "[%p] 根据地区设置显示上/下午"
 
-#: src/dialog/wxmedit_options_dialog.cpp:730
+#: src/dialog/wxmedit_options_dialog.cpp:745
 #, c-format
 msgid "[%S] Second as decimal number (00 - 59)"
 msgstr "[%S] 十进制的秒数 (从 00 到 59)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:731
+#: src/dialog/wxmedit_options_dialog.cpp:746
 msgid ""
 "[%U] Week of year as decimal number, with Sunday as first day of week (00 - "
 "53)"
 msgstr "[%U] 十进制的当年第几个星期，从第一个星期的星期日算起 (从 00 到 53)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:732
+#: src/dialog/wxmedit_options_dialog.cpp:747
 msgid "[%w] Weekday as decimal number (0 - 6; Sunday is 0)"
 msgstr "[%w] 十进制的星期几 (从 0 到 6, 星期日为 0)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:733
+#: src/dialog/wxmedit_options_dialog.cpp:748
 msgid ""
 "[%W] Week of year as decimal number, with Monday as first day of week (00 - "
 "53)"
 msgstr "[%W] 十进制的当年第几个星期，从第一个星期的星期一算起 (从 00 到 53)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:734
+#: src/dialog/wxmedit_options_dialog.cpp:749
 #, c-format
 msgid "[%x] Date representation for current locale"
 msgstr "[%x] 根据地区设置的日期格式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:735
+#: src/dialog/wxmedit_options_dialog.cpp:750
 #, c-format
 msgid "[%X] Time representation for current locale"
 msgstr "[%X] 根据地区设置的时间格式"
 
-#: src/dialog/wxmedit_options_dialog.cpp:736
+#: src/dialog/wxmedit_options_dialog.cpp:751
 msgid "[%y] Year without century, as decimal number (00 - 99)"
 msgstr "[%y] 十进制的年份 (从 00 到 99)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:737
+#: src/dialog/wxmedit_options_dialog.cpp:752
 msgid "[%Y] Year with century, as decimal number"
 msgstr "[%Y] 十进制的年份 (四位数)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:738
+#: src/dialog/wxmedit_options_dialog.cpp:753
 msgid "[%z] Time-zone name"
 msgstr "[%z] 时区全称"
 
-#: src/dialog/wxmedit_options_dialog.cpp:739
+#: src/dialog/wxmedit_options_dialog.cpp:754
 msgid "[%Z] Time-zone abbreviation"
 msgstr "[%Z] 时区名称缩写"
 
-#: src/dialog/wxmedit_options_dialog.cpp:741
-#: src/dialog/wxmedit_options_dialog.cpp:755
-#: src/dialog/wxmedit_options_dialog.cpp:869
-#: src/dialog/wxmedit_options_dialog.cpp:877
-#: src/dialog/wxmedit_options_dialog.cpp:885
-#: src/dialog/wxmedit_options_dialog.cpp:955
-#: src/dialog/wxmedit_options_dialog.cpp:964
-#: src/dialog/wxmedit_options_dialog.cpp:969
+#: src/dialog/wxmedit_options_dialog.cpp:756
+#: src/dialog/wxmedit_options_dialog.cpp:770
+#: src/dialog/wxmedit_options_dialog.cpp:884
+#: src/dialog/wxmedit_options_dialog.cpp:892
+#: src/dialog/wxmedit_options_dialog.cpp:900
+#: src/dialog/wxmedit_options_dialog.cpp:970
+#: src/dialog/wxmedit_options_dialog.cpp:979
+#: src/dialog/wxmedit_options_dialog.cpp:984
 msgid "System Default"
 msgstr "系统默认"
 
-#: src/dialog/wxmedit_options_dialog.cpp:776
+#: src/dialog/wxmedit_options_dialog.cpp:791
 msgid ""
 "Add wxDEdit to the RightClickMenu of Explorer(Deselect to Remove the Entry "
 "from Windows Registry)"
 msgstr ""
 "将 wxDEdit 添加到资源管理器的右键菜单 (取消选中会把写入注册表中的信息移除)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:780
+#: src/dialog/wxmedit_options_dialog.cpp:795
 msgid ""
 "Place configuration files into application data directory of current user "
 "(%APPDATA%\\wxdedit) rather than wxDEdit executable directory"
@@ -2257,32 +2270,32 @@ msgstr ""
 "将配置文件放在当前用户的应用程序数据目录（%APPDATA%\\wxdedit）而不是 wxDEdit "
 "可执行文件目录"
 
-#: src/dialog/wxmedit_options_dialog.cpp:796
+#: src/dialog/wxmedit_options_dialog.cpp:811
 msgid "Commands"
 msgstr "命令"
 
-#: src/dialog/wxmedit_options_dialog.cpp:798
+#: src/dialog/wxmedit_options_dialog.cpp:813
 msgid "Menu"
 msgstr "菜单"
 
-#: src/dialog/wxmedit_options_dialog.cpp:799
+#: src/dialog/wxmedit_options_dialog.cpp:814
 msgid "Editor"
 msgstr "编辑器"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1152
+#: src/dialog/wxmedit_options_dialog.cpp:1174
 #, c-format
 msgid "Invalid value of \"%s\""
 msgstr "\"%s\" 的设置不正确"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1244
+#: src/dialog/wxmedit_options_dialog.cpp:1266
 msgid "Cannot assign key to this item"
 msgstr "无法指定按键到此条目"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1338
+#: src/dialog/wxmedit_options_dialog.cpp:1360
 msgid "This key is not assigned"
 msgstr "这个按键尚未指定"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1362
+#: src/dialog/wxmedit_options_dialog.cpp:1384
 #, c-format
 msgid "This key is assigned to [%s]"
 msgstr "这个按键已指定给 [%s]"
@@ -2291,61 +2304,61 @@ msgstr "这个按键已指定给 [%s]"
 msgid "The input string is not a valid Hex-String:"
 msgstr "这不是正确的十六进制字符串："
 
-#: src/wxm/edit/inframe.cpp:121
+#: src/wxm/edit/inframe.cpp:127
 msgid "INS"
 msgstr "插入"
 
-#: src/wxm/edit/inframe.cpp:122
+#: src/wxm/edit/inframe.cpp:128
 msgid "OVR"
 msgstr "覆盖"
 
-#: src/wxm/edit/inframe.cpp:128
+#: src/wxm/edit/inframe.cpp:134
 msgid "ReadOnly"
 msgstr "只读"
 
-#: src/wxm/edit/inframe.cpp:155
+#: src/wxm/edit/inframe.cpp:161
 #, c-format
 msgid "Ln: %s/%s"
 msgstr "行：%s/%s"
 
-#: src/wxm/edit/inframe.cpp:156
+#: src/wxm/edit/inframe.cpp:162
 #, c-format
 msgid " (Sub: %s)"
 msgstr "（次行：%s）"
 
-#: src/wxm/edit/inframe.cpp:157
+#: src/wxm/edit/inframe.cpp:163
 #, c-format
 msgid " Col: %s"
 msgstr " 列：%s"
 
-#: src/wxm/edit/inframe.cpp:161
+#: src/wxm/edit/inframe.cpp:167
 #, c-format
 msgid "CharPos: %s/%s"
 msgstr "字符位置：%s/%s"
 
-#: src/wxm/edit/inframe.cpp:162
+#: src/wxm/edit/inframe.cpp:168
 #, c-format
 msgid " (%s)"
 msgstr "（%s）"
 
-#: src/wxm/edit/inframe.cpp:165
+#: src/wxm/edit/inframe.cpp:171
 #, c-format
 msgid "SelSize: %s"
 msgstr "选中长度：%s"
 
-#: src/wxm/edit/inframe.cpp:1002
+#: src/wxm/edit/inframe.cpp:1008
 msgid "Do you want to discard changes?"
 msgstr "要放弃所做的修改吗？"
 
-#: src/wxm/edit/inframe.cpp:1036
+#: src/wxm/edit/inframe.cpp:1042
 msgid "This file has been changed by another application."
 msgstr "这个文件被其它程序修改过了。"
 
-#: src/wxm/edit/inframe.cpp:1037
+#: src/wxm/edit/inframe.cpp:1043
 msgid "Do you want to reload it?"
 msgstr "要重新加载这个文件吗？"
 
-#: src/wxm/edit/inframe.cpp:1059
+#: src/wxm/edit/inframe.cpp:1065
 #, c-format
 msgid ""
 "Do you want to continue?\n"
@@ -2356,7 +2369,7 @@ msgstr ""
 "这个文件的长度是 %s 字节，\n"
 "转换到文本/列块模式可能会花很多时间和内存。"
 
-#: src/wxm/edit/inframe.cpp:1059
+#: src/wxm/edit/inframe.cpp:1065
 msgid "Hex Mode to Text/Column Mode"
 msgstr "十六进制模式转换到文本/列块模式"
 
@@ -2403,19 +2416,19 @@ msgstr ""
 "可升级 wxDEdit 到 %s。\n"
 "点击“确定”打开下载页。"
 
-#: src/wxm/update.cpp:176
+#: src/wxm/update.cpp:177
 msgid "every day"
 msgstr "每天"
 
-#: src/wxm/update.cpp:177
+#: src/wxm/update.cpp:178
 msgid "every week"
 msgstr "每周"
 
-#: src/wxm/update.cpp:178
+#: src/wxm/update.cpp:179
 msgid "every month"
 msgstr "每月"
 
-#: src/wxm/update.cpp:179
+#: src/wxm/update.cpp:180
 msgid "never"
 msgstr "从不"
 
@@ -2455,19 +2468,19 @@ msgstr "总是"
 msgid "wxDEdit Printout"
 msgstr "wxDEdit 打印"
 
-#: src/wxmedit/wxm_lines.cpp:42
+#: src/wxmedit/wxm_lines.cpp:43
 msgid "CR/0D (Classic Mac OS)"
 msgstr "CR/0D（老式 Mac OS）"
 
-#: src/wxmedit/wxm_lines.cpp:43
+#: src/wxmedit/wxm_lines.cpp:44
 msgid "LF/0A (UNIX/macOS)"
 msgstr "LF/0A（UNIX/macOS）"
 
-#: src/wxmedit/wxm_lines.cpp:44
+#: src/wxmedit/wxm_lines.cpp:45
 msgid "CRLF/0D0A (Windows/DOS)"
 msgstr "CRLF/0D0A（Windows/DOS）"
 
-#: src/wxmedit/wxm_lines.cpp:45
+#: src/wxmedit/wxm_lines.cpp:46
 msgid "No EOL"
 msgstr "无行尾符"
 
@@ -2476,7 +2489,7 @@ msgid "Invalid Unicode Characters"
 msgstr "不正确的 Unicode 字符"
 
 #: src/wxmedit/wxmedit_basic.cpp:1620 src/wxmedit/wxmedit_basic.cpp:1685
-#: src/wxmedit_frame.cpp:2668
+#: src/wxmedit_frame.cpp:2692
 msgid "The Parent Directory of this file does not exist:"
 msgstr "这个文件所在目录不存在："
 
@@ -2492,1436 +2505,1449 @@ msgstr "要保存这个文件吗？"
 msgid "Save File As"
 msgstr "另存为"
 
-#: src/wxmedit/wxmedit_basic.cpp:1748 src/wxmedit_frame.cpp:1979
+#: src/wxmedit/wxmedit_basic.cpp:1748 src/wxmedit_frame.cpp:1999
 msgid "Save File"
 msgstr "保存文件"
 
-#: src/wxmedit_frame.cpp:203
+#: src/wxmedit_frame.cpp:205
 msgid "Creator of wxDEdit"
 msgstr "wxDEdit 的作者"
 
-#: src/wxmedit_frame.cpp:204 src/wxmedit_frame.cpp:205
+#: src/wxmedit_frame.cpp:206 src/wxmedit_frame.cpp:207
 msgid "Current maintainer of wxMEdit"
 msgstr "wxMEdit 当前维护人"
 
-#: src/wxmedit_frame.cpp:206
+#: src/wxmedit_frame.cpp:208
 msgid "Creator of MadEdit"
 msgstr "MadEdit 创始人"
 
-#: src/wxmedit_frame.cpp:207
+#: src/wxmedit_frame.cpp:209
 msgid "Translator for Japanese"
 msgstr "日文翻译"
 
-#: src/wxmedit_frame.cpp:208
+#: src/wxmedit_frame.cpp:210
 msgid "Translator for Italian"
 msgstr "意大利文翻译"
 
-#: src/wxmedit_frame.cpp:209
+#: src/wxmedit_frame.cpp:211
 msgid "Translator for Spanish"
 msgstr "西班牙文翻译"
 
-#: src/wxmedit_frame.cpp:210 src/wxmedit_frame.cpp:211
+#: src/wxmedit_frame.cpp:212 src/wxmedit_frame.cpp:213
 msgid "Translator for Traditional Chinese"
 msgstr "繁体中文翻译"
 
-#: src/wxmedit_frame.cpp:212 src/wxmedit_frame.cpp:214
+#: src/wxmedit_frame.cpp:214 src/wxmedit_frame.cpp:216
 msgid "Translator for Russian"
 msgstr "俄文翻译"
 
-#: src/wxmedit_frame.cpp:215
+#: src/wxmedit_frame.cpp:217
 msgid "Translator for German"
 msgstr "德文翻译"
 
-#: src/wxmedit_frame.cpp:216
+#: src/wxmedit_frame.cpp:218
 msgid "Translator for Polish"
 msgstr "波兰文翻译"
 
-#: src/wxmedit_frame.cpp:217
+#: src/wxmedit_frame.cpp:219
 msgid "Translator for French"
 msgstr "法文翻译"
 
-#: src/wxmedit_frame.cpp:218 src/wxmedit_frame.cpp:219
 #: src/wxmedit_frame.cpp:220 src/wxmedit_frame.cpp:221
 #: src/wxmedit_frame.cpp:222 src/wxmedit_frame.cpp:223
-#: src/wxmedit_frame.cpp:224
+#: src/wxmedit_frame.cpp:224 src/wxmedit_frame.cpp:225
+#: src/wxmedit_frame.cpp:226
 msgid "Patch submitter for wxMEdit/MadEdit"
 msgstr "wxMEdit/MadEdit 补丁提交者"
 
-#: src/wxmedit_frame.cpp:225
+#: src/wxmedit_frame.cpp:227
 msgid "Creator of Gentoo package wxmedit"
 msgstr "Gentoo 包 wxmedit 创建者"
 
-#: src/wxmedit_frame.cpp:226
+#: src/wxmedit_frame.cpp:228
 msgid "Creator of wxmedit package in AUR"
 msgstr "AUR 包 wxmedit 创建者"
 
-#: src/wxmedit_frame.cpp:227
+#: src/wxmedit_frame.cpp:229
 msgid "Maintainer of wxmedit package in AUR"
 msgstr "AUR 包 wxmedit 维护人"
 
-#: src/wxmedit_frame.cpp:1102
+#: src/wxmedit_frame.cpp:1105
 msgid "&File"
 msgstr "文件(&F)"
 
-#: src/wxmedit_frame.cpp:1103
+#: src/wxmedit_frame.cpp:1106
 msgid "&New File"
 msgstr "新建文件(&N)"
 
-#: src/wxmedit_frame.cpp:1103
+#: src/wxmedit_frame.cpp:1106
 msgid "Create a new file"
 msgstr "创建新文件"
 
-#: src/wxmedit_frame.cpp:1104
+#: src/wxmedit_frame.cpp:1107
 msgid "&Open File..."
 msgstr "打开文件(&O)..."
 
-#: src/wxmedit_frame.cpp:1104
+#: src/wxmedit_frame.cpp:1107
 msgid "Open an existing file"
 msgstr "打开已存在的文件"
 
-#: src/wxmedit_frame.cpp:1106
+#: src/wxmedit_frame.cpp:1109
 msgid "&Save File"
 msgstr "保存(&S)"
 
-#: src/wxmedit_frame.cpp:1106
+#: src/wxmedit_frame.cpp:1109
 msgid "Save the file"
 msgstr "保存文件"
 
-#: src/wxmedit_frame.cpp:1107
+#: src/wxmedit_frame.cpp:1110
 msgid "Save &As..."
 msgstr "另存为(&A)..."
 
-#: src/wxmedit_frame.cpp:1107
+#: src/wxmedit_frame.cpp:1110
 msgid "Save the file with a new name"
 msgstr "以新文件名保存"
 
-#: src/wxmedit_frame.cpp:1108
+#: src/wxmedit_frame.cpp:1111
 msgid "Sa&ve All"
 msgstr "保存所有文件(&V)"
 
-#: src/wxmedit_frame.cpp:1108
+#: src/wxmedit_frame.cpp:1111
 msgid "Save all files"
 msgstr "保存所有文件"
 
-#: src/wxmedit_frame.cpp:1110
+#: src/wxmedit_frame.cpp:1113
 msgid "&Reload File"
 msgstr "重新加载文件(&R)"
 
-#: src/wxmedit_frame.cpp:1110
+#: src/wxmedit_frame.cpp:1113
 msgid "Reload the file"
 msgstr "重新加载文件"
 
-#: src/wxmedit_frame.cpp:1112
+#: src/wxmedit_frame.cpp:1115
 msgid "&Close File"
 msgstr "关闭文件(&C)"
 
-#: src/wxmedit_frame.cpp:1112
+#: src/wxmedit_frame.cpp:1115
 msgid "Close the file"
 msgstr "关闭文件"
 
-#: src/wxmedit_frame.cpp:1113
+#: src/wxmedit_frame.cpp:1116
 msgid "C&lose All"
 msgstr "关闭所有文件(&L)"
 
-#: src/wxmedit_frame.cpp:1113
+#: src/wxmedit_frame.cpp:1116
 msgid "Close all files"
 msgstr "关闭所有文件"
 
-#: src/wxmedit_frame.cpp:1114
+#: src/wxmedit_frame.cpp:1117
 msgid "Close All under &Folder..."
 msgstr "关闭指定文件夹下所有文件(&F)..."
 
-#: src/wxmedit_frame.cpp:1114
+#: src/wxmedit_frame.cpp:1117
 msgid "Close all files in given folder and in all the subfolders"
 msgstr "关闭指定文件夹及其子文件夹中的所有文件"
 
-#: src/wxmedit_frame.cpp:1115
+#: src/wxmedit_frame.cpp:1118
 msgid "Close &More"
 msgstr "关闭多个文件(&M)"
 
-#: src/wxmedit_frame.cpp:1116
+#: src/wxmedit_frame.cpp:1119
 msgid "Close All &BUT This"
 msgstr "关闭所有其他文件(&B)"
 
-#: src/wxmedit_frame.cpp:1116
+#: src/wxmedit_frame.cpp:1119
 msgid "Close all files except the current one"
 msgstr "关闭除当前文件外的所有文件"
 
-#: src/wxmedit_frame.cpp:1117
+#: src/wxmedit_frame.cpp:1120
 msgid "Close All To The &Left"
 msgstr "关闭左侧的所有文件(&L)"
 
-#: src/wxmedit_frame.cpp:1117
+#: src/wxmedit_frame.cpp:1120
 msgid "Close all files at the left side of current one"
 msgstr "关闭当前文件左侧的所有文件"
 
-#: src/wxmedit_frame.cpp:1118
+#: src/wxmedit_frame.cpp:1121
 msgid "Close All To The &Right"
 msgstr "关闭右侧的所有文件(&R)"
 
-#: src/wxmedit_frame.cpp:1118
+#: src/wxmedit_frame.cpp:1121
 msgid "Close all files at the right side of current one"
 msgstr "关闭当前文件右侧的所有文件"
 
-#: src/wxmedit_frame.cpp:1120
+#: src/wxmedit_frame.cpp:1123
 msgid "Copy File Pat&h"
 msgstr "复制文件路径(&H)"
 
-#: src/wxmedit_frame.cpp:1121
+#: src/wxmedit_frame.cpp:1124
 msgid "Copy &Full Path"
 msgstr "复制全路径(&F)"
 
-#: src/wxmedit_frame.cpp:1121
+#: src/wxmedit_frame.cpp:1124
 msgid "Copy full file path to clipboard"
 msgstr "复制文件全路径到剪贴板中"
 
-#: src/wxmedit_frame.cpp:1122
+#: src/wxmedit_frame.cpp:1125
 msgid "Copy File &Name"
 msgstr "复制文件名(&N)"
 
-#: src/wxmedit_frame.cpp:1122
+#: src/wxmedit_frame.cpp:1125
 msgid "Copy file name to clipboard"
 msgstr "复制文件名到剪贴板中"
 
-#: src/wxmedit_frame.cpp:1123
+#: src/wxmedit_frame.cpp:1126
 msgid "Copy Containing &Directory"
 msgstr "复制所在目录(&D)"
 
-#: src/wxmedit_frame.cpp:1123
+#: src/wxmedit_frame.cpp:1126
 msgid "Copy containing directory to clipboard"
 msgstr "复制所在目录到剪贴板中"
 
-#: src/wxmedit_frame.cpp:1125
+#: src/wxmedit_frame.cpp:1128
 msgid "Page Set&up..."
 msgstr "页面设置(&U)..."
 
-#: src/wxmedit_frame.cpp:1125
+#: src/wxmedit_frame.cpp:1128
 msgid "Setup the pages for printing"
 msgstr "设置打印时的页面格式"
 
-#: src/wxmedit_frame.cpp:1126
+#: src/wxmedit_frame.cpp:1129
 msgid "Print Previe&w..."
 msgstr "打印预览(&W)..."
 
-#: src/wxmedit_frame.cpp:1126
+#: src/wxmedit_frame.cpp:1129
 msgid "Preview the result of printing"
 msgstr "预览打印的结果"
 
-#: src/wxmedit_frame.cpp:1127
+#: src/wxmedit_frame.cpp:1130
 msgid "&Print..."
 msgstr "打印(&P)..."
 
-#: src/wxmedit_frame.cpp:1127
+#: src/wxmedit_frame.cpp:1130
 msgid "Print the file"
 msgstr "打印文件"
 
-#: src/wxmedit_frame.cpp:1129
+#: src/wxmedit_frame.cpp:1132
 msgid "Recent Files"
 msgstr "最近打开的文件"
 
-#: src/wxmedit_frame.cpp:1131
+#: src/wxmedit_frame.cpp:1134
 msgid "E&xit"
 msgstr "退出(&X)"
 
-#: src/wxmedit_frame.cpp:1131
+#: src/wxmedit_frame.cpp:1134
 msgid "Quit wxDEdit"
 msgstr "退出 wxDEdit"
 
-#: src/wxmedit_frame.cpp:1134
+#: src/wxmedit_frame.cpp:1137
 msgid "&Edit"
 msgstr "编辑(&E)"
 
-#: src/wxmedit_frame.cpp:1135
+#: src/wxmedit_frame.cpp:1138
 msgid "&Undo"
 msgstr "撤消(&U)"
 
-#: src/wxmedit_frame.cpp:1135
+#: src/wxmedit_frame.cpp:1138
 msgid "Undo the last action"
 msgstr "撤销上一个动作"
 
-#: src/wxmedit_frame.cpp:1136
+#: src/wxmedit_frame.cpp:1139
 msgid "&Redo"
 msgstr "重做(&R)"
 
-#: src/wxmedit_frame.cpp:1136
+#: src/wxmedit_frame.cpp:1139
 msgid "Redo the previously undone action"
 msgstr "重做之前撤销的动作"
 
-#: src/wxmedit_frame.cpp:1138
+#: src/wxmedit_frame.cpp:1141
 msgid "Cu&t"
 msgstr "剪切(&T)"
 
-#: src/wxmedit_frame.cpp:1138
+#: src/wxmedit_frame.cpp:1141
 msgid "Cut the selection and put it on the Clipboard"
 msgstr "剪切选中的数据到剪贴板中"
 
-#: src/wxmedit_frame.cpp:1139
+#: src/wxmedit_frame.cpp:1142
 msgid "&Copy"
 msgstr "复制(&C)"
 
-#: src/wxmedit_frame.cpp:1139
+#: src/wxmedit_frame.cpp:1142
 msgid "Copy the selection and put it on the Clipboard"
 msgstr "复制选中的数据到剪贴板中"
 
-#: src/wxmedit_frame.cpp:1140
+#: src/wxmedit_frame.cpp:1143
 msgid "&Paste"
 msgstr "粘贴(&P)"
 
-#: src/wxmedit_frame.cpp:1140
+#: src/wxmedit_frame.cpp:1143
 msgid "Insert data from the Clipboard"
 msgstr "将剪贴板中的数据插入到文件中"
 
-#: src/wxmedit_frame.cpp:1141
+#: src/wxmedit_frame.cpp:1144
 msgid "Paste with Over&writing"
 msgstr "覆盖粘贴(&W)"
 
-#: src/wxmedit_frame.cpp:1141
+#: src/wxmedit_frame.cpp:1144
 msgid "Overwrite data from the Clipboard"
 msgstr "将剪贴板的数据覆盖到文件中"
 
-#: src/wxmedit_frame.cpp:1142
+#: src/wxmedit_frame.cpp:1145
 msgid "Delete data"
 msgstr "删除数据"
 
-#: src/wxmedit_frame.cpp:1144
+#: src/wxmedit_frame.cpp:1147
 msgid "Cut L&ine"
 msgstr "剪切整行(&I)"
 
-#: src/wxmedit_frame.cpp:1144
+#: src/wxmedit_frame.cpp:1147
 msgid "Cut the selected lines and put it on the Clipboard"
 msgstr "剪切选中行到剪贴板中"
 
-#: src/wxmedit_frame.cpp:1145
+#: src/wxmedit_frame.cpp:1148
 msgid "Delete &Line"
 msgstr "删除整行(&L)"
 
-#: src/wxmedit_frame.cpp:1145
+#: src/wxmedit_frame.cpp:1148
 msgid "Delete the selected lines"
 msgstr "删除选中行"
 
-#: src/wxmedit_frame.cpp:1147
+#: src/wxmedit_frame.cpp:1150
 msgid "Select &All"
 msgstr "选中全部(&A)"
 
-#: src/wxmedit_frame.cpp:1147
+#: src/wxmedit_frame.cpp:1150
 msgid "Select all data"
 msgstr "选中全部的数据"
 
-#: src/wxmedit_frame.cpp:1150
+#: src/wxmedit_frame.cpp:1153
 msgid "Insert Ta&b Char"
 msgstr "插入制表符(Ta&b)"
 
-#: src/wxmedit_frame.cpp:1156
+#: src/wxmedit_frame.cpp:1159
 msgid "Insert a Tab char at current position"
 msgstr "插入制表符(Tab)到当前位置"
 
-#: src/wxmedit_frame.cpp:1158
+#: src/wxmedit_frame.cpp:1161
 msgid "Insert Dat&e and Time"
 msgstr "插入日期、时间(&E)"
 
-#: src/wxmedit_frame.cpp:1158
+#: src/wxmedit_frame.cpp:1161
 msgid "Insert date and time at current position"
 msgstr "插入日期、时间到当前位置"
 
-#: src/wxmedit_frame.cpp:1159
+#: src/wxmedit_frame.cpp:1162
 msgid "Insert &Ordered Sequence..."
 msgstr "插入有序序列(&O)..."
 
-#: src/wxmedit_frame.cpp:1159
+#: src/wxmedit_frame.cpp:1162
 msgid ""
 "Insert ordered sequence with certain format in specified numbering system"
 msgstr "在指定数字系统中按特定格式插入有序序列"
 
-#: src/wxmedit_frame.cpp:1161
+#: src/wxmedit_frame.cpp:1164
 msgid "Co&mplete Word"
 msgstr "补全字词(&M)"
 
-#: src/wxmedit_frame.cpp:1161
+#: src/wxmedit_frame.cpp:1164
 msgid "Show the word completion list (words in the file and syntax keywords)"
 msgstr "显示自动补全候选列表（文件中的字词与语法关键字）"
 
-#: src/wxmedit_frame.cpp:1162
+#: src/wxmedit_frame.cpp:1165
 msgid "Auto-Complete While T&yping"
 msgstr "输入时自动补全(&Y)"
 
-#: src/wxmedit_frame.cpp:1162
-msgid "Show the word completion list automatically after typing 3 characters"
+#: src/wxmedit_frame.cpp:1165
+#, fuzzy
+msgid ""
+"Show the word completion list automatically while typing (the number of "
+"characters is set in Options)"
 msgstr "输入 3 个字符后自动显示补全候选列表"
 
-#: src/wxmedit_frame.cpp:1165
+#: src/wxmedit_frame.cpp:1166
+msgid "Edit Dictionary &for Completion..."
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1166
+msgid ""
+"Edit the user dictionary of word completion for all files or for the current "
+"syntax"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1169
 msgid "Colum&n"
 msgstr "列编辑(&N)"
 
-#: src/wxmedit_frame.cpp:1166
+#: src/wxmedit_frame.cpp:1170
 msgid "Column &Align"
 msgstr "列对齐(&A)"
 
-#: src/wxmedit_frame.cpp:1166
+#: src/wxmedit_frame.cpp:1170
 msgid "Delete spaces at the right of column selection"
 msgstr "删除已选列块右侧的空白符"
 
-#: src/wxmedit_frame.cpp:1167
+#: src/wxmedit_frame.cpp:1171
 msgid "Column &Paste"
 msgstr "列粘贴(&P)"
 
-#: src/wxmedit_frame.cpp:1167
+#: src/wxmedit_frame.cpp:1171
 msgid "Paste in each line of column selection"
 msgstr "在已选列块的每一行粘贴"
 
-#: src/wxmedit_frame.cpp:1170
+#: src/wxmedit_frame.cpp:1174
 msgid "Ad&vanced"
 msgstr "高级(&V)"
 
-#: src/wxmedit_frame.cpp:1171
+#: src/wxmedit_frame.cpp:1175
 msgid "Copy As &Hex String"
 msgstr "复制为十六进制字符串(&H)"
 
-#: src/wxmedit_frame.cpp:1171
+#: src/wxmedit_frame.cpp:1175
 msgid "Copy the selection as hex-string"
 msgstr "将选中数据复制为十六进制字符串"
 
-#: src/wxmedit_frame.cpp:1172
+#: src/wxmedit_frame.cpp:1176
 msgid "Copy As He&x String with Space"
 msgstr "复制为十六进制字符串(含空格)(&X)"
 
-#: src/wxmedit_frame.cpp:1172
+#: src/wxmedit_frame.cpp:1176
 msgid "Copy the selection as hex-string with space"
 msgstr "将选中数据复制为含空格的十六进制字符串"
 
-#: src/wxmedit_frame.cpp:1174
+#: src/wxmedit_frame.cpp:1178
 msgid "&Increase Indent"
 msgstr "增加缩进(&I)"
 
-#: src/wxmedit_frame.cpp:1174
+#: src/wxmedit_frame.cpp:1178
 msgid "Increase the indent of seleted lines"
 msgstr "增加选中行的缩进"
 
-#: src/wxmedit_frame.cpp:1175
+#: src/wxmedit_frame.cpp:1179
 msgid "&Decrease Indent"
 msgstr "减少缩进(&D)"
 
-#: src/wxmedit_frame.cpp:1175
+#: src/wxmedit_frame.cpp:1179
 msgid "Decrease the indent of seleted lines"
 msgstr "减少选中行的缩进"
 
-#: src/wxmedit_frame.cpp:1177
+#: src/wxmedit_frame.cpp:1181
 msgid "&Comment"
 msgstr "注释(&C)"
 
-#: src/wxmedit_frame.cpp:1177
+#: src/wxmedit_frame.cpp:1181
 msgid "Comment out the selected lines"
 msgstr "注释选中行"
 
-#: src/wxmedit_frame.cpp:1178
+#: src/wxmedit_frame.cpp:1182
 msgid "&Uncomment"
 msgstr "取消注释(&U)"
 
-#: src/wxmedit_frame.cpp:1178
+#: src/wxmedit_frame.cpp:1182
 msgid "Uncomment the selected lines"
 msgstr "将选中行的注释取消"
 
-#: src/wxmedit_frame.cpp:1180
+#: src/wxmedit_frame.cpp:1184
 msgid "WordWraps To NewLine Chars"
 msgstr "自动换行转为换行字符"
 
-#: src/wxmedit_frame.cpp:1180
+#: src/wxmedit_frame.cpp:1184
 msgid "Convert WordWraps to NewLine chars in the file or selection"
 msgstr "将文件或选中文本的自动换行转为换行字符"
 
-#: src/wxmedit_frame.cpp:1181
+#: src/wxmedit_frame.cpp:1185
 msgid "NewLine Chars To WordWraps"
 msgstr "换行字符转为自动换行"
 
-#: src/wxmedit_frame.cpp:1181
+#: src/wxmedit_frame.cpp:1185
 msgid "Convert NewLine chars to WordWraps in the selection"
 msgstr "将选中文本中的换行字符转为自动换行"
 
-#: src/wxmedit_frame.cpp:1183
+#: src/wxmedit_frame.cpp:1187
 msgid "To U&pperCase"
 msgstr "转为大写(&U)"
 
-#: src/wxmedit_frame.cpp:1183
+#: src/wxmedit_frame.cpp:1187
 msgid "Convert the selection to uppercase"
 msgstr "将选中的文本转为大写"
 
-#: src/wxmedit_frame.cpp:1184
+#: src/wxmedit_frame.cpp:1188
 msgid "To L&owerCase"
 msgstr "转为小写(&O)"
 
-#: src/wxmedit_frame.cpp:1184
+#: src/wxmedit_frame.cpp:1188
 msgid "Convert the selection to lowercase"
 msgstr "将选中的文本转为小写"
 
-#: src/wxmedit_frame.cpp:1185
+#: src/wxmedit_frame.cpp:1189
 msgid "Inver&t Case"
 msgstr "大小写互换(&T)"
 
-#: src/wxmedit_frame.cpp:1185
+#: src/wxmedit_frame.cpp:1189
 msgid "Invert the case of the selection"
 msgstr "将选中文本的大小写互换"
 
-#: src/wxmedit_frame.cpp:1187
+#: src/wxmedit_frame.cpp:1191
 msgid "To H&alfwidth"
 msgstr "转为半角"
 
-#: src/wxmedit_frame.cpp:1187
+#: src/wxmedit_frame.cpp:1191
 msgid "Convert the selection to halfwidth"
 msgstr "将选中的文本转为半角"
 
-#: src/wxmedit_frame.cpp:1188 src/wxmedit_frame.cpp:3847
+#: src/wxmedit_frame.cpp:1192 src/wxmedit_frame.cpp:3871
 msgid "To Halfwidth by Options..."
 msgstr "转为半角(使用选项)..."
 
-#: src/wxmedit_frame.cpp:1188
+#: src/wxmedit_frame.cpp:1192
 msgid "Convert the selection to halfwidth by options"
 msgstr "将选中的文本转为半角(使用选项)"
 
-#: src/wxmedit_frame.cpp:1189
+#: src/wxmedit_frame.cpp:1193
 msgid "To &Fullwidth"
 msgstr "转为全角"
 
-#: src/wxmedit_frame.cpp:1189
+#: src/wxmedit_frame.cpp:1193
 msgid "Convert the selection to fullwidth"
 msgstr "将选中的文本转为全角"
 
-#: src/wxmedit_frame.cpp:1190 src/wxmedit_frame.cpp:3890
+#: src/wxmedit_frame.cpp:1194 src/wxmedit_frame.cpp:3914
 msgid "To Fullwidth by Options..."
 msgstr "转为全角(使用选项)..."
 
-#: src/wxmedit_frame.cpp:1190
+#: src/wxmedit_frame.cpp:1194
 msgid "Convert the selection to fullwidth by options"
 msgstr "将选中的文本转为全角(使用选项)"
 
-#: src/wxmedit_frame.cpp:1192
+#: src/wxmedit_frame.cpp:1196
 msgid "Tab Chars To Space Chars"
 msgstr "制表符(Tab)转为空格"
 
-#: src/wxmedit_frame.cpp:1192
+#: src/wxmedit_frame.cpp:1196
 msgid "Convert Tab chars to Space chars in the selection"
 msgstr "将选中文本中的制表符(Tab)转为空格"
 
-#: src/wxmedit_frame.cpp:1193
+#: src/wxmedit_frame.cpp:1197
 msgid "Space Chars To Tab Chars"
 msgstr "空格转为制表符(Tab)"
 
-#: src/wxmedit_frame.cpp:1193
+#: src/wxmedit_frame.cpp:1197
 msgid "Convert Space chars to Tab chars in the selection"
 msgstr "将选中文本中的空格转为制表符(Tab)"
 
-#: src/wxmedit_frame.cpp:1195
+#: src/wxmedit_frame.cpp:1199
 msgid "Tri&m Trailing Spaces"
 msgstr "删除行尾空格(&M)"
 
-#: src/wxmedit_frame.cpp:1195
+#: src/wxmedit_frame.cpp:1199
 msgid "Trim trailing spaces at the end of lines"
 msgstr "删除每行最后的空格"
 
-#: src/wxmedit_frame.cpp:1198
+#: src/wxmedit_frame.cpp:1202
 msgid "Sort Lines (&Ascending)"
 msgstr "排序文本行(升序)(&A)"
 
-#: src/wxmedit_frame.cpp:1198
+#: src/wxmedit_frame.cpp:1202
 msgid "Sort the selected or all lines in ascending order"
 msgstr "将选中的或全部文本行按升序方式排序"
 
-#: src/wxmedit_frame.cpp:1199
+#: src/wxmedit_frame.cpp:1203
 msgid "Sort Lines (&Descending)"
 msgstr "排序文本行(降序)(&D)"
 
-#: src/wxmedit_frame.cpp:1199
+#: src/wxmedit_frame.cpp:1203
 msgid "Sort the selected or all lines in descending order"
 msgstr "将选中的或全部文本行按降序方式排序"
 
-#: src/wxmedit_frame.cpp:1201
+#: src/wxmedit_frame.cpp:1205
 msgid "Sort Lines (A&scending, CaseSensitive)"
 msgstr "排序文本行(升序，区分大小写)(&S)"
 
-#: src/wxmedit_frame.cpp:1201
+#: src/wxmedit_frame.cpp:1205
 msgid "Sort lines in ascending order and with case-sensitive"
 msgstr "将文本行按升序及区分大小写方式排序"
 
-#: src/wxmedit_frame.cpp:1202
+#: src/wxmedit_frame.cpp:1206
 msgid "Sort Lines (D&escending, CaseSensitive)"
 msgstr "排序文本行(降序，区分大小写)(&E)"
 
-#: src/wxmedit_frame.cpp:1202
+#: src/wxmedit_frame.cpp:1206
 msgid "Sort lines in descending order and with case-sensitive"
 msgstr "将文本行按降序及区分大小写方式排序"
 
-#: src/wxmedit_frame.cpp:1204
+#: src/wxmedit_frame.cpp:1208
 msgid "Sort Lines by &Current Options"
 msgstr "使用当前设置的选项排序(&C)"
 
-#: src/wxmedit_frame.cpp:1204
+#: src/wxmedit_frame.cpp:1208
 msgid "Sort the selected or all lines by using current options"
 msgstr "使用当前设置的选项来排序文本行"
 
-#: src/wxmedit_frame.cpp:1205
+#: src/wxmedit_frame.cpp:1209
 msgid "Sort &Options..."
 msgstr "排序选项(&O)..."
 
-#: src/wxmedit_frame.cpp:1205
+#: src/wxmedit_frame.cpp:1209
 msgid "Set the sort options"
 msgstr "设置排序选项"
 
-#: src/wxmedit_frame.cpp:1208
+#: src/wxmedit_frame.cpp:1212
 msgid "&Search"
 msgstr "查找(&S)"
 
-#: src/wxmedit_frame.cpp:1209
+#: src/wxmedit_frame.cpp:1213
 msgid "&Find..."
 msgstr "查找(&F)..."
 
-#: src/wxmedit_frame.cpp:1209
+#: src/wxmedit_frame.cpp:1213
 msgid "Find a string"
 msgstr "查找字符串"
 
-#: src/wxmedit_frame.cpp:1210
+#: src/wxmedit_frame.cpp:1214
 msgid "Find next occurrence"
 msgstr "到字符串下一次出现的位置"
 
-#: src/wxmedit_frame.cpp:1211
+#: src/wxmedit_frame.cpp:1215
 msgid "Find previous occurrence"
 msgstr "到字符串上一次出现的位置"
 
-#: src/wxmedit_frame.cpp:1213
+#: src/wxmedit_frame.cpp:1217
 msgid "&Replace..."
 msgstr "替换(&R)..."
 
-#: src/wxmedit_frame.cpp:1213
+#: src/wxmedit_frame.cpp:1217
 msgid "Replace a string"
 msgstr "替换字符串"
 
-#: src/wxmedit_frame.cpp:1215
+#: src/wxmedit_frame.cpp:1219
 msgid "Fin&d/Replace in Files..."
 msgstr "多文件查找/替换(&D)..."
 
-#: src/wxmedit_frame.cpp:1215
+#: src/wxmedit_frame.cpp:1219
 msgid "Find or replace a string in files"
 msgstr "在多个文件中查找或替换数据"
 
-#: src/wxmedit_frame.cpp:1216
+#: src/wxmedit_frame.cpp:1220
 msgid "&Show/Hide the Results of Find/Replace in Files"
 msgstr "显示或隐藏多文件查找/替换的结果(&S)"
 
-#: src/wxmedit_frame.cpp:1216
+#: src/wxmedit_frame.cpp:1220
 msgid "Show or hide the results of find or replace a string in files"
 msgstr "显示或隐藏多文件查找/替换的结果"
 
-#: src/wxmedit_frame.cpp:1218
+#: src/wxmedit_frame.cpp:1222
 msgid "&Go To Line..."
 msgstr "转到某行(&G)..."
 
-#: src/wxmedit_frame.cpp:1218
+#: src/wxmedit_frame.cpp:1222
 msgid "Go to the specified line"
 msgstr "转到指定行"
 
-#: src/wxmedit_frame.cpp:1219
+#: src/wxmedit_frame.cpp:1223
 msgid "G&o To Position..."
 msgstr "转到文件位置(&O)..."
 
-#: src/wxmedit_frame.cpp:1219
+#: src/wxmedit_frame.cpp:1223
 msgid "Go to the specified position"
 msgstr "转到指定的位置"
 
-#: src/wxmedit_frame.cpp:1221
+#: src/wxmedit_frame.cpp:1225
 msgid "Go To L&eft Brace"
 msgstr "转到左括号(&E)"
 
-#: src/wxmedit_frame.cpp:1221
+#: src/wxmedit_frame.cpp:1225
 msgid "Go to left brace"
 msgstr "转到左括号"
 
-#: src/wxmedit_frame.cpp:1222
+#: src/wxmedit_frame.cpp:1226
 msgid "Go To R&ight Brace"
 msgstr "转到右括号(&I)"
 
-#: src/wxmedit_frame.cpp:1222
+#: src/wxmedit_frame.cpp:1226
 msgid "Go to right brace"
 msgstr "转到右括号"
 
-#: src/wxmedit_frame.cpp:1225 src/wxmedit_frame.cpp:2011
+#: src/wxmedit_frame.cpp:1229 src/wxmedit_frame.cpp:2031
 msgid "Toggle Bookmark"
 msgstr "设置/取消书签"
 
-#: src/wxmedit_frame.cpp:1225
+#: src/wxmedit_frame.cpp:1229
 msgid "Toggle bookmark at current line"
 msgstr "在当前行设置/取消书签"
 
-#: src/wxmedit_frame.cpp:1226 src/wxmedit_frame.cpp:2012
+#: src/wxmedit_frame.cpp:1230 src/wxmedit_frame.cpp:2032
 msgid "Go To Next Bookmark"
 msgstr "转到下一书签"
 
-#: src/wxmedit_frame.cpp:1226
+#: src/wxmedit_frame.cpp:1230
 msgid "Go to the next bookmark"
 msgstr "转到下一书签处"
 
-#: src/wxmedit_frame.cpp:1227 src/wxmedit_frame.cpp:2013
+#: src/wxmedit_frame.cpp:1231 src/wxmedit_frame.cpp:2033
 msgid "Go To Previous Bookmark"
 msgstr "转到上一书签"
 
-#: src/wxmedit_frame.cpp:1227
+#: src/wxmedit_frame.cpp:1231
 msgid "Go to the previous bookmark"
 msgstr "转到上一书签处"
 
-#: src/wxmedit_frame.cpp:1228 src/wxmedit_frame.cpp:2014
+#: src/wxmedit_frame.cpp:1232 src/wxmedit_frame.cpp:2034
 msgid "Clear All Bookmarks"
 msgstr "清除所有书签"
 
-#: src/wxmedit_frame.cpp:1228
+#: src/wxmedit_frame.cpp:1232
 msgid "Clear all bookmarks from current file"
 msgstr "清除当前文件中的所有书签"
 
-#: src/wxmedit_frame.cpp:1231
+#: src/wxmedit_frame.cpp:1235
 msgid "&View"
 msgstr "查看(&V)"
 
-#: src/wxmedit_frame.cpp:1232 src/wxmedit_frame.cpp:2973
-#: src/wxmedit_frame.cpp:2980
+#: src/wxmedit_frame.cpp:1236 src/wxmedit_frame.cpp:2997
+#: src/wxmedit_frame.cpp:3004
 msgid "Encoding: "
 msgstr "编码: "
 
-#: src/wxmedit_frame.cpp:1233
+#: src/wxmedit_frame.cpp:1237
 msgid "All "
 msgstr "全部 "
 
-#: src/wxmedit_frame.cpp:1235 src/wxmedit_frame.cpp:2989
-#: src/wxmedit_frame.cpp:2994
+#: src/wxmedit_frame.cpp:1239 src/wxmedit_frame.cpp:3013
+#: src/wxmedit_frame.cpp:3018
 msgid "Syntax Type: "
 msgstr "语法类型: "
 
-#: src/wxmedit_frame.cpp:1237 src/wxmedit_frame.cpp:3006
-#: src/wxmedit_frame.cpp:3011
+#: src/wxmedit_frame.cpp:1241 src/wxmedit_frame.cpp:3030
+#: src/wxmedit_frame.cpp:3035
 msgid "Font Name: "
 msgstr "字体名称: "
 
-#: src/wxmedit_frame.cpp:1238
+#: src/wxmedit_frame.cpp:1242
 msgid "[@]"
 msgstr "[@]"
 
-#: src/wxmedit_frame.cpp:1239
+#: src/wxmedit_frame.cpp:1243
 msgid "[ABCDE]"
 msgstr "[ABCDE]"
 
-#: src/wxmedit_frame.cpp:1240
+#: src/wxmedit_frame.cpp:1244
 msgid "[FGHIJ]"
 msgstr "[FGHIJ]"
 
-#: src/wxmedit_frame.cpp:1241
+#: src/wxmedit_frame.cpp:1245
 msgid "[KLMNO]"
 msgstr "[KLMNO]"
 
-#: src/wxmedit_frame.cpp:1242
+#: src/wxmedit_frame.cpp:1246
 msgid "[PQRST]"
 msgstr "[PQRST]"
 
-#: src/wxmedit_frame.cpp:1243
+#: src/wxmedit_frame.cpp:1247
 msgid "[UVWXYZ]"
 msgstr "[UVWXYZ]"
 
-#: src/wxmedit_frame.cpp:1244
+#: src/wxmedit_frame.cpp:1248
 msgid "[other]"
 msgstr "[其他]"
 
-#: src/wxmedit_frame.cpp:1246 src/wxmedit_frame.cpp:3022
-#: src/wxmedit_frame.cpp:3027
+#: src/wxmedit_frame.cpp:1250 src/wxmedit_frame.cpp:3046
+#: src/wxmedit_frame.cpp:3051
 msgid "Font Size: "
 msgstr "字号: "
 
-#: src/wxmedit_frame.cpp:1247
+#: src/wxmedit_frame.cpp:1251
 msgid "Set font point-size"
 msgstr "设置字号"
 
-#: src/wxmedit_frame.cpp:1320
+#: src/wxmedit_frame.cpp:1324
 msgid "Set Font..."
 msgstr "设置字体..."
 
-#: src/wxmedit_frame.cpp:1320
+#: src/wxmedit_frame.cpp:1324
 msgid "Change font settings"
 msgstr "改变字体设置"
 
-#: src/wxmedit_frame.cpp:1321
+#: src/wxmedit_frame.cpp:1325
 msgid "&Fixed Width Mode"
 msgstr "固定宽度模式(&F)"
 
-#: src/wxmedit_frame.cpp:1321
+#: src/wxmedit_frame.cpp:1325
 msgid "Set/Unset the font with Fixed Width"
 msgstr "设置或取消字体为固定的宽度"
 
-#: src/wxmedit_frame.cpp:1324 src/wxmedit_frame.cpp:3046
-#: src/wxmedit_frame.cpp:3051
+#: src/wxmedit_frame.cpp:1328 src/wxmedit_frame.cpp:3070
+#: src/wxmedit_frame.cpp:3075
 msgid "Tab Column: "
 msgstr "制表符(Tab)的宽度: "
 
-#: src/wxmedit_frame.cpp:1325
+#: src/wxmedit_frame.cpp:1329
 msgid "Set column of Tab char"
 msgstr "设置制表符(Tab)的宽度"
 
-#: src/wxmedit_frame.cpp:1343 src/wxmedit_frame.cpp:3060
-#: src/wxmedit_frame.cpp:3065
+#: src/wxmedit_frame.cpp:1347 src/wxmedit_frame.cpp:3084
+#: src/wxmedit_frame.cpp:3089
 msgid "Line Spacing: "
 msgstr "行间距: "
 
-#: src/wxmedit_frame.cpp:1344
+#: src/wxmedit_frame.cpp:1348
 msgid "Set line spacing"
 msgstr "设置行间距"
 
-#: src/wxmedit_frame.cpp:1377
+#: src/wxmedit_frame.cpp:1381
 msgid "&No Wrap"
 msgstr "不自动换行(&N)"
 
-#: src/wxmedit_frame.cpp:1377
+#: src/wxmedit_frame.cpp:1381
 msgid "Do not wrap lines"
 msgstr "取消自动换行"
 
-#: src/wxmedit_frame.cpp:1378
+#: src/wxmedit_frame.cpp:1382
 msgid "Wrap By &Window"
 msgstr "按窗口宽度自动换行(&W)"
 
-#: src/wxmedit_frame.cpp:1378
+#: src/wxmedit_frame.cpp:1382
 msgid "Wrap the lines by the window width"
 msgstr "按窗口的宽度来自动换行"
 
-#: src/wxmedit_frame.cpp:1379
+#: src/wxmedit_frame.cpp:1383
 msgid "Wrap By Column"
 msgstr "按指定列数自动换行"
 
-#: src/wxmedit_frame.cpp:1379
+#: src/wxmedit_frame.cpp:1383
 msgid "Wrap the lines by the specified Max Columns"
 msgstr "按设置的最大列数来自动换行"
 
-#: src/wxmedit_frame.cpp:1381
+#: src/wxmedit_frame.cpp:1385
 msgid "Display &Bookmark"
 msgstr "显示书签(&B)"
 
-#: src/wxmedit_frame.cpp:1381
+#: src/wxmedit_frame.cpp:1385
 msgid "Display the Bookmarks"
 msgstr "显示书签"
 
-#: src/wxmedit_frame.cpp:1382
+#: src/wxmedit_frame.cpp:1386
 msgid "&Display Line Number"
 msgstr "显示行号(&D)"
 
-#: src/wxmedit_frame.cpp:1382
+#: src/wxmedit_frame.cpp:1386
 msgid "Display the Line Numbers"
 msgstr "显示行号"
 
-#: src/wxmedit_frame.cpp:1383
+#: src/wxmedit_frame.cpp:1387
 msgid "Show End Of Line"
 msgstr "显示行尾符号"
 
-#: src/wxmedit_frame.cpp:1383
+#: src/wxmedit_frame.cpp:1387
 msgid "Show the sign of EndOfLine"
 msgstr "显示每行结尾符号"
 
-#: src/wxmedit_frame.cpp:1384
+#: src/wxmedit_frame.cpp:1388
 msgid "Show Tab Char"
 msgstr "显示制表符(Tab)"
 
-#: src/wxmedit_frame.cpp:1384
+#: src/wxmedit_frame.cpp:1388
 msgid "Show the sign of Tab char"
 msgstr "显示制表符(Tab)"
 
-#: src/wxmedit_frame.cpp:1385
+#: src/wxmedit_frame.cpp:1389
 msgid "Show Space Char"
 msgstr "显示空格符"
 
-#: src/wxmedit_frame.cpp:1385
+#: src/wxmedit_frame.cpp:1389
 msgid "Show the sign of Space char"
 msgstr "显示空格符号"
 
-#: src/wxmedit_frame.cpp:1386
+#: src/wxmedit_frame.cpp:1390
 msgid "Mark Active Line"
 msgstr "标示当前行"
 
-#: src/wxmedit_frame.cpp:1386
+#: src/wxmedit_frame.cpp:1390
 msgid "Mark the current line"
 msgstr "标示当前行"
 
-#: src/wxmedit_frame.cpp:1387
+#: src/wxmedit_frame.cpp:1391
 msgid "Mark Brace Pair"
 msgstr "标示括号"
 
-#: src/wxmedit_frame.cpp:1387
+#: src/wxmedit_frame.cpp:1391
 msgid "Mark the BracePair under the caret"
 msgstr "标示光标所在处的括号"
 
-#: src/wxmedit_frame.cpp:1389
+#: src/wxmedit_frame.cpp:1393
 msgid "Toggle F&old"
 msgstr "切换折叠(&O)"
 
-#: src/wxmedit_frame.cpp:1389
+#: src/wxmedit_frame.cpp:1393
 msgid "Collapse or expand the block at the caret"
 msgstr "折叠或展开光标所在的区块"
 
-#: src/wxmedit_frame.cpp:1390
+#: src/wxmedit_frame.cpp:1394
 msgid "Fold A&ll"
 msgstr "全部折叠(&L)"
 
-#: src/wxmedit_frame.cpp:1390
+#: src/wxmedit_frame.cpp:1394
 msgid "Collapse all foldable blocks"
 msgstr "折叠所有可折叠的区块"
 
-#: src/wxmedit_frame.cpp:1391
+#: src/wxmedit_frame.cpp:1395
 msgid "&Unfold All"
 msgstr "全部展开(&U)"
 
-#: src/wxmedit_frame.cpp:1391
+#: src/wxmedit_frame.cpp:1395
 msgid "Expand all collapsed blocks"
 msgstr "展开所有已折叠的区块"
 
-#: src/wxmedit_frame.cpp:1393
+#: src/wxmedit_frame.cpp:1397
 msgid "&Text Mode"
 msgstr "普通文本模式(&T)"
 
-#: src/wxmedit_frame.cpp:1393
+#: src/wxmedit_frame.cpp:1397
 msgid "Change the editing mode to Text-Mode"
 msgstr "改变编辑模式为普通文本模式"
 
-#: src/wxmedit_frame.cpp:1394
+#: src/wxmedit_frame.cpp:1398
 msgid "&Column Mode"
 msgstr "列块模式(&C)"
 
-#: src/wxmedit_frame.cpp:1394
+#: src/wxmedit_frame.cpp:1398
 msgid "Change the editing mode to Column-Mode"
 msgstr "改变编辑模式为列块模式"
 
-#: src/wxmedit_frame.cpp:1395
+#: src/wxmedit_frame.cpp:1399
 msgid "&Hex Mode"
 msgstr "十六进制模式(&H)"
 
-#: src/wxmedit_frame.cpp:1395
+#: src/wxmedit_frame.cpp:1399
 msgid "Change the editing mode to Hex-Mode"
 msgstr "改变编辑模式为十六进制模式"
 
-#: src/wxmedit_frame.cpp:1398
+#: src/wxmedit_frame.cpp:1402
 msgid "&Tools"
 msgstr "工具(&T)"
 
-#: src/wxmedit_frame.cpp:1399
+#: src/wxmedit_frame.cpp:1403
 msgid "&Options..."
 msgstr "选项(&O)..."
 
-#: src/wxmedit_frame.cpp:1399
+#: src/wxmedit_frame.cpp:1403
 msgid "Change the configuration"
 msgstr "修改设置"
 
-#: src/wxmedit_frame.cpp:1400
+#: src/wxmedit_frame.cpp:1404
 msgid "&Syntax Highlighting Settings..."
 msgstr "语法高亮设置(&S)..."
 
-#: src/wxmedit_frame.cpp:1400
+#: src/wxmedit_frame.cpp:1404
 msgid "Change syntax highlighting settings"
 msgstr "修改语法高亮设置"
 
-#: src/wxmedit_frame.cpp:1402
+#: src/wxmedit_frame.cpp:1406
 msgid "&File Type Associations..."
 msgstr "文件关联(&F)..."
 
-#: src/wxmedit_frame.cpp:1402 src/wxmedit_frame.cpp:1404
+#: src/wxmedit_frame.cpp:1406 src/wxmedit_frame.cpp:1408
 msgid "Change file type associations"
 msgstr "修改文件关联设置"
 
-#: src/wxmedit_frame.cpp:1404
+#: src/wxmedit_frame.cpp:1408
 msgid "&Purge Histories..."
 msgstr "清除历史记录(&P)..."
 
-#: src/wxmedit_frame.cpp:1406 src/wxmedit_frame.cpp:3145
+#: src/wxmedit_frame.cpp:1410 src/wxmedit_frame.cpp:3169
 msgid "Has Unicode BOM (Byte-Order Mark)"
 msgstr "有 Unicode BOM (字节序标记)"
 
-#: src/wxmedit_frame.cpp:1407
+#: src/wxmedit_frame.cpp:1411
 msgid "Add/Remove BOM"
 msgstr "插入/删除 BOM"
 
-#: src/wxmedit_frame.cpp:1407
+#: src/wxmedit_frame.cpp:1411
 msgid "Add/Remove Unicode BOM"
 msgstr "插入/删除 Unicode BOM"
 
-#: src/wxmedit_frame.cpp:1409 src/wxmedit_frame.cpp:3160
+#: src/wxmedit_frame.cpp:1413 src/wxmedit_frame.cpp:3184
 msgid "NewLine Char (File Format): "
 msgstr "换行字符(文件格式): "
 
-#: src/wxmedit_frame.cpp:1410
+#: src/wxmedit_frame.cpp:1414
 msgid "Convert To CRLF/0D0A (Windows/&DOS)"
 msgstr "转换为 CRLF/0D0A（Windows/&DOS）"
 
-#: src/wxmedit_frame.cpp:1410
+#: src/wxmedit_frame.cpp:1414
 msgid "Convert the file format to Windows/DOS format"
 msgstr "将文件格式转换为 Windows/DOS 格式"
 
-#: src/wxmedit_frame.cpp:1411
+#: src/wxmedit_frame.cpp:1415
 msgid "Convert To CR/0D (Classic &Mac OS)"
 msgstr "转换为 CR/0D（老式 &Mac OS）"
 
-#: src/wxmedit_frame.cpp:1411
+#: src/wxmedit_frame.cpp:1415
 msgid "Convert the file format to classic Mac OS format"
 msgstr "将文件格式转换为老式 Mac OS 格式"
 
-#: src/wxmedit_frame.cpp:1412
+#: src/wxmedit_frame.cpp:1416
 msgid "Convert To LF/0A (&UNIX/macOS)"
 msgstr "转换为 LF/0A（&UNIX/macOS）"
 
-#: src/wxmedit_frame.cpp:1412
+#: src/wxmedit_frame.cpp:1416
 msgid "Convert the file format to UNIX/macOS format"
 msgstr "将文件格式转换为 UNIX/macOS 格式"
 
-#: src/wxmedit_frame.cpp:1413 src/wxmedit_frame.cpp:3176
+#: src/wxmedit_frame.cpp:1417 src/wxmedit_frame.cpp:3200
 msgid "Press Enter to Insert NewLine Char: "
 msgstr "按回车插入的换行字符: "
 
-#: src/wxmedit_frame.cpp:1414
+#: src/wxmedit_frame.cpp:1418
 msgid "Insert CRLF/0D0A (Windows/&DOS)"
 msgstr "插入 CRLF/0D0A（Windows/&DOS）"
 
-#: src/wxmedit_frame.cpp:1414
+#: src/wxmedit_frame.cpp:1418
 msgid "Insert CR&LF chars when pressing Enter key"
 msgstr "按回车键时插入 CR&LF 字符"
 
-#: src/wxmedit_frame.cpp:1415
+#: src/wxmedit_frame.cpp:1419
 msgid "Insert CR/0D (Classic &Mac OS)"
 msgstr "插入 CR/0D（老式 &Mac OS）"
 
-#: src/wxmedit_frame.cpp:1415
+#: src/wxmedit_frame.cpp:1419
 msgid "Insert CR char when pressing Enter key"
 msgstr "按回车键时插入 CR 字符"
 
-#: src/wxmedit_frame.cpp:1416
+#: src/wxmedit_frame.cpp:1420
 msgid "Insert LF/0A (&UNIX/macOS)"
 msgstr "插入 LF/0A（&UNIX/macOS）"
 
-#: src/wxmedit_frame.cpp:1416
+#: src/wxmedit_frame.cpp:1420
 msgid "Insert LF char when pressing Enter key"
 msgstr "按回车键时插入 LF 字符"
 
-#: src/wxmedit_frame.cpp:1418
+#: src/wxmedit_frame.cpp:1422
 msgid "Convert File &Encoding..."
 msgstr "转换文件编码(&E)..."
 
-#: src/wxmedit_frame.cpp:1418
+#: src/wxmedit_frame.cpp:1422
 msgid "Convert to the specified encoding"
 msgstr "转换为指定的编码"
 
-#: src/wxmedit_frame.cpp:1420
+#: src/wxmedit_frame.cpp:1424
 msgid "Convert &Chinese Char"
 msgstr "转换汉字字符(&C)"
 
-#: src/wxmedit_frame.cpp:1421
+#: src/wxmedit_frame.cpp:1425
 msgid "File: Simplified Chinese to &Traditional Chinese"
 msgstr "文件：简体中文 => 繁体中文(&T)"
 
-#: src/wxmedit_frame.cpp:1421
+#: src/wxmedit_frame.cpp:1425
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the file"
 msgstr "把文件中的简体字转换成繁体字"
 
-#: src/wxmedit_frame.cpp:1422
+#: src/wxmedit_frame.cpp:1426
 msgid "File: Traditional Chinese to &Simplified Chinese"
 msgstr "文件：繁体中文 => 简体中文(&S)"
 
-#: src/wxmedit_frame.cpp:1422
+#: src/wxmedit_frame.cpp:1426
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the file"
 msgstr "把文件中的繁体字转换成简体字"
 
-#: src/wxmedit_frame.cpp:1423
+#: src/wxmedit_frame.cpp:1427
 msgid "File: Japanese Kanji to Tr&aditional Chinese"
 msgstr "文件：日文汉字 => 繁体中文(&A)"
 
-#: src/wxmedit_frame.cpp:1423
+#: src/wxmedit_frame.cpp:1427
 msgid "Convert Japanese Kanji to traditional Chinese chars in the file"
 msgstr "把文件中的日文汉字转换成繁体字"
 
-#: src/wxmedit_frame.cpp:1424
+#: src/wxmedit_frame.cpp:1428
 msgid "File: Japanese Kanji to Si&mplified Chinese"
 msgstr "文件：日文汉字 => 简体中文(&M)"
 
-#: src/wxmedit_frame.cpp:1424
+#: src/wxmedit_frame.cpp:1428
 msgid "Convert Japanese Kanji to simplified Chinese chars in the file"
 msgstr "把文件中的日文汉字转换成简体字"
 
-#: src/wxmedit_frame.cpp:1425
+#: src/wxmedit_frame.cpp:1429
 msgid "File: Chinese to &Japanese Kanji"
 msgstr "文件：中文汉字 => 日文汉字(&J)"
 
-#: src/wxmedit_frame.cpp:1425
+#: src/wxmedit_frame.cpp:1429
 msgid "Convert Chinese chars to Japanese Kanji in the file"
 msgstr "把文件中的中文汉字转换成日文汉字"
 
-#: src/wxmedit_frame.cpp:1427
+#: src/wxmedit_frame.cpp:1431
 msgid "Clipboard: Simplified Chinese to T&raditional Chinese"
 msgstr "剪贴板：简体中文 => 繁体中文(&R)"
 
-#: src/wxmedit_frame.cpp:1427
+#: src/wxmedit_frame.cpp:1431
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the "
 "clipboard"
 msgstr "把剪贴板中的简体字转换成繁体字"
 
-#: src/wxmedit_frame.cpp:1428
+#: src/wxmedit_frame.cpp:1432
 msgid "Clipboard: Traditional Chinese to S&implified Chinese"
 msgstr "剪贴板：繁体中文 => 简体中文(&I)"
 
-#: src/wxmedit_frame.cpp:1428
+#: src/wxmedit_frame.cpp:1432
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the "
 "clipboard"
 msgstr "把剪贴板中的繁体字转换成简体字"
 
-#: src/wxmedit_frame.cpp:1429
+#: src/wxmedit_frame.cpp:1433
 msgid "Clipboard: Japanese Kanji to Tra&ditional Chinese"
 msgstr "剪贴板：日文汉字 => 繁体中文(&D)"
 
-#: src/wxmedit_frame.cpp:1429
+#: src/wxmedit_frame.cpp:1433
 msgid "Convert Japanese Kanji to traditional Chinese chars in the clipboard"
 msgstr "把剪贴板中的日文汉字转换成繁体字"
 
-#: src/wxmedit_frame.cpp:1430
+#: src/wxmedit_frame.cpp:1434
 msgid "Clipboard: Japanese Kanji to Sim&plified Chinese"
 msgstr "剪贴板：日文汉字 => 简体中文(&P)"
 
-#: src/wxmedit_frame.cpp:1430
+#: src/wxmedit_frame.cpp:1434
 msgid "Convert Japanese Kanji to simplified Chinese chars in the clipboard"
 msgstr "把剪贴板中的日文汉字转换成简体字"
 
-#: src/wxmedit_frame.cpp:1431
+#: src/wxmedit_frame.cpp:1435
 msgid "Clipboard: Chinese to Japanese &Kanji"
 msgstr "剪贴板：中文汉字 => 日文汉字(&K)"
 
-#: src/wxmedit_frame.cpp:1431
+#: src/wxmedit_frame.cpp:1435
 msgid "Convert Chinese chars to Japanese Kanji in the clipboard"
 msgstr "把剪贴板中的中文汉字转换成日文汉字"
 
-#: src/wxmedit_frame.cpp:1433
+#: src/wxmedit_frame.cpp:1437
 msgid "&Word Count..."
 msgstr "字数统计(&W)..."
 
-#: src/wxmedit_frame.cpp:1433
+#: src/wxmedit_frame.cpp:1437
 msgid "Count the words and chars of the file or selection"
 msgstr "统计文件或选中文本的字数"
 
-#: src/wxmedit_frame.cpp:1436
+#: src/wxmedit_frame.cpp:1440
 msgid "&Window"
 msgstr "窗口(&W)"
 
-#: src/wxmedit_frame.cpp:1437
+#: src/wxmedit_frame.cpp:1441
 msgid "&Toggle Window"
 msgstr "切换窗口(&T)"
 
-#: src/wxmedit_frame.cpp:1437
+#: src/wxmedit_frame.cpp:1441
 msgid "Switch to the previous active window"
 msgstr "切换到前一次打开的窗口"
 
-#: src/wxmedit_frame.cpp:1438
+#: src/wxmedit_frame.cpp:1442
 msgid "&Previous Window"
 msgstr "前一个窗口(&P)"
 
-#: src/wxmedit_frame.cpp:1438
+#: src/wxmedit_frame.cpp:1442
 msgid "Activate the previous window"
 msgstr "切换到前一个窗口"
 
-#: src/wxmedit_frame.cpp:1439
+#: src/wxmedit_frame.cpp:1443
 msgid "&Next Window"
 msgstr "后一个窗口(&T)"
 
-#: src/wxmedit_frame.cpp:1439
+#: src/wxmedit_frame.cpp:1443
 msgid "Activate the next window"
 msgstr "切换到后一个窗口"
 
-#: src/wxmedit_frame.cpp:1442
+#: src/wxmedit_frame.cpp:1446
 msgid "&Help"
 msgstr "帮助(&H)"
 
-#: src/wxmedit_frame.cpp:1443
+#: src/wxmedit_frame.cpp:1447
 msgid "&Check for updates..."
 msgstr "检查更新(&C)..."
 
-#: src/wxmedit_frame.cpp:1443
+#: src/wxmedit_frame.cpp:1447
 msgid "Check for new versions of wxDEdit"
 msgstr "检查新版本的 wxDEdit"
 
-#: src/wxmedit_frame.cpp:1444
+#: src/wxmedit_frame.cpp:1448
 msgid "&About wxDEdit..."
 msgstr "关于 wxDEdit (&A)..."
 
-#: src/wxmedit_frame.cpp:1444
+#: src/wxmedit_frame.cpp:1448
 msgid "Show about dialog"
 msgstr "显示关于对话框"
 
-#: src/wxmedit_frame.cpp:1448
+#: src/wxmedit_frame.cpp:1452
 msgid "Move caret left one char"
 msgstr "光标向左移动一字符"
 
-#: src/wxmedit_frame.cpp:1449
+#: src/wxmedit_frame.cpp:1453
 msgid "Move caret right one char"
 msgstr "光标向右移动一字符"
 
-#: src/wxmedit_frame.cpp:1450
+#: src/wxmedit_frame.cpp:1454
 msgid "Move caret up one line"
 msgstr "光标向上移动一行"
 
-#: src/wxmedit_frame.cpp:1451
+#: src/wxmedit_frame.cpp:1455
 msgid "Move caret down one line"
 msgstr "光标向下移动一行"
 
-#: src/wxmedit_frame.cpp:1452
+#: src/wxmedit_frame.cpp:1456
 msgid "Go to begin of line"
 msgstr "转到行首"
 
-#: src/wxmedit_frame.cpp:1453
+#: src/wxmedit_frame.cpp:1457
 msgid "Go to end of line"
 msgstr "转到行尾"
 
-#: src/wxmedit_frame.cpp:1454
+#: src/wxmedit_frame.cpp:1458
 msgid "Go to begin of document"
 msgstr "转到文件的开头"
 
-#: src/wxmedit_frame.cpp:1455
+#: src/wxmedit_frame.cpp:1459
 msgid "Go to end of document"
 msgstr "转到文件的结尾"
 
-#: src/wxmedit_frame.cpp:1456
+#: src/wxmedit_frame.cpp:1460
 msgid "Go to previous page"
 msgstr "转到上一页"
 
-#: src/wxmedit_frame.cpp:1457
+#: src/wxmedit_frame.cpp:1461
 msgid "Go to next page"
 msgstr "转到下一页"
 
-#: src/wxmedit_frame.cpp:1458
+#: src/wxmedit_frame.cpp:1462
 msgid "Go to previous word"
 msgstr "转到上一个词"
 
-#: src/wxmedit_frame.cpp:1459
+#: src/wxmedit_frame.cpp:1463
 msgid "Go to next word"
 msgstr "转到下一个词"
 
-#: src/wxmedit_frame.cpp:1461
+#: src/wxmedit_frame.cpp:1465
 msgid "Move caret left one char and select"
 msgstr "光标向左移动一字符并选中"
 
-#: src/wxmedit_frame.cpp:1462
+#: src/wxmedit_frame.cpp:1466
 msgid "Move caret right one char and select"
 msgstr "光标向右移动一字符并选中"
 
-#: src/wxmedit_frame.cpp:1463
+#: src/wxmedit_frame.cpp:1467
 msgid "Move caret up one line and select"
 msgstr "光标向上移动一行并选中"
 
-#: src/wxmedit_frame.cpp:1464
+#: src/wxmedit_frame.cpp:1468
 msgid "Move caret down one line and select"
 msgstr "光标向下移动一行并选中"
 
-#: src/wxmedit_frame.cpp:1465
+#: src/wxmedit_frame.cpp:1469
 msgid "Go to begin of line and select"
 msgstr "转到行首并选中"
 
-#: src/wxmedit_frame.cpp:1466
+#: src/wxmedit_frame.cpp:1470
 msgid "Go to end of line and select"
 msgstr "转到行尾并选中"
 
-#: src/wxmedit_frame.cpp:1467
+#: src/wxmedit_frame.cpp:1471
 msgid "Go to begin of document and select"
 msgstr "转到文件的开头并选中"
 
-#: src/wxmedit_frame.cpp:1468
+#: src/wxmedit_frame.cpp:1472
 msgid "Go to end of document and select"
 msgstr "转到文件的结尾并选中"
 
-#: src/wxmedit_frame.cpp:1469
+#: src/wxmedit_frame.cpp:1473
 msgid "Go to previous page and select"
 msgstr "转到上一页并选中"
 
-#: src/wxmedit_frame.cpp:1470
+#: src/wxmedit_frame.cpp:1474
 msgid "Go to next page and select"
 msgstr "转到下一页并选中"
 
-#: src/wxmedit_frame.cpp:1471
+#: src/wxmedit_frame.cpp:1475
 msgid "Go to previous word and select"
 msgstr "转到上一个词并选中"
 
-#: src/wxmedit_frame.cpp:1472
+#: src/wxmedit_frame.cpp:1476
 msgid "Go to next word and select"
 msgstr "转到下一个词并选中"
 
-#: src/wxmedit_frame.cpp:1473
+#: src/wxmedit_frame.cpp:1477
 msgid "Go to left brace and select"
 msgstr "转到左括号并选中"
 
-#: src/wxmedit_frame.cpp:1474
+#: src/wxmedit_frame.cpp:1478
 msgid "Go to right brace and select"
 msgstr "转到右括号并选中"
 
-#: src/wxmedit_frame.cpp:1476
+#: src/wxmedit_frame.cpp:1480
 msgid "Scroll text up one line"
 msgstr "向上滚动一行"
 
-#: src/wxmedit_frame.cpp:1477
+#: src/wxmedit_frame.cpp:1481
 msgid "Scroll text down one line"
 msgstr "向下滚动一行"
 
-#: src/wxmedit_frame.cpp:1478
+#: src/wxmedit_frame.cpp:1482
 msgid "Scroll text up one page"
 msgstr "向上滚动一页"
 
-#: src/wxmedit_frame.cpp:1479
+#: src/wxmedit_frame.cpp:1483
 msgid "Scroll text down one page"
 msgstr "向下滚动一页"
 
-#: src/wxmedit_frame.cpp:1480
+#: src/wxmedit_frame.cpp:1484
 msgid "Scroll text left"
 msgstr "向左滚动"
 
-#: src/wxmedit_frame.cpp:1481
+#: src/wxmedit_frame.cpp:1485
 msgid "Scroll text right"
 msgstr "向右滚动"
 
-#: src/wxmedit_frame.cpp:1483
+#: src/wxmedit_frame.cpp:1487
 msgid "Insert one NewLine char"
 msgstr "插入换行字符"
 
-#: src/wxmedit_frame.cpp:1484
+#: src/wxmedit_frame.cpp:1488
 msgid "Insert one NewLine char without indentation"
 msgstr "插入换行字符但不自动缩进"
 
-#: src/wxmedit_frame.cpp:1485
+#: src/wxmedit_frame.cpp:1489
 msgid "Insert one Tab char or indent lines"
 msgstr "插入制表符或增加缩进"
 
-#: src/wxmedit_frame.cpp:1486
+#: src/wxmedit_frame.cpp:1490
 msgid "Delete one char to the left of the caret"
 msgstr "删除光标左边的字符"
 
-#: src/wxmedit_frame.cpp:1488
+#: src/wxmedit_frame.cpp:1492
 msgid "Delete a word left from the caret"
 msgstr "删除光标左边的一个单词"
 
-#: src/wxmedit_frame.cpp:1489
+#: src/wxmedit_frame.cpp:1493
 msgid "Delete a word right from the caret"
 msgstr "删除光标右边的一个单词"
 
-#: src/wxmedit_frame.cpp:1491
+#: src/wxmedit_frame.cpp:1495
 msgid "Toggle Insert/Overwrite Mode"
 msgstr "切换插入/覆盖模式"
 
-#: src/wxmedit_frame.cpp:1977
+#: src/wxmedit_frame.cpp:1997
 msgid "New File"
 msgstr "新建文件"
 
-#: src/wxmedit_frame.cpp:1978 src/wxmedit_frame.cpp:3228
+#: src/wxmedit_frame.cpp:1998 src/wxmedit_frame.cpp:3252
 msgid "Open File"
 msgstr "打开文件"
 
-#: src/wxmedit_frame.cpp:1980
+#: src/wxmedit_frame.cpp:2000
 msgid "Save All Files"
 msgstr "保存所有文件"
 
-#: src/wxmedit_frame.cpp:1981
+#: src/wxmedit_frame.cpp:2001
 msgid "Close File"
 msgstr "关闭文件"
 
-#: src/wxmedit_frame.cpp:1982
+#: src/wxmedit_frame.cpp:2002
 msgid "Close All Files"
 msgstr "关闭所有文件"
 
-#: src/wxmedit_frame.cpp:1985
+#: src/wxmedit_frame.cpp:2005
 msgid "Undo"
 msgstr "撤消"
 
-#: src/wxmedit_frame.cpp:1986
+#: src/wxmedit_frame.cpp:2006
 msgid "Redo"
 msgstr "重做"
 
-#: src/wxmedit_frame.cpp:1989
+#: src/wxmedit_frame.cpp:2009
 msgid "Cut"
 msgstr "剪切"
 
-#: src/wxmedit_frame.cpp:1990
+#: src/wxmedit_frame.cpp:2010
 msgid "Copy"
 msgstr "复制"
 
-#: src/wxmedit_frame.cpp:1991
+#: src/wxmedit_frame.cpp:2011
 msgid "Paste"
 msgstr "粘贴"
 
-#: src/wxmedit_frame.cpp:1997
+#: src/wxmedit_frame.cpp:2017
 msgid "Increase Indent"
 msgstr "增加缩进"
 
-#: src/wxmedit_frame.cpp:1998
+#: src/wxmedit_frame.cpp:2018
 msgid "Decrease Indent"
 msgstr "减少缩进"
 
-#: src/wxmedit_frame.cpp:2002
+#: src/wxmedit_frame.cpp:2022
 msgid "Uncomment"
 msgstr "取消注释"
 
-#: src/wxmedit_frame.cpp:2005
+#: src/wxmedit_frame.cpp:2025
 msgid "Find"
 msgstr "查找"
 
-#: src/wxmedit_frame.cpp:2006
+#: src/wxmedit_frame.cpp:2026
 msgid "Find Next"
 msgstr "查找下一个"
 
-#: src/wxmedit_frame.cpp:2007
+#: src/wxmedit_frame.cpp:2027
 msgid "Find Previous"
 msgstr "查找上一个"
 
-#: src/wxmedit_frame.cpp:2017
+#: src/wxmedit_frame.cpp:2037
 msgid "No Line Wrap"
 msgstr "取消自动换行"
 
-#: src/wxmedit_frame.cpp:2018
+#: src/wxmedit_frame.cpp:2038
 msgid "Wrap Lines by Window"
 msgstr "按窗口自动换行"
 
-#: src/wxmedit_frame.cpp:2019
+#: src/wxmedit_frame.cpp:2039
 msgid "Wrap Lines by Max Columns"
 msgstr "按指定列数自动换行"
 
-#: src/wxmedit_frame.cpp:2023
+#: src/wxmedit_frame.cpp:2043
 msgid "Column Mode"
 msgstr "列块模式"
 
-#: src/wxmedit_frame.cpp:2044
+#: src/wxmedit_frame.cpp:2068
 msgid "Find/Replace in Files Results"
 msgstr "多文件查找/替换的结果"
 
-#: src/wxmedit_frame.cpp:2052
+#: src/wxmedit_frame.cpp:2076
 msgid "Information Window"
 msgstr "信息窗口"
 
-#: src/wxmedit_frame.cpp:2612
+#: src/wxmedit_frame.cpp:2636
 #, c-format
 msgid "NoName%d"
 msgstr "未命名%d"
 
-#: src/wxmedit_frame.cpp:2649
+#: src/wxmedit_frame.cpp:2673
 msgid "This is a Directory:"
 msgstr "这是个目录："
 
-#: src/wxmedit_frame.cpp:2658
+#: src/wxmedit_frame.cpp:2682
 msgid "This file does not exist:"
 msgstr "这个文件不存在："
 
-#: src/wxmedit_frame.cpp:2676
+#: src/wxmedit_frame.cpp:2700
 msgid "Cannot access this file:"
 msgstr "无法访问这个文件："
 
-#: src/wxmedit_frame.cpp:2715
+#: src/wxmedit_frame.cpp:2739
 msgid "Cannot load this file:"
 msgstr "无法加载这个文件："
 
-#: src/wxmedit_frame.cpp:3149 src/wxmedit_frame.cpp:3155
+#: src/wxmedit_frame.cpp:3173 src/wxmedit_frame.cpp:3179
 msgid "Has No Unicode BOM (Byte-Order Mark)"
 msgstr "没有 Unicode BOM (字节序标记)"
 
-#: src/wxmedit_frame.cpp:3352
+#: src/wxmedit_frame.cpp:3376
 msgid "Close all files in this foler and in all the subfolers:"
 msgstr "关闭这个文件夹及其子文件夹中的所有文件："
 
-#: src/wxmedit_frame.cpp:3487
+#: src/wxmedit_frame.cpp:3511
 msgid ""
 "There was a problem previewing.\n"
 "Perhaps your current printer is not set correctly?"
@@ -3929,15 +3955,15 @@ msgstr ""
 "在打印预览时发生问题。\n"
 "或许是打印机没有设置正确？"
 
-#: src/wxmedit_frame.cpp:3487
+#: src/wxmedit_frame.cpp:3511
 msgid "Previewing"
 msgstr "打印预览"
 
-#: src/wxmedit_frame.cpp:3491
+#: src/wxmedit_frame.cpp:3515
 msgid "wxDEdit Print Preview"
 msgstr "wxDEdit 打印预览"
 
-#: src/wxmedit_frame.cpp:3516
+#: src/wxmedit_frame.cpp:3540
 msgid ""
 "There was a problem printing.\n"
 "Perhaps your current printer is not set correctly?"
@@ -3945,64 +3971,82 @@ msgstr ""
 "在打印时发生问题。\n"
 "或许是打印机没有设置正确？"
 
-#: src/wxmedit_frame.cpp:3516
+#: src/wxmedit_frame.cpp:3540
 msgid "Printing"
 msgstr "打印"
 
-#: src/wxmedit_frame.cpp:3844 src/wxmedit_frame.cpp:3887
+#: src/wxmedit_frame.cpp:3868 src/wxmedit_frame.cpp:3911
 msgid "ASCII characters"
 msgstr "ASCII 字符"
 
-#: src/wxmedit_frame.cpp:3844 src/wxmedit_frame.cpp:3887
+#: src/wxmedit_frame.cpp:3868 src/wxmedit_frame.cpp:3911
 msgid "Japanese characters"
 msgstr "日文"
 
-#: src/wxmedit_frame.cpp:3845 src/wxmedit_frame.cpp:3888
+#: src/wxmedit_frame.cpp:3869 src/wxmedit_frame.cpp:3912
 msgid "Korean characters"
 msgstr "韩文"
 
-#: src/wxmedit_frame.cpp:3845 src/wxmedit_frame.cpp:3888
+#: src/wxmedit_frame.cpp:3869 src/wxmedit_frame.cpp:3912
 msgid "other characters"
 msgstr "其他字符"
 
-#: src/wxmedit_frame.cpp:3847 src/wxmedit_frame.cpp:3890
+#: src/wxmedit_frame.cpp:3871 src/wxmedit_frame.cpp:3914
 msgid "Choose the characters you want to convert:"
 msgstr "选择要转换的字符："
 
-#: src/wxmedit_frame.cpp:4107
+#: src/wxmedit_frame.cpp:4131
 msgid "Line Number: (you can input HexNumber: 0xNNN)"
 msgstr "行号：(可以输入16进位数字: 0xNNN)"
 
-#: src/wxmedit_frame.cpp:4107
+#: src/wxmedit_frame.cpp:4131
 msgid "Go To Line"
 msgstr "转到此行"
 
-#: src/wxmedit_frame.cpp:4132
+#: src/wxmedit_frame.cpp:4156
 msgid "Position: (you can input HexNumber: 0xNNN)"
 msgstr "文件位置：(可以输入16进位数字: 0xNNN)"
 
-#: src/wxmedit_frame.cpp:4132
+#: src/wxmedit_frame.cpp:4156
 msgid "Go To Position"
 msgstr "转到文件位置"
 
-#: src/wxmedit_frame.cpp:5051
+#: src/wxmedit_frame.cpp:4440
+msgid "All files (common.dic)"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:4445
+#, c-format
+msgid "Current syntax: %s (%s.dic)"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:4452
+#, fuzzy
+msgid "Which dictionary do you want to edit?"
+msgstr "要重新加载这个文件吗？"
+
+#: src/wxmedit_frame.cpp:4453
+msgid "Edit Dictionary for Completion"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:5127
 msgid "A Cross-platform Text/Hex Editor"
 msgstr "跨平台的文本/十六进制编辑器"
 
-#: src/wxmedit_frame.cpp:5053
+#: src/wxmedit_frame.cpp:5129
 #, c-format
 msgid "Based on %s (%s) and MadEdit by Alston Chen."
 msgstr "基于 %s（%s）及 Alston Chen 的 MadEdit。"
 
-#: src/wxmedit_frame.cpp:5055
+#: src/wxmedit_frame.cpp:5131
 msgid "Press OK to visit our HomePage."
 msgstr "按“确定”访问 wxDEdit 主页。"
 
-#: src/wxmedit_frame.cpp:5057
+#: src/wxmedit_frame.cpp:5133
 msgid "wxDEdit, a Cross-platform Text/Hex Editor"
 msgstr "wxDEdit：跨平台的文本/十六进制编辑器"
 
-#: src/wxmedit_frame.cpp:5060
+#: src/wxmedit_frame.cpp:5136
 msgid "Press OK to view the license online version.\n"
 msgstr "按“确定”查看在线版授权许可。\n"
 

@@ -132,3 +132,6 @@ ttl	syntax_ttl.syn
 was	syntax_aspect.syn
 
 nsh	syntax_nsh.syn
+
+runscript	syntax_minicom.syn
+minicom	syntax_minicom.syn

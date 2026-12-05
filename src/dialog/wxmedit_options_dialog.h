@@ -27,6 +27,7 @@
 #include <wx/notebook.h>
 #include <wx/panel.h>
 #include <wx/radiobox.h>
+#include <wx/spinctrl.h>
 #include <wx/sizer.h>
 #include <wx/stattext.h>
 #include <wx/textctrl.h>
@@ -75,6 +76,9 @@ class WXMEditOptionsDialog: public wxDialogWrapper
 		wxButton* WxButtonOK;
 		wxButton* WxButtonShowInMenu;
 		wxCheckBox* WxCheckBoxAutoCompletePair;
+		wxCheckBox* WxCheckBoxAutoCompletion;
+		wxSpinCtrl* WxSpinCtrlACMinChars;
+		wxCheckBox* WxCheckBoxACAllFiles;
 		wxCheckBox* WxCheckBoxAutoIndent;
 		wxCheckBox* WxCheckBoxCheckPrerelease;
 		wxCheckBox* WxCheckBoxDateTimeInEnglish;

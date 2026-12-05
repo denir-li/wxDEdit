@@ -3,30 +3,15 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: src/dialog/wxmedit_options_dialog.cpp:705
-#: src/dialog/wxmedit_options_dialog.cpp:706
-#: src/dialog/wxmedit_options_dialog.cpp:708
-#: src/dialog/wxmedit_options_dialog.cpp:709
-#: src/dialog/wxmedit_options_dialog.cpp:711
-#: src/dialog/wxmedit_options_dialog.cpp:712
-#: src/dialog/wxmedit_options_dialog.cpp:714
-#: src/dialog/wxmedit_options_dialog.cpp:715
-#: src/dialog/wxmedit_options_dialog.cpp:716
-#: src/dialog/wxmedit_options_dialog.cpp:718
-#: src/dialog/wxmedit_options_dialog.cpp:719
 #: src/dialog/wxmedit_options_dialog.cpp:720
 #: src/dialog/wxmedit_options_dialog.cpp:721
-#: src/dialog/wxmedit_options_dialog.cpp:722
 #: src/dialog/wxmedit_options_dialog.cpp:723
 #: src/dialog/wxmedit_options_dialog.cpp:724
-#: src/dialog/wxmedit_options_dialog.cpp:725
 #: src/dialog/wxmedit_options_dialog.cpp:726
 #: src/dialog/wxmedit_options_dialog.cpp:727
-#: src/dialog/wxmedit_options_dialog.cpp:728
 #: src/dialog/wxmedit_options_dialog.cpp:729
 #: src/dialog/wxmedit_options_dialog.cpp:730
 #: src/dialog/wxmedit_options_dialog.cpp:731
-#: src/dialog/wxmedit_options_dialog.cpp:732
 #: src/dialog/wxmedit_options_dialog.cpp:733
 #: src/dialog/wxmedit_options_dialog.cpp:734
 #: src/dialog/wxmedit_options_dialog.cpp:735
@@ -34,11 +19,26 @@
 #: src/dialog/wxmedit_options_dialog.cpp:737
 #: src/dialog/wxmedit_options_dialog.cpp:738
 #: src/dialog/wxmedit_options_dialog.cpp:739
+#: src/dialog/wxmedit_options_dialog.cpp:740
+#: src/dialog/wxmedit_options_dialog.cpp:741
+#: src/dialog/wxmedit_options_dialog.cpp:742
+#: src/dialog/wxmedit_options_dialog.cpp:743
+#: src/dialog/wxmedit_options_dialog.cpp:744
+#: src/dialog/wxmedit_options_dialog.cpp:745
+#: src/dialog/wxmedit_options_dialog.cpp:746
+#: src/dialog/wxmedit_options_dialog.cpp:747
+#: src/dialog/wxmedit_options_dialog.cpp:748
+#: src/dialog/wxmedit_options_dialog.cpp:749
+#: src/dialog/wxmedit_options_dialog.cpp:750
+#: src/dialog/wxmedit_options_dialog.cpp:751
+#: src/dialog/wxmedit_options_dialog.cpp:752
+#: src/dialog/wxmedit_options_dialog.cpp:753
+#: src/dialog/wxmedit_options_dialog.cpp:754
 msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-04 15:49+0800\n"
+"POT-Creation-Date: 2026-12-05 16:16+0800\n"
 "PO-Revision-Date: 2015-03-31 14:56+0100\n"
 "Last-Translator: Adam Massalski <massaada@wp.pl>\n"
 "Language-Team: Adam Massalski <massaada@wp.pl>\n"
@@ -233,7 +233,7 @@ msgstr "Liczba"
 msgid "String"
 msgstr "Ciąg"
 
-#: po/wxstd.po.cpp:49 src/wxmedit_frame.cpp:2001
+#: po/wxstd.po.cpp:49 src/wxmedit_frame.cpp:2021
 msgid "Comment"
 msgstr "Komentarz"
 
@@ -986,11 +986,11 @@ msgid "New Encoding:"
 msgstr "Nowe kodowanie"
 
 #: src/dialog/wxm_conv_enc_dialog.cpp:67
-#: src/dialog/wxmedit_options_dialog.cpp:513 src/wxmedit_frame.cpp:2980
-#: src/wxmedit_frame.cpp:2994 src/wxmedit_frame.cpp:3011
-#: src/wxmedit_frame.cpp:3027 src/wxmedit_frame.cpp:3051
-#: src/wxmedit_frame.cpp:3065 src/wxmedit_frame.cpp:3171
-#: src/wxmedit_frame.cpp:3187
+#: src/dialog/wxmedit_options_dialog.cpp:528 src/wxmedit_frame.cpp:3004
+#: src/wxmedit_frame.cpp:3018 src/wxmedit_frame.cpp:3035
+#: src/wxmedit_frame.cpp:3051 src/wxmedit_frame.cpp:3075
+#: src/wxmedit_frame.cpp:3089 src/wxmedit_frame.cpp:3195
+#: src/wxmedit_frame.cpp:3211
 msgid "None"
 msgstr "Brak"
 
@@ -1023,7 +1023,7 @@ msgstr "Dodatkowe opcje"
 #: src/dialog/wxm_file_association_dialog.cpp:355
 #: src/dialog/wxm_highlighting_dialog.cpp:523
 #: src/dialog/wxmedit_about_dialog.cpp:100
-#: src/dialog/wxmedit_options_dialog.cpp:675
+#: src/dialog/wxmedit_options_dialog.cpp:690
 msgid "&OK"
 msgstr "&OK"
 
@@ -1033,11 +1033,11 @@ msgstr "&OK"
 #: src/dialog/wxm_highlighting_dialog.cpp:525
 #: src/dialog/wxm_purge_histories_dialog.cpp:87
 #: src/dialog/wxmedit_about_dialog.cpp:102
-#: src/dialog/wxmedit_options_dialog.cpp:677
+#: src/dialog/wxmedit_options_dialog.cpp:692
 msgid "&Cancel"
 msgstr "&Anuluj"
 
-#: src/dialog/wxm_enumeration_dialog.cpp:389 src/wxmedit_frame.cpp:1994
+#: src/dialog/wxm_enumeration_dialog.cpp:389 src/wxmedit_frame.cpp:2014
 msgid "Insert Ordered Sequence"
 msgstr ""
 
@@ -1187,8 +1187,8 @@ msgstr ""
 #: src/dialog/wxmedit_options_dialog.cpp:433
 #: src/dialog/wxmedit_options_dialog.cpp:439
 #: src/dialog/wxmedit_options_dialog.cpp:445
-#: src/dialog/wxmedit_options_dialog.cpp:636
-#: src/dialog/wxmedit_options_dialog.cpp:642
+#: src/dialog/wxmedit_options_dialog.cpp:651
+#: src/dialog/wxmedit_options_dialog.cpp:657
 msgid "0"
 msgstr "0"
 
@@ -1533,7 +1533,7 @@ msgstr "&Wczytaj"
 msgid "&Save"
 msgstr "&Zapisz"
 
-#: src/dialog/wxm_highlighting_dialog.cpp:469 src/wxmedit_frame.cpp:1142
+#: src/dialog/wxm_highlighting_dialog.cpp:469 src/wxmedit_frame.cpp:1145
 msgid "&Delete"
 msgstr "&Usuń"
 
@@ -1642,11 +1642,11 @@ msgstr ""
 msgid "Search In &Selection"
 msgstr "&Szukaj w zazmnaczeniu"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1210
+#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1214
 msgid "Find &Next"
 msgstr "Znajdź &następny"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1211
+#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1215
 msgid "Find &Previous"
 msgstr "Znajdź &poprzedni"
 
@@ -1730,7 +1730,7 @@ msgstr "%d ciąg(i) zostały zastąpione."
 msgid "Search"
 msgstr "Szukaj"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2008
+#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2028
 msgid "Replace"
 msgstr "Zamień"
 
@@ -1758,7 +1758,7 @@ msgstr "porządek numeryczny"
 msgid "&Remove Duplicates"
 msgstr "&Usuń duplikaty"
 
-#: src/dialog/wxm_sort_dialog.cpp:68 src/wxmedit_frame.cpp:1197
+#: src/dialog/wxm_sort_dialog.cpp:68 src/wxmedit_frame.cpp:1201
 msgid "&Sort"
 msgstr "&Sortuj"
 
@@ -1919,289 +1919,301 @@ msgstr "Auto wcięcie"
 msgid "Auto complete character pair"
 msgstr "Autouzupełnianie pary znakow"
 
-#: src/dialog/wxmedit_options_dialog.cpp:460
+#: src/dialog/wxmedit_options_dialog.cpp:459
+msgid "Show the word completion list while typing"
+msgstr ""
+
+#: src/dialog/wxmedit_options_dialog.cpp:468
+msgid "Characters to type before the list is shown"
+msgstr ""
+
+#: src/dialog/wxmedit_options_dialog.cpp:471
+msgid "Include words from all open files in word completion"
+msgstr ""
+
+#: src/dialog/wxmedit_options_dialog.cpp:475
 msgid "Auto copy the mouse-selected text to clipboard"
 msgstr "Autokopiowanie zaznaczonego tekstu myszą do schowka"
 
-#: src/dialog/wxmedit_options_dialog.cpp:463
+#: src/dialog/wxmedit_options_dialog.cpp:478
 msgid "when pressing Ctrl key"
 msgstr "po naciśnięciu klawisza Ctrl"
 
-#: src/dialog/wxmedit_options_dialog.cpp:467
+#: src/dialog/wxmedit_options_dialog.cpp:482
 msgid "Paste text from clipboard when pressing middle mouse button"
 msgstr "Wklej tekst ze schowka po naciśnięciu środkowego przycisku myszy"
 
-#: src/dialog/wxmedit_options_dialog.cpp:471
+#: src/dialog/wxmedit_options_dialog.cpp:486
 msgid "Behavior of copying in hex editing area:"
 msgstr ""
 
-#: src/dialog/wxmedit_options_dialog.cpp:477
+#: src/dialog/wxmedit_options_dialog.cpp:492
 msgid "Treat clipboard text as Hex String when pasting in hex area:"
 msgstr ""
 "Traktuj tekst ze schowka jako ciąg szesnastkowy podczas wklejania w obszarze "
 "hex:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:490 src/wxmedit_frame.cpp:2022
+#: src/dialog/wxmedit_options_dialog.cpp:505 src/wxmedit_frame.cpp:2042
 msgid "Text Mode"
 msgstr "Tryb tekstowy"
 
-#: src/dialog/wxmedit_options_dialog.cpp:491
+#: src/dialog/wxmedit_options_dialog.cpp:506
 msgid "Print Syntax Highlighter"
 msgstr "Drukuj podświetlenie składni"
 
-#: src/dialog/wxmedit_options_dialog.cpp:494
+#: src/dialog/wxmedit_options_dialog.cpp:509
 msgid "Print Line Number"
 msgstr "Drukuj numery linii"
 
-#: src/dialog/wxmedit_options_dialog.cpp:497
+#: src/dialog/wxmedit_options_dialog.cpp:512
 msgid "Print Bookmark"
 msgstr "Drukuj zakładki"
 
-#: src/dialog/wxmedit_options_dialog.cpp:500
+#: src/dialog/wxmedit_options_dialog.cpp:515
 msgid "Print End of Line"
 msgstr "Drukuj końce linii"
 
-#: src/dialog/wxmedit_options_dialog.cpp:503
+#: src/dialog/wxmedit_options_dialog.cpp:518
 msgid "Print Tab Char"
 msgstr "Drukuj tabulatory"
 
-#: src/dialog/wxmedit_options_dialog.cpp:506
+#: src/dialog/wxmedit_options_dialog.cpp:521
 msgid "Print Space Char"
 msgstr "Drukuj spacje"
 
-#: src/dialog/wxmedit_options_dialog.cpp:510 src/wxmedit_frame.cpp:2024
+#: src/dialog/wxmedit_options_dialog.cpp:525 src/wxmedit_frame.cpp:2044
 msgid "Hex Mode"
 msgstr "Tryb heksadecymakny"
 
-#: src/dialog/wxmedit_options_dialog.cpp:514
+#: src/dialog/wxmedit_options_dialog.cpp:529
 msgid "First Page Only"
 msgstr "Tylko pierwsza stronę"
 
-#: src/dialog/wxmedit_options_dialog.cpp:515
+#: src/dialog/wxmedit_options_dialog.cpp:530
 msgid "Every Page"
 msgstr "Każdą stronę"
 
-#: src/dialog/wxmedit_options_dialog.cpp:517
+#: src/dialog/wxmedit_options_dialog.cpp:532
 msgid "Print Offset Header"
 msgstr "Drukuj przesunięcie nagłówka"
 
-#: src/dialog/wxmedit_options_dialog.cpp:522
+#: src/dialog/wxmedit_options_dialog.cpp:537
 msgid "Page Header"
 msgstr "Nagłówek strony"
 
-#: src/dialog/wxmedit_options_dialog.cpp:523
+#: src/dialog/wxmedit_options_dialog.cpp:538
 msgid "Print Page Header"
 msgstr "Drukuj naglówek strony"
 
-#: src/dialog/wxmedit_options_dialog.cpp:527
-#: src/dialog/wxmedit_options_dialog.cpp:552
+#: src/dialog/wxmedit_options_dialog.cpp:542
+#: src/dialog/wxmedit_options_dialog.cpp:567
 msgid "Left:"
 msgstr "lewo:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:531
-#: src/dialog/wxmedit_options_dialog.cpp:537
-#: src/dialog/wxmedit_options_dialog.cpp:543
-#: src/dialog/wxmedit_options_dialog.cpp:556
-#: src/dialog/wxmedit_options_dialog.cpp:562
-#: src/dialog/wxmedit_options_dialog.cpp:568
-#: src/dialog/wxmedit_options_dialog.cpp:652
+#: src/dialog/wxmedit_options_dialog.cpp:546
+#: src/dialog/wxmedit_options_dialog.cpp:552
+#: src/dialog/wxmedit_options_dialog.cpp:558
+#: src/dialog/wxmedit_options_dialog.cpp:571
+#: src/dialog/wxmedit_options_dialog.cpp:577
+#: src/dialog/wxmedit_options_dialog.cpp:583
+#: src/dialog/wxmedit_options_dialog.cpp:667
 msgid ">>"
 msgstr ">>"
 
-#: src/dialog/wxmedit_options_dialog.cpp:533
-#: src/dialog/wxmedit_options_dialog.cpp:558
+#: src/dialog/wxmedit_options_dialog.cpp:548
+#: src/dialog/wxmedit_options_dialog.cpp:573
 msgid "Center:"
 msgstr "Środek:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:539
-#: src/dialog/wxmedit_options_dialog.cpp:564
+#: src/dialog/wxmedit_options_dialog.cpp:554
+#: src/dialog/wxmedit_options_dialog.cpp:579
 msgid "Right:"
 msgstr "Prawo:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:547
+#: src/dialog/wxmedit_options_dialog.cpp:562
 msgid "Page Footer"
 msgstr "Stopka strony"
 
-#: src/dialog/wxmedit_options_dialog.cpp:548
+#: src/dialog/wxmedit_options_dialog.cpp:563
 msgid "Print Page Footer"
 msgstr "Drukuj stopkę strony"
 
-#: src/dialog/wxmedit_options_dialog.cpp:586
+#: src/dialog/wxmedit_options_dialog.cpp:601
 msgid "Hint:"
 msgstr "Podpowiedź:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:594
+#: src/dialog/wxmedit_options_dialog.cpp:609
 msgid "Assigned Keys:"
 msgstr "Przypisane klawisze:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:600
+#: src/dialog/wxmedit_options_dialog.cpp:615
 msgid "New Key:"
 msgstr "Nowy klawisz:"
 
-#: src/dialog/wxmedit_options_dialog.cpp:608
+#: src/dialog/wxmedit_options_dialog.cpp:623
 msgid "<== Add Key"
 msgstr "<== Dodaj klawisz"
 
-#: src/dialog/wxmedit_options_dialog.cpp:610
+#: src/dialog/wxmedit_options_dialog.cpp:625
 msgid "==> Delete Key"
 msgstr "==> Usuń klawisz"
 
-#: src/dialog/wxmedit_options_dialog.cpp:612
+#: src/dialog/wxmedit_options_dialog.cpp:627
 msgid "Show the Key in Menu"
 msgstr "Pokaż klawisz w menu"
 
-#: src/dialog/wxmedit_options_dialog.cpp:618
+#: src/dialog/wxmedit_options_dialog.cpp:633
 msgid "Reset all keys to default (must restart wxDEdit)"
 msgstr "Resetuj klawisze do ustawień domyślnych (konieczny restart wxMedit)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:631
+#: src/dialog/wxmedit_options_dialog.cpp:646
 msgid ""
 "Do not save settings to wxdedit.cfg when wxDEdit closed (this session only)"
 msgstr ""
 "Nie zapisuj ustawień wxdedit.cfg gdy wxDEdit jest zamknięty (tylko w tej "
 "sesji)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:638
+#: src/dialog/wxmedit_options_dialog.cpp:653
 msgid "Max file size to load as a text file"
 msgstr "Maksymalny rozmiar pliku tekstowego do wczytania"
 
-#: src/dialog/wxmedit_options_dialog.cpp:644
+#: src/dialog/wxmedit_options_dialog.cpp:659
 msgid "Max file size to load whole file into memory"
 msgstr "Maksymalny rozmiar do załadowania całego pliku do pamięci"
 
-#: src/dialog/wxmedit_options_dialog.cpp:650
+#: src/dialog/wxmedit_options_dialog.cpp:665
 msgid "Format of Date/Time"
 msgstr "Format daty/czasu"
 
-#: src/dialog/wxmedit_options_dialog.cpp:654
+#: src/dialog/wxmedit_options_dialog.cpp:669
 msgid "Use English instead of current locale"
 msgstr "Używanie języka angielskiego zamiast bieżących lokalizacji"
 
-#: src/dialog/wxmedit_options_dialog.cpp:659
+#: src/dialog/wxmedit_options_dialog.cpp:674
 msgid "Enable dot matching newline in regular expression"
 msgstr ""
 
-#: src/dialog/wxmedit_options_dialog.cpp:667
+#: src/dialog/wxmedit_options_dialog.cpp:682
 msgid "General"
 msgstr "Ogólny"
 
-#: src/dialog/wxmedit_options_dialog.cpp:668
+#: src/dialog/wxmedit_options_dialog.cpp:683
 msgid "Edit"
 msgstr "Edycja"
 
-#: src/dialog/wxmedit_options_dialog.cpp:669
+#: src/dialog/wxmedit_options_dialog.cpp:684
 msgid "Print"
 msgstr "Wydrukuj"
 
-#: src/dialog/wxmedit_options_dialog.cpp:670
+#: src/dialog/wxmedit_options_dialog.cpp:685
 msgid "Keys"
 msgstr "Klawisze"
 
-#: src/dialog/wxmedit_options_dialog.cpp:671
+#: src/dialog/wxmedit_options_dialog.cpp:686
 msgid "Misc"
 msgstr "Różne"
 
-#: src/dialog/wxmedit_options_dialog.cpp:705
+#: src/dialog/wxmedit_options_dialog.cpp:720
 #, c-format
 msgid "[%f] &File Name"
 msgstr "[%f] &Nazwa pliku"
 
-#: src/dialog/wxmedit_options_dialog.cpp:706
+#: src/dialog/wxmedit_options_dialog.cpp:721
 #, c-format
 msgid "[%p] &Path Name"
 msgstr "[%p] &Ścieżka"
 
-#: src/dialog/wxmedit_options_dialog.cpp:708
+#: src/dialog/wxmedit_options_dialog.cpp:723
 #, c-format
 msgid "[%n] Page &Number"
 msgstr "[%n] &Numer strony"
 
-#: src/dialog/wxmedit_options_dialog.cpp:709
+#: src/dialog/wxmedit_options_dialog.cpp:724
 #, c-format
 msgid "[%s] Total Page&s"
 msgstr "[%s] Liczba &stron"
 
-#: src/dialog/wxmedit_options_dialog.cpp:711
+#: src/dialog/wxmedit_options_dialog.cpp:726
 #, c-format
 msgid "[%d] &Date"
 msgstr "[%d] &Data"
 
-#: src/dialog/wxmedit_options_dialog.cpp:712
+#: src/dialog/wxmedit_options_dialog.cpp:727
 msgid "[%t] &Time"
 msgstr "[%t] &Czas"
 
-#: src/dialog/wxmedit_options_dialog.cpp:714
+#: src/dialog/wxmedit_options_dialog.cpp:729
 msgid "[%Y/%m/%d %I:%M:%S %p] 2007/02/24 08:30:55 AM"
 msgstr "[%Y/%m/%d %I:%M:%S %p] 2007/02/24 08:30:55 AM"
 
-#: src/dialog/wxmedit_options_dialog.cpp:715
+#: src/dialog/wxmedit_options_dialog.cpp:730
 msgid "[%d/%m/%Y] 24/02/2007"
 msgstr "[%d/%m/%Y] 24/02/2007"
 
-#: src/dialog/wxmedit_options_dialog.cpp:716
+#: src/dialog/wxmedit_options_dialog.cpp:731
 msgid "[%a, %d %b %Y %H:%M:%S %z] RFC822 timestamp"
 msgstr "[%a, %d %b %Y %H:%M:%S %z] RFC822 timestamp"
 
-#: src/dialog/wxmedit_options_dialog.cpp:718
+#: src/dialog/wxmedit_options_dialog.cpp:733
 #, c-format
 msgid "[%a] Abbreviated weekday name"
 msgstr "[%a] Skrócona nazwa dnia tygodnia"
 
-#: src/dialog/wxmedit_options_dialog.cpp:719
+#: src/dialog/wxmedit_options_dialog.cpp:734
 #, c-format
 msgid "[%A] Full weekday name"
 msgstr "[%A] Pełna nazwa dnia tygodnia"
 
-#: src/dialog/wxmedit_options_dialog.cpp:720
+#: src/dialog/wxmedit_options_dialog.cpp:735
 msgid "[%b] Abbreviated month name"
 msgstr "[%b] Skrócona nazwa miesiąca"
 
-#: src/dialog/wxmedit_options_dialog.cpp:721
+#: src/dialog/wxmedit_options_dialog.cpp:736
 msgid "[%B] Full month name"
 msgstr "[%B] Pełna nazwa miesiąca"
 
-#: src/dialog/wxmedit_options_dialog.cpp:722
+#: src/dialog/wxmedit_options_dialog.cpp:737
 #, c-format
 msgid "[%c] Date and time representation appropriate for locale"
 msgstr "[%c] Reprezentacja daty i czasu odpowiednio do lokalizacji"
 
-#: src/dialog/wxmedit_options_dialog.cpp:723
+#: src/dialog/wxmedit_options_dialog.cpp:738
 #, c-format
 msgid "[%d] Day of month as decimal number (01 - 31)"
 msgstr "[%d] Dzień miesiąca jako liczba dziesiętna (01 - 31)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:724
+#: src/dialog/wxmedit_options_dialog.cpp:739
 msgid "[%H] Hour in 24-hour format (00 - 23)"
 msgstr "[%H] Godzina w formacie 24-godzinnym (00 - 23)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:725
+#: src/dialog/wxmedit_options_dialog.cpp:740
 msgid "[%I] Hour in 12-hour format (01 - 12)"
 msgstr "[%I] Godzina w formacie 24-godzinnym (01 - 12)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:726
+#: src/dialog/wxmedit_options_dialog.cpp:741
 msgid "[%j] Day of year as decimal number (001 - 366)"
 msgstr "[%j] Ddzień roku jako liczba dziesiętna (001 - 366)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:727
+#: src/dialog/wxmedit_options_dialog.cpp:742
 #, c-format
 msgid "[%m] Month as decimal number (01 - 12)"
 msgstr "[%m] Miesiąc jako liczba dziesiętna (01 - 12)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:728
+#: src/dialog/wxmedit_options_dialog.cpp:743
 msgid "[%M] Minute as decimal number (00 - 59)"
 msgstr "[%M] Minuta jako liczba dziesietna (00 - 59)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:729
+#: src/dialog/wxmedit_options_dialog.cpp:744
 #, c-format
 msgid "[%p] Current locale's A.M./P.M. indicator for 12-hour clock"
 msgstr "[%p] Current locale's A.M./P.M. indicator for 12-hour clock"
 
-#: src/dialog/wxmedit_options_dialog.cpp:730
+#: src/dialog/wxmedit_options_dialog.cpp:745
 #, c-format
 msgid "[%S] Second as decimal number (00 - 59)"
 msgstr "[%S] Sekundy jako liczba dziesiętna (00 - 59)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:731
+#: src/dialog/wxmedit_options_dialog.cpp:746
 msgid ""
 "[%U] Week of year as decimal number, with Sunday as first day of week (00 - "
 "53)"
@@ -2209,11 +2221,11 @@ msgstr ""
 "[%U] Tydzień roku jako liczba dziesiętna, niedziela jako pierwszy dzień "
 "tygodnia (00 - 53)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:732
+#: src/dialog/wxmedit_options_dialog.cpp:747
 msgid "[%w] Weekday as decimal number (0 - 6; Sunday is 0)"
 msgstr "[%w] Dni tygodnia jako liczba dziesiętna (0 - 6; Niedziela = 0)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:733
+#: src/dialog/wxmedit_options_dialog.cpp:748
 msgid ""
 "[%W] Week of year as decimal number, with Monday as first day of week (00 - "
 "53)"
@@ -2221,44 +2233,44 @@ msgstr ""
 "[%W] Tydzień roku jako liczba dziesiętna, poniedziałek jako pierwszy dzień "
 "tygodnia (00 - 53)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:734
+#: src/dialog/wxmedit_options_dialog.cpp:749
 #, c-format
 msgid "[%x] Date representation for current locale"
 msgstr "[%x] Reprezentacja daty dla bierzących ustawień regionalnych"
 
-#: src/dialog/wxmedit_options_dialog.cpp:735
+#: src/dialog/wxmedit_options_dialog.cpp:750
 #, c-format
 msgid "[%X] Time representation for current locale"
 msgstr "[%X] Reprezentacja czasu dla bierzących ustawień regionalnych"
 
-#: src/dialog/wxmedit_options_dialog.cpp:736
+#: src/dialog/wxmedit_options_dialog.cpp:751
 msgid "[%y] Year without century, as decimal number (00 - 99)"
 msgstr "[%y] Rok bez wieku, jako liczba dziesiętna (00 - 99)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:737
+#: src/dialog/wxmedit_options_dialog.cpp:752
 msgid "[%Y] Year with century, as decimal number"
 msgstr "[%Y] Rok z wiekiem, jako liczba dziesiętna"
 
-#: src/dialog/wxmedit_options_dialog.cpp:738
+#: src/dialog/wxmedit_options_dialog.cpp:753
 msgid "[%z] Time-zone name"
 msgstr "[%z] Nazwa strefy czasowej"
 
-#: src/dialog/wxmedit_options_dialog.cpp:739
+#: src/dialog/wxmedit_options_dialog.cpp:754
 msgid "[%Z] Time-zone abbreviation"
 msgstr "[%Z] Skrót strefy czasowej"
 
-#: src/dialog/wxmedit_options_dialog.cpp:741
-#: src/dialog/wxmedit_options_dialog.cpp:755
-#: src/dialog/wxmedit_options_dialog.cpp:869
-#: src/dialog/wxmedit_options_dialog.cpp:877
-#: src/dialog/wxmedit_options_dialog.cpp:885
-#: src/dialog/wxmedit_options_dialog.cpp:955
-#: src/dialog/wxmedit_options_dialog.cpp:964
-#: src/dialog/wxmedit_options_dialog.cpp:969
+#: src/dialog/wxmedit_options_dialog.cpp:756
+#: src/dialog/wxmedit_options_dialog.cpp:770
+#: src/dialog/wxmedit_options_dialog.cpp:884
+#: src/dialog/wxmedit_options_dialog.cpp:892
+#: src/dialog/wxmedit_options_dialog.cpp:900
+#: src/dialog/wxmedit_options_dialog.cpp:970
+#: src/dialog/wxmedit_options_dialog.cpp:979
+#: src/dialog/wxmedit_options_dialog.cpp:984
 msgid "System Default"
 msgstr "Domyślne systemu"
 
-#: src/dialog/wxmedit_options_dialog.cpp:776
+#: src/dialog/wxmedit_options_dialog.cpp:791
 msgid ""
 "Add wxDEdit to the RightClickMenu of Explorer(Deselect to Remove the Entry "
 "from Windows Registry)"
@@ -2266,7 +2278,7 @@ msgstr ""
 "Dodaj wxDEdit do menu kontekstowego Eksploratora (Odznacz, aby usunąć wpis z "
 "rejestru systemu Windows)"
 
-#: src/dialog/wxmedit_options_dialog.cpp:780
+#: src/dialog/wxmedit_options_dialog.cpp:795
 msgid ""
 "Place configuration files into application data directory of current user "
 "(%APPDATA%\\wxdedit) rather than wxDEdit executable directory"
@@ -2275,32 +2287,32 @@ msgstr ""
 "użytkownika (% APPDATA%\\wxmedit), a nie w katalogu pliku wykonywalnego  "
 "wxDEdit"
 
-#: src/dialog/wxmedit_options_dialog.cpp:796
+#: src/dialog/wxmedit_options_dialog.cpp:811
 msgid "Commands"
 msgstr "Polecenia"
 
-#: src/dialog/wxmedit_options_dialog.cpp:798
+#: src/dialog/wxmedit_options_dialog.cpp:813
 msgid "Menu"
 msgstr "Menu"
 
-#: src/dialog/wxmedit_options_dialog.cpp:799
+#: src/dialog/wxmedit_options_dialog.cpp:814
 msgid "Editor"
 msgstr "Edytor"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1152
+#: src/dialog/wxmedit_options_dialog.cpp:1174
 #, c-format
 msgid "Invalid value of \"%s\""
 msgstr "Nieprawidłowa wartość z \"%s\""
 
-#: src/dialog/wxmedit_options_dialog.cpp:1244
+#: src/dialog/wxmedit_options_dialog.cpp:1266
 msgid "Cannot assign key to this item"
 msgstr "Nie można przypisać klucz do tej pozycji"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1338
+#: src/dialog/wxmedit_options_dialog.cpp:1360
 msgid "This key is not assigned"
 msgstr "Ten klawisz nie jest przypisany"
 
-#: src/dialog/wxmedit_options_dialog.cpp:1362
+#: src/dialog/wxmedit_options_dialog.cpp:1384
 #, c-format
 msgid "This key is assigned to [%s]"
 msgstr "Klawisz ten jest przypisany [%s]"
@@ -2309,61 +2321,61 @@ msgstr "Klawisz ten jest przypisany [%s]"
 msgid "The input string is not a valid Hex-String:"
 msgstr "Ciąg wejściowy nie jest poprawny wyrażeniem heksadecymalnym"
 
-#: src/wxm/edit/inframe.cpp:121
+#: src/wxm/edit/inframe.cpp:127
 msgid "INS"
 msgstr "WST"
 
-#: src/wxm/edit/inframe.cpp:122
+#: src/wxm/edit/inframe.cpp:128
 msgid "OVR"
 msgstr "NDP"
 
-#: src/wxm/edit/inframe.cpp:128
+#: src/wxm/edit/inframe.cpp:134
 msgid "ReadOnly"
 msgstr "Do odczytu"
 
-#: src/wxm/edit/inframe.cpp:155
+#: src/wxm/edit/inframe.cpp:161
 #, c-format
 msgid "Ln: %s/%s"
 msgstr "Linia: %s/%s"
 
-#: src/wxm/edit/inframe.cpp:156
+#: src/wxm/edit/inframe.cpp:162
 #, c-format
 msgid " (Sub: %s)"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:157
+#: src/wxm/edit/inframe.cpp:163
 #, c-format
 msgid " Col: %s"
 msgstr " Kolumna: %s"
 
-#: src/wxm/edit/inframe.cpp:161
+#: src/wxm/edit/inframe.cpp:167
 #, c-format
 msgid "CharPos: %s/%s"
 msgstr "Pozycja: %s/%s"
 
-#: src/wxm/edit/inframe.cpp:162
+#: src/wxm/edit/inframe.cpp:168
 #, c-format
 msgid " (%s)"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:165
+#: src/wxm/edit/inframe.cpp:171
 #, c-format
 msgid "SelSize: %s"
 msgstr "Rozmiar zaznaczenia: %s"
 
-#: src/wxm/edit/inframe.cpp:1002
+#: src/wxm/edit/inframe.cpp:1008
 msgid "Do you want to discard changes?"
 msgstr "czy chcesz porzucić zmiany?"
 
-#: src/wxm/edit/inframe.cpp:1036
+#: src/wxm/edit/inframe.cpp:1042
 msgid "This file has been changed by another application."
 msgstr "Ten plik został zmieniony przez inną aplikację."
 
-#: src/wxm/edit/inframe.cpp:1037
+#: src/wxm/edit/inframe.cpp:1043
 msgid "Do you want to reload it?"
 msgstr "Czy chcesz wczytać ponownie?"
 
-#: src/wxm/edit/inframe.cpp:1059
+#: src/wxm/edit/inframe.cpp:1065
 #, c-format
 msgid ""
 "Do you want to continue?\n"
@@ -2375,7 +2387,7 @@ msgstr ""
 "Konwesja do trybu Tekstowy/kolumnowy może zająć dużo czasu i zużyć dużo "
 "pamięci."
 
-#: src/wxm/edit/inframe.cpp:1059
+#: src/wxm/edit/inframe.cpp:1065
 msgid "Hex Mode to Text/Column Mode"
 msgstr "Tryb heksadecymalny do tekstowy/kolumnowy"
 
@@ -2422,19 +2434,19 @@ msgstr ""
 "wxMedit %s jest dostępny. \n"
 "Kliknij OK aby przejść do strony pobierania."
 
-#: src/wxm/update.cpp:176
+#: src/wxm/update.cpp:177
 msgid "every day"
 msgstr "codziennie"
 
-#: src/wxm/update.cpp:177
+#: src/wxm/update.cpp:178
 msgid "every week"
 msgstr "co tydzień"
 
-#: src/wxm/update.cpp:178
+#: src/wxm/update.cpp:179
 msgid "every month"
 msgstr "co miesiąc"
 
-#: src/wxm/update.cpp:179
+#: src/wxm/update.cpp:180
 msgid "never"
 msgstr "nigdy"
 
@@ -2474,19 +2486,19 @@ msgstr "Zawsze"
 msgid "wxDEdit Printout"
 msgstr "Wydruk wxMedit"
 
-#: src/wxmedit/wxm_lines.cpp:42
+#: src/wxmedit/wxm_lines.cpp:43
 msgid "CR/0D (Classic Mac OS)"
 msgstr ""
 
-#: src/wxmedit/wxm_lines.cpp:43
+#: src/wxmedit/wxm_lines.cpp:44
 msgid "LF/0A (UNIX/macOS)"
 msgstr ""
 
-#: src/wxmedit/wxm_lines.cpp:44
+#: src/wxmedit/wxm_lines.cpp:45
 msgid "CRLF/0D0A (Windows/DOS)"
 msgstr ""
 
-#: src/wxmedit/wxm_lines.cpp:45
+#: src/wxmedit/wxm_lines.cpp:46
 msgid "No EOL"
 msgstr ""
 
@@ -2495,7 +2507,7 @@ msgid "Invalid Unicode Characters"
 msgstr "Nieprawidłowy znak Unikod"
 
 #: src/wxmedit/wxmedit_basic.cpp:1620 src/wxmedit/wxmedit_basic.cpp:1685
-#: src/wxmedit_frame.cpp:2668
+#: src/wxmedit_frame.cpp:2692
 msgid "The Parent Directory of this file does not exist:"
 msgstr "Katalog nadrzędny tego pliku nie istnieje:"
 
@@ -2511,1072 +2523,1084 @@ msgstr "Czy chcesz zapisać ten plik?"
 msgid "Save File As"
 msgstr "Zapisz jako"
 
-#: src/wxmedit/wxmedit_basic.cpp:1748 src/wxmedit_frame.cpp:1979
+#: src/wxmedit/wxmedit_basic.cpp:1748 src/wxmedit_frame.cpp:1999
 msgid "Save File"
 msgstr "Zapisz plik"
 
-#: src/wxmedit_frame.cpp:203
+#: src/wxmedit_frame.cpp:205
 msgid "Creator of wxDEdit"
 msgstr "Twórca wxMedit"
 
-#: src/wxmedit_frame.cpp:204 src/wxmedit_frame.cpp:205
+#: src/wxmedit_frame.cpp:206 src/wxmedit_frame.cpp:207
 msgid "Current maintainer of wxMEdit"
 msgstr "Obecny opiekun wxMEdit"
 
-#: src/wxmedit_frame.cpp:206
+#: src/wxmedit_frame.cpp:208
 msgid "Creator of MadEdit"
 msgstr "Twórca wxMedit"
 
-#: src/wxmedit_frame.cpp:207
+#: src/wxmedit_frame.cpp:209
 msgid "Translator for Japanese"
 msgstr "Tłumacz dla Japończyków"
 
-#: src/wxmedit_frame.cpp:208
+#: src/wxmedit_frame.cpp:210
 msgid "Translator for Italian"
 msgstr "Tłumacz dla Włochów"
 
-#: src/wxmedit_frame.cpp:209
+#: src/wxmedit_frame.cpp:211
 msgid "Translator for Spanish"
 msgstr "Tłumacz dla Hiszpanów"
 
-#: src/wxmedit_frame.cpp:210 src/wxmedit_frame.cpp:211
+#: src/wxmedit_frame.cpp:212 src/wxmedit_frame.cpp:213
 msgid "Translator for Traditional Chinese"
 msgstr "Tłumacz dla Chińczyków (tradycyjny)"
 
-#: src/wxmedit_frame.cpp:212 src/wxmedit_frame.cpp:214
+#: src/wxmedit_frame.cpp:214 src/wxmedit_frame.cpp:216
 msgid "Translator for Russian"
 msgstr "Tłumacz dla Rosjan"
 
-#: src/wxmedit_frame.cpp:215
+#: src/wxmedit_frame.cpp:217
 msgid "Translator for German"
 msgstr "Tłumacz dla Niemców"
 
-#: src/wxmedit_frame.cpp:216
+#: src/wxmedit_frame.cpp:218
 msgid "Translator for Polish"
 msgstr "Tłumacz dla polski"
 
-#: src/wxmedit_frame.cpp:217
+#: src/wxmedit_frame.cpp:219
 msgid "Translator for French"
 msgstr "Tłumacz dla francuskiego"
 
-#: src/wxmedit_frame.cpp:218 src/wxmedit_frame.cpp:219
 #: src/wxmedit_frame.cpp:220 src/wxmedit_frame.cpp:221
 #: src/wxmedit_frame.cpp:222 src/wxmedit_frame.cpp:223
-#: src/wxmedit_frame.cpp:224
+#: src/wxmedit_frame.cpp:224 src/wxmedit_frame.cpp:225
+#: src/wxmedit_frame.cpp:226
 msgid "Patch submitter for wxMEdit/MadEdit"
 msgstr "nakładający poprawki dla wxMedit/MadEdit"
 
-#: src/wxmedit_frame.cpp:225
+#: src/wxmedit_frame.cpp:227
 msgid "Creator of Gentoo package wxmedit"
 msgstr "Twórca pakietu wxMedit dla Gentoo"
 
-#: src/wxmedit_frame.cpp:226
+#: src/wxmedit_frame.cpp:228
 msgid "Creator of wxmedit package in AUR"
 msgstr "Twórca pakietu wxmedit w AUR"
 
-#: src/wxmedit_frame.cpp:227
+#: src/wxmedit_frame.cpp:229
 msgid "Maintainer of wxmedit package in AUR"
 msgstr "Opiekun pakietu wxmedit w AUR"
 
-#: src/wxmedit_frame.cpp:1102
+#: src/wxmedit_frame.cpp:1105
 msgid "&File"
 msgstr "&Plik"
 
-#: src/wxmedit_frame.cpp:1103
+#: src/wxmedit_frame.cpp:1106
 msgid "&New File"
 msgstr "&Nowy plik"
 
-#: src/wxmedit_frame.cpp:1103
+#: src/wxmedit_frame.cpp:1106
 msgid "Create a new file"
 msgstr "Utwórz nowy plik"
 
-#: src/wxmedit_frame.cpp:1104
+#: src/wxmedit_frame.cpp:1107
 msgid "&Open File..."
 msgstr "&Otwórz plik"
 
-#: src/wxmedit_frame.cpp:1104
+#: src/wxmedit_frame.cpp:1107
 msgid "Open an existing file"
 msgstr "Otwórz istniejący plik"
 
-#: src/wxmedit_frame.cpp:1106
+#: src/wxmedit_frame.cpp:1109
 msgid "&Save File"
 msgstr "&Zapisz plik"
 
-#: src/wxmedit_frame.cpp:1106
+#: src/wxmedit_frame.cpp:1109
 msgid "Save the file"
 msgstr "Zapisz plik"
 
-#: src/wxmedit_frame.cpp:1107
+#: src/wxmedit_frame.cpp:1110
 msgid "Save &As..."
 msgstr "Zapisz &jako..."
 
-#: src/wxmedit_frame.cpp:1107
+#: src/wxmedit_frame.cpp:1110
 msgid "Save the file with a new name"
 msgstr "Zapisz plik z nową nazwą"
 
-#: src/wxmedit_frame.cpp:1108
+#: src/wxmedit_frame.cpp:1111
 msgid "Sa&ve All"
 msgstr "Zapisz wszystkie"
 
-#: src/wxmedit_frame.cpp:1108
+#: src/wxmedit_frame.cpp:1111
 msgid "Save all files"
 msgstr "Zapisz wszystkie pliki"
 
-#: src/wxmedit_frame.cpp:1110
+#: src/wxmedit_frame.cpp:1113
 msgid "&Reload File"
 msgstr "&Wczytaj plik"
 
-#: src/wxmedit_frame.cpp:1110
+#: src/wxmedit_frame.cpp:1113
 msgid "Reload the file"
 msgstr "Wczytaj plik"
 
-#: src/wxmedit_frame.cpp:1112
+#: src/wxmedit_frame.cpp:1115
 msgid "&Close File"
 msgstr "Za&Mknij plik"
 
-#: src/wxmedit_frame.cpp:1112
+#: src/wxmedit_frame.cpp:1115
 msgid "Close the file"
 msgstr "Zamknij plik"
 
-#: src/wxmedit_frame.cpp:1113
+#: src/wxmedit_frame.cpp:1116
 msgid "C&lose All"
 msgstr "Zamkni&j wszystkie"
 
-#: src/wxmedit_frame.cpp:1113
+#: src/wxmedit_frame.cpp:1116
 msgid "Close all files"
 msgstr "Zamknij wszystkie pliki"
 
-#: src/wxmedit_frame.cpp:1114
+#: src/wxmedit_frame.cpp:1117
 msgid "Close All under &Folder..."
 msgstr "Zamknij wszystkie w &folderze"
 
-#: src/wxmedit_frame.cpp:1114
+#: src/wxmedit_frame.cpp:1117
 msgid "Close all files in given folder and in all the subfolders"
 msgstr "Zamknij wszystkie pliki w danym folderze i wszystkich podfolderach"
 
-#: src/wxmedit_frame.cpp:1115
+#: src/wxmedit_frame.cpp:1118
 msgid "Close &More"
 msgstr "Zamknij więcej..."
 
-#: src/wxmedit_frame.cpp:1116
+#: src/wxmedit_frame.cpp:1119
 msgid "Close All &BUT This"
 msgstr "Zamknij wszystkie, ale to"
 
-#: src/wxmedit_frame.cpp:1116
+#: src/wxmedit_frame.cpp:1119
 msgid "Close all files except the current one"
 msgstr "Zamknij wszystkie pliki z wyjątkiem bieżącego"
 
-#: src/wxmedit_frame.cpp:1117
+#: src/wxmedit_frame.cpp:1120
 msgid "Close All To The &Left"
 msgstr "Zamknij wszystko z lewej"
 
-#: src/wxmedit_frame.cpp:1117
+#: src/wxmedit_frame.cpp:1120
 msgid "Close all files at the left side of current one"
 msgstr "Zamknij wszystkie pliki z lewej stronie obecnego"
 
-#: src/wxmedit_frame.cpp:1118
+#: src/wxmedit_frame.cpp:1121
 msgid "Close All To The &Right"
 msgstr "Zamknij wszystko z prawej"
 
-#: src/wxmedit_frame.cpp:1118
+#: src/wxmedit_frame.cpp:1121
 msgid "Close all files at the right side of current one"
 msgstr "Zamknąć wszystkie pliki z prawej strony obecnego"
 
-#: src/wxmedit_frame.cpp:1120
+#: src/wxmedit_frame.cpp:1123
 msgid "Copy File Pat&h"
 msgstr "Kopiuj ścieżkę do pliku"
 
-#: src/wxmedit_frame.cpp:1121
+#: src/wxmedit_frame.cpp:1124
 msgid "Copy &Full Path"
 msgstr "Kopiuj pełną ścieżkę"
 
-#: src/wxmedit_frame.cpp:1121
+#: src/wxmedit_frame.cpp:1124
 msgid "Copy full file path to clipboard"
 msgstr "Kopiuj pełną ścieżkę do schowka"
 
-#: src/wxmedit_frame.cpp:1122
+#: src/wxmedit_frame.cpp:1125
 msgid "Copy File &Name"
 msgstr "Kopiuj nazwę pliku"
 
-#: src/wxmedit_frame.cpp:1122
+#: src/wxmedit_frame.cpp:1125
 msgid "Copy file name to clipboard"
 msgstr "Kopiuj nazwę pliku do schowka"
 
-#: src/wxmedit_frame.cpp:1123
+#: src/wxmedit_frame.cpp:1126
 msgid "Copy Containing &Directory"
 msgstr "Kopiuj katalog zawierający"
 
-#: src/wxmedit_frame.cpp:1123
+#: src/wxmedit_frame.cpp:1126
 msgid "Copy containing directory to clipboard"
 msgstr "Kopiuj zawierający katalog do schowka"
 
-#: src/wxmedit_frame.cpp:1125
+#: src/wxmedit_frame.cpp:1128
 msgid "Page Set&up..."
 msgstr "&Ustawienia strony"
 
-#: src/wxmedit_frame.cpp:1125
+#: src/wxmedit_frame.cpp:1128
 msgid "Setup the pages for printing"
 msgstr "Ustawienia strony do druku"
 
-#: src/wxmedit_frame.cpp:1126
+#: src/wxmedit_frame.cpp:1129
 msgid "Print Previe&w..."
 msgstr "Podgląd &wydruku"
 
-#: src/wxmedit_frame.cpp:1126
+#: src/wxmedit_frame.cpp:1129
 msgid "Preview the result of printing"
 msgstr "Podgląd wydruku"
 
-#: src/wxmedit_frame.cpp:1127
+#: src/wxmedit_frame.cpp:1130
 msgid "&Print..."
 msgstr "&Drukuj..."
 
-#: src/wxmedit_frame.cpp:1127
+#: src/wxmedit_frame.cpp:1130
 msgid "Print the file"
 msgstr "Drukluj plik"
 
-#: src/wxmedit_frame.cpp:1129
+#: src/wxmedit_frame.cpp:1132
 msgid "Recent Files"
 msgstr "Ostatnio otwierane"
 
-#: src/wxmedit_frame.cpp:1131
+#: src/wxmedit_frame.cpp:1134
 msgid "E&xit"
 msgstr "Wyjdź"
 
-#: src/wxmedit_frame.cpp:1131
+#: src/wxmedit_frame.cpp:1134
 msgid "Quit wxDEdit"
 msgstr "Zakończ wxMedit"
 
-#: src/wxmedit_frame.cpp:1134
+#: src/wxmedit_frame.cpp:1137
 msgid "&Edit"
 msgstr "&Edycja"
 
-#: src/wxmedit_frame.cpp:1135
+#: src/wxmedit_frame.cpp:1138
 msgid "&Undo"
 msgstr "&Cofnij"
 
-#: src/wxmedit_frame.cpp:1135
+#: src/wxmedit_frame.cpp:1138
 msgid "Undo the last action"
 msgstr "Cofnij ostatnią akcję"
 
-#: src/wxmedit_frame.cpp:1136
+#: src/wxmedit_frame.cpp:1139
 msgid "&Redo"
 msgstr "&Powtórz"
 
-#: src/wxmedit_frame.cpp:1136
+#: src/wxmedit_frame.cpp:1139
 msgid "Redo the previously undone action"
 msgstr "Powtórz cofniętą akcję"
 
-#: src/wxmedit_frame.cpp:1138
+#: src/wxmedit_frame.cpp:1141
 msgid "Cu&t"
 msgstr "Wytnij"
 
-#: src/wxmedit_frame.cpp:1138
+#: src/wxmedit_frame.cpp:1141
 msgid "Cut the selection and put it on the Clipboard"
 msgstr "Wytnij zaznaczony tekst do schowka"
 
-#: src/wxmedit_frame.cpp:1139
+#: src/wxmedit_frame.cpp:1142
 msgid "&Copy"
 msgstr "&Kopiuj"
 
-#: src/wxmedit_frame.cpp:1139
+#: src/wxmedit_frame.cpp:1142
 msgid "Copy the selection and put it on the Clipboard"
 msgstr "Kopiuj zaznaczony tekst do schowka"
 
-#: src/wxmedit_frame.cpp:1140
+#: src/wxmedit_frame.cpp:1143
 msgid "&Paste"
 msgstr "&Wklej"
 
-#: src/wxmedit_frame.cpp:1140
+#: src/wxmedit_frame.cpp:1143
 msgid "Insert data from the Clipboard"
 msgstr "Wstaw dane ze schowka"
 
-#: src/wxmedit_frame.cpp:1141
+#: src/wxmedit_frame.cpp:1144
 msgid "Paste with Over&writing"
 msgstr "Wklej z zastąpieniem"
 
-#: src/wxmedit_frame.cpp:1141
+#: src/wxmedit_frame.cpp:1144
 msgid "Overwrite data from the Clipboard"
 msgstr "Nadpisywanie danymi ze schowka"
 
-#: src/wxmedit_frame.cpp:1142
+#: src/wxmedit_frame.cpp:1145
 msgid "Delete data"
 msgstr "Usuń dane"
 
-#: src/wxmedit_frame.cpp:1144
+#: src/wxmedit_frame.cpp:1147
 msgid "Cut L&ine"
 msgstr "Wytnij linię"
 
-#: src/wxmedit_frame.cpp:1144
+#: src/wxmedit_frame.cpp:1147
 msgid "Cut the selected lines and put it on the Clipboard"
 msgstr "Wytnij wybrane linie i umieść je w schowku"
 
-#: src/wxmedit_frame.cpp:1145
+#: src/wxmedit_frame.cpp:1148
 msgid "Delete &Line"
 msgstr "Usuń linię"
 
-#: src/wxmedit_frame.cpp:1145
+#: src/wxmedit_frame.cpp:1148
 msgid "Delete the selected lines"
 msgstr "Usuń zaznaczone linie"
 
-#: src/wxmedit_frame.cpp:1147
+#: src/wxmedit_frame.cpp:1150
 msgid "Select &All"
 msgstr "Zaznacz wszystko"
 
-#: src/wxmedit_frame.cpp:1147
+#: src/wxmedit_frame.cpp:1150
 msgid "Select all data"
 msgstr "Zaznaczwszystkie dane"
 
-#: src/wxmedit_frame.cpp:1150
+#: src/wxmedit_frame.cpp:1153
 msgid "Insert Ta&b Char"
 msgstr "Wstaw tabulator"
 
-#: src/wxmedit_frame.cpp:1156
+#: src/wxmedit_frame.cpp:1159
 msgid "Insert a Tab char at current position"
 msgstr "wstaw tabulator w bieżącym miejscu"
 
-#: src/wxmedit_frame.cpp:1158
+#: src/wxmedit_frame.cpp:1161
 msgid "Insert Dat&e and Time"
 msgstr "Wstaw datę i czas"
 
-#: src/wxmedit_frame.cpp:1158
+#: src/wxmedit_frame.cpp:1161
 msgid "Insert date and time at current position"
 msgstr "Wstaw datę i czas w bieżacym miejscu"
 
-#: src/wxmedit_frame.cpp:1159
+#: src/wxmedit_frame.cpp:1162
 msgid "Insert &Ordered Sequence..."
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1159
+#: src/wxmedit_frame.cpp:1162
 msgid ""
 "Insert ordered sequence with certain format in specified numbering system"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1161
+#: src/wxmedit_frame.cpp:1164
 msgid "Co&mplete Word"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1161
+#: src/wxmedit_frame.cpp:1164
 msgid "Show the word completion list (words in the file and syntax keywords)"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1162
+#: src/wxmedit_frame.cpp:1165
 #, fuzzy
 msgid "Auto-Complete While T&yping"
 msgstr "Autouzupełnianie pary znakow"
 
-#: src/wxmedit_frame.cpp:1162
-msgid "Show the word completion list automatically after typing 3 characters"
+#: src/wxmedit_frame.cpp:1165
+msgid ""
+"Show the word completion list automatically while typing (the number of "
+"characters is set in Options)"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1165
+#: src/wxmedit_frame.cpp:1166
+msgid "Edit Dictionary &for Completion..."
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1166
+msgid ""
+"Edit the user dictionary of word completion for all files or for the current "
+"syntax"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:1169
 msgid "Colum&n"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1166
+#: src/wxmedit_frame.cpp:1170
 msgid "Column &Align"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1166
+#: src/wxmedit_frame.cpp:1170
 msgid "Delete spaces at the right of column selection"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1167
+#: src/wxmedit_frame.cpp:1171
 msgid "Column &Paste"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1167
+#: src/wxmedit_frame.cpp:1171
 msgid "Paste in each line of column selection"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1170
+#: src/wxmedit_frame.cpp:1174
 msgid "Ad&vanced"
 msgstr "Zaawansowane"
 
-#: src/wxmedit_frame.cpp:1171
+#: src/wxmedit_frame.cpp:1175
 msgid "Copy As &Hex String"
 msgstr "Kopiuj ciąg hexadecymalny"
 
-#: src/wxmedit_frame.cpp:1171
+#: src/wxmedit_frame.cpp:1175
 msgid "Copy the selection as hex-string"
 msgstr "Kopiuj zaznaczenie jako heksadecymalne"
 
-#: src/wxmedit_frame.cpp:1172
+#: src/wxmedit_frame.cpp:1176
 msgid "Copy As He&x String with Space"
 msgstr "Kopiuj heksadecymalnie ze spacjami"
 
-#: src/wxmedit_frame.cpp:1172
+#: src/wxmedit_frame.cpp:1176
 msgid "Copy the selection as hex-string with space"
 msgstr "Kopiuj zaznaczenie heksadecymalnie ze spacjami"
 
-#: src/wxmedit_frame.cpp:1174
+#: src/wxmedit_frame.cpp:1178
 msgid "&Increase Indent"
 msgstr "Zwiększ wc&ięcie"
 
-#: src/wxmedit_frame.cpp:1174
+#: src/wxmedit_frame.cpp:1178
 msgid "Increase the indent of seleted lines"
 msgstr "Zwiększ wcięcie wybranych linii"
 
-#: src/wxmedit_frame.cpp:1175
+#: src/wxmedit_frame.cpp:1179
 msgid "&Decrease Indent"
 msgstr "Z&mniejsz wcięcie"
 
-#: src/wxmedit_frame.cpp:1175
+#: src/wxmedit_frame.cpp:1179
 msgid "Decrease the indent of seleted lines"
 msgstr "Zmniejsz wcięcie wybranych linii"
 
-#: src/wxmedit_frame.cpp:1177
+#: src/wxmedit_frame.cpp:1181
 msgid "&Comment"
 msgstr "&Komentarz"
 
-#: src/wxmedit_frame.cpp:1177
+#: src/wxmedit_frame.cpp:1181
 msgid "Comment out the selected lines"
 msgstr "Wstaw komentarz na wybrane linie"
 
-#: src/wxmedit_frame.cpp:1178
+#: src/wxmedit_frame.cpp:1182
 msgid "&Uncomment"
 msgstr "Usuń komentarz"
 
-#: src/wxmedit_frame.cpp:1178
+#: src/wxmedit_frame.cpp:1182
 msgid "Uncomment the selected lines"
 msgstr "Usuń komentarz z wybranych linii"
 
-#: src/wxmedit_frame.cpp:1180
+#: src/wxmedit_frame.cpp:1184
 msgid "WordWraps To NewLine Chars"
 msgstr "Zamień zawijanie wierszy na znaki końca linii"
 
-#: src/wxmedit_frame.cpp:1180
+#: src/wxmedit_frame.cpp:1184
 msgid "Convert WordWraps to NewLine chars in the file or selection"
 msgstr "Konwertuj zawinięcie wiersza na znak końca linii"
 
-#: src/wxmedit_frame.cpp:1181
+#: src/wxmedit_frame.cpp:1185
 msgid "NewLine Chars To WordWraps"
 msgstr "Konwertuj koniec lini na zawinięcie wiersza"
 
-#: src/wxmedit_frame.cpp:1181
+#: src/wxmedit_frame.cpp:1185
 msgid "Convert NewLine chars to WordWraps in the selection"
 msgstr "Konwertuj znak końca lini na zawijanie wierszy w zaznaczeniu"
 
-#: src/wxmedit_frame.cpp:1183
+#: src/wxmedit_frame.cpp:1187
 msgid "To U&pperCase"
 msgstr "Na duże litery"
 
-#: src/wxmedit_frame.cpp:1183
+#: src/wxmedit_frame.cpp:1187
 msgid "Convert the selection to uppercase"
 msgstr "Konwersja zaznaczenia na wielkie litery"
 
-#: src/wxmedit_frame.cpp:1184
+#: src/wxmedit_frame.cpp:1188
 msgid "To L&owerCase"
 msgstr "Na małe litery"
 
-#: src/wxmedit_frame.cpp:1184
+#: src/wxmedit_frame.cpp:1188
 msgid "Convert the selection to lowercase"
 msgstr "Konwertuj zaznaczenie na małe litery"
 
-#: src/wxmedit_frame.cpp:1185
+#: src/wxmedit_frame.cpp:1189
 msgid "Inver&t Case"
 msgstr "Odwróć wielkość liter"
 
-#: src/wxmedit_frame.cpp:1185
+#: src/wxmedit_frame.cpp:1189
 msgid "Invert the case of the selection"
 msgstr "Odwróć wielkość liter w zaznaczeniu"
 
-#: src/wxmedit_frame.cpp:1187
+#: src/wxmedit_frame.cpp:1191
 msgid "To H&alfwidth"
 msgstr "Do H&alfwidth"
 
-#: src/wxmedit_frame.cpp:1187
+#: src/wxmedit_frame.cpp:1191
 msgid "Convert the selection to halfwidth"
 msgstr "Konwersja zaznaczenia do połowy szerokości"
 
-#: src/wxmedit_frame.cpp:1188 src/wxmedit_frame.cpp:3847
+#: src/wxmedit_frame.cpp:1192 src/wxmedit_frame.cpp:3871
 msgid "To Halfwidth by Options..."
 msgstr "Do Halfwidth wg ustawień..."
 
-#: src/wxmedit_frame.cpp:1188
+#: src/wxmedit_frame.cpp:1192
 msgid "Convert the selection to halfwidth by options"
 msgstr "Konwertuje zaznaczony tekst do halfwidith wg ustawień"
 
-#: src/wxmedit_frame.cpp:1189
+#: src/wxmedit_frame.cpp:1193
 msgid "To &Fullwidth"
 msgstr "Do &Fullwidth"
 
-#: src/wxmedit_frame.cpp:1189
+#: src/wxmedit_frame.cpp:1193
 msgid "Convert the selection to fullwidth"
 msgstr "Konwertuje zaznaczony tekst do fullwidith"
 
-#: src/wxmedit_frame.cpp:1190 src/wxmedit_frame.cpp:3890
+#: src/wxmedit_frame.cpp:1194 src/wxmedit_frame.cpp:3914
 msgid "To Fullwidth by Options..."
 msgstr "Do fullwidith wg ustawień"
 
-#: src/wxmedit_frame.cpp:1190
+#: src/wxmedit_frame.cpp:1194
 msgid "Convert the selection to fullwidth by options"
 msgstr "Konweruje zaznaczony tekst do fullwidith wg ustawień"
 
-#: src/wxmedit_frame.cpp:1192
+#: src/wxmedit_frame.cpp:1196
 msgid "Tab Chars To Space Chars"
 msgstr "Tabulatory na spacje"
 
-#: src/wxmedit_frame.cpp:1192
+#: src/wxmedit_frame.cpp:1196
 msgid "Convert Tab chars to Space chars in the selection"
 msgstr "Zamień tabulatory na spacje w zaznaczeniu"
 
-#: src/wxmedit_frame.cpp:1193
+#: src/wxmedit_frame.cpp:1197
 msgid "Space Chars To Tab Chars"
 msgstr "Spacje na tabulatory"
 
-#: src/wxmedit_frame.cpp:1193
+#: src/wxmedit_frame.cpp:1197
 msgid "Convert Space chars to Tab chars in the selection"
 msgstr "Zaminia spacje na trabulatory"
 
-#: src/wxmedit_frame.cpp:1195
+#: src/wxmedit_frame.cpp:1199
 msgid "Tri&m Trailing Spaces"
 msgstr "Wytnij spacje"
 
-#: src/wxmedit_frame.cpp:1195
+#: src/wxmedit_frame.cpp:1199
 msgid "Trim trailing spaces at the end of lines"
 msgstr "Usuwa spacje na końcu linii"
 
-#: src/wxmedit_frame.cpp:1198
+#: src/wxmedit_frame.cpp:1202
 msgid "Sort Lines (&Ascending)"
 msgstr "Sortuj linie (&Rosnąco)"
 
-#: src/wxmedit_frame.cpp:1198
+#: src/wxmedit_frame.cpp:1202
 msgid "Sort the selected or all lines in ascending order"
 msgstr "Sortuj zaznaczone lub wszystkie linie w porządku rosnącym"
 
-#: src/wxmedit_frame.cpp:1199
+#: src/wxmedit_frame.cpp:1203
 msgid "Sort Lines (&Descending)"
 msgstr "Sortuj linie (&Malejąco)"
 
-#: src/wxmedit_frame.cpp:1199
+#: src/wxmedit_frame.cpp:1203
 msgid "Sort the selected or all lines in descending order"
 msgstr "Sortuje zaznaczone linie lub wszystkiw w porządku malejącym"
 
-#: src/wxmedit_frame.cpp:1201
+#: src/wxmedit_frame.cpp:1205
 msgid "Sort Lines (A&scending, CaseSensitive)"
 msgstr "Sortuj linie (R&osnąco, wielkość liter)"
 
-#: src/wxmedit_frame.cpp:1201
+#: src/wxmedit_frame.cpp:1205
 msgid "Sort lines in ascending order and with case-sensitive"
 msgstr ""
 "Sortuj zaznaczone linie w porządku rosnącym uwzględniając wielkość liter"
 
-#: src/wxmedit_frame.cpp:1202
+#: src/wxmedit_frame.cpp:1206
 msgid "Sort Lines (D&escending, CaseSensitive)"
 msgstr "Sortuj linie (Malejąco, Wielkość liter)"
 
-#: src/wxmedit_frame.cpp:1202
+#: src/wxmedit_frame.cpp:1206
 msgid "Sort lines in descending order and with case-sensitive"
 msgstr ""
 "Sortowanie linii w kolejności malejącej, z uwzględnieniem wielkości liter"
 
-#: src/wxmedit_frame.cpp:1204
+#: src/wxmedit_frame.cpp:1208
 msgid "Sort Lines by &Current Options"
 msgstr "Sortowanie linii wg bieżących ustawień"
 
-#: src/wxmedit_frame.cpp:1204
+#: src/wxmedit_frame.cpp:1208
 msgid "Sort the selected or all lines by using current options"
 msgstr "Sortuj wybrane lub wszystkie linie używając bieżących opcji"
 
-#: src/wxmedit_frame.cpp:1205
+#: src/wxmedit_frame.cpp:1209
 msgid "Sort &Options..."
 msgstr "&Opcje sortowania "
 
-#: src/wxmedit_frame.cpp:1205
+#: src/wxmedit_frame.cpp:1209
 msgid "Set the sort options"
 msgstr "Ustawia opcje sortowania "
 
-#: src/wxmedit_frame.cpp:1208
+#: src/wxmedit_frame.cpp:1212
 msgid "&Search"
 msgstr "&Szukaj"
 
-#: src/wxmedit_frame.cpp:1209
+#: src/wxmedit_frame.cpp:1213
 msgid "&Find..."
 msgstr "&Znajdź"
 
-#: src/wxmedit_frame.cpp:1209
+#: src/wxmedit_frame.cpp:1213
 msgid "Find a string"
 msgstr "Znajdź wyraz"
 
-#: src/wxmedit_frame.cpp:1210
+#: src/wxmedit_frame.cpp:1214
 msgid "Find next occurrence"
 msgstr "Znajdź następne wystąpienie"
 
-#: src/wxmedit_frame.cpp:1211
+#: src/wxmedit_frame.cpp:1215
 msgid "Find previous occurrence"
 msgstr "Znajdź następne wystąpienie"
 
-#: src/wxmedit_frame.cpp:1213
+#: src/wxmedit_frame.cpp:1217
 msgid "&Replace..."
 msgstr "&Zamień"
 
-#: src/wxmedit_frame.cpp:1213
+#: src/wxmedit_frame.cpp:1217
 msgid "Replace a string"
 msgstr "Zamien tekst"
 
-#: src/wxmedit_frame.cpp:1215
+#: src/wxmedit_frame.cpp:1219
 msgid "Fin&d/Replace in Files..."
 msgstr "Znajdź/Zam&ień w plikach..."
 
-#: src/wxmedit_frame.cpp:1215
+#: src/wxmedit_frame.cpp:1219
 msgid "Find or replace a string in files"
 msgstr "Znajdź lub zamień tekst w plikach"
 
-#: src/wxmedit_frame.cpp:1216
+#: src/wxmedit_frame.cpp:1220
 msgid "&Show/Hide the Results of Find/Replace in Files"
 msgstr "&Pokaż/Ukryj wynik Znajdź/Zamień w plikach"
 
-#: src/wxmedit_frame.cpp:1216
+#: src/wxmedit_frame.cpp:1220
 msgid "Show or hide the results of find or replace a string in files"
 msgstr "Pokaż lub ukryj wyniki szukania lub zastępowania ciągu w plikach"
 
-#: src/wxmedit_frame.cpp:1218
+#: src/wxmedit_frame.cpp:1222
 msgid "&Go To Line..."
 msgstr "Idź &do linii"
 
-#: src/wxmedit_frame.cpp:1218
+#: src/wxmedit_frame.cpp:1222
 msgid "Go to the specified line"
 msgstr "Przejdź do wybranej linii"
 
-#: src/wxmedit_frame.cpp:1219
+#: src/wxmedit_frame.cpp:1223
 msgid "G&o To Position..."
 msgstr "Idź do pozycji"
 
-#: src/wxmedit_frame.cpp:1219
+#: src/wxmedit_frame.cpp:1223
 msgid "Go to the specified position"
 msgstr "Przejdź do wybranej pozycji"
 
-#: src/wxmedit_frame.cpp:1221
+#: src/wxmedit_frame.cpp:1225
 msgid "Go To L&eft Brace"
 msgstr "Idź do &lewego nawiasu klamrowego"
 
-#: src/wxmedit_frame.cpp:1221
+#: src/wxmedit_frame.cpp:1225
 msgid "Go to left brace"
 msgstr "Przejdź do lewego nawiasu klamrowego"
 
-#: src/wxmedit_frame.cpp:1222
+#: src/wxmedit_frame.cpp:1226
 msgid "Go To R&ight Brace"
 msgstr "Idź do &prawego nawiasu klamrowego"
 
-#: src/wxmedit_frame.cpp:1222
+#: src/wxmedit_frame.cpp:1226
 msgid "Go to right brace"
 msgstr "Przejdź do prawego nawiasu klamrowego"
 
-#: src/wxmedit_frame.cpp:1225 src/wxmedit_frame.cpp:2011
+#: src/wxmedit_frame.cpp:1229 src/wxmedit_frame.cpp:2031
 msgid "Toggle Bookmark"
 msgstr "Dodaj zakładkę"
 
-#: src/wxmedit_frame.cpp:1225
+#: src/wxmedit_frame.cpp:1229
 msgid "Toggle bookmark at current line"
 msgstr "Dodajzakładkę w bieżącej linii"
 
-#: src/wxmedit_frame.cpp:1226 src/wxmedit_frame.cpp:2012
+#: src/wxmedit_frame.cpp:1230 src/wxmedit_frame.cpp:2032
 msgid "Go To Next Bookmark"
 msgstr "idź do nastepnej zakładki"
 
-#: src/wxmedit_frame.cpp:1226
+#: src/wxmedit_frame.cpp:1230
 msgid "Go to the next bookmark"
 msgstr "Przejdź do nastepnej zakładki"
 
-#: src/wxmedit_frame.cpp:1227 src/wxmedit_frame.cpp:2013
+#: src/wxmedit_frame.cpp:1231 src/wxmedit_frame.cpp:2033
 msgid "Go To Previous Bookmark"
 msgstr "Idx do poprzedniej zakładki"
 
-#: src/wxmedit_frame.cpp:1227
+#: src/wxmedit_frame.cpp:1231
 msgid "Go to the previous bookmark"
 msgstr "Przejdź do poprzedniej zakładki"
 
-#: src/wxmedit_frame.cpp:1228 src/wxmedit_frame.cpp:2014
+#: src/wxmedit_frame.cpp:1232 src/wxmedit_frame.cpp:2034
 msgid "Clear All Bookmarks"
 msgstr "Wyczyść wszystkie zakladki"
 
-#: src/wxmedit_frame.cpp:1228
+#: src/wxmedit_frame.cpp:1232
 msgid "Clear all bookmarks from current file"
 msgstr "Wyczyść wszystkie zakładki z bieżącego pliku"
 
-#: src/wxmedit_frame.cpp:1231
+#: src/wxmedit_frame.cpp:1235
 msgid "&View"
 msgstr "&Widok"
 
-#: src/wxmedit_frame.cpp:1232 src/wxmedit_frame.cpp:2973
-#: src/wxmedit_frame.cpp:2980
+#: src/wxmedit_frame.cpp:1236 src/wxmedit_frame.cpp:2997
+#: src/wxmedit_frame.cpp:3004
 msgid "Encoding: "
 msgstr "Kodowanie:"
 
-#: src/wxmedit_frame.cpp:1233
+#: src/wxmedit_frame.cpp:1237
 msgid "All "
 msgstr "Wszystko"
 
-#: src/wxmedit_frame.cpp:1235 src/wxmedit_frame.cpp:2989
-#: src/wxmedit_frame.cpp:2994
+#: src/wxmedit_frame.cpp:1239 src/wxmedit_frame.cpp:3013
+#: src/wxmedit_frame.cpp:3018
 msgid "Syntax Type: "
 msgstr "Typ pdświetlania skłądni"
 
-#: src/wxmedit_frame.cpp:1237 src/wxmedit_frame.cpp:3006
-#: src/wxmedit_frame.cpp:3011
+#: src/wxmedit_frame.cpp:1241 src/wxmedit_frame.cpp:3030
+#: src/wxmedit_frame.cpp:3035
 msgid "Font Name: "
 msgstr "Nazwa czcionki:"
 
-#: src/wxmedit_frame.cpp:1238
+#: src/wxmedit_frame.cpp:1242
 msgid "[@]"
 msgstr "[@]"
 
-#: src/wxmedit_frame.cpp:1239
+#: src/wxmedit_frame.cpp:1243
 msgid "[ABCDE]"
 msgstr "[ABCDE]"
 
-#: src/wxmedit_frame.cpp:1240
+#: src/wxmedit_frame.cpp:1244
 msgid "[FGHIJ]"
 msgstr "[FGHIJ]"
 
-#: src/wxmedit_frame.cpp:1241
+#: src/wxmedit_frame.cpp:1245
 msgid "[KLMNO]"
 msgstr "[KLMNO]"
 
-#: src/wxmedit_frame.cpp:1242
+#: src/wxmedit_frame.cpp:1246
 msgid "[PQRST]"
 msgstr "[PQRST]"
 
-#: src/wxmedit_frame.cpp:1243
+#: src/wxmedit_frame.cpp:1247
 msgid "[UVWXYZ]"
 msgstr "[UVWXYZ]"
 
-#: src/wxmedit_frame.cpp:1244
+#: src/wxmedit_frame.cpp:1248
 msgid "[other]"
 msgstr "[inny]"
 
-#: src/wxmedit_frame.cpp:1246 src/wxmedit_frame.cpp:3022
-#: src/wxmedit_frame.cpp:3027
+#: src/wxmedit_frame.cpp:1250 src/wxmedit_frame.cpp:3046
+#: src/wxmedit_frame.cpp:3051
 msgid "Font Size: "
 msgstr "Rozmiar czcionki:"
 
-#: src/wxmedit_frame.cpp:1247
+#: src/wxmedit_frame.cpp:1251
 msgid "Set font point-size"
 msgstr "Ustaw rozmiar czcionki w punktach"
 
-#: src/wxmedit_frame.cpp:1320
+#: src/wxmedit_frame.cpp:1324
 msgid "Set Font..."
 msgstr "Ustaw czcionkę..."
 
-#: src/wxmedit_frame.cpp:1320
+#: src/wxmedit_frame.cpp:1324
 msgid "Change font settings"
 msgstr "Zmień ustawienia czcionki"
 
-#: src/wxmedit_frame.cpp:1321
+#: src/wxmedit_frame.cpp:1325
 msgid "&Fixed Width Mode"
 msgstr "Czcionki ze stała szerokością"
 
-#: src/wxmedit_frame.cpp:1321
+#: src/wxmedit_frame.cpp:1325
 msgid "Set/Unset the font with Fixed Width"
 msgstr "Włączone / wyłączone czcionki ze stałeą szerokością"
 
-#: src/wxmedit_frame.cpp:1324 src/wxmedit_frame.cpp:3046
-#: src/wxmedit_frame.cpp:3051
+#: src/wxmedit_frame.cpp:1328 src/wxmedit_frame.cpp:3070
+#: src/wxmedit_frame.cpp:3075
 msgid "Tab Column: "
 msgstr "Tabulator:"
 
-#: src/wxmedit_frame.cpp:1325
+#: src/wxmedit_frame.cpp:1329
 msgid "Set column of Tab char"
 msgstr "Ustaw rozmiar tabulacji"
 
-#: src/wxmedit_frame.cpp:1343 src/wxmedit_frame.cpp:3060
-#: src/wxmedit_frame.cpp:3065
+#: src/wxmedit_frame.cpp:1347 src/wxmedit_frame.cpp:3084
+#: src/wxmedit_frame.cpp:3089
 msgid "Line Spacing: "
 msgstr "Rozmiar linii:"
 
-#: src/wxmedit_frame.cpp:1344
+#: src/wxmedit_frame.cpp:1348
 msgid "Set line spacing"
 msgstr "Ustaw rozmiar linii"
 
-#: src/wxmedit_frame.cpp:1377
+#: src/wxmedit_frame.cpp:1381
 msgid "&No Wrap"
 msgstr "Bez zawijania"
 
-#: src/wxmedit_frame.cpp:1377
+#: src/wxmedit_frame.cpp:1381
 msgid "Do not wrap lines"
 msgstr "Nie zawijaj wierszy"
 
-#: src/wxmedit_frame.cpp:1378
+#: src/wxmedit_frame.cpp:1382
 msgid "Wrap By &Window"
 msgstr "Zawijaj w oknie"
 
-#: src/wxmedit_frame.cpp:1378
+#: src/wxmedit_frame.cpp:1382
 msgid "Wrap the lines by the window width"
 msgstr "Zawiń wiersze na szerokość okna"
 
-#: src/wxmedit_frame.cpp:1379
+#: src/wxmedit_frame.cpp:1383
 msgid "Wrap By Column"
 msgstr "Zawijaj wg kolumn"
 
-#: src/wxmedit_frame.cpp:1379
+#: src/wxmedit_frame.cpp:1383
 msgid "Wrap the lines by the specified Max Columns"
 msgstr "zawijaj wiersze wg maksymalnej szerokości kolumny"
 
-#: src/wxmedit_frame.cpp:1381
+#: src/wxmedit_frame.cpp:1385
 msgid "Display &Bookmark"
 msgstr "Pokaż zakła&dki"
 
-#: src/wxmedit_frame.cpp:1381
+#: src/wxmedit_frame.cpp:1385
 msgid "Display the Bookmarks"
 msgstr "Pokazuje zakładki"
 
-#: src/wxmedit_frame.cpp:1382
+#: src/wxmedit_frame.cpp:1386
 msgid "&Display Line Number"
 msgstr "Pokaż &numery linii"
 
-#: src/wxmedit_frame.cpp:1382
+#: src/wxmedit_frame.cpp:1386
 msgid "Display the Line Numbers"
 msgstr "Pokazuje numery linii"
 
-#: src/wxmedit_frame.cpp:1383
+#: src/wxmedit_frame.cpp:1387
 msgid "Show End Of Line"
 msgstr "Pokaż koniec linii"
 
-#: src/wxmedit_frame.cpp:1383
+#: src/wxmedit_frame.cpp:1387
 msgid "Show the sign of EndOfLine"
 msgstr "Pokaż znak końca linii"
 
-#: src/wxmedit_frame.cpp:1384
+#: src/wxmedit_frame.cpp:1388
 msgid "Show Tab Char"
 msgstr "Pokaż tabulatory"
 
-#: src/wxmedit_frame.cpp:1384
+#: src/wxmedit_frame.cpp:1388
 msgid "Show the sign of Tab char"
 msgstr "Pokaż znak tabulatora"
 
-#: src/wxmedit_frame.cpp:1385
+#: src/wxmedit_frame.cpp:1389
 msgid "Show Space Char"
 msgstr "Pokaż spację"
 
-#: src/wxmedit_frame.cpp:1385
+#: src/wxmedit_frame.cpp:1389
 msgid "Show the sign of Space char"
 msgstr "Pokaż znak spacji"
 
-#: src/wxmedit_frame.cpp:1386
+#: src/wxmedit_frame.cpp:1390
 msgid "Mark Active Line"
 msgstr "Oznacz aktywną linię"
 
-#: src/wxmedit_frame.cpp:1386
+#: src/wxmedit_frame.cpp:1390
 msgid "Mark the current line"
 msgstr "Oznacz bieżącą linię"
 
-#: src/wxmedit_frame.cpp:1387
+#: src/wxmedit_frame.cpp:1391
 msgid "Mark Brace Pair"
 msgstr "Oznacz Brace Pair"
 
-#: src/wxmedit_frame.cpp:1387
+#: src/wxmedit_frame.cpp:1391
 msgid "Mark the BracePair under the caret"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1389
+#: src/wxmedit_frame.cpp:1393
 #, fuzzy
 msgid "Toggle F&old"
 msgstr "&Przełącz okno"
 
-#: src/wxmedit_frame.cpp:1389
+#: src/wxmedit_frame.cpp:1393
 msgid "Collapse or expand the block at the caret"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1390
+#: src/wxmedit_frame.cpp:1394
 msgid "Fold A&ll"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1390
+#: src/wxmedit_frame.cpp:1394
 #, fuzzy
 msgid "Collapse all foldable blocks"
 msgstr "Zamknij wszystkie pliki"
 
-#: src/wxmedit_frame.cpp:1391
+#: src/wxmedit_frame.cpp:1395
 msgid "&Unfold All"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1391
+#: src/wxmedit_frame.cpp:1395
 msgid "Expand all collapsed blocks"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1393
+#: src/wxmedit_frame.cpp:1397
 msgid "&Text Mode"
 msgstr "&Tryb tekstowy"
 
-#: src/wxmedit_frame.cpp:1393
+#: src/wxmedit_frame.cpp:1397
 msgid "Change the editing mode to Text-Mode"
 msgstr "Zmień tryb edycji tekstowy"
 
-#: src/wxmedit_frame.cpp:1394
+#: src/wxmedit_frame.cpp:1398
 msgid "&Column Mode"
 msgstr "Tryb &Kolumnowy"
 
-#: src/wxmedit_frame.cpp:1394
+#: src/wxmedit_frame.cpp:1398
 msgid "Change the editing mode to Column-Mode"
 msgstr "Zmień tryb edycji na kolumnowy"
 
-#: src/wxmedit_frame.cpp:1395
+#: src/wxmedit_frame.cpp:1399
 msgid "&Hex Mode"
 msgstr "Tryb &heksadecymalny"
 
-#: src/wxmedit_frame.cpp:1395
+#: src/wxmedit_frame.cpp:1399
 msgid "Change the editing mode to Hex-Mode"
 msgstr "Zmień tryb edycji na heksadecymalny"
 
-#: src/wxmedit_frame.cpp:1398
+#: src/wxmedit_frame.cpp:1402
 msgid "&Tools"
 msgstr "&Narzędzia"
 
-#: src/wxmedit_frame.cpp:1399
+#: src/wxmedit_frame.cpp:1403
 msgid "&Options..."
 msgstr "&Opcje"
 
-#: src/wxmedit_frame.cpp:1399
+#: src/wxmedit_frame.cpp:1403
 msgid "Change the configuration"
 msgstr "Zmiana konfiguracji"
 
-#: src/wxmedit_frame.cpp:1400
+#: src/wxmedit_frame.cpp:1404
 msgid "&Syntax Highlighting Settings..."
 msgstr "Ustawienia &podświetlenia składni..."
 
-#: src/wxmedit_frame.cpp:1400
+#: src/wxmedit_frame.cpp:1404
 msgid "Change syntax highlighting settings"
 msgstr "Zmienia ustawienia podświetlania składni"
 
-#: src/wxmedit_frame.cpp:1402
+#: src/wxmedit_frame.cpp:1406
 msgid "&File Type Associations..."
 msgstr "&Skojarz typ pliku"
 
-#: src/wxmedit_frame.cpp:1402 src/wxmedit_frame.cpp:1404
+#: src/wxmedit_frame.cpp:1406 src/wxmedit_frame.cpp:1408
 msgid "Change file type associations"
 msgstr "Zmiana skojarzenia typu pliku"
 
-#: src/wxmedit_frame.cpp:1404
+#: src/wxmedit_frame.cpp:1408
 msgid "&Purge Histories..."
 msgstr "&Wyczyść historię..."
 
-#: src/wxmedit_frame.cpp:1406 src/wxmedit_frame.cpp:3145
+#: src/wxmedit_frame.cpp:1410 src/wxmedit_frame.cpp:3169
 msgid "Has Unicode BOM (Byte-Order Mark)"
 msgstr "Ma Unicode BOM"
 
-#: src/wxmedit_frame.cpp:1407
+#: src/wxmedit_frame.cpp:1411
 msgid "Add/Remove BOM"
 msgstr "Dodaj/Usuń BOM"
 
-#: src/wxmedit_frame.cpp:1407
+#: src/wxmedit_frame.cpp:1411
 msgid "Add/Remove Unicode BOM"
 msgstr "Dodaj/Usuń Unicode BOM"
 
-#: src/wxmedit_frame.cpp:1409 src/wxmedit_frame.cpp:3160
+#: src/wxmedit_frame.cpp:1413 src/wxmedit_frame.cpp:3184
 msgid "NewLine Char (File Format): "
 msgstr "Znak nowej linii (Format pliku):"
 
-#: src/wxmedit_frame.cpp:1410
+#: src/wxmedit_frame.cpp:1414
 msgid "Convert To CRLF/0D0A (Windows/&DOS)"
 msgstr "Konwertuj do CRLF/0D0A (Windows/&DOS)"
 
-#: src/wxmedit_frame.cpp:1410
+#: src/wxmedit_frame.cpp:1414
 msgid "Convert the file format to Windows/DOS format"
 msgstr "Konwertuj format pliku to formatu Windows/DOS"
 
-#: src/wxmedit_frame.cpp:1411
+#: src/wxmedit_frame.cpp:1415
 msgid "Convert To CR/0D (Classic &Mac OS)"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1411
+#: src/wxmedit_frame.cpp:1415
 msgid "Convert the file format to classic Mac OS format"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1412
+#: src/wxmedit_frame.cpp:1416
 msgid "Convert To LF/0A (&UNIX/macOS)"
 msgstr "Konwertuj do LF/0A (&UNIX/macOS)"
 
-#: src/wxmedit_frame.cpp:1412
+#: src/wxmedit_frame.cpp:1416
 msgid "Convert the file format to UNIX/macOS format"
 msgstr "konwertuj format pliku do formatu UNIX/macOS"
 
-#: src/wxmedit_frame.cpp:1413 src/wxmedit_frame.cpp:3176
+#: src/wxmedit_frame.cpp:1417 src/wxmedit_frame.cpp:3200
 msgid "Press Enter to Insert NewLine Char: "
 msgstr "Naciśnij klawisz Enter, aby wstawić znak nowej linii:"
 
-#: src/wxmedit_frame.cpp:1414
+#: src/wxmedit_frame.cpp:1418
 msgid "Insert CRLF/0D0A (Windows/&DOS)"
 msgstr "Wstaw CRLF/0D0A (Windows/&DOS)"
 
-#: src/wxmedit_frame.cpp:1414
+#: src/wxmedit_frame.cpp:1418
 msgid "Insert CR&LF chars when pressing Enter key"
 msgstr "Wstaw znaki CR i LF po naciśnięciu klawisza Enter"
 
-#: src/wxmedit_frame.cpp:1415
+#: src/wxmedit_frame.cpp:1419
 msgid "Insert CR/0D (Classic &Mac OS)"
 msgstr ""
 
-#: src/wxmedit_frame.cpp:1415
+#: src/wxmedit_frame.cpp:1419
 msgid "Insert CR char when pressing Enter key"
 msgstr "Wstaw znak CR po naciśnięciu klawisza Enter"
 
-#: src/wxmedit_frame.cpp:1416
+#: src/wxmedit_frame.cpp:1420
 msgid "Insert LF/0A (&UNIX/macOS)"
 msgstr "Wstaw LF/0A (&UNIX/macOS)"
 
-#: src/wxmedit_frame.cpp:1416
+#: src/wxmedit_frame.cpp:1420
 msgid "Insert LF char when pressing Enter key"
 msgstr "Wstaw znak LF po naciśnięciu klawisza Enter"
 
-#: src/wxmedit_frame.cpp:1418
+#: src/wxmedit_frame.cpp:1422
 msgid "Convert File &Encoding..."
 msgstr "Konw&ersja kodowania pliku..."
 
-#: src/wxmedit_frame.cpp:1418
+#: src/wxmedit_frame.cpp:1422
 msgid "Convert to the specified encoding"
 msgstr "Konwersja do określonego kodowania"
 
-#: src/wxmedit_frame.cpp:1420
+#: src/wxmedit_frame.cpp:1424
 msgid "Convert &Chinese Char"
 msgstr "Konwersja &chińskich znaków"
 
-#: src/wxmedit_frame.cpp:1421
+#: src/wxmedit_frame.cpp:1425
 msgid "File: Simplified Chinese to &Traditional Chinese"
 msgstr "Plik: Chiński uproszczony do chiński &tradycyjny"
 
-#: src/wxmedit_frame.cpp:1421
+#: src/wxmedit_frame.cpp:1425
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the file"
 msgstr "Konwersja znaków w pliku z chiński uproszczony na chiński tradycyjny."
 
-#: src/wxmedit_frame.cpp:1422
+#: src/wxmedit_frame.cpp:1426
 msgid "File: Traditional Chinese to &Simplified Chinese"
 msgstr "File: Tradycyjny chiński do chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1422
+#: src/wxmedit_frame.cpp:1426
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the file"
 msgstr "Konwertuj znaki w pliku z chiński tradycyjny do chińki uproszczony"
 
-#: src/wxmedit_frame.cpp:1423
+#: src/wxmedit_frame.cpp:1427
 msgid "File: Japanese Kanji to Tr&aditional Chinese"
 msgstr "Plik: Japoński Kanji do Chiński tradycyjny"
 
-#: src/wxmedit_frame.cpp:1423
+#: src/wxmedit_frame.cpp:1427
 msgid "Convert Japanese Kanji to traditional Chinese chars in the file"
 msgstr "Konwertuje znaki w pliku z japoński kanji do tradycyjny chiński"
 
-#: src/wxmedit_frame.cpp:1424
+#: src/wxmedit_frame.cpp:1428
 msgid "File: Japanese Kanji to Si&mplified Chinese"
 msgstr "plik: Japoński Kanji do chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1424
+#: src/wxmedit_frame.cpp:1428
 msgid "Convert Japanese Kanji to simplified Chinese chars in the file"
 msgstr "Konwertuje znaki w pliku z japońki Kanji na chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1425
+#: src/wxmedit_frame.cpp:1429
 msgid "File: Chinese to &Japanese Kanji"
 msgstr "Plik: Chiński do Japoński Kanji"
 
-#: src/wxmedit_frame.cpp:1425
+#: src/wxmedit_frame.cpp:1429
 msgid "Convert Chinese chars to Japanese Kanji in the file"
 msgstr "Konwweruje w pliku znaki chiński na japoński Kanji"
 
-#: src/wxmedit_frame.cpp:1427
+#: src/wxmedit_frame.cpp:1431
 msgid "Clipboard: Simplified Chinese to T&raditional Chinese"
 msgstr "Schowek: Chiński uproszczony do chiński tradycyjny"
 
-#: src/wxmedit_frame.cpp:1427
+#: src/wxmedit_frame.cpp:1431
 msgid ""
 "Convert simplified Chinese chars to traditional Chinese chars in the "
 "clipboard"
@@ -3584,370 +3608,370 @@ msgstr ""
 "konwersja w schowku znaków chińskiego uproszczonego do chińskiego "
 "tradycyjnego"
 
-#: src/wxmedit_frame.cpp:1428
+#: src/wxmedit_frame.cpp:1432
 msgid "Clipboard: Traditional Chinese to S&implified Chinese"
 msgstr "Schowek: Chiński tradycyjny do chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1428
+#: src/wxmedit_frame.cpp:1432
 msgid ""
 "Convert traditional Chinese chars to simplified Chinese chars in the "
 "clipboard"
 msgstr "Konwertuje w schowku znaki chiński tradycyjny do chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1429
+#: src/wxmedit_frame.cpp:1433
 msgid "Clipboard: Japanese Kanji to Tra&ditional Chinese"
 msgstr "Schowek: Japoński Kanji do chiński tradycyjny"
 
-#: src/wxmedit_frame.cpp:1429
+#: src/wxmedit_frame.cpp:1433
 msgid "Convert Japanese Kanji to traditional Chinese chars in the clipboard"
 msgstr "Konwertuje w schowku znaki japoński kanji na chiński tradycyjny."
 
-#: src/wxmedit_frame.cpp:1430
+#: src/wxmedit_frame.cpp:1434
 msgid "Clipboard: Japanese Kanji to Sim&plified Chinese"
 msgstr "Schowek: Japoński Kanji do chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1430
+#: src/wxmedit_frame.cpp:1434
 msgid "Convert Japanese Kanji to simplified Chinese chars in the clipboard"
 msgstr "Konwertuje w schowku znaki japoński kanji na chiński uproszczony"
 
-#: src/wxmedit_frame.cpp:1431
+#: src/wxmedit_frame.cpp:1435
 msgid "Clipboard: Chinese to Japanese &Kanji"
 msgstr "Schowek: Chiński na japoński Kanji"
 
-#: src/wxmedit_frame.cpp:1431
+#: src/wxmedit_frame.cpp:1435
 msgid "Convert Chinese chars to Japanese Kanji in the clipboard"
 msgstr "Konwertuje w schowku znaki chiński na japoński Kanji"
 
-#: src/wxmedit_frame.cpp:1433
+#: src/wxmedit_frame.cpp:1437
 msgid "&Word Count..."
 msgstr "Zlicz &słowa..."
 
-#: src/wxmedit_frame.cpp:1433
+#: src/wxmedit_frame.cpp:1437
 msgid "Count the words and chars of the file or selection"
 msgstr "Policz słowa i znaki dls pliku lub zaznaczenia"
 
-#: src/wxmedit_frame.cpp:1436
+#: src/wxmedit_frame.cpp:1440
 msgid "&Window"
 msgstr "&Okno"
 
-#: src/wxmedit_frame.cpp:1437
+#: src/wxmedit_frame.cpp:1441
 msgid "&Toggle Window"
 msgstr "&Przełącz okno"
 
-#: src/wxmedit_frame.cpp:1437
+#: src/wxmedit_frame.cpp:1441
 msgid "Switch to the previous active window"
 msgstr "Przełącz do poprzedniego aktywnego okna"
 
-#: src/wxmedit_frame.cpp:1438
+#: src/wxmedit_frame.cpp:1442
 msgid "&Previous Window"
 msgstr "Poprzednie okno"
 
-#: src/wxmedit_frame.cpp:1438
+#: src/wxmedit_frame.cpp:1442
 msgid "Activate the previous window"
 msgstr "Aktywuj poprzednie okno"
 
-#: src/wxmedit_frame.cpp:1439
+#: src/wxmedit_frame.cpp:1443
 msgid "&Next Window"
 msgstr "&Następne okno"
 
-#: src/wxmedit_frame.cpp:1439
+#: src/wxmedit_frame.cpp:1443
 msgid "Activate the next window"
 msgstr "Aktywuj następne okno"
 
-#: src/wxmedit_frame.cpp:1442
+#: src/wxmedit_frame.cpp:1446
 msgid "&Help"
 msgstr "&Pomoc"
 
-#: src/wxmedit_frame.cpp:1443
+#: src/wxmedit_frame.cpp:1447
 msgid "&Check for updates..."
 msgstr "Sprawdź aktualizacje ..."
 
-#: src/wxmedit_frame.cpp:1443
+#: src/wxmedit_frame.cpp:1447
 msgid "Check for new versions of wxDEdit"
 msgstr "Sprawdź dostępność nowych wersji wxDEdit"
 
-#: src/wxmedit_frame.cpp:1444
+#: src/wxmedit_frame.cpp:1448
 msgid "&About wxDEdit..."
 msgstr "&O wxMedit"
 
-#: src/wxmedit_frame.cpp:1444
+#: src/wxmedit_frame.cpp:1448
 msgid "Show about dialog"
 msgstr "Pokaż informacje o programie"
 
-#: src/wxmedit_frame.cpp:1448
+#: src/wxmedit_frame.cpp:1452
 msgid "Move caret left one char"
 msgstr "Przesuń karetkę jeden znak w lewo"
 
-#: src/wxmedit_frame.cpp:1449
+#: src/wxmedit_frame.cpp:1453
 msgid "Move caret right one char"
 msgstr "Przesuń karetkę jeden znak w prawo"
 
-#: src/wxmedit_frame.cpp:1450
+#: src/wxmedit_frame.cpp:1454
 msgid "Move caret up one line"
 msgstr "Przesuń karetkę jedną linie w górę"
 
-#: src/wxmedit_frame.cpp:1451
+#: src/wxmedit_frame.cpp:1455
 msgid "Move caret down one line"
 msgstr "Przesuń karetkę jedną linie w dół"
 
-#: src/wxmedit_frame.cpp:1452
+#: src/wxmedit_frame.cpp:1456
 msgid "Go to begin of line"
 msgstr "Idź do początku linii"
 
-#: src/wxmedit_frame.cpp:1453
+#: src/wxmedit_frame.cpp:1457
 msgid "Go to end of line"
 msgstr "Idź do końca linii"
 
-#: src/wxmedit_frame.cpp:1454
+#: src/wxmedit_frame.cpp:1458
 msgid "Go to begin of document"
 msgstr "Idź na początek dokumentu"
 
-#: src/wxmedit_frame.cpp:1455
+#: src/wxmedit_frame.cpp:1459
 msgid "Go to end of document"
 msgstr "Idź na koniec dokumentu"
 
-#: src/wxmedit_frame.cpp:1456
+#: src/wxmedit_frame.cpp:1460
 msgid "Go to previous page"
 msgstr "Przejdź do poprzedniej strony"
 
-#: src/wxmedit_frame.cpp:1457
+#: src/wxmedit_frame.cpp:1461
 msgid "Go to next page"
 msgstr "Przejdź do następniej strony"
 
-#: src/wxmedit_frame.cpp:1458
+#: src/wxmedit_frame.cpp:1462
 msgid "Go to previous word"
 msgstr "Idź do poprzedniego sława"
 
-#: src/wxmedit_frame.cpp:1459
+#: src/wxmedit_frame.cpp:1463
 msgid "Go to next word"
 msgstr "Idź do następnego sąlowa"
 
-#: src/wxmedit_frame.cpp:1461
+#: src/wxmedit_frame.cpp:1465
 msgid "Move caret left one char and select"
 msgstr "Przesuń karetkę w lewo jeden znak i wybierz"
 
-#: src/wxmedit_frame.cpp:1462
+#: src/wxmedit_frame.cpp:1466
 msgid "Move caret right one char and select"
 msgstr "Przesuń karetkę w prawo jeden znak i wybierz"
 
-#: src/wxmedit_frame.cpp:1463
+#: src/wxmedit_frame.cpp:1467
 msgid "Move caret up one line and select"
 msgstr "Przesuń karetkę do góry jednąlinie i wybierz"
 
-#: src/wxmedit_frame.cpp:1464
+#: src/wxmedit_frame.cpp:1468
 msgid "Move caret down one line and select"
 msgstr "przesuń karetkę w dół jednalinię i wybierz"
 
-#: src/wxmedit_frame.cpp:1465
+#: src/wxmedit_frame.cpp:1469
 msgid "Go to begin of line and select"
 msgstr "Przejdź na początek linii i zaznacz"
 
-#: src/wxmedit_frame.cpp:1466
+#: src/wxmedit_frame.cpp:1470
 msgid "Go to end of line and select"
 msgstr "Idź na koniec linii wybierz"
 
-#: src/wxmedit_frame.cpp:1467
+#: src/wxmedit_frame.cpp:1471
 msgid "Go to begin of document and select"
 msgstr "Przejdź do początku dokumentu i wybierz"
 
-#: src/wxmedit_frame.cpp:1468
+#: src/wxmedit_frame.cpp:1472
 msgid "Go to end of document and select"
 msgstr "Idź na koniec dokumentu i wybierz"
 
-#: src/wxmedit_frame.cpp:1469
+#: src/wxmedit_frame.cpp:1473
 msgid "Go to previous page and select"
 msgstr "Przejdź do poprzedniej strony i wybierz"
 
-#: src/wxmedit_frame.cpp:1470
+#: src/wxmedit_frame.cpp:1474
 msgid "Go to next page and select"
 msgstr "Przejdź do następnej strony i wybierz"
 
-#: src/wxmedit_frame.cpp:1471
+#: src/wxmedit_frame.cpp:1475
 msgid "Go to previous word and select"
 msgstr "Przejdź do poprzedniego słowa i wybierz"
 
-#: src/wxmedit_frame.cpp:1472
+#: src/wxmedit_frame.cpp:1476
 msgid "Go to next word and select"
 msgstr "Przejdź do nastepnego słowa i wybierz"
 
-#: src/wxmedit_frame.cpp:1473
+#: src/wxmedit_frame.cpp:1477
 msgid "Go to left brace and select"
 msgstr "Przejdź do lewego nawiasu i wybierz"
 
-#: src/wxmedit_frame.cpp:1474
+#: src/wxmedit_frame.cpp:1478
 msgid "Go to right brace and select"
 msgstr "Przejdź do prawego nawiasu i wybierz"
 
-#: src/wxmedit_frame.cpp:1476
+#: src/wxmedit_frame.cpp:1480
 msgid "Scroll text up one line"
 msgstr "Przewiń tekst w górę o jedną linię"
 
-#: src/wxmedit_frame.cpp:1477
+#: src/wxmedit_frame.cpp:1481
 msgid "Scroll text down one line"
 msgstr "Przewiń tekst w dół o jedną linię"
 
-#: src/wxmedit_frame.cpp:1478
+#: src/wxmedit_frame.cpp:1482
 msgid "Scroll text up one page"
 msgstr "Przewiń tekst w górę o jedną stronę"
 
-#: src/wxmedit_frame.cpp:1479
+#: src/wxmedit_frame.cpp:1483
 msgid "Scroll text down one page"
 msgstr "Przewiń tekst w dół o jedną stronę"
 
-#: src/wxmedit_frame.cpp:1480
+#: src/wxmedit_frame.cpp:1484
 msgid "Scroll text left"
 msgstr "Przewiń w lewo tekstu"
 
-#: src/wxmedit_frame.cpp:1481
+#: src/wxmedit_frame.cpp:1485
 msgid "Scroll text right"
 msgstr "Przewiń w prawo tekstu"
 
-#: src/wxmedit_frame.cpp:1483
+#: src/wxmedit_frame.cpp:1487
 msgid "Insert one NewLine char"
 msgstr "Wstaw znak nowego wiersza"
 
-#: src/wxmedit_frame.cpp:1484
+#: src/wxmedit_frame.cpp:1488
 msgid "Insert one NewLine char without indentation"
 msgstr "Wstaw znak nowego wiersza bez wcięcia"
 
-#: src/wxmedit_frame.cpp:1485
+#: src/wxmedit_frame.cpp:1489
 msgid "Insert one Tab char or indent lines"
 msgstr "Wstaw tabulator lub wcięcie linii"
 
-#: src/wxmedit_frame.cpp:1486
+#: src/wxmedit_frame.cpp:1490
 msgid "Delete one char to the left of the caret"
 msgstr "usuń jeden znak na lewo od karetki"
 
-#: src/wxmedit_frame.cpp:1488
+#: src/wxmedit_frame.cpp:1492
 msgid "Delete a word left from the caret"
 msgstr "Usuń słowo na lewo od karetki"
 
-#: src/wxmedit_frame.cpp:1489
+#: src/wxmedit_frame.cpp:1493
 msgid "Delete a word right from the caret"
 msgstr "Usuń słowo na prawo od karetki"
 
-#: src/wxmedit_frame.cpp:1491
+#: src/wxmedit_frame.cpp:1495
 msgid "Toggle Insert/Overwrite Mode"
 msgstr "Ustaw tryb Wstaw/Nadpisz"
 
-#: src/wxmedit_frame.cpp:1977
+#: src/wxmedit_frame.cpp:1997
 msgid "New File"
 msgstr "Nowy plik"
 
-#: src/wxmedit_frame.cpp:1978 src/wxmedit_frame.cpp:3228
+#: src/wxmedit_frame.cpp:1998 src/wxmedit_frame.cpp:3252
 msgid "Open File"
 msgstr "Otwórz plik"
 
-#: src/wxmedit_frame.cpp:1980
+#: src/wxmedit_frame.cpp:2000
 msgid "Save All Files"
 msgstr "Zapisz wszystkie pliki"
 
-#: src/wxmedit_frame.cpp:1981
+#: src/wxmedit_frame.cpp:2001
 msgid "Close File"
 msgstr "Zamknij plik"
 
-#: src/wxmedit_frame.cpp:1982
+#: src/wxmedit_frame.cpp:2002
 msgid "Close All Files"
 msgstr "Zamknij wszystkie pliki"
 
-#: src/wxmedit_frame.cpp:1985
+#: src/wxmedit_frame.cpp:2005
 msgid "Undo"
 msgstr "Cofnij"
 
-#: src/wxmedit_frame.cpp:1986
+#: src/wxmedit_frame.cpp:2006
 msgid "Redo"
 msgstr "Powtórz"
 
-#: src/wxmedit_frame.cpp:1989
+#: src/wxmedit_frame.cpp:2009
 msgid "Cut"
 msgstr "Wytnij"
 
-#: src/wxmedit_frame.cpp:1990
+#: src/wxmedit_frame.cpp:2010
 msgid "Copy"
 msgstr "Kopiuj"
 
-#: src/wxmedit_frame.cpp:1991
+#: src/wxmedit_frame.cpp:2011
 msgid "Paste"
 msgstr "Wklej"
 
-#: src/wxmedit_frame.cpp:1997
+#: src/wxmedit_frame.cpp:2017
 msgid "Increase Indent"
 msgstr "Zwiększ wcięcie"
 
-#: src/wxmedit_frame.cpp:1998
+#: src/wxmedit_frame.cpp:2018
 msgid "Decrease Indent"
 msgstr "Zmniejsz wcięcie"
 
-#: src/wxmedit_frame.cpp:2002
+#: src/wxmedit_frame.cpp:2022
 msgid "Uncomment"
 msgstr "usuń komentarz"
 
-#: src/wxmedit_frame.cpp:2005
+#: src/wxmedit_frame.cpp:2025
 msgid "Find"
 msgstr "Znajdź"
 
-#: src/wxmedit_frame.cpp:2006
+#: src/wxmedit_frame.cpp:2026
 msgid "Find Next"
 msgstr "Znajdź następny"
 
-#: src/wxmedit_frame.cpp:2007
+#: src/wxmedit_frame.cpp:2027
 msgid "Find Previous"
 msgstr "Znajdź poprzedni"
 
-#: src/wxmedit_frame.cpp:2017
+#: src/wxmedit_frame.cpp:2037
 msgid "No Line Wrap"
 msgstr "Nie zawijaj wierszy"
 
-#: src/wxmedit_frame.cpp:2018
+#: src/wxmedit_frame.cpp:2038
 msgid "Wrap Lines by Window"
 msgstr "zawijaj wiersze w oknie"
 
-#: src/wxmedit_frame.cpp:2019
+#: src/wxmedit_frame.cpp:2039
 msgid "Wrap Lines by Max Columns"
 msgstr "zawijaj wiersze wg maksymalnej szerokości kolumny"
 
-#: src/wxmedit_frame.cpp:2023
+#: src/wxmedit_frame.cpp:2043
 msgid "Column Mode"
 msgstr "Tryb kolumnowy"
 
-#: src/wxmedit_frame.cpp:2044
+#: src/wxmedit_frame.cpp:2068
 msgid "Find/Replace in Files Results"
 msgstr "Wynik Znajdź/Zamień w plikach"
 
-#: src/wxmedit_frame.cpp:2052
+#: src/wxmedit_frame.cpp:2076
 msgid "Information Window"
 msgstr "Okno informacyjne"
 
-#: src/wxmedit_frame.cpp:2612
+#: src/wxmedit_frame.cpp:2636
 #, c-format
 msgid "NoName%d"
 msgstr "BezNazwy%d"
 
-#: src/wxmedit_frame.cpp:2649
+#: src/wxmedit_frame.cpp:2673
 msgid "This is a Directory:"
 msgstr "Jest to katalog:"
 
-#: src/wxmedit_frame.cpp:2658
+#: src/wxmedit_frame.cpp:2682
 msgid "This file does not exist:"
 msgstr "Ten plik nie istnieje:"
 
-#: src/wxmedit_frame.cpp:2676
+#: src/wxmedit_frame.cpp:2700
 msgid "Cannot access this file:"
 msgstr "Brak dostępu do tego pliku:"
 
-#: src/wxmedit_frame.cpp:2715
+#: src/wxmedit_frame.cpp:2739
 msgid "Cannot load this file:"
 msgstr "Nie można wczytać pliku:"
 
-#: src/wxmedit_frame.cpp:3149 src/wxmedit_frame.cpp:3155
+#: src/wxmedit_frame.cpp:3173 src/wxmedit_frame.cpp:3179
 msgid "Has No Unicode BOM (Byte-Order Mark)"
 msgstr "Nie ma Unicode BOM (Byte-Order Mark)"
 
-#: src/wxmedit_frame.cpp:3352
+#: src/wxmedit_frame.cpp:3376
 msgid "Close all files in this foler and in all the subfolers:"
 msgstr "Zamknij wszystkie pliki w tym foler i we wszystkich subfolers"
 
-#: src/wxmedit_frame.cpp:3487
+#: src/wxmedit_frame.cpp:3511
 msgid ""
 "There was a problem previewing.\n"
 "Perhaps your current printer is not set correctly?"
@@ -3955,15 +3979,15 @@ msgstr ""
 "Wystąpił problem podczas przeglądania. \n"
 "Być może Twoja domyślna drukarka nie jest prawidłowo ustawiona?"
 
-#: src/wxmedit_frame.cpp:3487
+#: src/wxmedit_frame.cpp:3511
 msgid "Previewing"
 msgstr "Podgląd"
 
-#: src/wxmedit_frame.cpp:3491
+#: src/wxmedit_frame.cpp:3515
 msgid "wxDEdit Print Preview"
 msgstr "wxmedit Podgląd wydruku"
 
-#: src/wxmedit_frame.cpp:3516
+#: src/wxmedit_frame.cpp:3540
 msgid ""
 "There was a problem printing.\n"
 "Perhaps your current printer is not set correctly?"
@@ -3971,64 +3995,82 @@ msgstr ""
 "Wystąpił błąd podczas drukowania. \n"
 "Być może Twoja bieżąca drukarka nie jest prawidłowo ustawiona?"
 
-#: src/wxmedit_frame.cpp:3516
+#: src/wxmedit_frame.cpp:3540
 msgid "Printing"
 msgstr "Drukowanie"
 
-#: src/wxmedit_frame.cpp:3844 src/wxmedit_frame.cpp:3887
+#: src/wxmedit_frame.cpp:3868 src/wxmedit_frame.cpp:3911
 msgid "ASCII characters"
 msgstr "Znaki ASCII"
 
-#: src/wxmedit_frame.cpp:3844 src/wxmedit_frame.cpp:3887
+#: src/wxmedit_frame.cpp:3868 src/wxmedit_frame.cpp:3911
 msgid "Japanese characters"
 msgstr "Znaki japońskie"
 
-#: src/wxmedit_frame.cpp:3845 src/wxmedit_frame.cpp:3888
+#: src/wxmedit_frame.cpp:3869 src/wxmedit_frame.cpp:3912
 msgid "Korean characters"
 msgstr "Znaki koreańskie"
 
-#: src/wxmedit_frame.cpp:3845 src/wxmedit_frame.cpp:3888
+#: src/wxmedit_frame.cpp:3869 src/wxmedit_frame.cpp:3912
 msgid "other characters"
 msgstr "inne znaki"
 
-#: src/wxmedit_frame.cpp:3847 src/wxmedit_frame.cpp:3890
+#: src/wxmedit_frame.cpp:3871 src/wxmedit_frame.cpp:3914
 msgid "Choose the characters you want to convert:"
 msgstr "Wybierz znaki, które chcesz przekonwertować"
 
-#: src/wxmedit_frame.cpp:4107
+#: src/wxmedit_frame.cpp:4131
 msgid "Line Number: (you can input HexNumber: 0xNNN)"
 msgstr "Numer linii: (możesz wprowadzić heksadecymalnie: 0xNNN)"
 
-#: src/wxmedit_frame.cpp:4107
+#: src/wxmedit_frame.cpp:4131
 msgid "Go To Line"
 msgstr "Idź do linii"
 
-#: src/wxmedit_frame.cpp:4132
+#: src/wxmedit_frame.cpp:4156
 msgid "Position: (you can input HexNumber: 0xNNN)"
 msgstr "Pozycja: (możesz wprowadzić heksadecymalnie: 0xNNN)"
 
-#: src/wxmedit_frame.cpp:4132
+#: src/wxmedit_frame.cpp:4156
 msgid "Go To Position"
 msgstr "Idź do pozycji"
 
-#: src/wxmedit_frame.cpp:5051
+#: src/wxmedit_frame.cpp:4440
+msgid "All files (common.dic)"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:4445
+#, c-format
+msgid "Current syntax: %s (%s.dic)"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:4452
+#, fuzzy
+msgid "Which dictionary do you want to edit?"
+msgstr "Czy chcesz wczytać ponownie?"
+
+#: src/wxmedit_frame.cpp:4453
+msgid "Edit Dictionary for Completion"
+msgstr ""
+
+#: src/wxmedit_frame.cpp:5127
 msgid "A Cross-platform Text/Hex Editor"
 msgstr "Międzyplatformowy Tekst/Hex Edytor"
 
-#: src/wxmedit_frame.cpp:5053
+#: src/wxmedit_frame.cpp:5129
 #, c-format
 msgid "Based on %s (%s) and MadEdit by Alston Chen."
 msgstr ""
 
-#: src/wxmedit_frame.cpp:5055
+#: src/wxmedit_frame.cpp:5131
 msgid "Press OK to visit our HomePage."
 msgstr "Naciśnij OK, aby odwiedzić naszą stronę."
 
-#: src/wxmedit_frame.cpp:5057
+#: src/wxmedit_frame.cpp:5133
 msgid "wxDEdit, a Cross-platform Text/Hex Editor"
 msgstr "wxDEdit, Międzyplatformowy Tekst/Hex Edytor"
 
-#: src/wxmedit_frame.cpp:5060
+#: src/wxmedit_frame.cpp:5136
 msgid "Press OK to view the license online version.\n"
 msgstr "Naciśnij OK aby zobaczyć licencję on-line. \n"
 

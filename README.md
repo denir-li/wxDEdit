@@ -7,11 +7,13 @@ wxDEdit is a cross-platform text/hex editor written in C++ and wxWidgets. It is 
 wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wrap, a wide range of encodings, column mode, hex mode and more) and adds code folding, word auto-completion and highlighting of all search matches.
 
 - Homepage: <https://github.com/denir-li/wxDEdit>
-- Current version: **1.0**
+- Current version: **1.1**
 
 ## Contents
 
+- [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11)
 - [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10)
+- [Word completion](#word-completion)
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Portable builds](#portable-builds)
 - [Building from source](#building-from-source)
@@ -20,6 +22,19 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 - [License](#license)
 - [Authors](#authors)
 - [Links](#links)
+
+## What's new in wxDEdit 1.1
+
+1. **minicom runscript**: syntax highlighting and folding of `expect { … }` blocks. Files named `*.runscript` or `*.minicom`, or starting with `#!…/runscript`, use it.
+2. **More code folding**: Python (by indentation; triple-quoted strings fold as block comments) and JavaScript, e.g. [ScriptCommunicator](https://github.com/szieke/ScriptCommunicator_serial-terminal) scripts.
+3. **Word completion**
+   - The number of characters typed before the list pops up can be set in *Tools > Options > Edit* (1–10, default 3).
+   - Words of all open files are offered, not only those of the current file (can be turned off in Options).
+   - User dictionaries add your own words and phrases (see [Word completion](#word-completion)).
+4. **Dark is the default color scheme.** Syntaxes whose colors you have saved keep them. To return a syntax to the light colors, open *Tools > Syntax Highlighting Settings*, choose the syntax, load the scheme *Default*, and click OK. Keyword colors of the Dark scheme are now readable on its black background.
+5. **Fixes**
+   - A block comment starting with a quote (Python `"""`) was parsed as a string in the following lines.
+   - Under Linux, <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> (Unfold All) did not work and typed `)` instead.
 
 ## What's new in wxDEdit 1.0
 
@@ -46,6 +61,26 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 | `FoldFirstWordOnly=Yes` | Fold words count only as the first word of a line |
 | `FoldStatementStart=Yes` | Fold words count only at the start of a statement (e.g. after `;`, `&&`, `\|`) |
 | `FoldComment=Yes` | Multi-line block comments can be folded |
+| `FoldIndent=Yes` | Blocks are defined by indentation (Python): a line opens a block when the next code line is indented deeper |
+
+## Word completion
+
+The completion list offers, in this order of sources:
+
+1. words of the current file and of the other open files (words of 3 to 64 letters, digits or `_`);
+2. keywords of the current syntax;
+3. entries of the user dictionaries.
+
+The list pops up automatically after the set number of characters (*Edit > Auto-Complete While Typing* turns this on and off), or at any time with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.
+
+**User dictionaries** are UTF-8 text files with one word or phrase per line; lines starting with `#` are comments. Entries may contain other characters such as `.` or `(`, e.g. `scriptThread.appendTextToConsole`.
+
+| File | Used for |
+| --- | --- |
+| `common.dic` | all files |
+| `<syntax>.dic` | files of one syntax, named after the syntax file: `python.dic` for `syntax_python.syn`, `javascript.dic`, `minicom.dic`, `cpp.dic`… |
+
+*Edit > Edit Dictionary for Completion* creates and opens the dictionary of all files or of the current syntax; changes are used after saving. The files are kept in the `dict/` folder of the configuration folder (`~/.wxdedit/dict/` on Linux, `dict\` next to `wxdedit.exe` or in `%APPDATA%\wxdedit\` on Windows). Dictionaries in `dict/` next to the executable are also read.
 
 ## Keyboard shortcuts
 
@@ -69,8 +104,8 @@ Both portable builds keep `syntax/` and `locale/` next to the executable and nee
 
 | Package | Contents | Requirements |
 | --- | --- | --- |
-| `wxdedit-1.0-linux-x86_64.tar.xz` | `wxdedit` with ICU, wxWidgets and libstdc++ linked statically | x86-64 Linux with GTK 3 and a glibc not older than the build machine's |
-| `wxdedit-1.0-windows-x86_64.zip` | `wxdedit.exe` with ICU, wxWidgets, libcurl and the C++ runtime linked statically | 64-bit Windows; only system DLLs are used |
+| `wxdedit-1.1-linux-x86_64.tar.xz` | `wxdedit` with ICU, wxWidgets and libstdc++ linked statically | x86-64 Linux with GTK 3 and a glibc not older than the build machine's |
+| `wxdedit-1.1-windows-x86_64.zip` | `wxdedit.exe` with ICU, wxWidgets, libcurl and the C++ runtime linked statically | 64-bit Windows; only system DLLs are used |
 
 On Windows, settings are saved to `wxdedit.cfg` next to `wxdedit.exe` when that folder is writable, so the whole folder can be carried on a USB drive.
 
@@ -148,9 +183,10 @@ When wxDEdit quits, it saves its settings to:
 
 ## Version history
 
-**wxDEdit 1.0** — see [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10).
+- **wxDEdit 1.1**: see [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11).
+- **wxDEdit 1.0**: see [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10).
 
-wxDEdit 1.0 is based on wxMEdit 3.2. For the changes of wxMEdit and MadEdit, see [ChangeLog](ChangeLog).
+wxDEdit is based on wxMEdit 3.2. For the changes of wxMEdit and MadEdit, see [ChangeLog](ChangeLog).
 
 ## License
 

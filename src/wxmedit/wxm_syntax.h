@@ -203,10 +203,11 @@ public:
     bool                m_FoldFirstWordOnly;
     bool                m_FoldStatementStart;  // keywords only count at statement start (shell)
     bool                m_FoldComment;         // multi-line block comments are foldable
+    bool                m_FoldIndent;          // blocks are defined by indentation (Python)
 
     bool HasFolding() const
     {
-        return !m_FoldBraceOpen.empty() || !m_FoldOpen.empty() || m_FoldComment;
+        return !m_FoldBraceOpen.empty() || !m_FoldOpen.empty() || m_FoldComment || m_FoldIndent;
     }
     // scan one line (without strings/comments); net: depth change, minv: lowest depth reached (<=0)
     void ComputeFold(const UnicodeString &ustr, const MadLineState &state, int &net, int &minv);

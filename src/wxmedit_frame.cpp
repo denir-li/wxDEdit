@@ -43,6 +43,8 @@
 #include <wx/tokenzr.h>
 #include <wx/fontenum.h>
 #include <wx/filename.h>
+#include <wx/file.h>
+#include <wx/choicdlg.h>
 #include <wx/fontdlg.h>
 #include <wx/textdlg.h>
 #include <wx/msgdlg.h>
@@ -1041,6 +1043,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_MENU(menuCompleteWord, MadEditFrame::OnEditCompleteWord)
 	EVT_MENU(menuAutoCompletion, MadEditFrame::OnEditAutoCompletion)
 	EVT_UPDATE_UI(menuAutoCompletion, MadEditFrame::OnUpdateUI_MenuEditAutoCompletion)
+	EVT_MENU(menuEditCompletionDictionary, MadEditFrame::OnEditCompletionDictionary)
 	EVT_MENU(menuFoldAll, MadEditFrame::OnViewFoldAll)
 	EVT_MENU(menuUnfoldAll, MadEditFrame::OnViewUnfoldAll)
 	EVT_MENU(menuShowEndOfLine, MadEditFrame::OnViewShowEndOfLine)
@@ -1159,7 +1162,8 @@ CommandData CommandTable[]=
     { 0,                1, menuInsertEnumeration,        wxT("menuInsertEnumeration"),        _("Insert &Ordered Sequence..."),             wxT("Shift-Alt-N"),  wxITEM_NORMAL,    olist_xpm_idx,     0,                     _("Insert ordered sequence with certain format in specified numbering system")},
     { 0,                1, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0},
     { 0,                1, menuCompleteWord,             wxT("menuCompleteWord"),             _("Co&mplete Word"),                          wxT("Ctrl-RETURN"),  wxITEM_NORMAL,    -1,                0,                     _("Show the word completion list (words in the file and syntax keywords)")},
-    { 0,                1, menuAutoCompletion,           wxT("menuAutoCompletion"),           _("Auto-Complete While T&yping"),             wxT(""),             wxITEM_CHECK,     -1,                0,                     _("Show the word completion list automatically after typing 3 characters")},
+    { 0,                1, menuAutoCompletion,           wxT("menuAutoCompletion"),           _("Auto-Complete While T&yping"),             wxT(""),             wxITEM_CHECK,     -1,                0,                     _("Show the word completion list automatically while typing (the number of characters is set in Options)")},
+    { 0,                1, menuEditCompletionDictionary, wxT("menuEditCompletionDictionary"), _("Edit Dictionary &for Completion..."),          wxT(""),             wxITEM_NORMAL,    -1,                0,                     _("Edit the user dictionary of word completion for all files or for the current syntax")},
 
     { 0,                1, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0 },
     { 0,                1, menuColumn,                   wxT("menuColumn"),                   _("Colum&n"),                                  0,                   wxITEM_NORMAL,    -1,                &g_Menu_Edit_Column,   0 },
@@ -1581,6 +1585,17 @@ MadEditFrame::MadEditFrame( wxWindow *parent, wxWindowID id, const wxString &tit
     xm::EncodingManager::Instance().InitEncodings();
 
     MadSyntax::SetAttributeFilePath(wxm::AppPath::Instance().HomeDir() + wxT("syntax/"));
+
+    // user dictionaries of word completion
+    MadEdit::SetACUserDictionaryPath(wxm::AppPath::Instance().HomeDir() + wxT("dict/"));
+    MadEdit::AddACDictionaryPath(wxm::AppPath::Instance().AppDir() + wxT("dict/"));
+#if defined(__WXGTK__)
+    #if defined (DATA_DIR)
+    MadEdit::AddACDictionaryPath(wxT(DATA_DIR"/wxdedit/dict/"));
+    #else
+    MadEdit::AddACDictionaryPath(wxT("/usr/share/wxdedit/dict/"));
+    #endif
+#endif
 
 #if defined(__WXMSW__)
     MadSyntax::AddSyntaxFilesPath(wxm::AppPath::Instance().AppDir() + wxT("syntax/"));
@@ -2037,6 +2052,10 @@ void MadEditFrame::CreateGUIControls()
     // information window
     int infoW = 300, infoH = 130;
     m_Config->Read(wxT("/wxMEdit/AutoCompletion"), &MadEdit::ms_AutoCompletion, true);
+    m_Config->Read(wxT("/wxMEdit/AutoCompletionMinChars"), &MadEdit::ms_ACMinChars, 3);
+    if (MadEdit::ms_ACMinChars < 1 || MadEdit::ms_ACMinChars > 10)
+        MadEdit::ms_ACMinChars = 3;
+    m_Config->Read(wxT("/wxMEdit/AutoCompletionAllFiles"), &MadEdit::ms_ACAllDocuments, true);
     m_Config->Read(wxT("/wxMEdit/InfoWindowWidth"), &infoW);
     m_Config->Read(wxT("/wxMEdit/InfoWindowHeight"), &infoH);
     wxSize nbsize(infoW, infoH);
@@ -4414,6 +4433,49 @@ void MadEditFrame::OnUpdateUI_MenuEditAutoCompletion(wxUpdateUIEvent& event)
 {
     event.Check(MadEdit::ms_AutoCompletion);
 }
+void MadEditFrame::OnEditCompletionDictionary(wxCommandEvent& event)
+{
+    wxArrayString choices;
+    wxArrayString names;
+    choices.Add(_("All files (common.dic)"));
+    names.Add(wxT("common"));
+    if (g_active_wxmedit != nullptr)
+    {
+        wxString name = g_active_wxmedit->ACDictionaryName();
+        choices.Add(wxString::Format(_("Current syntax: %s (%s.dic)"), g_active_wxmedit->GetSyntaxTitle(), name));
+        names.Add(name);
+    }
+
+    int sel = 0;
+    if (choices.GetCount() > 1)
+    {
+        wxSingleChoiceDialog dlg(this, _("Which dictionary do you want to edit?"),
+                                 _("Edit Dictionary for Completion"), choices);
+        dlg.SetSelection(int(choices.GetCount()) - 1);
+        if (dlg.ShowModal() != wxID_OK)
+            return;
+        sel = dlg.GetSelection();
+    }
+
+    wxString dir = MadEdit::GetACUserDictionaryPath();
+    if (!wxDirExists(dir))
+        wxFileName::Mkdir(dir, 0777, wxPATH_MKDIR_FULL);
+    wxString file = dir + names[sel] + wxT(".dic");
+    if (!wxFileExists(file))
+    {
+        wxFile f;
+        if (f.Create(file))
+        {
+            wxString header;
+            header << wxT("# wxDEdit word completion dictionary (UTF-8)\n")
+                   << wxT("# One word or phrase per line; lines starting with # are comments.\n")
+                   << wxT("# common.dic is used for all files, <syntax>.dic for one syntax (e.g. python.dic).\n")
+                   << wxT("# Changes are used after saving this file.\n");
+            f.Write(header, wxConvUTF8);
+        }
+    }
+    OpenFile(file, false);
+}
 void MadEditFrame::OnViewToggleFold(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr)
@@ -4571,6 +4633,15 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 
         acp=g_OptionsDialog->WxCheckBoxAutoCompletePair->GetValue();
         m_Config->Write(wxT("AutoCompletePair"), acp);
+
+        MadEdit::ms_AutoCompletion = g_OptionsDialog->WxCheckBoxAutoCompletion->GetValue();
+        m_Config->Write(wxT("AutoCompletion"), MadEdit::ms_AutoCompletion);
+        MadEdit::ms_ACMinChars = g_OptionsDialog->WxSpinCtrlACMinChars->GetValue();
+        m_Config->Write(wxT("AutoCompletionMinChars"), (long)MadEdit::ms_ACMinChars);
+        MadEdit::ms_ACAllDocuments = g_OptionsDialog->WxCheckBoxACAllFiles->GetValue();
+        m_Config->Write(wxT("AutoCompletionAllFiles"), MadEdit::ms_ACAllDocuments);
+        if (!MadEdit::ms_AutoCompletion && g_active_wxmedit != nullptr)
+            g_active_wxmedit->ACHide();
 
         msc=g_OptionsDialog->WxCheckBoxMouseSelectToCopy->GetValue();
         m_Config->Write(wxT("MouseSelectToCopy"), msc);

@@ -3,7 +3,7 @@ Title=Python
 CaseSensitive=Yes
 Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
 LineComment=#
-BlockComment=
+BlockComment=""" """ ''' '''
 EscapeChar=\
 StringChar="'
 DirectiveLeading=
@@ -13,6 +13,9 @@ IndentChar=:
 UnindentChar=
 BracePair=( ) { } [ ]
 AutoCompletePair=() [] {} "" ''
+
+FoldIndent=Yes
+FoldComment=Yes
 
 # System Predefined Color & Style
 TextColor=Black

@@ -4,14 +4,16 @@
 
 wxDEdit 是以 C++ 與 wxWidgets 撰寫的跨平台文字／十六進位編輯器，分支自 [wxMEdit](https://wxmedit.github.io/) 3.2，而 wxMEdit 是 [MadEdit](https://sourceforge.net/projects/madedit/) 的改良版。
 
-wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行、多種編碼、欄模式、十六進位模式等），並新增程式碼摺疊、單字自動完成，以及標示所有搜尋結果等功能。
+wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行、多種編碼、欄模式、十六進位模式等），並新增程式碼摺疊、單字自動補齊，以及標示所有搜尋結果等功能。
 
 - 首頁：<https://github.com/denir-li/wxDEdit>
-- 目前版本：**1.0**
+- 目前版本：**1.1**
 
 ## 目錄
 
+- [wxDEdit 1.1 新功能](#wxdedit-11-新功能)
 - [wxDEdit 1.0 新功能](#wxdedit-10-新功能)
+- [單字自動補齊](#單字自動補齊)
 - [鍵盤快速鍵](#鍵盤快速鍵)
 - [免安裝版](#免安裝版)
 - [從原始碼編譯](#從原始碼編譯)
@@ -21,10 +23,23 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 - [作者](#作者)
 - [相關連結](#相關連結)
 
+## wxDEdit 1.1 新功能
+
+1. **minicom runscript**：支援語法高亮，並可摺疊 `expect { … }` 區塊。檔名為 `*.runscript`、`*.minicom`，或第一行為 `#!…/runscript` 的檔案會自動套用。
+2. **更多語言的程式碼摺疊**：Python（依縮排摺疊；三引號字串視為區塊註解，也可摺疊）與 JavaScript，例如 [ScriptCommunicator](https://github.com/szieke/ScriptCommunicator_serial-terminal) 的腳本。
+3. **單字自動補齊**
+   - 可在「工具 > 選項 > 編輯」設定輸入幾個字元後才跳出候選列表（1–10，預設為 3）。
+   - 候選字涵蓋所有開啟中的檔案，而不只是目前的檔案（可在選項中關閉）。
+   - 可用使用者字典加入自訂的常用字詞（見[單字自動補齊](#單字自動補齊)）。
+4. **預設配色改為 Dark。** 已儲存過配色的語法維持原設定。若想讓某個語法恢復淺色配色，請開啟「工具 > 語法高亮度設定」，選擇該語法後載入 *Default* 配色，再按「確認」。Dark 配色中原本在黑底上看不清楚的關鍵字顏色也一併調整。
+5. **問題修正**
+   - 以引號開頭的區塊註解（Python 的 `"""`）會讓後續幾行被誤判為字串。
+   - Linux 上按 <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd>（全部展開）沒有作用，反而輸入了 `)`。
+
 ## wxDEdit 1.0 新功能
 
 1. **程式碼摺疊**：支援 C/C++、Java、Shell、DOS 批次檔、UEFI Shell（`.nsh`）、Tera Term 巨集（`.ttl`）與 Procomm Plus ASPECT（`.was`）。摺疊規則定義在語法檔中（見下表），不必修改程式即可為其他語言加上摺疊。
-2. **單字自動完成**：以目前檔案中的單字與該語法的關鍵字為候選，輸入 3 個字元後自動跳出清單。
+2. **單字自動補齊**：以目前檔案中的單字與該語法的關鍵字為候選，輸入 3 個字元後自動跳出候選列表。
 3. **標示所有搜尋結果**：與 gedit 一樣，標示出所有符合搜尋文字之處。
 4. **新增語法檔**：Markdown、JSON、UEFI Shell Script、Tera Term 巨集、Procomm Plus ASPECT。
 5. **新名稱與新圖示**：設定改存於 `~/.wxdedit/`（Linux）或 `%APPDATA%\wxdedit\`（Windows），與 wxMEdit 分開。
@@ -46,6 +61,26 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 | `FoldFirstWordOnly=Yes` | 摺疊關鍵字必須是該行的第一個單字才算數 |
 | `FoldStatementStart=Yes` | 摺疊關鍵字必須位於敘述開頭才算數（例如 `;`、`&&`、`\|` 之後） |
 | `FoldComment=Yes` | 可摺疊多行的區塊註解 |
+| `FoldIndent=Yes` | 依縮排決定區塊（Python）：下一行程式碼縮排較深時，該行即為區塊開頭 |
+
+## 單字自動補齊
+
+候選列表的字詞來源依序為：
+
+1. 目前檔案與其他開啟中檔案裡的單字（由英數字或 `_` 組成、長度 3 到 64 的單字）；
+2. 目前語法的關鍵字；
+3. 使用者字典中的字詞。
+
+輸入的字元數達到設定值時會自動跳出候選列表（可用「編輯 > 輸入時自動補齊」開關），也可隨時按 <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 叫出。
+
+**使用者字典**為 UTF-8 文字檔，每行一個單字或片語，以 `#` 開頭的行為註解。字詞中可包含 `.`、`(` 等其他字元，例如 `scriptThread.appendTextToConsole`。
+
+| 檔案 | 適用範圍 |
+| --- | --- |
+| `common.dic` | 所有檔案 |
+| `<語法>.dic` | 單一語法的檔案，依語法檔命名：`syntax_python.syn` 對應 `python.dic`，其他如 `javascript.dic`、`minicom.dic`、`cpp.dic`… |
+
+「編輯 > 編輯自動補齊字典」可建立並開啟「所有檔案」或「目前語法」的字典，存檔後即生效。字典放在設定資料夾的 `dict/` 子資料夾中（Linux 為 `~/.wxdedit/dict/`；Windows 為 `wxdedit.exe` 旁或 `%APPDATA%\wxdedit\` 中的 `dict\`）。執行檔旁 `dict/` 資料夾中的字典也會一併讀取。
 
 ## 鍵盤快速鍵
 
@@ -56,10 +91,10 @@ wxDEdit 新增的快速鍵：
 | <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> | 切換游標所在處的摺疊（「檢視」選單） |
 | <kbd>Alt</kbd>+<kbd>0</kbd> | 全部摺疊（「檢視」選單） |
 | <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> | 全部展開（「檢視」選單） |
-| <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | 自動完成單字（「編輯」選單） |
-| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | 自動完成單字（可能會被輸入法佔用） |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | 補齊字詞（「編輯」選單） |
+| <kbd>Ctrl</kbd>+<kbd>Space</kbd> | 補齊字詞（可能會被輸入法佔用） |
 
-在自動完成清單中，以 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> 選擇，<kbd>Enter</kbd> 或 <kbd>Tab</kbd> 確認，<kbd>Esc</kbd> 取消。
+在補齊候選列表中，以 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> 選擇，<kbd>Enter</kbd> 或 <kbd>Tab</kbd> 確認，<kbd>Esc</kbd> 取消。
 
 承襲自 wxMEdit 的快速鍵請參考 [Keyboard shortcuts change in wxMEdit 3.2](https://github.com/wxMEdit/wxMEdit/wiki/Keyboard-shortcuts-change-in-wxMEdit-3.2)。
 
@@ -69,8 +104,8 @@ wxDEdit 新增的快速鍵：
 
 | 檔案 | 內容 | 執行需求 |
 | --- | --- | --- |
-| `wxdedit-1.0-linux-x86_64.tar.xz` | 靜態連結 ICU、wxWidgets、libstdc++ 的 `wxdedit` | x86-64 Linux，需有 GTK 3，且 glibc 版本不低於編譯機器 |
-| `wxdedit-1.0-windows-x86_64.zip` | 靜態連結 ICU、wxWidgets、libcurl 與 C++ runtime 的 `wxdedit.exe` | 64 位元 Windows，只使用系統內建的 DLL |
+| `wxdedit-1.1-linux-x86_64.tar.xz` | 靜態連結 ICU、wxWidgets、libstdc++ 的 `wxdedit` | x86-64 Linux，需有 GTK 3，且 glibc 版本不低於編譯機器 |
+| `wxdedit-1.1-windows-x86_64.zip` | 靜態連結 ICU、wxWidgets、libcurl 與 C++ runtime 的 `wxdedit.exe` | 64 位元 Windows，只使用系統內建的 DLL |
 
 在 Windows 上，若 `wxdedit.exe` 所在資料夾可寫入，設定會存成同一資料夾中的 `wxdedit.cfg`，整個資料夾可直接放進隨身碟帶著走。
 
@@ -148,9 +183,10 @@ wxDEdit 結束時會將設定儲存至：
 
 ## 版本歷程
 
-**wxDEdit 1.0**：見 [wxDEdit 1.0 新功能](#wxdedit-10-新功能)。
+- **wxDEdit 1.1**：見 [wxDEdit 1.1 新功能](#wxdedit-11-新功能)。
+- **wxDEdit 1.0**：見 [wxDEdit 1.0 新功能](#wxdedit-10-新功能)。
 
-wxDEdit 1.0 以 wxMEdit 3.2 為基礎。wxMEdit 與 MadEdit 的修改紀錄請見 [ChangeLog](ChangeLog)。
+wxDEdit 以 wxMEdit 3.2 為基礎。wxMEdit 與 MadEdit 的修改紀錄請見 [ChangeLog](ChangeLog)。
 
 ## 授權條款
 
