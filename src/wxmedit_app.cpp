@@ -91,6 +91,37 @@ extern const size_t g_LanguageCount = sizeof(g_LanguageValue)/sizeof(int);
 
 #ifdef __WXGTK__
 
+// User interface theme: 0 = follow the system, 1 = light, 2 = dark (default, like the editor).
+// Must be applied before any window is created.
+static void ApplyGtkUITheme(long theme)
+{
+    if (theme != 1 && theme != 2)
+        return;
+
+    GtkSettings* settings = gtk_settings_get_default();
+    if (settings == nullptr)
+        return;
+
+    // use the base theme ("Yaru-dark" -> "Yaru") and choose its variant
+    gchar* name = nullptr;
+    g_object_get(settings, "gtk-theme-name", &name, nullptr);
+    if (name != nullptr)
+    {
+        wxString base = wxString::FromUTF8(name);
+        g_free(name);
+        static const wxChar* suffixes[] = { wxT("-dark"), wxT("-Dark"), wxT("_dark"), wxT(":dark") };
+        for (size_t i = 0; i < WXSIZEOF(suffixes); ++i)
+        {
+            if (base.EndsWith(suffixes[i], &base))
+            {
+                g_object_set(settings, "gtk-theme-name", (const char*)base.utf8_str(), nullptr);
+                break;
+            }
+        }
+    }
+    g_object_set(settings, "gtk-application-prefer-dark-theme", theme == 2 ? TRUE : FALSE, nullptr);
+}
+
 GApplication *g_app;
 
 void on_activate(GApplication* application)
@@ -290,6 +321,12 @@ bool MadEditApp::OnInit()
     }
 #endif
 
+
+#ifdef __WXGTK__
+    long uitheme = 2;
+    cfg->Read(wxT("/wxMEdit/UITheme"), &uitheme, 2);
+    ApplyGtkUITheme(uitheme);
+#endif
 
     // init locale
     wxString strlang;

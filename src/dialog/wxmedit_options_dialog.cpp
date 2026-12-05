@@ -388,6 +388,17 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	StaticText16 = new wxStaticText(Panel1, ID_STATICTEXT16, _("Language of User Interface (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT16"));
 	BoxSizer27->Add(StaticText16, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer41->Add(BoxSizer27, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
+	wxBoxSizer* BoxSizerUITheme = new wxBoxSizer(wxHORIZONTAL);
+	wxString uithemes[] = { _("Follow the system"), _("Light"), _("Dark") };
+	WxChoiceUITheme = new wxChoice(Panel1, wxID_ANY, wxDefaultPosition, wxDefaultSize, 3, uithemes, 0, wxDefaultValidator, _T("ID_WXCHOICEUITHEME"));
+	BoxSizerUITheme->Add(WxChoiceUITheme, 0, wxALIGN_CENTER_VERTICAL, 0);
+	wxStaticText* StaticTextUITheme = new wxStaticText(Panel1, wxID_ANY, _("Theme of User Interface (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXTUITHEME"));
+	BoxSizerUITheme->Add(StaticTextUITheme, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer41->Add(BoxSizerUITheme, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
+#ifndef __WXGTK__
+	// only GTK provides light/dark variants of the native controls
+	BoxSizer41->Hide(BoxSizerUITheme, true);
+#endif
 	BoxSizer40 = new wxBoxSizer(wxHORIZONTAL);
 	WxComboBoxForceEncoding = new wxComboBox(Panel1, ID_WXCOMBOBOXFORCEENCODING, wxEmptyString, wxDefaultPosition, wxDefaultSize, 0, 0, wxCB_READONLY|wxCB_DROPDOWN, wxDefaultValidator, _T("ID_WXCOMBOBOXFORCEENCODING"));
 	WxComboBoxForceEncoding->Disable();
@@ -969,6 +980,9 @@ void WXMEditOptionsDialog::LoadOptions(void)
 	if (ss.IsEmpty())
 		ss=_("System Default");
 	WxComboBoxLanguage->SetValue(ss);
+
+	cfg->Read(wxT("UITheme"), &ll, 2);
+	WxChoiceUITheme->SetSelection(int(ll < 0 || ll > 2 ? 2 : ll));
 
 	cfg->Read(wxT("UseForceEncoding"), &bb, false);
 	WxCheckBoxForceEncoding->SetValue(bb);

@@ -21,6 +21,7 @@
 #include <wx/button.h>
 #include <wx/checkbox.h>
 #include <wx/combobox.h>
+#include <wx/choice.h>
 #include <wx/dialog.h>
 #include <wx/listbox.h>
 #include <wx/menu.h>
@@ -106,6 +107,7 @@ class WXMEditOptionsDialog: public wxDialogWrapper
 		wxComboBox* WxComboBoxEncoding;
 		wxComboBox* WxComboBoxForceEncoding;
 		wxComboBox* WxComboBoxLanguage;
+		wxChoice* WxChoiceUITheme;
 		wxComboBox* WxComboBoxPasteAsHexString;
 		wxComboBox* WxComboBoxUpdatesCheckingPeriod;
 		wxListBox* WxListBoxKeys;

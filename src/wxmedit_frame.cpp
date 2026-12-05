@@ -1571,6 +1571,57 @@ void LoadDefaultSettings(wxConfigBase *m_Config)
 }
 
 
+
+// Tabs of wxAuiSimpleTabArt are drawn with a hard-coded white active tab, black text and
+// black buttons. Under a dark theme, use the colors of the theme instead.
+class WXMTabArt : public wxAuiSimpleTabArt
+{
+public:
+    WXMTabArt()
+    {
+        const wxColour win = wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW);
+        m_dark = (win.Red() * 299 + win.Green() * 587 + win.Blue() * 114) / 1000 < 128;
+        if (!m_dark)
+            return;
+
+        m_text = wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT);
+        SetActiveColour(win.ChangeLightness(130));
+        Recolor(m_activeCloseBmp);
+        Recolor(m_activeLeftBmp);
+        Recolor(m_activeRightBmp);
+        Recolor(m_activeWindowListBmp);
+    }
+
+    virtual wxAuiTabArt* Clone() wxOVERRIDE
+    {
+        return new WXMTabArt(*this);
+    }
+
+    bool IsDark() const { return m_dark; }
+
+    virtual void DrawTab(wxDC& dc, wxWindow* wnd, const wxAuiNotebookPage& pane, const wxRect& inRect,
+                         int closeButtonState, wxRect* outTabRect, wxRect* outButtonRect, int* xExtent) wxOVERRIDE
+    {
+        if (m_dark)
+            dc.SetTextForeground(m_text);
+        wxAuiSimpleTabArt::DrawTab(dc, wnd, pane, inRect, closeButtonState, outTabRect, outButtonRect, xExtent);
+    }
+
+private:
+    void Recolor(wxBitmapBundle& bundle)
+    {
+        wxBitmap bmp = bundle.GetBitmap(wxSize(16, 16));
+        if (!bmp.IsOk())
+            return;
+        wxImage img = bmp.ConvertToImage();
+        img.Replace(0, 0, 0, m_text.Red(), m_text.Green(), m_text.Blue());
+        bundle = wxBitmapBundle(wxBitmap(img));
+    }
+
+    bool m_dark = false;
+    wxColour m_text;
+};
+
 MadEditFrame::MadEditFrame( wxWindow *parent, wxWindowID id, const wxString &title, const wxPoint &position, const wxSize& size, long style )
     : wxFrame( parent, id, title, position, size, style)
 {
@@ -1724,7 +1775,7 @@ void MadEditFrame::CreateGUIControls()
     m_Notebook = new wxMadAuiNotebook(this, ID_NOTEBOOK, wxPoint(0, 38),wxSize(392, 320), wxWANTS_CHARS |wxAUI_NB_TOP|wxAUI_NB_TAB_SPLIT|wxAUI_NB_TAB_MOVE|wxAUI_NB_SCROLL_BUTTONS|wxAUI_NB_WINDOWLIST_BUTTON|wxAUI_NB_CLOSE_ON_ACTIVE_TAB);
     m_Notebook->wxControl::SetWindowStyleFlag(m_Notebook->wxControl::GetWindowStyleFlag() & ~wxTAB_TRAVERSAL);
     m_Notebook->SetDropTarget(new DnDFile());
-    m_Notebook->SetArtProvider(new wxAuiSimpleTabArt);
+    m_Notebook->SetArtProvider(new WXMTabArt);
 
     WxMenuBar1 = new wxMenuBar();
     this->SetMenuBar(WxMenuBar1);
@@ -2060,6 +2111,13 @@ void MadEditFrame::CreateGUIControls()
     m_Config->Read(wxT("/wxMEdit/InfoWindowHeight"), &infoH);
     wxSize nbsize(infoW, infoH);
     m_InfoNotebook = new wxAuiNotebook(this, ID_OUTPUTNOTEBOOK, wxDefaultPosition, nbsize, wxAUI_NB_TOP|wxAUI_NB_SCROLL_BUTTONS);
+    {
+        WXMTabArt* infoart = new WXMTabArt;
+        if (infoart->IsDark())
+            m_InfoNotebook->SetArtProvider(infoart);
+        else
+            delete infoart;
+    }
 
     m_FindInFilesResults = new wxTreeCtrl(m_InfoNotebook, ID_FINDINFILESRESULTS, wxDefaultPosition, wxSize(infoW,4), wxTR_DEFAULT_STYLE|wxTR_HIDE_ROOT);
     m_FindInFilesResults->AddRoot(wxT("Root"));
@@ -4579,6 +4637,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
         m_Config->Write(wxT("CheckPrereleaseUpdates"), wxm::g_check_prerelease);
 
         m_Config->Write(wxT("Language"), g_OptionsDialog->GetSelectedLanguage());
+        m_Config->Write(wxT("UITheme"), (long)g_OptionsDialog->WxChoiceUITheme->GetSelection());
 
         m_Config->Write(wxT("UseForceEncoding"), g_OptionsDialog->UseForceEncoding());
         m_Config->Write(wxT("ForceEncoding"), g_OptionsDialog->GetSelectedForceEncoding());
