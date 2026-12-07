@@ -1188,7 +1188,7 @@ void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::
     if (state.LineComment == 0)
     {
         // check EscapeChar
-        if (uc == m_Syntax->nw_EscapeChar)
+        if (uc == m_Syntax->nw_EscapeChar && (m_Syntax->m_EscapeInString || state.StringId == 0))
         {
             if (ucqueue.size() == 1)
                 NextUChar(ucqueue);

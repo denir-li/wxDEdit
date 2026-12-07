@@ -637,6 +637,11 @@ void MadSyntax::ParseSyntax(const wxString &filename)
             if(!m_EscapeChar.IsEmpty())
                 nw_EscapeChar = m_EscapeChar[0];
         }
+        else if(entry == wxT("escapecharinstring"))
+        {
+            if(value.Lower() == wxT("no"))
+                m_EscapeInString=false;
+        }
         else if(entry == wxT("stringchar"))
         {
             wxStringTokenizer tkz(value);
@@ -1074,6 +1079,7 @@ void MadSyntax::Reset()
 
     m_LineCommentAtBOL=false;
     m_LineCommentIndented=false;
+    m_EscapeInString=true;
     m_DirectiveLeadingAtBOL=false;
 
     m_FoldBraceOpen.clear();
@@ -1577,7 +1583,7 @@ int MadSyntax::NextWord(int &wordwidth)
                     if(m_CheckState && firstuc < 0x100)
                     {
                         // check EscapeChar
-                        if(firstuc == nw_EscapeChar)
+                        if(firstuc == nw_EscapeChar && (m_EscapeInString || nw_State.stringid == 0))
                         {
                             nw_MadLines->NextUChar(nw_ucqueue);
                             idx = (int)nw_FirstIndex + 1;
@@ -2547,7 +2553,7 @@ void MadSyntax::ComputeFold(const UnicodeString &ustr, const MadLineState &state
         }
         if(instring)
         {
-            if(c == nw_EscapeChar) i += 2;
+            if(c == nw_EscapeChar && m_EscapeInString) i += 2;
             else
             {
                 if(instring <= m_StringChar.Len() && c == (ucs4_t)wxUniChar(m_StringChar[instring-1]).GetValue())

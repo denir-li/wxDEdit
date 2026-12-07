@@ -3,10 +3,12 @@
 # - Lines starting with '>' (block quotes) are shown as Comment
 # - ``` / ~~~ fenced code blocks and <!-- --> are shown as Block Comment
 # - `inline code` is shown as String
+#   (a backslash does not escape inside code spans, e.g. `C:\dir\`)
 Title=Markdown
 CaseSensitive=No
 Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
 EscapeChar=\
+EscapeCharInString=No
 StringChar=`
 DirectiveLeading=#
 DirectiveLeadingAtBOL=Yes

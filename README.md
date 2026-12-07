@@ -36,6 +36,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 6. **Fixes**
    - A block comment starting with a quote (Python `"""`) was parsed as a string in the following lines.
    - Under Linux, <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> (Unfold All) did not work and typed `)` instead.
+   - Markdown: a backslash at the end of inline code (e.g. `C:\dir\`) made the rest of the file look like code.
 
 ## What's new in wxDEdit 1.0
 

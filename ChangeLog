@@ -16,6 +16,7 @@
 	 8. the default tab and indent widths are 4 columns (were 8).
 	 9. fixed that a block comment starting with a string character (Python """) was parsed as a string in the next lines.
 	10. fixed that Shift+Alt+0 (Unfold All) did not work and typed ")" under Linux; Shift+Alt+<key> no longer types characters there.
+	11. Markdown: a backslash at the end of an inline code span (e.g. `C:\dir\`) no longer escapes the closing backtick; new syntax option EscapeCharInString=No.
 
 2026-12-04 16:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 
