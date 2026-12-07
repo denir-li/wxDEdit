@@ -81,7 +81,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 | `common.dic` | 所有檔案 |
 | `<語法>.dic` | 單一語法的檔案，依語法檔命名：`syntax_python.syn` 對應 `python.dic`，其他如 `javascript.dic`、`minicom.dic`、`cpp.dic`… |
 
-「編輯 > 編輯自動補齊字典」可建立並開啟「所有檔案」或「目前語法」的字典，存檔後即生效。字典放在設定資料夾的 `dict/` 子資料夾中（Linux 為 `~/.wxdedit/dict/`；Windows 為 `wxdedit.exe` 旁或 `%APPDATA%\wxdedit\` 中的 `dict\`）。執行檔旁 `dict/` 資料夾中的字典也會一併讀取。
+「編輯 > 編輯自動補齊字典」可建立並開啟「所有檔案」或「目前語法」的字典，存檔後即生效。`.dic` 檔會套用「自動補齊字典」語法，以不同顏色標示註解。字典放在設定資料夾的 `dict/` 子資料夾中（Linux 為 `~/.wxdedit/dict/`；Windows 為 `wxdedit.exe` 旁或 `%APPDATA%\wxdedit\` 中的 `dict\`）。執行檔旁 `dict/` 資料夾中的字典也會一併讀取。
 
 ## 鍵盤快速鍵
 

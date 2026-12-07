@@ -15,6 +15,7 @@ syntax_DATA =	extension.list \
 	syntax_cpp.syn \
 	syntax_csharp.syn \
 	syntax_css.syn \
+	syntax_dic.syn \
 	syntax_diff.syn \
 	syntax_d.syn \
 	syntax_fortran.syn \

@@ -180,6 +180,7 @@ public:
     vector < std::vector < int > >m_BlockCommentInRange;
 
     bool                m_LineCommentAtBOL; // for diff/patch syntax
+    bool                m_LineCommentIndented; // LineCommentAtBOL=Indented: spaces before are allowed
     bool                m_DirectiveLeadingAtBOL;
 
     vector < MadSyntaxRange > m_CustomRange; // user defined ranges

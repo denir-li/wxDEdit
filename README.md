@@ -81,7 +81,7 @@ The list pops up automatically after the set number of characters (*Edit > Auto-
 | `common.dic` | all files |
 | `<syntax>.dic` | files of one syntax, named after the syntax file: `python.dic` for `syntax_python.syn`, `javascript.dic`, `minicom.dic`, `cpp.dic`… |
 
-*Edit > Edit Dictionary for Completion* creates and opens the dictionary of all files or of the current syntax; changes are used after saving. The files are kept in the `dict/` folder of the configuration folder (`~/.wxdedit/dict/` on Linux, `dict\` next to `wxdedit.exe` or in `%APPDATA%\wxdedit\` on Windows). Dictionaries in `dict/` next to the executable are also read.
+*Edit > Edit Dictionary for Completion* creates and opens the dictionary of all files or of the current syntax; changes are used after saving. `.dic` files are shown with the *Completion Dictionary* syntax, which highlights the comments. The files are kept in the `dict/` folder of the configuration folder (`~/.wxdedit/dict/` on Linux, `dict\` next to `wxdedit.exe` or in `%APPDATA%\wxdedit\` on Windows). Dictionaries in `dict/` next to the executable are also read.
 
 ## Keyboard shortcuts
 

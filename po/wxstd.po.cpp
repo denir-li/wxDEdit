@@ -232,5 +232,6 @@ _("VHDL");
 _("Visual Basic");
 _("Windows Registry File");
 _("wxDEdit Syntax");
+_("Completion Dictionary");
 _("x86 Assembly");
 _("XML");

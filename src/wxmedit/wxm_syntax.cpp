@@ -806,6 +806,8 @@ void MadSyntax::ParseSyntax(const wxString &filename)
         {
             if(value.Lower() == wxT("yes"))
                 m_LineCommentAtBOL=true;
+            else if(value.Lower() == wxT("indented"))    // only spaces/tabs before the comment
+                m_LineCommentAtBOL=m_LineCommentIndented=true;
         }
         else if(entry == wxT("blockcomment"))
         {
@@ -1071,6 +1073,7 @@ void MadSyntax::Reset()
     m_BlockCommentInRange.clear();
 
     m_LineCommentAtBOL=false;
+    m_LineCommentIndented=false;
     m_DirectiveLeadingAtBOL=false;
 
     m_FoldBraceOpen.clear();
@@ -1692,7 +1695,7 @@ int MadSyntax::NextWord(int &wordwidth)
                         }
 
                         // check Line Comment On
-                        if(!m_LineCommentAtBOL||nw_BeginOfLine)
+                        if(!m_LineCommentAtBOL||nw_BeginOfLine||(m_LineCommentIndented&&nw_NotSpaceCount==1))
                         {
                             if(!m_LineComment.empty())
                             {

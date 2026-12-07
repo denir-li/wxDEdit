@@ -135,3 +135,4 @@ nsh	syntax_nsh.syn
 
 runscript	syntax_minicom.syn
 minicom	syntax_minicom.syn
+dic	syntax_dic.syn
