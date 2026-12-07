@@ -965,8 +965,8 @@ MadEdit::MadEdit(wxm::ConfigWriter* cfg_writer, wxWindow* parent, wxWindowID id,
     m_MaxWidth=m_MaxHeight=0;
 
     m_HasTab=false;
-    m_Config->Read(wxT("TabColumns"), &m_TabColumns, 8);
-    m_Config->Read(wxT("IndentColumns"), &m_IndentColumns, 8);
+    m_Config->Read(wxT("TabColumns"), &m_TabColumns, 4);
+    m_Config->Read(wxT("IndentColumns"), &m_IndentColumns, 4);
     m_Config->Read(wxT("InsertSpacesInsteadOfTab"), &m_InsertSpacesInsteadOfTab, false);
     m_WantTab=true;
 

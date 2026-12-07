@@ -11,8 +11,9 @@
 	    The word completion list uses the colors of the editor (dark with the Dark scheme).
 	    Linux: menus, toolbar, tabs, status bar and dialogs use the dark variant of the GTK theme by default (Options > General > Theme of User Interface: Follow the system / Light / Dark).
 	    Windows: the portable build uses wxWidgets 3.3 and its (experimental) dark mode for the same option.
-	 8. fixed that a block comment starting with a string character (Python """) was parsed as a string in the next lines.
-	 9. fixed that Shift+Alt+0 (Unfold All) did not work and typed ")" under Linux; Shift+Alt+<key> no longer types characters there.
+	 8. the default tab and indent widths are 4 columns (were 8).
+	 9. fixed that a block comment starting with a string character (Python """) was parsed as a string in the next lines.
+	10. fixed that Shift+Alt+0 (Unfold All) did not work and typed ")" under Linux; Shift+Alt+<key> no longer types characters there.
 
 2026-12-04 16:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 

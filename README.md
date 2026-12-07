@@ -32,7 +32,8 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - Words of all open files are offered, not only those of the current file (can be turned off in Options).
    - User dictionaries add your own words and phrases (see [Word completion](#word-completion)).
 4. **Dark is the default color scheme.** Syntaxes whose colors you have saved keep them. To return a syntax to the light colors, open *Tools > Syntax Highlighting Settings*, choose the syntax, load the scheme *Default*, and click OK. Keyword colors of the Dark scheme are now readable on its black background. The word completion list follows the colors of the editor, so it is dark too. The menus, toolbar, tabs, status bar and dialogs are dark as well; choose *Follow the system*, *Light* or *Dark* in *Tools > Options > General > Theme of User Interface* (takes effect after restarting wxDEdit). Under Linux this uses the dark variant of the GTK theme, which must have one (Yaru and Adwaita do). Under Windows 10/11 it uses the dark mode of wxWidgets 3.3, which is still experimental and has not been tested on real Windows yet.
-5. **Fixes**
+5. **Tab and indent width default to 4 columns** (was 8), in *Tools > Options > Edit*. A width you have already set is kept.
+6. **Fixes**
    - A block comment starting with a quote (Python `"""`) was parsed as a string in the following lines.
    - Under Linux, <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> (Unfold All) did not work and typed `)` instead.
 

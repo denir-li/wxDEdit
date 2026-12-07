@@ -1035,10 +1035,10 @@ void WXMEditOptionsDialog::LoadOptions(void)
 	cfg->Read(wxT("MaxColumns"), &ll);
 	WxEditMaxColumns->SetValue(wxString()<<ll);
 
-	cfg->Read(wxT("TabColumns"), &ll);
+	cfg->Read(wxT("TabColumns"), &ll, 4);
 	WxEditTabColumns->SetValue(wxString()<<ll);
 
-	cfg->Read(wxT("IndentColumns"), &ll);
+	cfg->Read(wxT("IndentColumns"), &ll, 4);
 	WxEditIndentColumns->SetValue(wxString()<<ll);
 
 	cfg->Read(wxT("InsertSpacesInsteadOfTab"), &bb);
