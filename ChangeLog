@@ -17,6 +17,7 @@
 	 9. fixed that a block comment starting with a string character (Python """) was parsed as a string in the next lines.
 	10. fixed that Shift+Alt+0 (Unfold All) did not work and typed ")" under Linux; Shift+Alt+<key> no longer types characters there.
 	11. Markdown: a backslash at the end of an inline code span (e.g. `C:\dir\`) no longer escapes the closing backtick; new syntax option EscapeCharInString=No.
+	12. fixed that a range opened and closed in the same line (e.g. an XML/HTML tag <a>) was not closed for the following lines, so later comments and text were highlighted wrongly (bug since wxMEdit 3.1).
 
 2026-12-04 16:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 

@@ -1094,7 +1094,7 @@ int MadLines::FindStringNoCase(wxm::ExtUCQueue &ucqueue, MadStringIterator begin
     return 0;
 }
 
-void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::CharUnit& cu, ucs4_t prevuc, ucs4_t& lastuc, int& notSpaceCount, size_t& eatUCharCount, int& index, size_t& length, size_t bracepos, int*& bracexpos, int& bracexpos_count, MadLineState& state, MadStringIterator& sit, MadStringIterator& sitend, bool BeginOfLine, MadSyntaxRange* srange)
+void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::CharUnit& cu, ucs4_t prevuc, ucs4_t& lastuc, int& notSpaceCount, size_t& eatUCharCount, int& index, size_t& length, size_t bracepos, int*& bracexpos, int& bracexpos_count, MadLineState& state, MadStringIterator& sit, MadStringIterator& sitend, bool BeginOfLine, MadSyntaxRange*& srange)
 {
     ucs4_t uc = cu.ucs4();
     if (uc >= 0x100 || uc == 0x20 || uc == 0x09)
@@ -1325,7 +1325,8 @@ void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::
         {
             eatUCharCount = length;
             state.RangeId = wxByte(m_Syntax->m_CustomRange[index - 1].id);
-            /*srange = */m_Syntax->GetSyntaxRange(state.RangeId);
+            // by reference: the range may also end in this line (e.g. <tag> in XML)
+            srange = m_Syntax->GetSyntaxRange(state.RangeId);
             //return;
         }
     }

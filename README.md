@@ -37,6 +37,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - A block comment starting with a quote (Python `"""`) was parsed as a string in the following lines.
    - Under Linux, <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> (Unfold All) did not work and typed `)` instead.
    - Markdown: a backslash at the end of inline code (e.g. `C:\dir\`) made the rest of the file look like code.
+   - XML/HTML: after a tag that starts and ends in the same line, the following lines were treated as inside the tag, so comments were not recognized and an apostrophe (e.g. in `notification's`) colored the rest of the file as a string. This bug came from wxMEdit.
 
 ## What's new in wxDEdit 1.0
 
