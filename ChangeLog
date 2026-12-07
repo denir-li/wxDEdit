@@ -8,6 +8,7 @@
 	 5. word completion: words of all open files are included (can be turned off in Options).
 	 6. word completion: user dictionaries common.dic (all files) and <syntax>.dic (e.g. python.dic), editable via Edit > Edit Dictionary for Completion.
 	    .dic files use the new "Completion Dictionary" syntax, which highlights the comments.
+	    The "wxDEdit Syntax" highlighting of .syn files knows the folding keys (FoldBraces, FoldIndent...) and LineCommentAtBOL=Indented.
 	 7. the Dark color scheme is the default for syntaxes without saved colors; keyword colors of Dark are readable on its black background.
 	    The word completion list uses the colors of the editor (dark with the Dark scheme).
 	    Linux: menus, toolbar, tabs, status bar and dialogs use the dark variant of the GTK theme by default (Options > General > Theme of User Interface: Follow the system / Light / Dark).
