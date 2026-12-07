@@ -203,9 +203,9 @@ Portions of the code and documentation in this editor were generated or assisted
 | Name | Role |
 | --- | --- |
 | Denir Li | Creator of wxDEdit |
-| JiaYanwei &lt;wxmedit[at]gmail.com&gt; | Maintainer of wxMEdit |
-| jerome KASPER &lt;neon.king.fr[at]gmail.com&gt; | Maintainer of wxMEdit |
-| Alston Chen &lt;madedit[at]gmail.com&gt; | Creator of MadEdit |
+| JiaYanwei &lt;wxmedit@gmail.com&gt; | Maintainer of wxMEdit |
+| jerome KASPER &lt;neon.king.fr@gmail.com&gt; | Maintainer of wxMEdit |
+| Alston Chen &lt;madedit@gmail.com&gt; | Creator of MadEdit |
 
 The encoding detection and High DPI fixes were contributed by Ianus Inferus in [IanusInferus/wxMEdit](https://github.com/IanusInferus/wxMEdit).
 

@@ -203,9 +203,9 @@ wxDEdit 與 wxMEdit、MadEdit 相同，以 [GNU 通用公眾授權條款第 3 �
 | 姓名 | 角色 |
 | --- | --- |
 | Denir Li | wxDEdit 作者 |
-| JiaYanwei &lt;wxmedit[at]gmail.com&gt; | wxMEdit 維護者 |
-| jerome KASPER &lt;neon.king.fr[at]gmail.com&gt; | wxMEdit 維護者 |
-| Alston Chen &lt;madedit[at]gmail.com&gt; | MadEdit 作者 |
+| JiaYanwei &lt;wxmedit@gmail.com&gt; | wxMEdit 維護者 |
+| jerome KASPER &lt;neon.king.fr@gmail.com&gt; | wxMEdit 維護者 |
+| Alston Chen &lt;madedit@gmail.com&gt; | MadEdit 作者 |
 
 編碼偵測與高 DPI 的修正由 Ianus Inferus 貢獻，出自 [IanusInferus/wxMEdit](https://github.com/IanusInferus/wxMEdit)。
 
