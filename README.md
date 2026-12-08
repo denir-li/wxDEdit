@@ -27,9 +27,12 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 ## What's new in wxDEdit 1.2
 
 1. **Linux logs**: the new *Linux Log (dmesg/syslog)* syntax highlights `dmesg` output, `syslog`, `messages`, `kern.log` and `*.log` files:
-   - errors (`error`, `failed`, `timeout`, `Hang`, `BUG`, `Call Trace`…) in red and warnings (`warning`, `reset`, `corrected`, `exception`…) in orange;
-   - Intel NIC and platform drivers (`e1000e`, `igb`, `igc`, `ixgbe`, `i40e`, `ice`, `iTCO_wdt`, `i801_smbus`…) in blue;
-   - error sources (`AER`, `pcieport`, `mce`, `EDAC`, `ata1`…`ata16`, `nvme`…) in purple, and the fields of PCIe AER, MCE and libata error reports (`severity`, `RxErr`, `BadTLP`, `Emask`, `SErr`, `DRDY`, `UNC`…) in gold.
+   - errors (`error`, `failed`, `fault`, `Wrong`, `NULL`, `timeout`, `Hang`, `BUG`, `Call Trace`…) in red and warnings (`warning`, `reset`, `reboot`, `Recovery`, `missed`, `skipped`, `corrected`…) in orange;
+   - Intel NIC and platform drivers (`e1000e`, `igb`, `igc`, `ixgbe`, `i40e`, `ice`, `iTCO_wdt`, `i801_smbus`, `nct6775`, `aesni_intel`…) in blue;
+   - error sources and devices (`AER`, `pcieport`, `pci_bus`, `PCIe`, `ASPM`, `BIOS`, `IRQ`, `NVM`, `PHY`, `MAC`, `NIC`, `Bypass`, `LLCF`, `ttyS0`…`ttyS7`, `mce`, `EDAC`, `ata1`…`ata16`, `nvme`, `udev`, `fsck`…) in purple, and the fields of PCIe AER, MCE and libata error reports (`severity`, `RxErr`, `BadTLP`, `Emask`, `SErr`, `DRDY`, `UNC`…) in gold;
+   - states (`loaded`, `active`, `enabled`, `disabled`, `reserved`, `renamed`, `mounted`, `unmounted`, `re-mounted`…) in sea green, and `Linux`, `version`, `debug` in steel blue.
+
+   It also highlights the output of **smartctl, nvme-cli, hdparm, ethtool, dmidecode, biosdecode, fdisk and gpart**: counters of defects and errors (`Reallocated_Sector_Ct`, `Current_Pending_Sector`, `UDMA_CRC_Error_Count`, `media_errors`, `unsafe_shutdowns`, `rx_crc_errors`, `rx_missed_errors`, `tx_timeout_count`…) in tomato red, device information (`Model`, `Serial`, `Firmware`, `Power_On_Hours`, `percentage_used`, `Speed`, `Duplex`, `Handle`, `Manufacturer`, `UUID`, `Disklabel`, `Partition`…) in brown, and `PASSED`, `PASS`, `Completed`, `yes` in green. Save the output with the name of the command (`smartctl.txt`, `nvme.log`, `ethtool.txt`, `dmidecode.txt`…) or as a `.log` file; the output of smartctl, dmidecode, biosdecode, `nvme smart-log`/`error-log` and gpart is also recognized by its first line.
 
    These colors stay the same with every color scheme (new syntax option `SchemeKeywordColors=No`).
 2. **Right margin**: *View > Show Right Margin* (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>) draws a vertical line at column 80, the width of a standard 80×24 terminal, like gedit. The column is set in *Tools > Options > Edit*.

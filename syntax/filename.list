@@ -13,3 +13,12 @@ syslog	syntax_log.syn
 messages	syntax_log.syn
 kern.log	syntax_log.syn
 daemon.log	syntax_log.syn
+# output of hardware/disk tools saved as e.g. smartctl.txt, nvme.log, ethtool.txt
+smartctl	syntax_log.syn
+nvme	syntax_log.syn
+hdparm	syntax_log.syn
+ethtool	syntax_log.syn
+dmidecode	syntax_log.syn
+biosdecode	syntax_log.syn
+fdisk	syntax_log.syn
+gpart	syntax_log.syn

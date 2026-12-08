@@ -27,9 +27,12 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 ## wxDEdit 1.2 新功能
 
 1. **Linux 記錄檔**：新的「Linux 記錄檔 (dmesg/syslog)」語法會標示 `dmesg` 輸出、`syslog`、`messages`、`kern.log` 與 `*.log` 檔案：
-   - 錯誤（`error`、`failed`、`timeout`、`Hang`、`BUG`、`Call Trace`…）以紅色、警告（`warning`、`reset`、`corrected`、`exception`…）以橘色標示；
-   - Intel 網路卡與平台驅動程式（`e1000e`、`igb`、`igc`、`ixgbe`、`i40e`、`ice`、`iTCO_wdt`、`i801_smbus`…）以藍色標示；
-   - 錯誤來源（`AER`、`pcieport`、`mce`、`EDAC`、`ata1`…`ata16`、`nvme`…）以紫色標示，PCIe AER、MCE 與 libata 錯誤報告的欄位（`severity`、`RxErr`、`BadTLP`、`Emask`、`SErr`、`DRDY`、`UNC`…）以金色標示。
+   - 錯誤（`error`、`failed`、`fault`、`Wrong`、`NULL`、`timeout`、`Hang`、`BUG`、`Call Trace`…）以紅色、警告（`warning`、`reset`、`reboot`、`Recovery`、`missed`、`skipped`、`corrected`…）以橘色標示；
+   - Intel 網路卡與平台驅動程式（`e1000e`、`igb`、`igc`、`ixgbe`、`i40e`、`ice`、`iTCO_wdt`、`i801_smbus`、`nct6775`、`aesni_intel`…）以藍色標示；
+   - 錯誤來源與裝置（`AER`、`pcieport`、`pci_bus`、`PCIe`、`ASPM`、`BIOS`、`IRQ`、`NVM`、`PHY`、`MAC`、`NIC`、`Bypass`、`LLCF`、`ttyS0`…`ttyS7`、`mce`、`EDAC`、`ata1`…`ata16`、`nvme`、`udev`、`fsck`…）以紫色標示，PCIe AER、MCE 與 libata 錯誤報告的欄位（`severity`、`RxErr`、`BadTLP`、`Emask`、`SErr`、`DRDY`、`UNC`…）以金色標示；
+   - 狀態（`loaded`、`active`、`enabled`、`disabled`、`reserved`、`renamed`、`mounted`、`unmounted`、`re-mounted`…）以海綠色標示，`Linux`、`version`、`debug` 以鋼藍色標示。
+
+   也會標示 **smartctl、nvme-cli、hdparm、ethtool、dmidecode、biosdecode、fdisk 與 gpart** 的輸出：瑕疵與錯誤計數（`Reallocated_Sector_Ct`、`Current_Pending_Sector`、`UDMA_CRC_Error_Count`、`media_errors`、`unsafe_shutdowns`、`rx_crc_errors`、`rx_missed_errors`、`tx_timeout_count`…）以番茄紅標示，裝置資訊（`Model`、`Serial`、`Firmware`、`Power_On_Hours`、`percentage_used`、`Speed`、`Duplex`、`Handle`、`Manufacturer`、`UUID`、`Disklabel`、`Partition`…）以棕色標示，`PASSED`、`PASS`、`Completed`、`yes` 以綠色標示。輸出請以指令名稱存檔（`smartctl.txt`、`nvme.log`、`ethtool.txt`、`dmidecode.txt`…）或存成 `.log` 檔；smartctl、dmidecode、biosdecode、`nvme smart-log`／`error-log` 與 gpart 的輸出也能由第一行辨識。
 
    不論套用哪種配色，這些顏色都維持不變（新的語法設定 `SchemeKeywordColors=No`）。
 2. **右邊界線**：「檢視 > 顯示右邊界線」（<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>）會和 gedit 一樣，在第 80 個字元處（標準 80×24 終端機的寬度）顯示一條垂直線。位置可在「工具 > 選項 > 編輯」設定。

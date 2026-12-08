@@ -14,3 +14,8 @@ bin/ruby	syntax_ruby.syn
 <HTML		syntax_html.syn
 bin/runscript	syntax_minicom.syn
 0.000000]	syntax_log.syn
+smartctl	syntax_log.syn
+dmidecode	syntax_log.syn
+biosdecode	syntax_log.syn
+device:nvme	syntax_log.syn
+scan...	syntax_log.syn

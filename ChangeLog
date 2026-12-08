@@ -1,7 +1,8 @@
 2026-12-08 17:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 
 	* wxDEdit v1.2:
-	 1. added "Linux Log (dmesg/syslog)" syntax highlighting: errors, warnings, Intel NIC/platform drivers, PCIe AER, MCE, EDAC and libata messages; dmesg, syslog, messages, kern.log and *.log files.
+	 1. added "Linux Log (dmesg/syslog)" syntax highlighting: errors, warnings, Intel NIC/platform drivers, PCIe AER, MCE, EDAC and libata messages, device states; dmesg, syslog, messages, kern.log and *.log files.
+	    also the output of smartctl, nvme-cli, hdparm, ethtool, dmidecode, biosdecode, fdisk and gpart (error counters, device information), recognized by file name or first line.
 	 2. new syntax option SchemeKeywordColors=No: color schemes keep the keyword colors of the syntax.
 	 3. added View > Show Right Margin (Shift+Alt+R); the column is set in Options > Edit (default 80).
 	 4. added Edit > Advanced > Indentation Spaces To Tab Chars...: converts the indentation of the selected lines or the whole file, with a chosen number of spaces per Tab.
