@@ -152,6 +152,7 @@ public:
     void OnUpdateUI_MenuViewShowTabChar(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuViewShowSpaceChar(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuViewMarkActiveLine(wxUpdateUIEvent& event);
+    void OnUpdateUI_MenuViewShowRightMargin(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuViewMarkBracePair(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuViewTextMode(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuViewColumnMode(wxUpdateUIEvent& event);
@@ -225,6 +226,9 @@ public:
     void OnEditToFullWidthByOptions(wxCommandEvent& event);
     void OnEditTabToSpace(wxCommandEvent& event);
     void OnEditSpaceToTab(wxCommandEvent& event);
+    void OnFileOpenTerminal(wxCommandEvent& event);
+    void OnUpdateUI_MenuFileOpenTerminal(wxUpdateUIEvent& event);
+    void OnEditIndentSpacesToTabs(wxCommandEvent& event);
     void OnEditTrimTrailingSpaces(wxCommandEvent& event);
     void OnEditInsertEnumeration(wxCommandEvent& event);
     void OnEditColumnAlign(wxCommandEvent& event);
@@ -272,6 +276,7 @@ public:
     void OnViewShowTabChar(wxCommandEvent& event);
     void OnViewShowSpaceChar(wxCommandEvent& event);
     void OnViewMarkActiveLine(wxCommandEvent& event);
+    void OnViewShowRightMargin(wxCommandEvent& event);
     void OnViewMarkBracePair(wxCommandEvent& event);
     void OnViewTextMode(wxCommandEvent& event);
     void OnViewColumnMode(wxCommandEvent& event);

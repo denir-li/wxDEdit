@@ -973,6 +973,9 @@ MadEdit::MadEdit(wxm::ConfigWriter* cfg_writer, wxWindow* parent, wxWindowID id,
     m_Config->Read(wxT("AutoIndent"), &m_AutoIndent, true);
 
     m_Config->Read(wxT("ShowEndOfLine"),   &m_ShowEndOfLine,   true);
+    m_Config->Read(wxT("ShowRightMargin"), &m_ShowRightMargin, false);
+    m_Config->Read(wxT("RightMarginColumn"), &m_RightMarginColumn, 80);
+    if(m_RightMarginColumn < 1 || m_RightMarginColumn > 1000) m_RightMarginColumn = 80;
     m_Config->Read(wxT("ShowSpaceChar"),   &m_ShowSpaceChar,   true);
     m_Config->Read(wxT("ShowTabChar"),     &m_ShowTabChar,     true);
     m_Config->Read(wxT("MarkActiveLine"),  &m_MarkActiveLine,  true);
@@ -2539,6 +2542,25 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
         subrowid = 0;
         is_trailing_subrow = false;
     }
+
+    PaintRightMargin(dc, rect, leftpos, minleft, maxright);
+}
+
+// a vertical line at the right margin column, in a color between the text and its background
+void MadEdit::PaintRightMargin(wxDC *dc, const wxRect &rect, int leftpos, int minleft, int maxright)
+{
+    if(!m_ShowRightMargin || m_EditMode == emHexMode)
+        return;
+
+    const int x = leftpos + int(m_RightMarginColumn) * GetUCharWidth(0x20);
+    if(x < minleft || x > maxright)
+        return;
+
+    const wxColour &fg = m_Syntax->GetAttributes(aeText)->color;
+    const wxColour &bg = m_Syntax->GetAttributes(aeText)->bgcolor;
+    wxColour c((fg.Red() + 3*bg.Red()) / 4, (fg.Green() + 3*bg.Green()) / 4, (fg.Blue() + 3*bg.Blue()) / 4);
+    dc->SetPen(*wxThePenList->FindOrCreatePen(c, 1, wxPENSTYLE_SOLID));
+    dc->DrawLine(x, rect.GetTop(), x, rect.GetBottom() + 1);
 }
 
 

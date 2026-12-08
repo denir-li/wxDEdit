@@ -710,6 +710,29 @@ void MadEdit::SetShowEndOfLine(bool value)
         Refresh(false);
     }
 }
+void MadEdit::SetShowRightMargin(bool value)
+{
+    if(value!=m_ShowRightMargin)
+    {
+        m_ShowRightMargin=value;
+        m_cfg_writer->Record(wxT("/wxMEdit/ShowRightMargin"), value);
+
+        m_RepaintAll=true;
+        Refresh(false);
+    }
+}
+void MadEdit::SetRightMarginColumn(long column)
+{
+    if(column < 1) column = 1;
+    if(column!=m_RightMarginColumn)
+    {
+        m_RightMarginColumn=column;
+        m_cfg_writer->Record(wxT("/wxMEdit/RightMarginColumn"), column);
+
+        m_RepaintAll=true;
+        Refresh(false);
+    }
+}
 void MadEdit::SetShowTabChar(bool value)
 {
     if(value!=m_ShowTabChar)

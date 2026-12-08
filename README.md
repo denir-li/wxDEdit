@@ -7,10 +7,11 @@ wxDEdit is a cross-platform text/hex editor written in C++ and wxWidgets. It is 
 wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wrap, a wide range of encodings, column mode, hex mode and more) and adds code folding, word auto-completion and highlighting of all search matches.
 
 - Homepage: <https://github.com/denir-li/wxDEdit>
-- Current version: **1.1**
+- Current version: **1.2**
 
 ## Contents
 
+- [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12)
 - [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11)
 - [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10)
 - [Word completion](#word-completion)
@@ -22,6 +23,21 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 - [License & AI Disclosure](#license--ai-disclosure)
 - [Authors](#authors)
 - [Links](#links)
+
+## What's new in wxDEdit 1.2
+
+1. **Linux logs**: the new *Linux Log (dmesg/syslog)* syntax highlights `dmesg` output, `syslog`, `messages`, `kern.log` and `*.log` files:
+   - errors (`error`, `failed`, `timeout`, `Hang`, `BUG`, `Call Trace`…) in red and warnings (`warning`, `reset`, `corrected`, `exception`…) in orange;
+   - Intel NIC and platform drivers (`e1000e`, `igb`, `igc`, `ixgbe`, `i40e`, `ice`, `iTCO_wdt`, `i801_smbus`…) in blue;
+   - error sources (`AER`, `pcieport`, `mce`, `EDAC`, `ata1`…`ata16`, `nvme`…) in purple, and the fields of PCIe AER, MCE and libata error reports (`severity`, `RxErr`, `BadTLP`, `Emask`, `SErr`, `DRDY`, `UNC`…) in gold.
+
+   These colors stay the same with every color scheme (new syntax option `SchemeKeywordColors=No`).
+2. **Right margin**: *View > Show Right Margin* (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>) draws a vertical line at column 80, the width of a standard 80×24 terminal, like gedit. The column is set in *Tools > Options > Edit*.
+3. **Indentation Spaces To Tab Chars**: *Edit > Advanced > Indentation Spaces To Tab Chars...* converts the indentation of the selected lines, or of the whole file, to Tab chars. You choose how many spaces make one Tab (default: the indent width). Spaces left over after the Tabs are kept for alignment, other spaces in the lines are not changed, and one Undo restores the text.
+4. **Open Terminal Here**: opens a terminal in the directory of the current file, from the toolbar, *File > Open Terminal Here*, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> or the right-click menu of the editor.
+   - Linux: `$TERMINAL`, the system default terminal (`x-terminal-emulator`), GNOME Terminal, Konsole, Xfce Terminal, MATE Terminal, LXTerminal… or xterm, whichever is found first.
+   - Windows: Windows Terminal if it is installed, otherwise the command prompt.
+   - Another terminal can be set in *Tools > Options > General > Terminal Command*; `%d` is replaced with the directory, e.g. `gnome-terminal --working-directory=%d`.
 
 ## What's new in wxDEdit 1.1
 
@@ -96,6 +112,8 @@ Shortcuts added in wxDEdit:
 | <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> | Unfold all (View menu) |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Complete word (Edit menu) |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Complete word (may be taken by the input method) |
+| <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Show the right margin (View menu) |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Open a terminal in the directory of the file (File menu) |
 
 In the completion list, use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> to select, <kbd>Enter</kbd> or <kbd>Tab</kbd> to accept and <kbd>Esc</kbd> to cancel.
 
@@ -186,6 +204,7 @@ When wxDEdit quits, it saves its settings to:
 
 ## Version history
 
+- **wxDEdit 1.2**: see [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12).
 - **wxDEdit 1.1**: see [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11).
 - **wxDEdit 1.0**: see [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10).
 

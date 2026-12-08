@@ -398,6 +398,13 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	wxStaticText* StaticTextUITheme = new wxStaticText(Panel1, wxID_ANY, _("Theme of User Interface (must restart wxDEdit)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXTUITHEME"));
 	BoxSizerUITheme->Add(StaticTextUITheme, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer41->Add(BoxSizerUITheme, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
+	wxBoxSizer* BoxSizerTerminal = new wxBoxSizer(wxHORIZONTAL);
+	WxEditTerminalCommand = new wxTextCtrl(Panel1, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(220, -1), 0, wxDefaultValidator, _T("ID_WXEDITTERMINALCOMMAND"));
+	WxEditTerminalCommand->SetToolTip(_("Empty: find a terminal automatically. %d is replaced with the directory of the file; without %d the terminal is started in that directory."));
+	BoxSizerTerminal->Add(WxEditTerminalCommand, 0, wxALIGN_CENTER_VERTICAL, 0);
+	wxStaticText* StaticTextTerminal = new wxStaticText(Panel1, wxID_ANY, _("Terminal Command (empty: automatic)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXTTERMINAL"));
+	BoxSizerTerminal->Add(StaticTextTerminal, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer41->Add(BoxSizerTerminal, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
 #if !defined(__WXGTK__) && !(defined(__WXMSW__) && wxCHECK_VERSION(3, 3, 0))
 	// GTK themes and wxWidgets 3.3 under Windows provide light/dark variants of the native controls
 	BoxSizer41->Hide(BoxSizerUITheme, true);
@@ -461,6 +468,15 @@ WXMEditOptionsDialog::WXMEditOptionsDialog(wxWindow* parent,wxWindowID id)
 	StaticText6 = new wxStaticText(Panel2, ID_STATICTEXT6, _("Columns of Indent"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT6"));
 	BoxSizer13->Add(StaticText6, 0, wxTOP|wxBOTTOM|wxLEFT|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
 	BoxSizer42->Add(BoxSizer13, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
+	wxBoxSizer* BoxSizerRightMargin = new wxBoxSizer(wxHORIZONTAL);
+	WxSpinCtrlRightMargin = new wxSpinCtrl(Panel2, wxID_ANY, _T("80"), wxDefaultPosition, wxDefaultSize, wxSP_ARROW_KEYS, 1, 1000, 80, _T("ID_WXSPINCTRLRIGHTMARGIN"));
+#if wxCHECK_VERSION(3, 1, 0)
+	WxSpinCtrlRightMargin->SetMinSize(WxSpinCtrlRightMargin->GetSizeFromTextSize(WxSpinCtrlRightMargin->GetTextExtent(_T("9999")).x));
+#endif
+	BoxSizerRightMargin->Add(WxSpinCtrlRightMargin, 0, wxALIGN_CENTER_VERTICAL, 0);
+	wxStaticText* StaticTextRightMargin = new wxStaticText(Panel2, wxID_ANY, _("Column of Right Margin (View > Show Right Margin)"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXTRIGHTMARGIN"));
+	BoxSizerRightMargin->Add(StaticTextRightMargin, 0, wxLEFT|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer42->Add(BoxSizerRightMargin, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 2);
 	WxCheckBoxTabOrSpaces = new wxCheckBox(Panel2, ID_WXCHECKBOXTABORSPACES, _("Insert Space char instead of Tab char"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_WXCHECKBOXTABORSPACES"));
 	WxCheckBoxTabOrSpaces->SetValue(false);
 	BoxSizer42->Add(WxCheckBoxTabOrSpaces, 0, wxTOP|wxBOTTOM|wxALIGN_LEFT, 5);
@@ -984,6 +1000,9 @@ void WXMEditOptionsDialog::LoadOptions(void)
 		ss=_("System Default");
 	WxComboBoxLanguage->SetValue(ss);
 
+	cfg->Read(wxT("TerminalCommand"), &ss, wxEmptyString);
+	WxEditTerminalCommand->SetValue(ss);
+
 	cfg->Read(wxT("UITheme"), &ll, 2);
 	WxChoiceUITheme->SetSelection(int(ll < 0 || ll > 2 ? 2 : ll));
 
@@ -1040,6 +1059,8 @@ void WXMEditOptionsDialog::LoadOptions(void)
 
 	cfg->Read(wxT("IndentColumns"), &ll, 4);
 	WxEditIndentColumns->SetValue(wxString()<<ll);
+	cfg->Read(wxT("RightMarginColumn"), &ll, 80);
+	WxSpinCtrlRightMargin->SetValue(int(ll < 1 || ll > 1000 ? 80 : ll));
 
 	cfg->Read(wxT("InsertSpacesInsteadOfTab"), &bb);
 	WxCheckBoxTabOrSpaces->SetValue(bb);

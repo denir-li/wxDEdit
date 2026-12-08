@@ -164,6 +164,7 @@ public:
     vector < wxString > m_BlockCommentOff;
     wxString            m_EscapeChar;
     bool                m_EscapeInString; // EscapeCharInString=No: no escapes in strings (Markdown code spans)
+    bool                m_SchemeKeywordColors; // SchemeKeywordColors=No: schemes keep the keyword colors (log files)
     wxString            m_StringChar;
     wxString            m_DirectiveLeading;
     wxString            m_KeywordPrefix;

@@ -47,6 +47,7 @@
 #include <wx/choicdlg.h>
 #include <wx/fontdlg.h>
 #include <wx/textdlg.h>
+#include <wx/numdlg.h>
 #include <wx/msgdlg.h>
 #include <wx/dnd.h>
 #include <wx/printdlg.h>
@@ -168,6 +169,9 @@
 
 #include "../images/wxdedit_24x24.xpm"
 #define wxmedit_24x24_xpm_idx (options_xpm_idx+1)
+
+#include "../images/terminal.xpm"
+#define terminal_xpm_idx (wxmedit_24x24_xpm_idx+1)
 
 #undef static
 
@@ -851,6 +855,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_UPDATE_UI(menuCloseAllToTheLeft, MadEditFrame::OnUpdateUI_MenuFile_CheckCount)
 	EVT_UPDATE_UI(menuCloseAllToTheRight, MadEditFrame::OnUpdateUI_MenuFile_CheckCount)
 	EVT_UPDATE_UI(menuCopyFilePath, MadEditFrame::OnUpdateUI_MenuFile_CheckNamed)
+	EVT_UPDATE_UI(menuOpenTerminal, MadEditFrame::OnUpdateUI_MenuFileOpenTerminal)
 	EVT_UPDATE_UI(menuCopyFullPath, MadEditFrame::OnUpdateUI_MenuFile_CheckNamed)
 	EVT_UPDATE_UI(menuCopyFilename, MadEditFrame::OnUpdateUI_MenuFile_CheckNamed)
 	EVT_UPDATE_UI(menuCopyFileDir, MadEditFrame::OnUpdateUI_MenuFile_CheckNamed)
@@ -892,6 +897,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_UPDATE_UI(menuToFullWidthByOptions, MadEditFrame::OnUpdateUI_MenuEdit_CheckSelSize)
 	EVT_UPDATE_UI(menuTabToSpace, MadEditFrame::OnUpdateUI_MenuEdit_CheckSelSize)
 	EVT_UPDATE_UI(menuSpaceToTab, MadEditFrame::OnUpdateUI_MenuEdit_CheckSelSize)
+	EVT_UPDATE_UI(menuIndentSpacesToTabs, MadEditFrame::OnUpdateUI_Menu_CheckTextFile)
 	EVT_UPDATE_UI(menuTrimTrailingSpaces, MadEditFrame::OnUpdateUI_Menu_CheckTextFile)
 	EVT_UPDATE_UI(menuInsertEnumeration, MadEditFrame::OnUpdateUI_Menu_CheckTextFile)
 	EVT_UPDATE_UI(menuColumn, MadEditFrame::OnUpdateUI_MenuEdit_Column)
@@ -926,6 +932,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_UPDATE_UI(menuShowTabChar, MadEditFrame::OnUpdateUI_MenuViewShowTabChar)
 	EVT_UPDATE_UI(menuShowSpaceChar, MadEditFrame::OnUpdateUI_MenuViewShowSpaceChar)
 	EVT_UPDATE_UI(menuMarkActiveLine, MadEditFrame::OnUpdateUI_MenuViewMarkActiveLine)
+	EVT_UPDATE_UI(menuShowRightMargin, MadEditFrame::OnUpdateUI_MenuViewShowRightMargin)
 	EVT_UPDATE_UI(menuMarkBracePair, MadEditFrame::OnUpdateUI_MenuViewMarkBracePair)
 	EVT_UPDATE_UI(menuTextMode, MadEditFrame::OnUpdateUI_MenuViewTextMode)
 	EVT_UPDATE_UI(menuColumnMode, MadEditFrame::OnUpdateUI_MenuViewColumnMode)
@@ -963,6 +970,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_MENU(menuCloseAllButThis, MadEditFrame::OnFileCloseAllButThis)
 	EVT_MENU(menuCloseAllToTheLeft, MadEditFrame::OnFileCloseAllToTheLeft)
 	EVT_MENU(menuCloseAllToTheRight, MadEditFrame::OnFileCloseAllToTheRight)
+	EVT_MENU(menuOpenTerminal, MadEditFrame::OnFileOpenTerminal)
 	EVT_MENU(menuCopyFullPath, MadEditFrame::OnFileCopyFullPath)
 	EVT_MENU(menuCopyFilename, MadEditFrame::OnFileCopyFilename)
 	EVT_MENU(menuCopyFileDir, MadEditFrame::OnFileCopyFileDir)
@@ -1007,6 +1015,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_MENU(menuToFullWidthByOptions, MadEditFrame::OnEditToFullWidthByOptions)
 	EVT_MENU(menuTabToSpace, MadEditFrame::OnEditTabToSpace)
 	EVT_MENU(menuSpaceToTab, MadEditFrame::OnEditSpaceToTab)
+	EVT_MENU(menuIndentSpacesToTabs, MadEditFrame::OnEditIndentSpacesToTabs)
 	EVT_MENU(menuTrimTrailingSpaces, MadEditFrame::OnEditTrimTrailingSpaces)
 	EVT_MENU(menuInsertEnumeration, MadEditFrame::OnEditInsertEnumeration)
 	EVT_MENU(menuColumnAlign, MadEditFrame::OnEditColumnAlign)
@@ -1053,6 +1062,7 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_MENU(menuShowTabChar, MadEditFrame::OnViewShowTabChar)
 	EVT_MENU(menuShowSpaceChar, MadEditFrame::OnViewShowSpaceChar)
 	EVT_MENU(menuMarkActiveLine, MadEditFrame::OnViewMarkActiveLine)
+	EVT_MENU(menuShowRightMargin, MadEditFrame::OnViewShowRightMargin)
 	EVT_MENU(menuMarkBracePair, MadEditFrame::OnViewMarkBracePair)
 	EVT_MENU(menuTextMode, MadEditFrame::OnViewTextMode)
 	EVT_MENU(menuColumnMode, MadEditFrame::OnViewColumnMode)
@@ -1123,6 +1133,7 @@ CommandData CommandTable[]=
     { 0, 2, menuCloseAllToTheLeft,  wxT("menuCloseAllToTheLeft"),  _("Close All To The &Left"),     wxT(""),             wxITEM_NORMAL,    -1,                0,                        _("Close all files at the left side of current one")},
     { 0, 2, menuCloseAllToTheRight, wxT("menuCloseAllToTheRight"), _("Close All To The &Right"),    wxT(""),             wxITEM_NORMAL,    -1,                0,                        _("Close all files at the right side of current one")},
     { 0, 1, 0,                      0,                             0,                               0,                   wxITEM_SEPARATOR, -1,                0,                        0},
+    { 0, 1, menuOpenTerminal,       wxT("menuOpenTerminal"),       _("Open &Terminal Here"),        wxT("Ctrl-Shift-T"), wxITEM_NORMAL,    terminal_xpm_idx,  0,                        _("Open a terminal in the directory of the file")},
     { 0, 1, menuCopyFilePath,       wxT("menuCopyFilePath"),       _("Copy File Pat&h"),             0,                   wxITEM_NORMAL,    -1,                &g_Menu_File_CopyPath,    0 },
     { 0, 2, menuCopyFullPath,       wxT("menuCopyFullPath"),       _("Copy &Full Path"),            wxT(""),             wxITEM_NORMAL,    -1,                0,                        _("Copy full file path to clipboard")},
     { 0, 2, menuCopyFilename,       wxT("menuCopyFilename"),       _("Copy File &Name"),            wxT(""),             wxITEM_NORMAL,    -1,                0,                        _("Copy file name to clipboard")},
@@ -1198,6 +1209,7 @@ CommandData CommandTable[]=
     { 0,                2, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0},
     { 0,                2, menuTabToSpace,               wxT("menuTabToSpace"),               _("Tab Chars To Space Chars"),                wxT(""),             wxITEM_NORMAL,    -1,                0,                     _("Convert Tab chars to Space chars in the selection")},
     { 0,                2, menuSpaceToTab,               wxT("menuSpaceToTab"),               _("Space Chars To Tab Chars"),                wxT(""),             wxITEM_NORMAL,    -1,                0,                     _("Convert Space chars to Tab chars in the selection")},
+    { 0,                2, menuIndentSpacesToTabs,       wxT("menuIndentSpacesToTabs"),       _("Indentation Spaces To Tab Chars..."),      wxT(""),             wxITEM_NORMAL,    -1,                0,                     _("Convert the spaces of indentation to Tab chars in the selected lines or the whole file")},
     { 0,                2, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0},
     { 0,                2, menuTrimTrailingSpaces,       wxT("menuTrimTrailingSpaces"),       _("Tri&m Trailing Spaces"),                   wxT(""),             wxITEM_NORMAL,    -1,                0,                     _("Trim trailing spaces at the end of lines")},
     { 0,                1, 0,                            0,                                   0,                                            0,                   wxITEM_SEPARATOR, -1,                0,                     0},
@@ -1390,6 +1402,7 @@ CommandData CommandTable[]=
     { 0,              1, menuShowEndOfLine,     wxT("menuShowEndOfLine"),     _("Show End Of Line"),     wxT("Shift-Alt-L"),  wxITEM_CHECK,     -1,                 0,                         _("Show the sign of EndOfLine")},
     { 0,              1, menuShowTabChar,       wxT("menuShowTabChar"),       _("Show Tab Char"),        wxT("Shift-Alt-T"),  wxITEM_CHECK,     -1,                 0,                         _("Show the sign of Tab char")},
     { 0,              1, menuShowSpaceChar,     wxT("menuShowSpaceChar"),     _("Show Space Char"),      wxT("Shift-Alt-S"),  wxITEM_CHECK,     -1,                 0,                         _("Show the sign of Space char")},
+    { 0,              1, menuShowRightMargin,   wxT("menuShowRightMargin"),   _("Show &Right Margin"),   wxT("Shift-Alt-R"),  wxITEM_CHECK,     -1,                 0,                         _("Show a vertical line at the right margin (the column is set in Options)")},
     { 0,              1, menuMarkActiveLine,    wxT("menuMarkActiveLine"),    _("Mark Active Line"),     wxT(""),             wxITEM_CHECK,     -1,                 0,                         _("Mark the current line")},
     { 0,              1, menuMarkBracePair,     wxT("menuMarkBracePair"),     _("Mark Brace Pair"),      wxT(""),             wxITEM_CHECK,     -1,                 0,                         _("Mark the BracePair under the caret")},
     { 0,              1, 0,                     0,                            0,                         0,                   wxITEM_SEPARATOR, -1,                 0,                         0},
@@ -1877,6 +1890,7 @@ void MadEditFrame::CreateGUIControls()
     m_ImageList->Add(wxBitmap(hexmode_xpm));
     m_ImageList->Add(wxBitmap(options_xpm));
     m_ImageList->Add(wxBitmap(wxdedit_24x24_xpm));
+    m_ImageList->Add(wxBitmap(terminal_xpm));
 
 
     // add menuitems
@@ -2060,6 +2074,7 @@ void MadEditFrame::CreateGUIControls()
     WxToolBar1->AddTool(menuSaveAll,  _T("SaveAll"),  m_ImageList->GetBitmap(saveall_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Save All Files") );
     WxToolBar1->AddTool(menuClose,    _T("Close"),    m_ImageList->GetBitmap(fileclose_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Close File") );
     WxToolBar1->AddTool(menuCloseAll, _T("CloseAll"), m_ImageList->GetBitmap(closeall_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Close All Files") );
+    WxToolBar1->AddTool(menuOpenTerminal, _T("Terminal"), m_ImageList->GetBitmap(terminal_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Open Terminal Here") );
 
     WxToolBar1->AddSeparator();
     WxToolBar1->AddTool(menuUndo, _T("Undo"), m_ImageList->GetBitmap(undo_xpm_idx),wxNullBitmap, wxITEM_NORMAL, _("Undo") );
@@ -3524,6 +3539,89 @@ void MadEditFrame::OnFileCopyFileDir(wxCommandEvent& event)
     MadEdit::PutTextToClipboard(wxFileName(g_active_wxmedit->GetFileName()).GetPath());
 }
 
+// directory of the active file; the home directory for a new file
+static wxString TerminalDirectory()
+{
+    wxString dir;
+    if (g_active_wxmedit != nullptr && !g_active_wxmedit->GetFileName().empty())
+        dir = wxFileName(g_active_wxmedit->GetFileName()).GetPath();
+    if (dir.empty() || !wxDirExists(dir))
+        dir = wxGetHomeDir();
+    return dir;
+}
+
+static wxString FindInPath(const wxString& exe)
+{
+    wxPathList paths;
+    paths.AddEnvList(wxT("PATH"));
+    return paths.FindAbsoluteValidPath(exe);
+}
+
+// command line of a terminal; empty if none was found
+static wxString TerminalCommand(const wxString& dir)
+{
+    wxString cmd;
+    wxConfigBase::Get()->Read(wxT("/wxMEdit/TerminalCommand"), &cmd, wxEmptyString);
+    cmd.Trim(true).Trim(false);
+    if (!cmd.empty())
+    {
+        cmd.Replace(wxT("%d"), wxT("\"") + dir + wxT("\""));
+        return cmd;
+    }
+
+#ifdef __WXMSW__
+    // Windows Terminal, else the command prompt (started in the directory)
+    if (!FindInPath(wxT("wt.exe")).empty())
+        return wxT("wt.exe -d \"") + dir + wxT("\"");
+    return wxT("cmd.exe /K");
+#else
+    // $TERMINAL, the Debian/Ubuntu default terminal, then common terminals
+    wxString env;
+    if (wxGetEnv(wxT("TERMINAL"), &env) && !env.empty() && !FindInPath(env).empty())
+        return env;
+    static const wxChar* terms[] = {
+        wxT("x-terminal-emulator"), wxT("gnome-terminal"), wxT("konsole"), wxT("xfce4-terminal"),
+        wxT("mate-terminal"), wxT("lxterminal"), wxT("qterminal"), wxT("tilix"), wxT("terminator"),
+        wxT("kitty"), wxT("alacritty"), wxT("xterm")
+    };
+    for (size_t i = 0; i < WXSIZEOF(terms); ++i)
+        if (!FindInPath(terms[i]).empty())
+            return terms[i];
+    return wxEmptyString;
+#endif
+}
+
+void MadEditFrame::OnFileOpenTerminal(wxCommandEvent& event)
+{
+    wxString dir = TerminalDirectory();
+    wxString cmd = TerminalCommand(dir);
+
+    long pid = 0;
+    if (!cmd.empty())
+    {
+        wxExecuteEnv env;
+        env.cwd = dir;
+        wxGetEnvMap(&env.env);
+        pid = wxExecute(cmd, wxEXEC_ASYNC | wxEXEC_SHOW_CONSOLE, nullptr, &env);
+#ifdef __WXMSW__
+        if (pid <= 0 && cmd.StartsWith(wxT("wt.exe")))
+            pid = wxExecute(cmd = wxT("cmd.exe /K"), wxEXEC_ASYNC | wxEXEC_SHOW_CONSOLE, nullptr, &env);
+#endif
+    }
+    if (pid <= 0)
+    {
+        wxMessageBox(cmd.empty() ? wxString(_("No terminal was found."))
+                                 : wxString::Format(_("Cannot run the terminal: %s"), cmd)
+                     + wxT("\n\n") + _("Set the terminal command in Tools > Options > General."),
+                     wxT("wxDEdit"), wxOK | wxICON_WARNING, this);
+    }
+}
+
+void MadEditFrame::OnUpdateUI_MenuFileOpenTerminal(wxUpdateUIEvent& event)
+{
+    event.Enable(g_active_wxmedit != nullptr);
+}
+
 
 void MadEditFrame::OnFilePageSetup(wxCommandEvent& event)
 {
@@ -4005,6 +4103,29 @@ void MadEditFrame::OnEditTabToSpace(wxCommandEvent& event)
 void MadEditFrame::OnEditSpaceToTab(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ConvertSpaceToTab();
+}
+
+void MadEditFrame::OnEditIndentSpacesToTabs(wxCommandEvent& event)
+{
+    if (g_active_wxmedit == nullptr)
+        return;
+
+    static long s_spaces = 0;
+    if (s_spaces <= 0)
+        s_spaces = g_active_wxmedit->GetIndentColumns() > 0 ? g_active_wxmedit->GetIndentColumns() : 4;
+
+    long spaces = wxGetNumberFromUser(
+        g_active_wxmedit->IsSelected() ? _("Convert the indentation of the selected lines to Tab chars.")
+                                       : _("Convert the indentation of the whole file to Tab chars."),
+        _("Spaces per Tab:"), _("Indentation Spaces To Tab Chars"), s_spaces, 1, 16, this);
+    if (spaces <= 0)
+        return;
+    s_spaces = spaces;
+
+    int changed = g_active_wxmedit->ConvertIndentSpacesToTabs(int(spaces));
+    if (changed >= 0)
+        wxm::GetFrameStatusBar().SetField(wxm::STBF_HELP,
+            wxString::Format(_("Lines changed: %d"), changed));
 }
 
 void MadEditFrame::OnEditTrimTrailingSpaces(wxCommandEvent& event)
@@ -4593,6 +4714,21 @@ void MadEditFrame::OnViewMarkActiveLine(wxCommandEvent& event)
 
     g_active_wxmedit->SetMarkActiveLine(IsEventChecked(event, &InFrameWXMEdit::GetMarkActiveLine));
 }
+void MadEditFrame::OnViewShowRightMargin(wxCommandEvent& event)
+{
+    if (g_active_wxmedit == nullptr)
+        return;
+
+    // a global preference: apply it to all open files
+    bool show = IsEventChecked(event, &InFrameWXMEdit::GetShowRightMargin);
+    for (size_t id = 0; id < m_Notebook->GetPageCount(); ++id)
+        ((InFrameWXMEdit*)m_Notebook->GetPage(id))->SetShowRightMargin(show);
+}
+void MadEditFrame::OnUpdateUI_MenuViewShowRightMargin(wxUpdateUIEvent& event)
+{
+    event.Enable(g_active_wxmedit!=nullptr);
+    event.Check(g_active_wxmedit!=nullptr && g_active_wxmedit->GetShowRightMargin());
+}
 void MadEditFrame::OnViewMarkBracePair(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4647,6 +4783,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 
         m_Config->Write(wxT("Language"), g_OptionsDialog->GetSelectedLanguage());
         m_Config->Write(wxT("UITheme"), (long)g_OptionsDialog->WxChoiceUITheme->GetSelection());
+        m_Config->Write(wxT("TerminalCommand"), g_OptionsDialog->WxEditTerminalCommand->GetValue());
 
         m_Config->Write(wxT("UseForceEncoding"), g_OptionsDialog->UseForceEncoding());
         m_Config->Write(wxT("ForceEncoding"), g_OptionsDialog->GetSelectedForceEncoding());
@@ -4692,6 +4829,11 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 
         ic=g_OptionsDialog->WxEditIndentColumns->GetValue();
         m_Config->Write(wxT("IndentColumns"), ic);
+
+        long rmc = g_OptionsDialog->WxSpinCtrlRightMargin->GetValue();
+        m_Config->Write(wxT("RightMarginColumn"), rmc);
+        for (size_t id = 0; id < m_Notebook->GetPageCount(); ++id)
+            ((InFrameWXMEdit*)m_Notebook->GetPage(id))->SetRightMarginColumn(rmc);
 
         isiot=g_OptionsDialog->WxCheckBoxTabOrSpaces->GetValue();
         m_Config->Write(wxT("InsertSpacesInsteadOfTab"), isiot);

@@ -487,7 +487,14 @@ bool MadSyntax::LoadScheme(const wxString &schname, MadSyntax *syn)
     if(schfile.IsEmpty() || !wxFileExists(schfile)) return false;
 
     MadSyntax *sch=new MadSyntax(schfile, false);
+    // SchemeKeywordColors=No: the keyword colors carry a meaning (e.g. errors in logs)
+    vector<MadAttributes> keep;
+    if(!syn->m_SchemeKeywordColors)
+        for(size_t i=0; i<syn->m_CustomKeyword.size(); ++i)
+            keep.push_back(syn->m_CustomKeyword[i].m_Attr);
     syn->AssignAttributes(sch);
+    for(size_t i=0; i<keep.size() && i<syn->m_CustomKeyword.size(); ++i)
+        syn->m_CustomKeyword[i].m_Attr = keep[i];
     delete sch;
     return true;
 }
@@ -636,6 +643,11 @@ void MadSyntax::ParseSyntax(const wxString &filename)
             m_EscapeChar = value;
             if(!m_EscapeChar.IsEmpty())
                 nw_EscapeChar = m_EscapeChar[0];
+        }
+        else if(entry == wxT("schemekeywordcolors"))
+        {
+            if(value.Lower() == wxT("no"))
+                m_SchemeKeywordColors=false;
         }
         else if(entry == wxT("escapecharinstring"))
         {
@@ -1080,6 +1092,7 @@ void MadSyntax::Reset()
     m_LineCommentAtBOL=false;
     m_LineCommentIndented=false;
     m_EscapeInString=true;
+    m_SchemeKeywordColors=true;
     m_DirectiveLeadingAtBOL=false;
 
     m_FoldBraceOpen.clear();

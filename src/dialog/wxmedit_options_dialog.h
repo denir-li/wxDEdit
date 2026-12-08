@@ -79,6 +79,7 @@ class WXMEditOptionsDialog: public wxDialogWrapper
 		wxCheckBox* WxCheckBoxAutoCompletePair;
 		wxCheckBox* WxCheckBoxAutoCompletion;
 		wxSpinCtrl* WxSpinCtrlACMinChars;
+		wxSpinCtrl* WxSpinCtrlRightMargin;
 		wxCheckBox* WxCheckBoxACAllFiles;
 		wxCheckBox* WxCheckBoxAutoIndent;
 		wxCheckBox* WxCheckBoxCheckPrerelease;
@@ -108,6 +109,7 @@ class WXMEditOptionsDialog: public wxDialogWrapper
 		wxComboBox* WxComboBoxForceEncoding;
 		wxComboBox* WxComboBoxLanguage;
 		wxChoice* WxChoiceUITheme;
+		wxTextCtrl* WxEditTerminalCommand;
 		wxComboBox* WxComboBoxPasteAsHexString;
 		wxComboBox* WxComboBoxUpdatesCheckingPeriod;
 		wxListBox* WxListBoxKeys;

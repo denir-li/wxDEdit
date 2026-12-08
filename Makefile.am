@@ -223,6 +223,7 @@ noinst_HEADERS =	\
 	images/redo.xpm \
 	images/replace.xpm \
 	images/saveall.xpm \
+	images/terminal.xpm \
 	images/texmode.xpm \
 	images/textmode.xpm \
 	images/uncomment.xpm \

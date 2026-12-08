@@ -396,6 +396,8 @@ private:
 
 protected:
     bool            m_ShowEndOfLine, m_ShowSpaceChar, m_ShowTabChar;
+    bool            m_ShowRightMargin;      // vertical line at m_RightMarginColumn (like gedit)
+    long            m_RightMarginColumn;
 private:
     bool            m_MarkActiveLine;
     bool            m_MarkBracePair;
@@ -494,6 +496,7 @@ protected:
     void UpdateSelectionPos();
 
     void PaintText(wxDC *dc, int x, int y, const ucs4_t *text, const int *width, int count, int minleft, int maxright);
+    void PaintRightMargin(wxDC *dc, const wxRect &rect, int leftpos, int minleft, int maxright);
     void PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowcount, const wxColor &bgcolor);
     void PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, const std::vector<int> &xs,
                                const std::vector<int> &ws, const std::vector<size_t> &segs,
@@ -890,6 +893,11 @@ public: // basic functions
     bool GetShowSpaceChar() { return m_ShowSpaceChar; }
     bool GetMarkActiveLine() { return m_MarkActiveLine; }
 
+    void SetShowRightMargin(bool value);
+    bool GetShowRightMargin() { return m_ShowRightMargin; }
+    void SetRightMarginColumn(long column);
+    long GetRightMarginColumn() { return m_RightMarginColumn; }
+
     void SetMarkBracePair(bool value);
     bool GetMarkBracePair() { return m_MarkBracePair; }
 
@@ -1065,6 +1073,7 @@ public: // advanced functions
     void ConvertNewLineToWordWrap();
 
     void ConvertSpaceToTab();
+    int ConvertIndentSpacesToTabs(int spaces);
     void ConvertTabToSpace();
 
     void CopyAsHexString(bool withSpace);

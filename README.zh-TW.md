@@ -7,10 +7,11 @@ wxDEdit 是以 C++ 與 wxWidgets 撰寫的跨平台文字／十六進位編輯�
 wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行、多種編碼、欄模式、十六進位模式等），並新增程式碼摺疊、單字自動補齊，以及標示所有搜尋結果等功能。
 
 - 首頁：<https://github.com/denir-li/wxDEdit>
-- 目前版本：**1.1**
+- 目前版本：**1.2**
 
 ## 目錄
 
+- [wxDEdit 1.2 新功能](#wxdedit-12-新功能)
 - [wxDEdit 1.1 新功能](#wxdedit-11-新功能)
 - [wxDEdit 1.0 新功能](#wxdedit-10-新功能)
 - [單字自動補齊](#單字自動補齊)
@@ -22,6 +23,21 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 - [授權條款與 AI 輔助開發聲明](#授權條款與-ai-輔助開發聲明)
 - [作者](#作者)
 - [相關連結](#相關連結)
+
+## wxDEdit 1.2 新功能
+
+1. **Linux 記錄檔**：新的「Linux 記錄檔 (dmesg/syslog)」語法會標示 `dmesg` 輸出、`syslog`、`messages`、`kern.log` 與 `*.log` 檔案：
+   - 錯誤（`error`、`failed`、`timeout`、`Hang`、`BUG`、`Call Trace`…）以紅色、警告（`warning`、`reset`、`corrected`、`exception`…）以橘色標示；
+   - Intel 網路卡與平台驅動程式（`e1000e`、`igb`、`igc`、`ixgbe`、`i40e`、`ice`、`iTCO_wdt`、`i801_smbus`…）以藍色標示；
+   - 錯誤來源（`AER`、`pcieport`、`mce`、`EDAC`、`ata1`…`ata16`、`nvme`…）以紫色標示，PCIe AER、MCE 與 libata 錯誤報告的欄位（`severity`、`RxErr`、`BadTLP`、`Emask`、`SErr`、`DRDY`、`UNC`…）以金色標示。
+
+   不論套用哪種配色，這些顏色都維持不變（新的語法設定 `SchemeKeywordColors=No`）。
+2. **右邊界線**：「檢視 > 顯示右邊界線」（<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>）會和 gedit 一樣，在第 80 個字元處（標準 80×24 終端機的寬度）顯示一條垂直線。位置可在「工具 > 選項 > 編輯」設定。
+3. **縮排空格轉為定位符號(Tab)**：「編輯 > 進階 > 縮排空格轉為定位符號(Tab)...」會將選取行或整個檔案的縮排轉為定位符號(Tab)，可自訂幾個空格轉為一個 Tab（預設為縮排寬度）。Tab 之後剩餘的空格會保留作為對齊，行內其他空格不受影響，按一次「還原」即可復原。
+4. **在此開啟終端機**：可從工具列、「檔案 > 在此開啟終端機」、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> 或編輯區的右鍵選單，在目前檔案所在目錄開啟終端機。
+   - Linux：依序尋找 `$TERMINAL`、系統預設終端機（`x-terminal-emulator`）、GNOME Terminal、Konsole、Xfce Terminal、MATE Terminal、LXTerminal…或 xterm，使用最先找到的一個。
+   - Windows：有安裝 Windows Terminal 時使用它，否則使用命令提示字元。
+   - 可在「工具 > 選項 > 一般 > 終端機指令」指定其他終端機；`%d` 會替換為檔案所在目錄，例如 `gnome-terminal --working-directory=%d`。
 
 ## wxDEdit 1.1 新功能
 
@@ -96,6 +112,8 @@ wxDEdit 新增的快速鍵：
 | <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> | 全部展開（「檢視」選單） |
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | 補齊字詞（「編輯」選單） |
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | 補齊字詞（可能會被輸入法佔用） |
+| <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | 顯示右邊界線（「檢視」選單） |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | 在檔案所在目錄開啟終端機（「檔案」選單） |
 
 在補齊候選列表中，以 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> 選擇，<kbd>Enter</kbd> 或 <kbd>Tab</kbd> 確認，<kbd>Esc</kbd> 取消。
 
@@ -186,6 +204,7 @@ wxDEdit 結束時會將設定儲存至：
 
 ## 版本歷程
 
+- **wxDEdit 1.2**：見 [wxDEdit 1.2 新功能](#wxdedit-12-新功能)。
 - **wxDEdit 1.1**：見 [wxDEdit 1.1 新功能](#wxdedit-11-新功能)。
 - **wxDEdit 1.0**：見 [wxDEdit 1.0 新功能](#wxdedit-10-新功能)。
 

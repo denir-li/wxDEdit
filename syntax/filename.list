@@ -7,3 +7,9 @@ CMakeLists	syntax_conf.syn
 
 scriptdemo	syntax_minicom.syn
 unixlogin	syntax_minicom.syn
+# Linux logs; the extension is not part of the name (kern.log.1 -> kern.log, syslog.1 -> syslog)
+dmesg	syntax_log.syn
+syslog	syntax_log.syn
+messages	syntax_log.syn
+kern.log	syntax_log.syn
+daemon.log	syntax_log.syn

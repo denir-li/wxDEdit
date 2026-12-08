@@ -142,6 +142,7 @@ enum { // menu id
     menuCloseAllButThis,
     menuCloseAllToTheLeft,
     menuCloseAllToTheRight,
+    menuOpenTerminal,
     menuCopyFilePath,
     menuCopyFullPath,
     menuCopyFilename,
@@ -187,6 +188,7 @@ enum { // menu id
     menuToFullWidthByOptions,
     menuTabToSpace,
     menuSpaceToTab,
+    menuIndentSpacesToTabs,
     menuTrimTrailingSpaces,
     menuInsertEnumeration,
 
@@ -261,6 +263,7 @@ enum { // menu id
     menuShowEndOfLine,
     menuShowTabChar,
     menuShowSpaceChar,
+    menuShowRightMargin,
     menuMarkActiveLine,
     menuMarkBracePair,
     menuTextMode,

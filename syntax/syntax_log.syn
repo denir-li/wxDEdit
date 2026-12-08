@@ -1,0 +1,92 @@
+# Linux kernel and system logs: dmesg, syslog, /var/log/messages, kern.log, journalctl output
+# - error and warning words, Intel NIC/platform drivers, PCIe AER, MCE, libata, EDAC...
+# - SchemeKeywordColors=No: color schemes (e.g. Dark) keep the keyword colors below,
+#   so that errors stay red and warnings orange
+Title=Linux Log (dmesg/syslog)
+CaseSensitive=No
+Delimiter=~`!@#$%^&*()-+=|\{}[]:;"',.<>/?
+EscapeChar=
+StringChar=
+DirectiveLeading=
+KeywordPrefix=
+SpecialWordPrefix=
+IndentChar=
+UnindentChar=
+BracePair=( ) [ ] { }
+AutoCompletePair=
+LineComment=
+BlockComment=
+SchemeKeywordColors=No
+TextColor=Black
+TextBgColor=White
+TextStyle=
+DelimiterColor=SaddleBrown
+DelimiterBgColor=
+DelimiterStyle=
+SpaceColor=Aqua
+SpaceBgColor=
+SpaceStyle=
+NumberColor=Blue
+NumberBgColor=
+NumberStyle=
+StringColor=Red
+StringBgColor=
+StringStyle=
+CommentColor=Teal
+CommentBgColor=
+CommentStyle=
+DirectiveColor=Green
+DirectiveBgColor=
+DirectiveStyle=
+SpecialWordColor=Navy
+SpecialWordBgColor=
+SpecialWordStyle=
+LineNumberColor=White
+LineNumberBgColor=A0A0A0
+LineNumberStyle=
+ActiveLineColor=Fuchsia
+BookmarkColor=DeepSkyBlue
+BookmarkBgColor=MediumBlue
+# User Defined Keywords
+[1.Errors]
+Color=Red
+BgColor=
+Style=Bold
+InRange=0
+Keyword=error errors err fail failed failing failure fatal critical crit emerg emergency alert panic oops bug segfault killed lockup stall stalled hang hung frozen timeout abort aborted aborting unable cannot invalid corrupted corruption uncorrected uncorrectable unrecoverable nonfatalerr advnonfatalerr fatalerr serror badtlp baddllp malftlp poisoned trace tainted denied refused offline unreachable overflow underrun rip ue
+[2.Warnings]
+Color=DarkOrange
+BgColor=
+Style=Bold
+InRange=0
+Keyword=warn warning warnings corrected correctable exception retry retrying reset resetting reinit reinitializing down lost missing mismatch degraded throttled throttling unexpected unknown unsupported deprecated disabling ignoring hard soft unexpectedly issue ce
+[3.Drivers]
+Color=DodgerBlue
+BgColor=
+Style=Bold
+InRange=0
+Keyword=e100 e1000 e1000e igb igbvf igc ixgb ixgbe ixgbevf i40e iavf ice idpf iTCO_wdt iTCO_vendor_support i801 i801_smbus i2c_i801 lpc_ich intel_pmc_core intel_pch_thermal qat_4xxx qat_c62x
+[4.Subsystems]
+Color=MediumOrchid
+BgColor=
+Style=Bold
+InRange=0
+Keyword=aer pcieport pci mce mca edac ghes apei hest bert einj ras dmar iommu nmi watchdog thermal acpi libata ata ata1 ata2 ata3 ata4 ata5 ata6 ata7 ata8 ata9 ata10 ata11 ata12 ata13 ata14 ata15 ata16 ahci scsi sd nvme usb xhci_hcd ehci_hcd
+[5.OK]
+Color=LimeGreen
+BgColor=
+Style=Bold
+InRange=0
+Keyword=up ok okay success successful successfully succeeded ready recovered
+[6.Error Details]
+Color=Goldenrod
+BgColor=
+Style=
+InRange=0
+Keyword=severity status mask tlp header receiver rxerr rcverr dlp sdes fcp ecrc cmpltto cmpltabrt unxcmplt rxof unsupreq acsviol rollover headerof corrinterr bank mcgstatus mcgcap misc addr processor socket apic emask sact serr fis cmd res drdy unc icrc abrt idnf amnf busy drq devexch phyrdychg commwake dispar linkseq trstatrns unrecfis handshk badcrc
+[7.Sources]
+Color=SteelBlue
+BgColor=
+Style=
+InRange=0
+Keyword=kernel systemd systemd-udevd udevd NetworkManager sshd cron crond rsyslogd journald dbus-daemon audit

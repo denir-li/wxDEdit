@@ -17,6 +17,7 @@
 #include "../wxm/searcher.h"
 
 #include <boost/scoped_ptr.hpp>
+#include <climits>
 #include <boost/algorithm/string/predicate.hpp>
 
 #include <algorithm>
@@ -1944,6 +1945,75 @@ void MadEdit::AppendNewLine(vector<ucs4_t>& newtext, const MadLineIterator& lit,
         if((firstrow != lastrow) && (subrowid+1 == lit->RowCount()))
             lit->m_nl->ValueAppendTo(newtext);
     }
+}
+
+// Convert the indentation (leading spaces and tabs) of the selected lines, or of all
+// lines, to tabs of `spaces` columns; columns left over stay spaces (alignment).
+// Lines with only blanks are not changed. Returns the number of changed lines, -1 if
+// the text can't be changed. One undo step.
+int MadEdit::ConvertIndentSpacesToTabs(int spaces)
+{
+    if(IsReadOnly() || GetEditMode() == emHexMode || spaces < 1)
+        return -1;
+
+    int firstline = 0, lastline = INT_MAX;
+    if(IsSelected())
+        GetSelectionLineId(firstline, lastline);
+
+    int caretline, caretsubrow;
+    wxFileOffset caretcol;
+    GetCaretPosition(caretline, caretsubrow, caretcol);
+
+    wxString text;
+    GetText(text, false);
+    const size_t len = text.Len();
+    const int tabw = m_TabColumns > 0 ? int(m_TabColumns) : 4;
+
+    wxString out;
+    out.reserve(len);
+    int changed = 0;
+    size_t i = 0;
+    for(int line = 0; i < len; ++line)
+    {
+        // [i, eol) is the text of the line, [eol, next) its end of line
+        size_t eol = i;
+        while(eol < len && text[eol] != wxT('\n') && text[eol] != wxT('\r'))
+            ++eol;
+        size_t next = eol;
+        if(next < len && text[next] == wxT('\r')) ++next;
+        if(next < len && text[next] == wxT('\n') && (next == eol || text[eol] == wxT('\r'))) ++next;
+        if(next == eol && eol < len) ++next;
+
+        size_t j = i;
+        int col = 0;
+        while(j < eol && (text[j] == wxT(' ') || text[j] == wxT('\t')))
+        {
+            col = text[j] == wxT('\t') ? (col / tabw + 1) * tabw : col + 1;
+            ++j;
+        }
+
+        if(line >= firstline && line <= lastline && j > i && j < eol)
+        {
+            wxString indent(wxT('\t'), col / spaces);
+            indent.Append(wxT(' '), col % spaces);
+            if(indent != text.Mid(i, j - i))
+                ++changed;
+            out += indent;
+        }
+        else
+        {
+            out += text.Mid(i, j - i);
+        }
+        out += text.Mid(j, next - j);
+        i = next;
+    }
+
+    if(changed > 0)
+    {
+        SetText(out);
+        GoToLine(caretline + 1);
+    }
+    return changed;
 }
 
 void MadEdit::ConvertSpaceToTab()

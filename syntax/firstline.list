@@ -13,3 +13,4 @@ bin/ruby	syntax_ruby.syn
 <html		syntax_html.syn
 <HTML		syntax_html.syn
 bin/runscript	syntax_minicom.syn
+0.000000]	syntax_log.syn

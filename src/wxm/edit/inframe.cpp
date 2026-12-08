@@ -244,7 +244,12 @@ void InFrameWXMEdit::DoMouseRightUp()
 #if wxMAJOR_VERSION == 3
 	wxAssertHandler_t oldHandler = wxSetAssertHandler(nullptr);
 #endif
+	// the context menu is the Edit menu, plus Open Terminal Here (File menu) while it is shown
+	wxMenuItem* sep = g_Menu_Edit->AppendSeparator();
+	wxMenuItem* term = g_Menu_Edit->Append(menuOpenTerminal, _("Open &Terminal Here"));
 	g_MainFrame->PopupMenu(g_Menu_Edit);
+	g_Menu_Edit->Destroy(term);
+	g_Menu_Edit->Destroy(sep);
 #if wxMAJOR_VERSION == 3
 	wxSetAssertHandler(oldHandler);
 #endif
