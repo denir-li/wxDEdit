@@ -29,11 +29,11 @@ void WXMStatusBar::Init(MadEditFrame* frame, wxWindowID id)
 
 void WXMStatusBar::Resize()
 {
-	// width-height ratios for fields
+	// minimum width-height ratios for fields; a field gets wider when its text needs it
 #ifdef __WXMSW__
-	static const float W_H_RATIOS[7] = { 0.0f, 8.6f, 13.5f, 6.6f, 5.5f, 2.8f, 2.0f };
+	static const float W_H_RATIOS[7] = { 0.0f, 4.0f, 6.0f, 3.0f, 3.0f, 1.5f, 1.5f };
 #else
-	static const float W_H_RATIOS[7] = { 0.0f, 9.8f, 15.6f, 7.8f, 6.7f, 3.0f, 2.5f };
+	static const float W_H_RATIOS[7] = { 0.0f, 4.0f, 6.0f, 3.0f, 3.0f, 1.5f, 1.5f };
 #endif
 
 	int h = m_statusbar->GetClientSize().GetHeight();
@@ -47,9 +47,11 @@ void WXMStatusBar::Resize()
 	// calculate status bar field widths
 	int width_1to6 = MARGIN;
 	int widths[7] = { 0, 0, 0, 0, 0, 0, 0 };
-	for (int i = 0; i < 7; ++i)
+	for (int i = 1; i < 7; ++i)
 	{
 		int w = int(W_H_RATIOS[i] * h);
+		if (w < m_need[i])
+			w = m_need[i];
 		widths[i] = w;
 		width_1to6 += w + MARGIN*2;
 	}
@@ -58,7 +60,27 @@ void WXMStatusBar::Resize()
 	int width_0 = m_statusbar->GetClientSize().GetWidth() - width_1to6;
 	widths[0] = (width_0 < 0) ? 0 : width_0;
 
+	for (int i = 0; i < 7; ++i)
+		m_width[i] = widths[i];
 	m_statusbar->SetFieldsCount(7, widths);
+}
+
+void WXMStatusBar::SetField(WXMSTB_FIELDS field, const wxString& s)
+{
+	m_statusbar->SetStatusText(s, (int)field);
+
+	if (field == STBF_HELP || s.IsEmpty())
+		return;
+
+	// text width plus the padding of the field (the last one is next to the size grip)
+	int h = m_statusbar->GetClientSize().GetHeight();
+	int w = m_statusbar->GetTextExtent(s).GetWidth() + int((field == STBF_INSOVR? 1.6f: 0.8f) * h);
+	if (w > m_need[field])
+	{
+		m_need[field] = w;
+		if (w > m_width[field])
+			Resize();
+	}
 }
 
 void WXMStatusBar::Attach()

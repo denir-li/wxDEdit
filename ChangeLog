@@ -9,6 +9,8 @@
 	 4. added Edit > Advanced > Indentation Spaces To Tab Chars...: converts the indentation of the selected lines or the whole file, with a chosen number of spaces per Tab.
 	 5. added Open Terminal Here (toolbar, File menu, Ctrl+Shift+T, editor context menu) with an optional terminal command in Options > General.
 	 6. Find Next/Previous show "Match n / m"; lighter message colors in the Find dialog with a dark theme.
+	 7. status bar fields are sized to their text (minimum widths reduced), leaving more room for the help/search message.
+	 8. syntax files: a CustomRange ending with \n ends at the end of the line (used for the lspci DevSta/UESta/CESta lines).
 
 2026-12-05 16:30:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 

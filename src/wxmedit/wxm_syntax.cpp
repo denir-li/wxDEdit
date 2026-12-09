@@ -802,6 +802,8 @@ void MadSyntax::ParseSyntax(const wxString &filename)
                 m_RangeBeginString.push_back(ra.begin);
 
                 if((ra.end=tkz.GetNextToken()).IsEmpty()) break;
+                // "\n": the range ends at the end of the line
+                if(ra.end == wxT("\\n")) ra.end = wxT("\n");
 
                 if((s=tkz.GetNextToken()).IsEmpty()) break;
                 SetColor(s, ra.bgcolor);

@@ -3,7 +3,7 @@
 # - error and warning words, Intel NIC/platform drivers, PCIe AER, MCE, libata, EDAC...
 # - and the output of lspci -vvv: in the DevSta, UESta and CESta lines (ranges 1-3)
 #   an error bit that is set (CorrErr+, UnsupReq+, RxErr+, BadTLP+...) is red and a
-#   clear one (CorrErr-...) green; the same names in DevCtl, UEMsk, UESvrt and CEMsk
+#   clear one (CorrErr-..., AuxPwr-, TransPend-) green, TransPend+ orange; the same names in DevCtl, UEMsk, UESvrt and CEMsk
 #   are not colored
 # - '-', '+', '<', '>' and ' are not delimiters, so words like re-mounted, non-fatal,
 #   Pre-fail, firmware-version, CorrErr+, >SERR+ and can't are matched as a whole
@@ -12,8 +12,8 @@
 Title=Linux Log (dmesg/syslog)
 CaseSensitive=No
 Delimiter=~`!@#$%^&*()=|\{}[]:;",./?
-# CustomRange=(rangeid) (begin string) (end string) (bgcolor) ... (lower case: CaseSensitive=No)
-CustomRange=1 devsta: transpend None 2 uesta: uemsk: None 3 cesta: cemsk: None
+# CustomRange=(rangeid) (begin string) (end string) (bgcolor) ... (lower case: CaseSensitive=No; end \n: end of line)
+CustomRange=1 devsta: \n None 2 uesta: \n None 3 cesta: \n None
 EscapeChar=
 StringChar=
 DirectiveLeading=
@@ -68,7 +68,7 @@ Color=DarkOrange
 BgColor=
 Style=Bold
 InRange=0 1 2 3
-Keyword=warn warning warnings corrected correctable exception retry retrying reset resetting reinit reinitializing reboot rebooting recovery down lost missing missed skipped mismatch degraded throttled throttling unexpected unknown unsupported deprecated disabling ignoring hard soft unexpectedly issue ce boundary alarm in_the_past isn't out-of-tree poweroff
+Keyword=warn warning warnings corrected correctable exception retry retrying reset resetting reinit reinitializing reboot rebooting recovery down lost missing missed skipped mismatch degraded throttled throttling unexpected unknown unsupported deprecated disabling ignoring hard soft unexpectedly issue ce boundary alarm in_the_past isn't out-of-tree poweroff transpend+
 [3.Drivers]
 Color=DodgerBlue
 BgColor=
@@ -128,4 +128,4 @@ Color=LimeGreen
 BgColor=
 Style=
 InRange=1 2 3
-Keyword=correrr- uncorrerr- nonfatalerr- fatalerr- unsupreq- unsuppreq- dlp- sdes- tlp- fcp- cmpltto- cmpltabrt- unxcmplt- rxof- malftlp- ecrc- acsviol- uncorrinterr- blockedtlp- atomicopblocked- tlpblockederr- poisontlpblocked- dmwrreqblocked- idecheck- misidetlp- pcrc_check- tlpxlatblocked- rxerr- badtlp- baddllp- rollover- timeout- advnonfatalerr- corrinterr- headerof-
+Keyword=correrr- uncorrerr- nonfatalerr- fatalerr- unsupreq- unsuppreq- dlp- sdes- tlp- fcp- cmpltto- cmpltabrt- unxcmplt- rxof- malftlp- ecrc- acsviol- uncorrinterr- blockedtlp- atomicopblocked- tlpblockederr- poisontlpblocked- dmwrreqblocked- idecheck- misidetlp- pcrc_check- tlpxlatblocked- rxerr- badtlp- baddllp- rollover- timeout- advnonfatalerr- corrinterr- headerof- auxpwr- transpend-

@@ -39,15 +39,19 @@ struct WXMStatusBar
 		m_statusbar->Update();
 	}
 
-	void SetField(WXMSTB_FIELDS field, const wxString& s)
-	{
-		m_statusbar->SetStatusText(s, (int)field);
-	}
+	// the fields 1-6 get wider when their text needs it, so that the help field
+	// (search results, menu help) keeps the rest of the width
+	void SetField(WXMSTB_FIELDS field, const wxString& s);
 
-	WXMStatusBar() : m_frame(nullptr), m_statusbar(nullptr) {}
+	WXMStatusBar() : m_frame(nullptr), m_statusbar(nullptr)
+	{
+		for (int i = 0; i < 7; ++i) m_need[i] = m_width[i] = 0;
+	}
 private:
 	MadEditFrame* m_frame;
 	wxStatusBar* m_statusbar;
+	int m_need[7]; // widths needed by the texts shown so far
+	int m_width[7]; // current field widths
 };
 
 WXMStatusBar& GetFrameStatusBar();

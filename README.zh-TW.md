@@ -34,7 +34,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 
    也會標示 **smartctl、nvme-cli、hdparm、ethtool、dmidecode、biosdecode、fdisk 與 gpart** 的輸出：瑕疵與錯誤計數（`Reallocated_Sector_Ct`、`Current_Pending_Sector`、`UDMA_CRC_Error_Count`、`media_errors`、`unsafe_shutdowns`、`rx_crc_errors`、`rx_missed_errors`、`tx_timeout_count`…）以番茄紅標示，裝置資訊（`Model`、`Serial`、`Firmware`、`Power_On_Hours`、`percentage_used`、`Speed`、`Duplex`、`Handle`、`Manufacturer`、`UUID`、`Disklabel`、`Partition`…）以棕色標示，`PASSED`、`PASS`、`Completed`、`yes` 以綠色標示。輸出請以指令名稱存檔（`smartctl.txt`、`lspci.txt`、`nvme.log`、`ethtool.txt`、`dmidecode.txt`…）或存成 `.log` 檔；smartctl、dmidecode、biosdecode、`nvme smart-log`／`error-log` 與 gpart 的輸出也能由第一行辨識。
 
-   在 **lspci -vvv** 的輸出中，`DevSta`、`UESta` 與 `CESta` 這幾行的錯誤位元在設定時（`CorrErr+`、`UnsupReq+`、`RxErr+`、`BadTLP+`、`BadDLLP+`、`Rollover+`、`Timeout+`、`AdvNonFatalErr+`…）以紅色標示、未設定時（`CorrErr-`…）以綠色標示；`DevCtl`、`UEMsk`、`UESvrt` 與 `CEMsk` 裡同名的項目是設定值而非錯誤，因此不上色。`Status` 行裡送出或收到的中止與錯誤（`>TAbort+`、`<MAbort+`、`>SERR+`、`<PERR+`…）、`TrErr+`、Root Port 的錯誤狀態（`RootSta`：`CERcvd+`、`UERcvd+`、`FatalMsg+`…）、`PowerFlt+`，以及連結速度或寬度的 `(downgraded)` 也以紅色標示。
+   在 **lspci -vvv** 的輸出中，`DevSta`、`UESta` 與 `CESta` 這幾行的錯誤位元在設定時（`CorrErr+`、`UnsupReq+`、`RxErr+`、`BadTLP+`、`BadDLLP+`、`Rollover+`、`Timeout+`、`AdvNonFatalErr+`…）以紅色標示、未設定時（`CorrErr-`…，以及 `AuxPwr-`、`TransPend-`）以綠色標示；`DevCtl`、`UEMsk`、`UESvrt` 與 `CEMsk` 裡同名的項目是設定值而非錯誤，因此不上色。`Status` 行裡送出或收到的中止與錯誤（`>TAbort+`、`<MAbort+`、`>SERR+`、`<PERR+`…）、`TrErr+`、Root Port 的錯誤狀態（`RootSta`：`CERcvd+`、`UERcvd+`、`FatalMsg+`…）、`PowerFlt+`，以及連結速度或寬度的 `(downgraded)` 也以紅色標示。
 
    不論套用哪種配色，這些顏色都維持不變（新的語法設定 `SchemeKeywordColors=No`）。
 2. **右邊界線**：「檢視 > 顯示右邊界線」（<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>）會和 gedit 一樣，在第 80 個字元處（標準 80×24 終端機的寬度）顯示一條垂直線。位置可在「工具 > 選項 > 編輯」設定。
@@ -43,7 +43,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
    - Linux：依序尋找 `$TERMINAL`、系統預設終端機（`x-terminal-emulator`）、GNOME Terminal、Konsole、Xfce Terminal、MATE Terminal、LXTerminal…或 xterm，使用最先找到的一個。
    - Windows：有安裝 Windows Terminal 時使用它，否則使用命令提示字元。
    - 可在「工具 > 選項 > 一般 > 終端機指令」指定其他終端機；`%d` 會替換為檔案所在目錄，例如 `gnome-terminal --working-directory=%d`。
-5. **尋找**：「尋找下一個」與「尋找上一個」（<kbd>F3</kbd>）會顯示目前選取的是第幾個符合的字串、總共有幾個，例如「第 2 個 / 共 7 個」（適用於 16 MB 以內的檔案）。使用暗色佈景時，「尋找」對話框的訊息（例如「計算次數」的結果）改用較淺、較易辨識的顏色。
+5. **尋找**：「尋找下一個」與「尋找上一個」（<kbd>F3</kbd>）會顯示目前選取的是第幾個符合的字串、總共有幾個，例如「第 2 個 / 共 7 個」（適用於 16 MB 以內的檔案）；狀態列各欄位改為依內容調整寬度，視窗較窄時也能完整顯示。使用暗色佈景時，「尋找」對話框的訊息（例如「計算次數」的結果）改用較淺、較易辨識的顏色。
 
 ## wxDEdit 1.1 新功能
 

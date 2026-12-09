@@ -1628,6 +1628,11 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
                         state.LineComment = 0;
                         state.Directive = 0;
                     }
+                    if(srange != nullptr && state.RangeId != 0 && srange->end == wxT("\n"))
+                    {
+                        state.RangeId = 0; // CustomRange ending at the end of the line
+                        srange = nullptr;
+                    }
 
                     if(NextUCharIs0x0A()) // DOS newline chars
                     {
@@ -1657,6 +1662,11 @@ MadLineState MadLines::Reformat(MadLineIterator iter)
                     {
                         state.LineComment = 0;
                         state.Directive = 0;
+                    }
+                    if(srange != nullptr && state.RangeId != 0 && srange->end == wxT("\n"))
+                    {
+                        state.RangeId = 0; // CustomRange ending at the end of the line
+                        srange = nullptr;
                     }
 
                     if (m_MadEdit->m_newline->IsDefault())
