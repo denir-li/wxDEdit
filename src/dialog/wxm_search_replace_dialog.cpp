@@ -21,6 +21,8 @@
 // disable 4996 {
 //(*InternalHeaders(WXMSearchReplaceDialog)
 #include <wx/intl.h>
+#include <wx/settings.h>
+#include <algorithm>
 #include <wx/string.h>
 //*)
 // disable 4996 }
@@ -262,9 +264,15 @@ WXMSearchReplaceDialog::WXMSearchReplaceDialog(wxWindow* parent,wxWindowID id,co
 		}
 	}
 
-	m_msgtypecolor_map[SMT_INFORMATION] = wxColor(wxT("Green"));
-	m_msgtypecolor_map[SMT_NOTICE] = wxColor(wxT("Blue"));
-	m_msgtypecolor_map[SMT_WARNING] = wxColor(wxT("Red"));
+	// dark themes (GTK dark theme, Windows dark mode): pure blue/green/red are hard to
+	// read on a dark background, so use lighter colors there
+	wxColour bg = GetBackgroundColour();
+	if (!bg.IsOk())
+		bg = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
+	bool dark = (bg.Red()*299 + bg.Green()*587 + bg.Blue()*114) / 1000 < 128;
+	m_msgtypecolor_map[SMT_INFORMATION] = dark? wxColor(0x66, 0xDD, 0x66): wxColor(wxT("Green"));
+	m_msgtypecolor_map[SMT_NOTICE] = dark? wxColor(0x7F, 0xC8, 0xFF): wxColor(wxT("Blue"));
+	m_msgtypecolor_map[SMT_WARNING] = dark? wxColor(0xFF, 0x70, 0x70): wxColor(wxT("Red"));
 }
 
 WXMSearchReplaceDialog::~WXMSearchReplaceDialog()
@@ -360,6 +368,11 @@ void WXMSearchReplaceDialog::WxButtonFindNextClick(wxCommandEvent& event)
 					selend = -1;
 					continue;
 				}
+				if(sr == SR_YES)
+				{
+					bool in_selection = WxCheckBoxSearchInSelection->IsChecked();
+					ShowMatchIndex(text, in_selection? from: -1, in_selection? to: -1);
+				}
 				break;
 			}
 
@@ -452,6 +465,11 @@ void WXMSearchReplaceDialog::WxButtonFindPrevClick(wxCommandEvent& event)
 				{
 					selbeg = -1;
 					continue;
+				}
+				if(sr == SR_YES)
+				{
+					bool in_selection = WxCheckBoxSearchInSelection->IsChecked();
+					ShowMatchIndex(text, in_selection? from: -1, in_selection? to: -1);
 				}
 				break;
 			}
@@ -975,6 +993,37 @@ void WXMSearchReplaceDialog::ShowMessage(const wxString &msg, WXMSearchReplaceDi
 
 	if (!this->IsShown())
 		wxm::GetFrameStatusBar().SetField(wxm::STBF_HELP, msg);
+}
+
+void WXMSearchReplaceDialog::ShowMatchIndex(const wxString& text, wxFileOffset rangeFrom, wxFileOffset rangeTo)
+{
+	// counting scans the whole file (or selection): skip it for very large files
+	// so that Find Next (F3) stays fast
+	const wxFileOffset max_size = 16 * 1024 * 1024;
+	if (g_active_wxmedit == nullptr || g_active_wxmedit->GetFileSize() > max_size)
+		return;
+
+	wxm::WXMSearcher* searcher = g_active_wxmedit->Searcher(WxCheckBoxFindHex->GetValue(), WxCheckBoxRegex->GetValue());
+	searcher->SetOption(WxCheckBoxCaseSensitive->GetValue(), WxCheckBoxWholeWord->GetValue());
+
+	std::vector<wxFileOffset> begpos;
+	int count = searcher->FindAll(text, false, &begpos, nullptr, rangeFrom, rangeTo);
+	if (count <= 0)
+		return;
+
+	wxFileOffset selbeg = g_active_wxmedit->GetSelectionBeginPos();
+	std::vector<wxFileOffset>::iterator it = std::lower_bound(begpos.begin(), begpos.end(), selbeg);
+	if (it == begpos.end() || *it != selbeg)
+		return; // e.g. an overlapping regex match: no index to show
+
+	wxString msg = wxString::Format(_("Match %d / %d"), int(it - begpos.begin()) + 1, count);
+
+	// keep a message shown by this search, e.g. "End of file reached, search from beginning.",
+	// after the index (the status bar field may be too narrow for both)
+	wxString prev = StaticTextStatus->GetLabel();
+	if (!prev.IsEmpty())
+		msg += wxT("  ") + prev;
+	ShowMessage(msg, SMT_INFORMATION);
 }
 
 void WXMSearchReplaceDialog::PurgeRecentFindTexts()

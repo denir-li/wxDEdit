@@ -43,6 +43,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
    - Linux：依序尋找 `$TERMINAL`、系統預設終端機（`x-terminal-emulator`）、GNOME Terminal、Konsole、Xfce Terminal、MATE Terminal、LXTerminal…或 xterm，使用最先找到的一個。
    - Windows：有安裝 Windows Terminal 時使用它，否則使用命令提示字元。
    - 可在「工具 > 選項 > 一般 > 終端機指令」指定其他終端機；`%d` 會替換為檔案所在目錄，例如 `gnome-terminal --working-directory=%d`。
+5. **尋找**：「尋找下一個」與「尋找上一個」（<kbd>F3</kbd>）會顯示目前選取的是第幾個符合的字串、總共有幾個，例如「第 2 個 / 共 7 個」（適用於 16 MB 以內的檔案）。使用暗色佈景時，「尋找」對話框的訊息（例如「計算次數」的結果）改用較淺、較易辨識的顏色。
 
 ## wxDEdit 1.1 新功能
 

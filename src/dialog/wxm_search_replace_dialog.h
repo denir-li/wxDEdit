@@ -143,6 +143,8 @@ class WXMSearchReplaceDialog: public wxDialog
 		wxColor GetMessageColor(SearchMsgType type);
 		void ResetMessage();
 		void ShowMessage(const wxString& msg, SearchMsgType type=SMT_INFORMATION);
+		// after Find Next/Previous: "Match n / m" (the selection is the n-th of m matches)
+		void ShowMatchIndex(const wxString& text, wxFileOffset rangeFrom, wxFileOffset rangeTo);
 	//private:
 	public:
 		//(*Handlers(WXMSearchReplaceDialog)

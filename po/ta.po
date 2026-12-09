@@ -39,7 +39,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-08 11:12+0800\n"
+"POT-Creation-Date: 2026-12-09 19:26+0800\n"
 "PO-Revision-Date: 2024-01-10 16:22+0530\n"
 "Last-Translator: தமிழ்நேரம் <https://TamilNeram.github.io>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -102,7 +102,7 @@ msgstr "நகல்கள்:"
 msgid "Default printer"
 msgstr "இயல்புநிலை அச்சுப்பொறி"
 
-#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:133
+#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:135
 msgid "From:"
 msgstr "இருந்து:"
 
@@ -198,7 +198,7 @@ msgstr "அமைவு..."
 msgid "Status:"
 msgstr "நிலை:"
 
-#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:137
+#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:139
 msgid "To:"
 msgstr "இதற்கு:"
 
@@ -1399,23 +1399,23 @@ msgid "Find/Replace In Files"
 msgstr "கோப்புகளில் தேடு/மாற்று"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:118
-#: src/dialog/wxm_search_replace_dialog.cpp:114
+#: src/dialog/wxm_search_replace_dialog.cpp:116
 #: src/dialog/wxm_sort_dialog.cpp:58
 msgid "&Case Sensitive"
 msgstr "வழக்கு உணர்திறன் (&C)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:121
-#: src/dialog/wxm_search_replace_dialog.cpp:117
+#: src/dialog/wxm_search_replace_dialog.cpp:119
 msgid "&Whole Word Only"
 msgstr "முழு சொல் மட்டுமே (&W)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:124
-#: src/dialog/wxm_search_replace_dialog.cpp:120
+#: src/dialog/wxm_search_replace_dialog.cpp:122
 msgid "Use Regular E&xpressions"
 msgstr "வழக்கமான வெளிப்பாடுகளைப் பயன்படுத்துங்கள் (&x)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:127
-#: src/dialog/wxm_search_replace_dialog.cpp:123
+#: src/dialog/wxm_search_replace_dialog.cpp:125
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "பதின்ம சரம் தேடு (எடுத்துக்காட்டு: BE 00 3A அல்லது BE003A) (&H)"
 
@@ -1428,7 +1428,7 @@ msgid "&Find"
 msgstr "தேடு (&F)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:138
-#: src/dialog/wxm_search_replace_dialog.cpp:152
+#: src/dialog/wxm_search_replace_dialog.cpp:154
 msgid "&Replace"
 msgstr "மாற்று (&R)"
 
@@ -1437,7 +1437,7 @@ msgid "&Enable Replace"
 msgstr "மாற்றம் இயக்கு (&E)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:143
-#: src/dialog/wxm_search_replace_dialog.cpp:158
+#: src/dialog/wxm_search_replace_dialog.cpp:160
 msgid "Close"
 msgstr "மூடு"
 
@@ -1474,12 +1474,12 @@ msgid "Include Subdirectories"
 msgstr "துணை அடைவுகளைச் சேர்"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:210
-#: src/dialog/wxm_search_replace_dialog.cpp:195
+#: src/dialog/wxm_search_replace_dialog.cpp:197
 msgid "WxBitmapButtonRecentFindText"
 msgstr "சாஃஇருமவரைபடபட்டன்அண்மைகாலதேடுஉரை"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:221
-#: src/dialog/wxm_search_replace_dialog.cpp:206
+#: src/dialog/wxm_search_replace_dialog.cpp:208
 msgid "WxBitmapButtonRecentReplaceText"
 msgstr "சாஃஇருமவரைபடபட்டன்அண்மைகாலஉரையைமாற்று"
 
@@ -1633,113 +1633,118 @@ msgstr "அண்மைக்கால தேடல் வடிப்பான�
 msgid "&Purge"
 msgstr "களையெடுப்பு (&P)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:108
+#: src/dialog/wxm_search_replace_dialog.cpp:110
 msgid "&Move Focus to Editor Window"
 msgstr "திருத்தி சாளரத்தில் கவனம் செலுத்தவும் (&M)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:111
+#: src/dialog/wxm_search_replace_dialog.cpp:113
 msgid "Wrap aroun&d"
 msgstr "சுற்றி மடி (&d)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:126
+#: src/dialog/wxm_search_replace_dialog.cpp:128
 msgid "Hi&ghlight All Matches"
 msgstr ""
 
-#: src/dialog/wxm_search_replace_dialog.cpp:130
+#: src/dialog/wxm_search_replace_dialog.cpp:132
 msgid "Search In &Selection"
 msgstr "தேர்வில் தேடு  (&S)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1229
+#: src/dialog/wxm_search_replace_dialog.cpp:147 src/wxmedit_frame.cpp:1229
 msgid "Find &Next"
 msgstr "அடுத்ததை தேடு (&N)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1230
+#: src/dialog/wxm_search_replace_dialog.cpp:150 src/wxmedit_frame.cpp:1230
 msgid "Find &Previous"
 msgstr "முந்தையது தேடு (&P)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:150
+#: src/dialog/wxm_search_replace_dialog.cpp:152
 msgid "C&ount"
 msgstr "எண்ணிக்கை (&o)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:154
+#: src/dialog/wxm_search_replace_dialog.cpp:156
 msgid "Replace &All"
 msgstr "அனைத்தையும் மாற்று (&A)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:156
+#: src/dialog/wxm_search_replace_dialog.cpp:158
 msgid "&Replace >>"
 msgstr "மாற்று >> (&R)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:320
+#: src/dialog/wxm_search_replace_dialog.cpp:328
 msgid "End of selection reached, search from beginning."
 msgstr "தேர்வு முடிவடைந்தது, ஆரம்பத்திலிருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:321
+#: src/dialog/wxm_search_replace_dialog.cpp:329
 msgid "End of file reached, search from beginning."
 msgstr "கோப்பின் முடிவை அடைந்தது, ஆரம்பத்தில் இருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:329
-#: src/dialog/wxm_search_replace_dialog.cpp:422
-#: src/dialog/wxm_search_replace_dialog.cpp:706
-#: src/dialog/wxm_search_replace_dialog.cpp:800
-#: src/dialog/wxm_search_replace_dialog.cpp:860
+#: src/dialog/wxm_search_replace_dialog.cpp:337
+#: src/dialog/wxm_search_replace_dialog.cpp:435
+#: src/dialog/wxm_search_replace_dialog.cpp:724
+#: src/dialog/wxm_search_replace_dialog.cpp:818
+#: src/dialog/wxm_search_replace_dialog.cpp:878
 msgid "The value of 'From' is incorrect."
 msgstr "'இருந்து' இன் மதிப்பு தவறானது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:334
-#: src/dialog/wxm_search_replace_dialog.cpp:427
-#: src/dialog/wxm_search_replace_dialog.cpp:711
-#: src/dialog/wxm_search_replace_dialog.cpp:805
-#: src/dialog/wxm_search_replace_dialog.cpp:865
+#: src/dialog/wxm_search_replace_dialog.cpp:342
+#: src/dialog/wxm_search_replace_dialog.cpp:440
+#: src/dialog/wxm_search_replace_dialog.cpp:729
+#: src/dialog/wxm_search_replace_dialog.cpp:823
+#: src/dialog/wxm_search_replace_dialog.cpp:883
 msgid "The value of 'To' is incorrect."
 msgstr "'இதற்கு' இன் மதிப்பு தவறானது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:377
-#: src/dialog/wxm_search_replace_dialog.cpp:470
-#: src/dialog/wxm_search_replace_dialog.cpp:760
+#: src/dialog/wxm_search_replace_dialog.cpp:390
+#: src/dialog/wxm_search_replace_dialog.cpp:488
+#: src/dialog/wxm_search_replace_dialog.cpp:778
 msgid "Cannot find the matched string."
 msgstr "பொருந்திய சரத்தை கண்டுபிடிக்க முடியவில்லை."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:413
+#: src/dialog/wxm_search_replace_dialog.cpp:426
 msgid "Beginning of selection reached, search from end."
 msgstr "தேர்வின் ஆரம்பம், முடிவில் இருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:414
+#: src/dialog/wxm_search_replace_dialog.cpp:427
 msgid "Beginning of file reached, search from end."
 msgstr "கோப்பின் ஆரம்பம், முடிவில் இருந்து தேடு."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:696
+#: src/dialog/wxm_search_replace_dialog.cpp:714
 msgid "End of selection reached, replace from beginning."
 msgstr "தேர்வின் முடிவு எட்டப்பட்டது, ஆரம்பத்தில் இருந்து மாற்று."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:697
+#: src/dialog/wxm_search_replace_dialog.cpp:715
 msgid "End of file reached, replace from beginning."
 msgstr "கோப்பின் முடிவு, தொடக்கத்திலிருந்து மாற்று."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:754
+#: src/dialog/wxm_search_replace_dialog.cpp:772
 msgid "Cannot find the matched string. Replace is finished."
 msgstr "பொருந்திய சரத்தை கண்டுபிடிக்க முடியவில்லை. மாற்றம் முடிந்தது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:822
+#: src/dialog/wxm_search_replace_dialog.cpp:840
 #, c-format
 msgid "'%s' was found %d times."
 msgstr "'%s' %d முறை காணப்பட்டது."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:883
+#: src/dialog/wxm_search_replace_dialog.cpp:901
 msgid "Cannot find any matched string."
 msgstr "பொருந்திய எந்த சரத்தையும் கண்டுபிடிக்க முடியவில்லை."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:885
+#: src/dialog/wxm_search_replace_dialog.cpp:903
 #, c-format
 msgid "%d string(s) were replaced."
 msgstr "%d சரம்(கள்) மாற்றப்பட்டன."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:928
+#: src/dialog/wxm_search_replace_dialog.cpp:946
 msgid "Search"
 msgstr "தேடல்"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2103
+#: src/dialog/wxm_search_replace_dialog.cpp:968 src/wxmedit_frame.cpp:2103
 msgid "Replace"
 msgstr "மாற்று"
+
+#: src/dialog/wxm_search_replace_dialog.cpp:1019
+#, fuzzy, c-format
+msgid "Match %d / %d"
+msgstr "பக்கம் %d ஆம் %d இல்"
 
 #: src/dialog/wxm_sort_dialog.cpp:47
 msgid "Sort Options"

@@ -38,7 +38,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-08 11:12+0800\n"
+"POT-Creation-Date: 2026-12-09 19:26+0800\n"
 "PO-Revision-Date: 2019-05-10 20:15+0800\n"
 "Last-Translator: JiaYanwei <wxmedit@gmail.com>\n"
 "Language-Team: wxMEdit <wxmedit@gmail.com>\n"
@@ -103,7 +103,7 @@ msgstr "份数："
 msgid "Default printer"
 msgstr "默认打印机"
 
-#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:133
+#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:135
 msgid "From:"
 msgstr "从："
 
@@ -199,7 +199,7 @@ msgstr "设置..."
 msgid "Status:"
 msgstr "状态："
 
-#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:137
+#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:139
 msgid "To:"
 msgstr "到："
 
@@ -1399,23 +1399,23 @@ msgid "Find/Replace In Files"
 msgstr "多文件查找/替换"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:118
-#: src/dialog/wxm_search_replace_dialog.cpp:114
+#: src/dialog/wxm_search_replace_dialog.cpp:116
 #: src/dialog/wxm_sort_dialog.cpp:58
 msgid "&Case Sensitive"
 msgstr "区分大小写(&C)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:121
-#: src/dialog/wxm_search_replace_dialog.cpp:117
+#: src/dialog/wxm_search_replace_dialog.cpp:119
 msgid "&Whole Word Only"
 msgstr "全字匹配(&W)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:124
-#: src/dialog/wxm_search_replace_dialog.cpp:120
+#: src/dialog/wxm_search_replace_dialog.cpp:122
 msgid "Use Regular E&xpressions"
 msgstr "使用正则表达式(&X)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:127
-#: src/dialog/wxm_search_replace_dialog.cpp:123
+#: src/dialog/wxm_search_replace_dialog.cpp:125
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "查找十六进制字符串 (例如: BE 00 3A 或 BE003A)(&H)"
 
@@ -1428,7 +1428,7 @@ msgid "&Find"
 msgstr "查找(&F)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:138
-#: src/dialog/wxm_search_replace_dialog.cpp:152
+#: src/dialog/wxm_search_replace_dialog.cpp:154
 msgid "&Replace"
 msgstr "替换(&R)"
 
@@ -1437,7 +1437,7 @@ msgid "&Enable Replace"
 msgstr "启用“替换”(&E)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:143
-#: src/dialog/wxm_search_replace_dialog.cpp:158
+#: src/dialog/wxm_search_replace_dialog.cpp:160
 msgid "Close"
 msgstr "关闭"
 
@@ -1474,12 +1474,12 @@ msgid "Include Subdirectories"
 msgstr "包含子目录"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:210
-#: src/dialog/wxm_search_replace_dialog.cpp:195
+#: src/dialog/wxm_search_replace_dialog.cpp:197
 msgid "WxBitmapButtonRecentFindText"
 msgstr "WxBitmapButtonRecentFindText"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:221
-#: src/dialog/wxm_search_replace_dialog.cpp:206
+#: src/dialog/wxm_search_replace_dialog.cpp:208
 msgid "WxBitmapButtonRecentReplaceText"
 msgstr "WxBitmapButtonRecentReplaceText"
 
@@ -1633,113 +1633,118 @@ msgstr "最近查找文件的排除条件(&X)"
 msgid "&Purge"
 msgstr "清除"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:108
+#: src/dialog/wxm_search_replace_dialog.cpp:110
 msgid "&Move Focus to Editor Window"
 msgstr "将输入焦点移到编辑器窗口(&M)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:111
+#: src/dialog/wxm_search_replace_dialog.cpp:113
 msgid "Wrap aroun&d"
 msgstr "循环查找(&D)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:126
+#: src/dialog/wxm_search_replace_dialog.cpp:128
 msgid "Hi&ghlight All Matches"
 msgstr "标示所有匹配项(&G)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:130
+#: src/dialog/wxm_search_replace_dialog.cpp:132
 msgid "Search In &Selection"
 msgstr "只在选中数据中查找(&S)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1229
+#: src/dialog/wxm_search_replace_dialog.cpp:147 src/wxmedit_frame.cpp:1229
 msgid "Find &Next"
 msgstr "查找下一个(&N)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1230
+#: src/dialog/wxm_search_replace_dialog.cpp:150 src/wxmedit_frame.cpp:1230
 msgid "Find &Previous"
 msgstr "查找上一个(&P)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:150
+#: src/dialog/wxm_search_replace_dialog.cpp:152
 msgid "C&ount"
 msgstr "计算次数(&O)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:154
+#: src/dialog/wxm_search_replace_dialog.cpp:156
 msgid "Replace &All"
 msgstr "替换全部(&A)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:156
+#: src/dialog/wxm_search_replace_dialog.cpp:158
 msgid "&Replace >>"
 msgstr "替换(&R) >>"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:320
+#: src/dialog/wxm_search_replace_dialog.cpp:328
 msgid "End of selection reached, search from beginning."
 msgstr "已到选区末尾，从选区开头查找。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:321
+#: src/dialog/wxm_search_replace_dialog.cpp:329
 msgid "End of file reached, search from beginning."
 msgstr "已到文件末尾，从文件开头查找。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:329
-#: src/dialog/wxm_search_replace_dialog.cpp:422
-#: src/dialog/wxm_search_replace_dialog.cpp:706
-#: src/dialog/wxm_search_replace_dialog.cpp:800
-#: src/dialog/wxm_search_replace_dialog.cpp:860
+#: src/dialog/wxm_search_replace_dialog.cpp:337
+#: src/dialog/wxm_search_replace_dialog.cpp:435
+#: src/dialog/wxm_search_replace_dialog.cpp:724
+#: src/dialog/wxm_search_replace_dialog.cpp:818
+#: src/dialog/wxm_search_replace_dialog.cpp:878
 msgid "The value of 'From' is incorrect."
 msgstr "“从”的设置不正确。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:334
-#: src/dialog/wxm_search_replace_dialog.cpp:427
-#: src/dialog/wxm_search_replace_dialog.cpp:711
-#: src/dialog/wxm_search_replace_dialog.cpp:805
-#: src/dialog/wxm_search_replace_dialog.cpp:865
+#: src/dialog/wxm_search_replace_dialog.cpp:342
+#: src/dialog/wxm_search_replace_dialog.cpp:440
+#: src/dialog/wxm_search_replace_dialog.cpp:729
+#: src/dialog/wxm_search_replace_dialog.cpp:823
+#: src/dialog/wxm_search_replace_dialog.cpp:883
 msgid "The value of 'To' is incorrect."
 msgstr "“到”的设置不正确。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:377
-#: src/dialog/wxm_search_replace_dialog.cpp:470
-#: src/dialog/wxm_search_replace_dialog.cpp:760
+#: src/dialog/wxm_search_replace_dialog.cpp:390
+#: src/dialog/wxm_search_replace_dialog.cpp:488
+#: src/dialog/wxm_search_replace_dialog.cpp:778
 msgid "Cannot find the matched string."
 msgstr "找不到符合的字符串。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:413
+#: src/dialog/wxm_search_replace_dialog.cpp:426
 msgid "Beginning of selection reached, search from end."
 msgstr "已到选区开头，从选区末尾查找。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:414
+#: src/dialog/wxm_search_replace_dialog.cpp:427
 msgid "Beginning of file reached, search from end."
 msgstr "已到文件开头，从文件末尾查找。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:696
+#: src/dialog/wxm_search_replace_dialog.cpp:714
 msgid "End of selection reached, replace from beginning."
 msgstr "已到选区末尾，从文件开头替换。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:697
+#: src/dialog/wxm_search_replace_dialog.cpp:715
 msgid "End of file reached, replace from beginning."
 msgstr "已到文件末尾，从文件开头替换。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:754
+#: src/dialog/wxm_search_replace_dialog.cpp:772
 msgid "Cannot find the matched string. Replace is finished."
 msgstr "找不到符合的字符串。 “替换”结束。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:822
+#: src/dialog/wxm_search_replace_dialog.cpp:840
 #, c-format
 msgid "'%s' was found %d times."
 msgstr "'%s' 查找到 %d 次。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:883
+#: src/dialog/wxm_search_replace_dialog.cpp:901
 msgid "Cannot find any matched string."
 msgstr "找不到符合的字符串。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:885
+#: src/dialog/wxm_search_replace_dialog.cpp:903
 #, c-format
 msgid "%d string(s) were replaced."
 msgstr "%d 个字符串已被替换。"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:928
+#: src/dialog/wxm_search_replace_dialog.cpp:946
 msgid "Search"
 msgstr "查找"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2103
+#: src/dialog/wxm_search_replace_dialog.cpp:968 src/wxmedit_frame.cpp:2103
 msgid "Replace"
 msgstr "替换"
+
+#: src/dialog/wxm_search_replace_dialog.cpp:1019
+#, c-format
+msgid "Match %d / %d"
+msgstr "第 %d 个 / 共 %d 个"
 
 #: src/dialog/wxm_sort_dialog.cpp:47
 msgid "Sort Options"

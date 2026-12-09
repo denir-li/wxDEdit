@@ -38,7 +38,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-08 11:12+0800\n"
+"POT-Creation-Date: 2026-12-09 19:26+0800\n"
 "PO-Revision-Date: 2018-04-11 HO:MI+GMT+1\n"
 "Last-Translator: jérôme KASPER <neon.king.fr@gmail.com>\n"
 "Language-Team: \n"
@@ -101,7 +101,7 @@ msgstr "Copies:"
 msgid "Default printer"
 msgstr "Imprimante par Défaut"
 
-#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:133
+#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:135
 msgid "From:"
 msgstr "De:"
 
@@ -197,7 +197,7 @@ msgstr "Configuration..."
 msgid "Status:"
 msgstr "Etat:"
 
-#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:137
+#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:139
 msgid "To:"
 msgstr "A:"
 
@@ -1399,23 +1399,23 @@ msgid "Find/Replace In Files"
 msgstr "Trouver/remplacer dans les Fichiers"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:118
-#: src/dialog/wxm_search_replace_dialog.cpp:114
+#: src/dialog/wxm_search_replace_dialog.cpp:116
 #: src/dialog/wxm_sort_dialog.cpp:58
 msgid "&Case Sensitive"
 msgstr "Sensible à la &Casse"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:121
-#: src/dialog/wxm_search_replace_dialog.cpp:117
+#: src/dialog/wxm_search_replace_dialog.cpp:119
 msgid "&Whole Word Only"
 msgstr "&Mot Entier Uniquement"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:124
-#: src/dialog/wxm_search_replace_dialog.cpp:120
+#: src/dialog/wxm_search_replace_dialog.cpp:122
 msgid "Use Regular E&xpressions"
 msgstr "Utiliser les E&xpressions Régulières"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:127
-#: src/dialog/wxm_search_replace_dialog.cpp:123
+#: src/dialog/wxm_search_replace_dialog.cpp:125
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "Trouver une Chaîne &Héxadécimale (Example: BE 00 3A or BE003A)"
 
@@ -1428,7 +1428,7 @@ msgid "&Find"
 msgstr "&Trouver"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:138
-#: src/dialog/wxm_search_replace_dialog.cpp:152
+#: src/dialog/wxm_search_replace_dialog.cpp:154
 msgid "&Replace"
 msgstr "&Remplacer"
 
@@ -1437,7 +1437,7 @@ msgid "&Enable Replace"
 msgstr "Activ&Er le Remplacement"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:143
-#: src/dialog/wxm_search_replace_dialog.cpp:158
+#: src/dialog/wxm_search_replace_dialog.cpp:160
 msgid "Close"
 msgstr "Fermer"
 
@@ -1474,12 +1474,12 @@ msgid "Include Subdirectories"
 msgstr "Inclure les Sous-Dossiers"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:210
-#: src/dialog/wxm_search_replace_dialog.cpp:195
+#: src/dialog/wxm_search_replace_dialog.cpp:197
 msgid "WxBitmapButtonRecentFindText"
 msgstr "WxBitmapButtonRecentFindText"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:221
-#: src/dialog/wxm_search_replace_dialog.cpp:206
+#: src/dialog/wxm_search_replace_dialog.cpp:208
 msgid "WxBitmapButtonRecentReplaceText"
 msgstr "WxBitmapButtonRecentReplaceText"
 
@@ -1633,115 +1633,120 @@ msgstr "Filtres d'E&xclusion Récents"
 msgid "&Purge"
 msgstr "&Purger"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:108
+#: src/dialog/wxm_search_replace_dialog.cpp:110
 msgid "&Move Focus to Editor Window"
 msgstr "&Repasser sur la Fenêtre d'Edition"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:111
+#: src/dialog/wxm_search_replace_dialog.cpp:113
 msgid "Wrap aroun&d"
 msgstr "A&dapter"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:126
+#: src/dialog/wxm_search_replace_dialog.cpp:128
 msgid "Hi&ghlight All Matches"
 msgstr ""
 
-#: src/dialog/wxm_search_replace_dialog.cpp:130
+#: src/dialog/wxm_search_replace_dialog.cpp:132
 msgid "Search In &Selection"
 msgstr "Rechercher dans la &Sélection"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1229
+#: src/dialog/wxm_search_replace_dialog.cpp:147 src/wxmedit_frame.cpp:1229
 msgid "Find &Next"
 msgstr "Occurence Suiva&Nte"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1230
+#: src/dialog/wxm_search_replace_dialog.cpp:150 src/wxmedit_frame.cpp:1230
 msgid "Find &Previous"
 msgstr "Occurence &Précédente"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:150
+#: src/dialog/wxm_search_replace_dialog.cpp:152
 msgid "C&ount"
 msgstr "Déc&ompte"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:154
+#: src/dialog/wxm_search_replace_dialog.cpp:156
 msgid "Replace &All"
 msgstr "Rempl&Acer Tous"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:156
+#: src/dialog/wxm_search_replace_dialog.cpp:158
 msgid "&Replace >>"
 msgstr "&Remplacer >>"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:320
+#: src/dialog/wxm_search_replace_dialog.cpp:328
 msgid "End of selection reached, search from beginning."
 msgstr ""
 "Fin de la Sélection Atteinte, Reprise de la Recherche depuis le Départ."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:321
+#: src/dialog/wxm_search_replace_dialog.cpp:329
 msgid "End of file reached, search from beginning."
 msgstr "Fin du Fichier Atteinte, Reprise de la Recherche depuis le Départ."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:329
-#: src/dialog/wxm_search_replace_dialog.cpp:422
-#: src/dialog/wxm_search_replace_dialog.cpp:706
-#: src/dialog/wxm_search_replace_dialog.cpp:800
-#: src/dialog/wxm_search_replace_dialog.cpp:860
+#: src/dialog/wxm_search_replace_dialog.cpp:337
+#: src/dialog/wxm_search_replace_dialog.cpp:435
+#: src/dialog/wxm_search_replace_dialog.cpp:724
+#: src/dialog/wxm_search_replace_dialog.cpp:818
+#: src/dialog/wxm_search_replace_dialog.cpp:878
 msgid "The value of 'From' is incorrect."
 msgstr "La Valeur 'De:' est Incorrecte."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:334
-#: src/dialog/wxm_search_replace_dialog.cpp:427
-#: src/dialog/wxm_search_replace_dialog.cpp:711
-#: src/dialog/wxm_search_replace_dialog.cpp:805
-#: src/dialog/wxm_search_replace_dialog.cpp:865
+#: src/dialog/wxm_search_replace_dialog.cpp:342
+#: src/dialog/wxm_search_replace_dialog.cpp:440
+#: src/dialog/wxm_search_replace_dialog.cpp:729
+#: src/dialog/wxm_search_replace_dialog.cpp:823
+#: src/dialog/wxm_search_replace_dialog.cpp:883
 msgid "The value of 'To' is incorrect."
 msgstr "La Valeur 'A:' est Incorrecte"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:377
-#: src/dialog/wxm_search_replace_dialog.cpp:470
-#: src/dialog/wxm_search_replace_dialog.cpp:760
+#: src/dialog/wxm_search_replace_dialog.cpp:390
+#: src/dialog/wxm_search_replace_dialog.cpp:488
+#: src/dialog/wxm_search_replace_dialog.cpp:778
 msgid "Cannot find the matched string."
 msgstr "La Chaîne Recherchée est Introuvable"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:413
+#: src/dialog/wxm_search_replace_dialog.cpp:426
 msgid "Beginning of selection reached, search from end."
 msgstr "Début de la Sélection Atteint, Reprise de la Recherche depuis la Fin."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:414
+#: src/dialog/wxm_search_replace_dialog.cpp:427
 msgid "Beginning of file reached, search from end."
 msgstr "Début du Fichier Atteint, Reprise de la Recherche depuis la Fin."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:696
+#: src/dialog/wxm_search_replace_dialog.cpp:714
 msgid "End of selection reached, replace from beginning."
 msgstr ""
 "Fin de la Sélection Atteinte, Reprise du Remplacement depuis le Départ."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:697
+#: src/dialog/wxm_search_replace_dialog.cpp:715
 msgid "End of file reached, replace from beginning."
 msgstr "Fin du Fichier Atteinte, Reprise du Remplacement depuis le Départ."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:754
+#: src/dialog/wxm_search_replace_dialog.cpp:772
 msgid "Cannot find the matched string. Replace is finished."
 msgstr "La Chaîne Recherchée est Introuvable.Fin du Remplacement."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:822
+#: src/dialog/wxm_search_replace_dialog.cpp:840
 #, c-format
 msgid "'%s' was found %d times."
 msgstr "'%s' as été trouvé %d fois."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:883
+#: src/dialog/wxm_search_replace_dialog.cpp:901
 msgid "Cannot find any matched string."
 msgstr "La Chaîne de Caractères Recherchée ne corresponds à aucun Element"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:885
+#: src/dialog/wxm_search_replace_dialog.cpp:903
 #, c-format
 msgid "%d string(s) were replaced."
 msgstr "%d Chaîne(s) de caractère(s) Remplacée(s)."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:928
+#: src/dialog/wxm_search_replace_dialog.cpp:946
 msgid "Search"
 msgstr "Chercher"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2103
+#: src/dialog/wxm_search_replace_dialog.cpp:968 src/wxmedit_frame.cpp:2103
 msgid "Replace"
 msgstr "Remplacement"
+
+#: src/dialog/wxm_search_replace_dialog.cpp:1019
+#, fuzzy, c-format
+msgid "Match %d / %d"
+msgstr "Page %d sur %d"
 
 #: src/dialog/wxm_sort_dialog.cpp:47
 msgid "Sort Options"

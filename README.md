@@ -43,6 +43,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - Linux: `$TERMINAL`, the system default terminal (`x-terminal-emulator`), GNOME Terminal, Konsole, Xfce Terminal, MATE Terminal, LXTerminal… or xterm, whichever is found first.
    - Windows: Windows Terminal if it is installed, otherwise the command prompt.
    - Another terminal can be set in *Tools > Options > General > Terminal Command*; `%d` is replaced with the directory, e.g. `gnome-terminal --working-directory=%d`.
+5. **Find**: *Find Next* and *Find Previous* (<kbd>F3</kbd>) show which match is selected and how many there are, e.g. `Match 2 / 7` (for files up to 16 MB). With a dark theme the messages of the Find dialog, such as the result of *Count*, use lighter colors that are easier to read.
 
 ## What's new in wxDEdit 1.1
 

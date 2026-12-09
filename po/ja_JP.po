@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-08 11:12+0800\n"
+"POT-Creation-Date: 2026-12-09 19:26+0800\n"
 "PO-Revision-Date: 2016-03-03 21:59+0900\n"
 "Last-Translator: Tilt <tiltstr@gmail.com>\n"
 "Language-Team: Tilt <<tiltstr@gmail.com>>\n"
@@ -98,7 +98,7 @@ msgstr "コピー数::"
 msgid "Default printer"
 msgstr "デフォルトプリンタ"
 
-#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:133
+#: po/wxstd.po.cpp:16 src/dialog/wxm_search_replace_dialog.cpp:135
 msgid "From:"
 msgstr "From:"
 
@@ -194,7 +194,7 @@ msgstr "設定..."
 msgid "Status:"
 msgstr "ステータス:"
 
-#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:137
+#: po/wxstd.po.cpp:40 src/dialog/wxm_search_replace_dialog.cpp:139
 msgid "To:"
 msgstr "To:"
 
@@ -1395,23 +1395,23 @@ msgid "Find/Replace In Files"
 msgstr "ファイルの検索/置換"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:118
-#: src/dialog/wxm_search_replace_dialog.cpp:114
+#: src/dialog/wxm_search_replace_dialog.cpp:116
 #: src/dialog/wxm_sort_dialog.cpp:58
 msgid "&Case Sensitive"
 msgstr "大文字小文字を区別(&C)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:121
-#: src/dialog/wxm_search_replace_dialog.cpp:117
+#: src/dialog/wxm_search_replace_dialog.cpp:119
 msgid "&Whole Word Only"
 msgstr "単語のみ(&W)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:124
-#: src/dialog/wxm_search_replace_dialog.cpp:120
+#: src/dialog/wxm_search_replace_dialog.cpp:122
 msgid "Use Regular E&xpressions"
 msgstr "正規表現を使用(&X)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:127
-#: src/dialog/wxm_search_replace_dialog.cpp:123
+#: src/dialog/wxm_search_replace_dialog.cpp:125
 msgid "Find &Hex String (Example: BE 00 3A or BE003A)"
 msgstr "16進文字列検索(&H) (例: BE 00 3A or BE003A)"
 
@@ -1424,7 +1424,7 @@ msgid "&Find"
 msgstr "検索(&F)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:138
-#: src/dialog/wxm_search_replace_dialog.cpp:152
+#: src/dialog/wxm_search_replace_dialog.cpp:154
 msgid "&Replace"
 msgstr "置換(&R)"
 
@@ -1433,7 +1433,7 @@ msgid "&Enable Replace"
 msgstr "置換を有効(&E)"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:143
-#: src/dialog/wxm_search_replace_dialog.cpp:158
+#: src/dialog/wxm_search_replace_dialog.cpp:160
 msgid "Close"
 msgstr "閉じる"
 
@@ -1470,12 +1470,12 @@ msgid "Include Subdirectories"
 msgstr "サブディレクトリを含む"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:210
-#: src/dialog/wxm_search_replace_dialog.cpp:195
+#: src/dialog/wxm_search_replace_dialog.cpp:197
 msgid "WxBitmapButtonRecentFindText"
 msgstr "WxBitmapButtonRecentFindText"
 
 #: src/dialog/wxm_find_in_files_dialog.cpp:221
-#: src/dialog/wxm_search_replace_dialog.cpp:206
+#: src/dialog/wxm_search_replace_dialog.cpp:208
 msgid "WxBitmapButtonRecentReplaceText"
 msgstr "WxBitmapButtonRecentReplaceText"
 
@@ -1629,113 +1629,118 @@ msgstr "最近検索した除外フィルター(&X)"
 msgid "&Purge"
 msgstr "クリア(&P)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:108
+#: src/dialog/wxm_search_replace_dialog.cpp:110
 msgid "&Move Focus to Editor Window"
 msgstr "編集ウィンドウにフォーカスを移動(&M)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:111
+#: src/dialog/wxm_search_replace_dialog.cpp:113
 msgid "Wrap aroun&d"
 msgstr "折り返す(&D)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:126
+#: src/dialog/wxm_search_replace_dialog.cpp:128
 msgid "Hi&ghlight All Matches"
 msgstr "一致するものをすべて強調表示(&G)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:130
+#: src/dialog/wxm_search_replace_dialog.cpp:132
 msgid "Search In &Selection"
 msgstr "選択範囲内を検索(&S)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:145 src/wxmedit_frame.cpp:1229
+#: src/dialog/wxm_search_replace_dialog.cpp:147 src/wxmedit_frame.cpp:1229
 msgid "Find &Next"
 msgstr "次を検索&"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:148 src/wxmedit_frame.cpp:1230
+#: src/dialog/wxm_search_replace_dialog.cpp:150 src/wxmedit_frame.cpp:1230
 msgid "Find &Previous"
 msgstr "前を検索&"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:150
+#: src/dialog/wxm_search_replace_dialog.cpp:152
 msgid "C&ount"
 msgstr "カウント(&O)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:154
+#: src/dialog/wxm_search_replace_dialog.cpp:156
 msgid "Replace &All"
 msgstr "すべて置換(&A)"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:156
+#: src/dialog/wxm_search_replace_dialog.cpp:158
 msgid "&Replace >>"
 msgstr "置換(&R) >>"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:320
+#: src/dialog/wxm_search_replace_dialog.cpp:328
 msgid "End of selection reached, search from beginning."
 msgstr "選択範囲の最後に達したら、最初から検索する"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:321
+#: src/dialog/wxm_search_replace_dialog.cpp:329
 msgid "End of file reached, search from beginning."
 msgstr "ファイルの末尾に達したら、最初から検索する"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:329
-#: src/dialog/wxm_search_replace_dialog.cpp:422
-#: src/dialog/wxm_search_replace_dialog.cpp:706
-#: src/dialog/wxm_search_replace_dialog.cpp:800
-#: src/dialog/wxm_search_replace_dialog.cpp:860
+#: src/dialog/wxm_search_replace_dialog.cpp:337
+#: src/dialog/wxm_search_replace_dialog.cpp:435
+#: src/dialog/wxm_search_replace_dialog.cpp:724
+#: src/dialog/wxm_search_replace_dialog.cpp:818
+#: src/dialog/wxm_search_replace_dialog.cpp:878
 msgid "The value of 'From' is incorrect."
 msgstr "'From' の値に誤りがあります"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:334
-#: src/dialog/wxm_search_replace_dialog.cpp:427
-#: src/dialog/wxm_search_replace_dialog.cpp:711
-#: src/dialog/wxm_search_replace_dialog.cpp:805
-#: src/dialog/wxm_search_replace_dialog.cpp:865
+#: src/dialog/wxm_search_replace_dialog.cpp:342
+#: src/dialog/wxm_search_replace_dialog.cpp:440
+#: src/dialog/wxm_search_replace_dialog.cpp:729
+#: src/dialog/wxm_search_replace_dialog.cpp:823
+#: src/dialog/wxm_search_replace_dialog.cpp:883
 msgid "The value of 'To' is incorrect."
 msgstr "'To' の値に誤りがあります"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:377
-#: src/dialog/wxm_search_replace_dialog.cpp:470
-#: src/dialog/wxm_search_replace_dialog.cpp:760
+#: src/dialog/wxm_search_replace_dialog.cpp:390
+#: src/dialog/wxm_search_replace_dialog.cpp:488
+#: src/dialog/wxm_search_replace_dialog.cpp:778
 msgid "Cannot find the matched string."
 msgstr "合致する文字列は見つかりませんでした"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:413
+#: src/dialog/wxm_search_replace_dialog.cpp:426
 msgid "Beginning of selection reached, search from end."
 msgstr "選択範囲の先頭に達したら、末尾から検索する"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:414
+#: src/dialog/wxm_search_replace_dialog.cpp:427
 msgid "Beginning of file reached, search from end."
 msgstr "ファイルの先頭に達したら、末尾から検索する"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:696
+#: src/dialog/wxm_search_replace_dialog.cpp:714
 msgid "End of selection reached, replace from beginning."
 msgstr "選択範囲の最後に達したら、最初から置換する"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:697
+#: src/dialog/wxm_search_replace_dialog.cpp:715
 msgid "End of file reached, replace from beginning."
 msgstr "ファイルの末尾に達したら、先頭から置換する"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:754
+#: src/dialog/wxm_search_replace_dialog.cpp:772
 msgid "Cannot find the matched string. Replace is finished."
 msgstr "適合する文字列は見つかりませんでした. 置換を終了します."
 
-#: src/dialog/wxm_search_replace_dialog.cpp:822
+#: src/dialog/wxm_search_replace_dialog.cpp:840
 #, c-format
 msgid "'%s' was found %d times."
 msgstr "'%s' を検出 %d 回"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:883
+#: src/dialog/wxm_search_replace_dialog.cpp:901
 msgid "Cannot find any matched string."
 msgstr "適合する文字列は見つかりませんでした"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:885
+#: src/dialog/wxm_search_replace_dialog.cpp:903
 #, c-format
 msgid "%d string(s) were replaced."
 msgstr "%d つの文字列が置換されました"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:928
+#: src/dialog/wxm_search_replace_dialog.cpp:946
 msgid "Search"
 msgstr "検索"
 
-#: src/dialog/wxm_search_replace_dialog.cpp:950 src/wxmedit_frame.cpp:2103
+#: src/dialog/wxm_search_replace_dialog.cpp:968 src/wxmedit_frame.cpp:2103
 msgid "Replace"
 msgstr "置換"
+
+#: src/dialog/wxm_search_replace_dialog.cpp:1019
+#, fuzzy, c-format
+msgid "Match %d / %d"
+msgstr "ページ %d / %d"
 
 #: src/dialog/wxm_sort_dialog.cpp:47
 msgid "Sort Options"
