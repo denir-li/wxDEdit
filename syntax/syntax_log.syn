@@ -1,13 +1,19 @@
 # Linux kernel and system logs: dmesg, syslog, /var/log/messages, kern.log, journalctl output,
 # and the output of smartctl, nvme-cli, hdparm, ethtool, dmidecode, biosdecode, fdisk and gpart
 # - error and warning words, Intel NIC/platform drivers, PCIe AER, MCE, libata, EDAC...
-# - '-' is not a delimiter, so words like re-mounted, non-fatal, Pre-fail and
-#   firmware-version are matched as a whole
+# - and the output of lspci -vvv: in the DevSta, UESta and CESta lines (ranges 1-3)
+#   an error bit that is set (CorrErr+, UnsupReq+, RxErr+, BadTLP+...) is red and a
+#   clear one (CorrErr-...) green; the same names in DevCtl, UEMsk, UESvrt and CEMsk
+#   are not colored
+# - '-', '+', '<', '>' and ' are not delimiters, so words like re-mounted, non-fatal,
+#   Pre-fail, firmware-version, CorrErr+, >SERR+ and can't are matched as a whole
 # - SchemeKeywordColors=No: color schemes (e.g. Dark) keep the keyword colors below,
 #   so that errors stay red and warnings orange
 Title=Linux Log (dmesg/syslog)
 CaseSensitive=No
-Delimiter=~`!@#$%^&*()+=|\{}[]:;"',.<>/?
+Delimiter=~`!@#$%^&*()=|\{}[]:;",./?
+# CustomRange=(rangeid) (begin string) (end string) (bgcolor) ... (lower case: CaseSensitive=No)
+CustomRange=1 devsta: transpend None 2 uesta: uemsk: None 3 cesta: cemsk: None
 EscapeChar=
 StringChar=
 DirectiveLeading=
@@ -55,59 +61,71 @@ BookmarkBgColor=MediumBlue
 Color=Red
 BgColor=
 Style=Bold
-InRange=0
-Keyword=error errors err fail failed failing failure fatal non-fatal critical crit emerg emergency alert panic oops bug segfault killed lockup stall stalled hang hung frozen timeout abort aborted aborting unable cannot invalid corrupt corrupted corruption uncorrected uncorrectable unrecoverable nonfatalerr advnonfatalerr fatalerr serror badtlp baddllp malftlp poisoned call trace tainted denied refused offline unreachable overflow underrun rip ue fault faults wrong null failing_now
+InRange=0 1 2 3
+Keyword=error errors err fail failed failing failure fatal non-fatal critical crit emerg emergency alert panic oops bug segfault killed lockup stall stalled hang hung frozen timeout abort aborted aborting unable cannot invalid corrupt corrupted corruption uncorrected uncorrectable unrecoverable nonfatalerr advnonfatalerr fatalerr serror badtlp baddllp malftlp poisoned call trace tainted denied refused offline unreachable overflow underrun rip ue fault faults wrong null failing_now can't downgraded >tabort+ <tabort+ <mabort+ >serr+ <serr+ <perr+ trerr+ powerflt+ cercvd+ multcercvd+ uercvd+ multuercvd+ firstfatal+ nonfatalmsg+ fatalmsg+ trigger+
 [2.Warnings]
 Color=DarkOrange
 BgColor=
 Style=Bold
-InRange=0
-Keyword=warn warning warnings corrected correctable exception retry retrying reset resetting reinit reinitializing reboot rebooting recovery down lost missing missed skipped mismatch degraded throttled throttling unexpected unknown unsupported deprecated disabling ignoring hard soft unexpectedly issue ce boundary alarm in_the_past
+InRange=0 1 2 3
+Keyword=warn warning warnings corrected correctable exception retry retrying reset resetting reinit reinitializing reboot rebooting recovery down lost missing missed skipped mismatch degraded throttled throttling unexpected unknown unsupported deprecated disabling ignoring hard soft unexpectedly issue ce boundary alarm in_the_past isn't out-of-tree poweroff
 [3.Drivers]
 Color=DodgerBlue
 BgColor=
 Style=Bold
-InRange=0
-Keyword=e100 e1000 e1000e igb igbvf igc ixgb ixgbe ixgbevf i40e iavf ice idpf iTCO_wdt iTCO_vendor_support i801 i801_smbus i2c_i801 lpc_ich intel_pmc_core intel_pch_thermal qat_4xxx qat_c62x nct6775 aesni_intel
+InRange=0 1 2 3
+Keyword=e100 e1000 e1000e igb igbvf igc ixgb ixgbe ixgbevf i40e iavf ice idpf iTCO_wdt iTCO_vendor_support i801 i801_smbus i2c_i801 lpc_ich intel_pmc_core intel_pch_thermal qat_4xxx qat_c62x nct6775 aesni_intel sdhci uhci_hcd intel_pstate coretemp igb_uio vfio-pci rte_kni
 [4.Subsystems]
 Color=MediumOrchid
 BgColor=
 Style=Bold
-InRange=0
-Keyword=aer pcieport pci pci_bus pcie mce mca edac ghes apei hest bert einj ras dmar iommu nmi irq irqs watchdog thermal acpi bios aspm libata ata ata1 ata2 ata3 ata4 ata5 ata6 ata7 ata8 ata9 ata10 ata11 ata12 ata13 ata14 ata15 ata16 ahci scsi sd nvme nvm usb xhci_hcd ehci_hcd nic mac phy llcf bypass ttyS0 ttyS1 ttyS2 ttyS3 ttyS4 ttyS5 ttyS6 ttyS7 udev fsck ext4-fs smart smartctl hdparm ethtool dmidecode biosdecode fdisk gpart smbios dmi pnp bios32 gpt mbr pmbr efi
+InRange=0 1 2 3
+Keyword=aer pcieport pci pci_bus pcie mce mca edac ghes apei hest bert einj ras dmar iommu nmi irq irqs watchdog thermal acpi bios aspm libata ata ata1 ata2 ata3 ata4 ata5 ata6 ata7 ata8 ata9 ata10 ata11 ata12 ata13 ata14 ata15 ata16 ahci scsi sd nvme nvm usb xhci_hcd ehci_hcd nic mac phy llcf bypass ttyS0 ttyS1 ttyS2 ttyS3 ttyS4 ttyS5 ttyS6 ttyS7 udev fsck ext4-fs smart smartctl hdparm ethtool dmidecode biosdecode fdisk gpart smbios dmi pnp bios32 gpt mbr pmbr efi uefi net mgmt i2c smbus pmbus cpld fat fat-fs grub grub2 xhci ehci ohci secureboot clocksource microcode cpuidle zswap zram swap spd fpga bsp wdat erst dsdt aesni vlan pci_root ltr ioctl cpuid lnksta lnksta2 devsta uesta cesta rootsta sltsta dpcsta errorsrc headerlog
 [5.OK]
 Color=LimeGreen
 BgColor=
 Style=Bold
-InRange=0
-Keyword=up ok okay success successful successfully succeeded ready recovered pass passed completed correct yes
+InRange=0 1 2 3
+Keyword=up ok okay success successful successfully succeeded ready recovered pass passed completed correct yes >tabort- <tabort- <mabort- >serr- <serr- <perr- trerr- powerflt- cercvd- multcercvd- uercvd- multuercvd- firstfatal- nonfatalmsg- fatalmsg- trigger-
 [6.Error Details]
 Color=Goldenrod
 BgColor=
 Style=
-InRange=0
-Keyword=severity status mask tlp header receiver rxerr rcverr dlp sdes fcp ecrc cmpltto cmpltabrt unxcmplt rxof unsupreq acsviol rollover headerof corrinterr bank mcgstatus mcgcap misc addr processor socket apic emask sact serr fis cmd res drdy unc icrc abrt idnf amnf busy drq devexch phyrdychg commwake dispar linkseq trstatrns unrecfis handshk badcrc
+InRange=0 1 2 3
+Keyword=severity status mask tlp header receiver rxerr rcverr dlp sdes fcp ecrc cmpltto cmpltabrt unxcmplt rxof unsupreq acsviol rollover headerof corrinterr bank mcgstatus mcgcap misc addr processor socket apic emask sact serr fis cmd res drdy unc icrc abrt idnf amnf busy drq devexch phyrdychg commwake dispar linkseq trstatrns unrecfis handshk badcrc rank class subclass operation checkpoint uid del tab nr_irqs
 [7.Sources]
 Color=SteelBlue
 BgColor=
 Style=
-InRange=0
-Keyword=kernel systemd systemd-udevd udevd NetworkManager sshd cron crond rsyslogd journald dbus-daemon audit linux debug version
+InRange=0 1 2 3
+Keyword=kernel systemd systemd-udevd udevd NetworkManager sshd cron crond rsyslogd journald dbus-daemon audit linux debug version rsyslog busybox sysctl systemctl dmesg lspci lsmod lsusb modprobe rmmod root freebsd openbsd utc
 [8.States]
 Color=LightSeaGreen
 BgColor=
 Style=Bold
-InRange=0
+InRange=0 1 2 3
 Keyword=loaded active enabled disabled reserved renamed mounted unmounted re-mounted remounted present attached detached registered
 [9.Health Counters]
 Color=Tomato
 BgColor=
 Style=Bold
-InRange=0
+InRange=0 1 2 3
 Keyword=raw_read_error_rate seek_error_rate reallocated_sector_ct reallocated_event_count current_pending_sector offline_uncorrectable udma_crc_error_count crc_error_count reported_uncorrect spin_retry_count command_timeout end-to-end_error runtime_bad_block program_fail_cnt_total program_fail_count erase_fail_count_total erase_fail_count uncorrectable_error_cnt multi_zone_error_rate reallocate_nand_blk_cnt used_rsvd_blk_cnt_tot when_failed critical_warning media_errors num_err_log_entries unsafe_shutdowns error_count rx_errors tx_errors rx_dropped tx_dropped rx_crc_errors rx_missed_errors rx_over_errors rx_frame_errors rx_length_errors rx_fifo_errors rx_no_buffer_count rx_long_length_errors rx_short_length_errors rx_align_errors rx_csum_offload_errors rx_no_dma_resources rx_undersize rx_oversize rx_fragments rx_jabber rx_discards tx_aborted_errors tx_carrier_errors tx_fifo_errors tx_heartbeat_errors tx_window_errors tx_timeout_count tx_hwtstamp_timeouts tx_dropped_link_down collisions illegal_bytes mac_local_faults mac_remote_faults alloc_rx_buff_failed alloc_rx_page_failed fdir_overflow
 [10.Device Info]
 Color=Peru
 BgColor=
 Style=Bold
-InRange=0
-Keyword=model family serial firmware revision wwn capacity rotation pre-fail old_age temperature available_spare available_spare_threshold percentage_used data_units_read data_units_written host_read_commands host_write_commands controller_busy_time power_cycles power_on_hours power_cycle_count temperature_celsius airflow_temperature_cel wear_leveling_count media_wearout_indicator total_lbas_written total_lbas_read ssd_life_left percent_lifetime_remain spin_up_time start_stop_count load_cycle_count power-off_retract_count unused_rsvd_blk_cnt_tot available_reservd_space timing cached buffered readahead readonly multcount io_support unmaskirq using_dma write-caching geometry speed duplex auto-negotiation port transceiver phyad mdi-x wake-on driver bus-info firmware-version expansion-rom-version handle manufacturer vendor product sku uuid locator slot chassis board oem rsdt xsdt disklabel identifier sectors partition primary extended logical guessed possible chs
+InRange=0 1 2 3
+Keyword=model family serial firmware revision wwn capacity rotation pre-fail old_age temperature available_spare available_spare_threshold percentage_used data_units_read data_units_written host_read_commands host_write_commands controller_busy_time power_cycles power_on_hours power_cycle_count temperature_celsius airflow_temperature_cel wear_leveling_count media_wearout_indicator total_lbas_written total_lbas_read ssd_life_left percent_lifetime_remain spin_up_time start_stop_count load_cycle_count power-off_retract_count unused_rsvd_blk_cnt_tot available_reservd_space timing cached buffered readahead readonly multcount io_support unmaskirq using_dma write-caching geometry speed duplex auto-negotiation port transceiver phyad mdi-x wake-on driver bus-info firmware-version expansion-rom-version handle manufacturer vendor product sku uuid locator slot chassis board oem rsdt xsdt disklabel identifier sectors partition primary extended logical guessed possible chs intel amd atom xeon core pentium celeron stepping turbo ratio rx tx width
+[11.PCIe Error Set]
+Color=Red
+BgColor=
+Style=Bold
+InRange=1 2 3
+Keyword=correrr+ uncorrerr+ nonfatalerr+ fatalerr+ unsupreq+ unsuppreq+ dlp+ sdes+ tlp+ fcp+ cmpltto+ cmpltabrt+ unxcmplt+ rxof+ malftlp+ ecrc+ acsviol+ uncorrinterr+ blockedtlp+ atomicopblocked+ tlpblockederr+ poisontlpblocked+ dmwrreqblocked+ idecheck+ misidetlp+ pcrc_check+ tlpxlatblocked+ rxerr+ badtlp+ baddllp+ rollover+ timeout+ advnonfatalerr+ corrinterr+ headerof+
+[12.PCIe Error Clear]
+Color=LimeGreen
+BgColor=
+Style=
+InRange=1 2 3
+Keyword=correrr- uncorrerr- nonfatalerr- fatalerr- unsupreq- unsuppreq- dlp- sdes- tlp- fcp- cmpltto- cmpltabrt- unxcmplt- rxof- malftlp- ecrc- acsviol- uncorrinterr- blockedtlp- atomicopblocked- tlpblockederr- poisontlpblocked- dmwrreqblocked- idecheck- misidetlp- pcrc_check- tlpxlatblocked- rxerr- badtlp- baddllp- rollover- timeout- advnonfatalerr- corrinterr- headerof-

@@ -487,14 +487,22 @@ bool MadSyntax::LoadScheme(const wxString &schname, MadSyntax *syn)
     if(schfile.IsEmpty() || !wxFileExists(schfile)) return false;
 
     MadSyntax *sch=new MadSyntax(schfile, false);
-    // SchemeKeywordColors=No: the keyword colors carry a meaning (e.g. errors in logs)
+    // SchemeKeywordColors=No: the keyword colors carry a meaning (e.g. errors in logs),
+    // and the custom ranges only select where keywords apply: keep their background too
     vector<MadAttributes> keep;
+    vector<wxColour> keeprange;
     if(!syn->m_SchemeKeywordColors)
+    {
         for(size_t i=0; i<syn->m_CustomKeyword.size(); ++i)
             keep.push_back(syn->m_CustomKeyword[i].m_Attr);
+        for(size_t i=0; i<syn->m_CustomRange.size(); ++i)
+            keeprange.push_back(syn->m_CustomRange[i].bgcolor);
+    }
     syn->AssignAttributes(sch);
     for(size_t i=0; i<keep.size() && i<syn->m_CustomKeyword.size(); ++i)
         syn->m_CustomKeyword[i].m_Attr = keep[i];
+    for(size_t i=0; i<keeprange.size() && i<syn->m_CustomRange.size(); ++i)
+        syn->m_CustomRange[i].bgcolor = keeprange[i];
     delete sch;
     return true;
 }

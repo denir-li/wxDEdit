@@ -22,3 +22,4 @@ dmidecode	syntax_log.syn
 biosdecode	syntax_log.syn
 fdisk	syntax_log.syn
 gpart	syntax_log.syn
+lspci	syntax_log.syn
