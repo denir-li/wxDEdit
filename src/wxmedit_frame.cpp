@@ -22,6 +22,7 @@
 #include "dialog/wxm_purge_histories_dialog.h"
 #include "dialog/wxm_conv_enc_dialog.h"
 #include "dialog/wxm_word_count_dialog.h"
+#include "dialog/wxm_compare_frame.h"
 #include "dialog/wxm_sort_dialog.h"
 #include "dialog/wxmedit_about_dialog.h"
 #include "dialog/wxmedit_options_dialog.h"
@@ -1054,6 +1055,9 @@ BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_MENU(menuKanji2SimpClipboard, MadEditFrame::OnToolsKanji2SimpClipboard)
 	EVT_MENU(menuChinese2KanjiClipboard, MadEditFrame::OnToolsChinese2KanjiClipboard)
 	EVT_MENU(menuWordCount, MadEditFrame::OnToolsWordCount)
+	EVT_MENU(menuCompareFiles, MadEditFrame::OnToolsCompareFiles)
+	EVT_MENU(menuApplyPatch, MadEditFrame::OnToolsApplyPatch)
+	EVT_MENU(menuViewPatch, MadEditFrame::OnToolsViewPatch)
 	// window
 	EVT_MENU(menuToggleWindow, MadEditFrame::OnWindowToggleWindow)
 	EVT_MENU(menuNextWindow, MadEditFrame::OnWindowNextWindow)
@@ -1412,6 +1416,10 @@ CommandData CommandTable[]=
     { 0,               2, menuChinese2KanjiClipboard, wxT("menuChinese2KanjiClipboard"), _("Clipboard: Chinese to Japanese &Kanji"),                 0,             wxITEM_NORMAL,    -1, 0,                                _("Convert Chinese chars to Japanese Kanji in the clipboard")},
     { 0,               1, 0,                      0,                             0,                                                  0,             wxITEM_SEPARATOR, -1, 0,                                0},
     { 0,               1, menuWordCount,          wxT("menuWordCount"),          _("&Word Count..."),                                0,             wxITEM_NORMAL,    -1, 0,                                _("Count the words and chars of the file or selection")},
+    { 0,               1, 0,                      0,                             0,                                                  0,             wxITEM_SEPARATOR, -1, 0,                                0},
+    { 0,               1, menuCompareFiles,       wxT("menuCompareFiles"),       _("Compare &Files..."),                             wxT("Ctrl-Shift-D"), wxITEM_NORMAL, -1, 0,                                _("Compare two files side by side and merge the differences")},
+    { 0,               1, menuApplyPatch,         wxT("menuApplyPatch"),         _("&Apply Patch..."),                               0,             wxITEM_NORMAL,    -1, 0,                                _("Apply a patch file (unified diff) to the files it names or to the current file")},
+    { 0,               1, menuViewPatch,          wxT("menuViewPatch"),          _("&View Patch..."),                                0,             wxITEM_NORMAL,    -1, 0,                                _("Show the original files and the patched texts side by side")},
 
     // Window
     { 0, 0, 0, 0, _("&Window"), 0, wxITEM_NORMAL, 0, &g_Menu_Window, 0},
@@ -5169,6 +5177,21 @@ void MadEditFrame::OnToolsWordCount(wxCommandEvent& event)
 
     WXMWordCountDialog dialog(this);
     dialog.ShowModal();
+}
+
+void MadEditFrame::OnToolsCompareFiles(wxCommandEvent& event)
+{
+    wxm::ShowCompareFilesDialog(this);
+}
+
+void MadEditFrame::OnToolsApplyPatch(wxCommandEvent& event)
+{
+    wxm::ApplyPatchFile(this);
+}
+
+void MadEditFrame::OnToolsViewPatch(wxCommandEvent& event)
+{
+    wxm::ViewPatchFile(this);
 }
 
 void MadEditFrame::OnWindowToggleWindow(wxCommandEvent& event)

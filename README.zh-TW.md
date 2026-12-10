@@ -32,7 +32,14 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
    - 剪貼簿的行數與插入點數量相同時，「貼上」會依檔案中的順序在每個插入點各貼上一行；否則在每個插入點貼上完整內容。
    - 在插入點上再按 <kbd>Ctrl</kbd>+點擊可移除該插入點；按 <kbd>Esc</kbd>、不按 <kbd>Ctrl</kbd> 直接點擊、移動游標或執行其他指令，都會回到單一游標。<kbd>Ctrl</kbd>+拖曳仍是選取文字。
    - 這是受限的模式：Enter 不會自動縮排，不顯示自動補齊，也不使用覆寫模式。
-2. **新圖示**：工具列與選單的圖示全部依 wxDEdit 程式圖示的扁平、圓角風格與配色重新繪製，在淺色與深色工具列上都清楚易辨。圖示為反鋸齒的 PNG 圖片並附 2 倍大小版本，在高解析度 (HiDPI) 螢幕上也很清晰。原始檔為 `images/toolbar` 裡的 SVG，由 `tools/mk_icons.py`（需要 `rsvg-convert`）轉換為 `src/wxm/toolbar_icons.h`。
+2. **比較檔案與 Patch**（「工具」選單），類似 Meld：
+   - 「比較檔案...」（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>）並排顯示兩份文件，可選擇已開啟的文件（包含尚未儲存的修改）或磁碟上的檔案。修改的行以藍色標示、行內改變的字元以較深的藍色標示，新增的行為綠色、刪除的行為紅色；兩邊的行保持對齊，右側的長條會顯示整個檔案的所有差異。
+   - 「上一個差異／下一個差異」（<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> 或 <kbd>Shift</kbd>+<kbd>F8</kbd>/<kbd>F8</kbd>）、「忽略空白」、「忽略大小寫」。
+   - 兩邊中間的 ▶、◀ 按鈕可將區塊複製到右邊或左邊（「復原合併」：<kbd>Ctrl</kbd>+<kbd>Z</kbd>）；「儲存左邊／儲存右邊」會將結果寫回文件並存檔。
+   - 「導出 Patch...」將差異存成 unified diff（`diff -u`／`git diff` 格式，可用 `patch` 與 `git apply` 套用）。
+   - 「套用 Patch...」將 unified diff 套用到其中指定的檔案（在 Patch 或目前檔案所在目錄尋找，會去除 `a/`、`b/` 前置路徑）或目前的文件。行位置有移動的區塊會套用在目前的位置（並顯示偏移量），無法套用的區塊會列出。結果不會自動儲存，可先檢查，按一次「還原」即可復原。
+   - 「檢視 Patch...」並排顯示每個原始檔案與套用 Patch 後的內容，用 ◀ 按鈕可只將選擇的區塊套用到原始檔案（「儲存原始檔」）。找不到原始檔案時，會顯示 Patch 中記錄的片段。
+3. **新圖示**：工具列與選單的圖示全部依 wxDEdit 程式圖示的扁平、圓角風格與配色重新繪製，在淺色與深色工具列上都清楚易辨。圖示為反鋸齒的 PNG 圖片並附 2 倍大小版本，在高解析度 (HiDPI) 螢幕上也很清晰。原始檔為 `images/toolbar` 裡的 SVG，由 `tools/mk_icons.py`（需要 `rsvg-convert`）轉換為 `src/wxm/toolbar_icons.h`。
 
 ## wxDEdit 1.2 新功能
 
@@ -132,6 +139,7 @@ wxDEdit 新增的快速鍵：
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | 在檔案所在目錄開啟終端機（「檔案」選單） |
 | <kbd>Ctrl</kbd>+點擊 | 新增或移除插入點（文字模式） |
 | <kbd>Esc</kbd> | 回到單一插入點 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | 比較檔案（「工具」選單） |
 
 在補齊候選列表中，以 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> 選擇，<kbd>Enter</kbd> 或 <kbd>Tab</kbd> 確認，<kbd>Esc</kbd> 取消。
 

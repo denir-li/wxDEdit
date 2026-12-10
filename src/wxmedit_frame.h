@@ -307,6 +307,9 @@ public:
     void OnToolsKanji2SimpClipboard(wxCommandEvent& event);
     void OnToolsChinese2KanjiClipboard(wxCommandEvent& event);
     void OnToolsWordCount(wxCommandEvent& event);
+    void OnToolsCompareFiles(wxCommandEvent& event);
+    void OnToolsApplyPatch(wxCommandEvent& event);
+    void OnToolsViewPatch(wxCommandEvent& event);
 
     void OnWindowToggleWindow(wxCommandEvent& event);
     void OnWindowPreviousWindow(wxCommandEvent& event);

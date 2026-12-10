@@ -32,7 +32,14 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - When the clipboard holds as many lines as there are insertion points, *Paste* puts one line at each (in file order); otherwise the whole text is pasted at each.
    - <kbd>Ctrl</kbd>+click on an insertion point removes it; <kbd>Esc</kbd>, a click without <kbd>Ctrl</kbd>, moving the caret or any other command goes back to a single caret. <kbd>Ctrl</kbd>+drag still selects text.
    - Within this limited mode, Enter does not indent automatically, there is no auto completion and the overwrite mode is not used.
-2. **New icons**: all toolbar and menu icons were redrawn in the flat, rounded style and the colors of the wxDEdit application icon, readable on light and dark toolbars. They are anti-aliased PNG images with a 2× version, so they stay sharp on HiDPI screens. The sources are SVG files in `images/toolbar`; `tools/mk_icons.py` renders them (needs `rsvg-convert`) into `src/wxm/toolbar_icons.h`.
+2. **Compare files and patches** (*Tools* menu), like Meld:
+   - *Compare Files...* (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>) shows two documents side by side: open documents (also unsaved changes) or files on disk. Changed lines are blue, the changed characters inside them darker; added lines green, removed lines red; the rows stay aligned and the bar on the right shows all the differences of the file.
+   - *Previous/Next Difference* (<kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> or <kbd>Shift</kbd>+<kbd>F8</kbd>/<kbd>F8</kbd>), *Ignore White Space*, *Ignore Case*.
+   - The ▶ and ◀ buttons between the two sides copy a block to the right or to the left (*Undo Merge*: <kbd>Ctrl</kbd>+<kbd>Z</kbd>); *Save Left* / *Save Right* write the result into the document and save it.
+   - *Export Patch...* saves the differences as a unified diff (`diff -u` / `git diff` format, works with `patch` and `git apply`).
+   - *Apply Patch...* applies a unified diff to the files it names (looked up next to the patch or the current file, `a/` `b/` prefixes removed) or to the current document. A hunk whose lines moved is applied where its lines are now (the offset is reported); the hunks that cannot be applied are listed. The result is not saved, so it can be checked first and undone with one *Undo*.
+   - *View Patch...* shows each original file next to the patched text; the ◀ buttons apply only the chosen hunks to the original (*Save Original*). Without the original file, the parts written in the patch are shown.
+3. **New icons**: all toolbar and menu icons were redrawn in the flat, rounded style and the colors of the wxDEdit application icon, readable on light and dark toolbars. They are anti-aliased PNG images with a 2× version, so they stay sharp on HiDPI screens. The sources are SVG files in `images/toolbar`; `tools/mk_icons.py` renders them (needs `rsvg-convert`) into `src/wxm/toolbar_icons.h`.
 
 ## What's new in wxDEdit 1.2
 
@@ -132,6 +139,7 @@ Shortcuts added in wxDEdit:
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Open a terminal in the directory of the file (File menu) |
 | <kbd>Ctrl</kbd>+click | Add or remove an insertion point (text mode) |
 | <kbd>Esc</kbd> | Back to a single insertion point |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> | Compare files (Tools menu) |
 
 In the completion list, use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> to select, <kbd>Enter</kbd> or <kbd>Tab</kbd> to accept and <kbd>Esc</kbd> to cancel.
 

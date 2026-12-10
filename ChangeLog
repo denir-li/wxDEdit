@@ -2,7 +2,8 @@
 
 	* wxDEdit v1.3:
 	 1. multiple insertion points (limited multi-cursor): Ctrl+click in text mode adds or removes an insertion point; typing, Backspace, Delete, Enter, Tab and Paste act at all of them as one undo step; Paste puts one line at each when the clipboard has as many lines; Esc, a plain click, caret movement or any other command goes back to a single caret; the status bar shows the number of carets.
-	 2. new toolbar and menu icons in the style of the application icon: SVG sources (images/toolbar), rendered by tools/mk_icons.py to 24 and 48 px PNG (src/wxm/toolbar_icons.h); the toolbar uses wxBitmapBundle for HiDPI.
+	 2. Tools > Compare Files (Ctrl+Shift+D): two documents side by side (Myers diff, inline character differences, aligned rows, overview bar), previous/next difference, ignore white space/case, copy blocks left/right with undo, save; Export Patch (unified diff), Apply Patch (offsets, failed hunks listed, one undo step) and View Patch (selective apply, fragments when the file is missing).
+	 3. new toolbar and menu icons in the style of the application icon: SVG sources (images/toolbar), rendered by tools/mk_icons.py to 24 and 48 px PNG (src/wxm/toolbar_icons.h); the toolbar uses wxBitmapBundle for HiDPI.
 
 2026-12-08 17:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 

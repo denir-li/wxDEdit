@@ -132,6 +132,7 @@ am_wxdedit_OBJECTS = $(am__objects_1) $(am__objects_2) \
 	src/dialog/wxdedit-wxm_search_replace_dialog.$(OBJEXT) \
 	src/dialog/wxdedit-wxm_sort_dialog.$(OBJEXT) \
 	src/dialog/wxdedit-wxm_word_count_dialog.$(OBJEXT) \
+	src/dialog/wxdedit-wxm_compare_frame.$(OBJEXT) \
 	src/dialog/wxdedit-wxmedit_about_dialog.$(OBJEXT) \
 	src/dialog/wxdedit-wxmedit_options_dialog.$(OBJEXT) \
 	src/wxdedit-mad_utils.$(OBJEXT) \
@@ -140,6 +141,7 @@ am_wxdedit_OBJECTS = $(am__objects_1) $(am__objects_2) \
 	src/wxm/edit/wxdedit-simple.$(OBJEXT) \
 	src/wxm/edit/wxdedit-single_line.$(OBJEXT) \
 	src/wxm/wxdedit-recent_list.$(OBJEXT) \
+	src/wxm/wxdedit-diff_engine.$(OBJEXT) \
 	src/wxm/wxdedit-searcher.$(OBJEXT) \
 	src/wxm/wxdedit-status_bar.$(OBJEXT) \
 	src/wxm/wxdedit-update.$(OBJEXT) \
@@ -218,6 +220,7 @@ am__depfiles_remade = src/$(DEPDIR)/wxdedit-mad_utils.Po \
 	src/$(DEPDIR)/wxdedit-wxm_printout.Po \
 	src/$(DEPDIR)/wxdedit-wxmedit_app.Po \
 	src/$(DEPDIR)/wxdedit-wxmedit_frame.Po \
+	src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Po \
 	src/dialog/$(DEPDIR)/wxdedit-wxm_conv_enc_dialog.Po \
 	src/dialog/$(DEPDIR)/wxdedit-wxm_enumeration_dialog.Po \
 	src/dialog/$(DEPDIR)/wxdedit-wxm_find_in_files_dialog.Po \
@@ -229,6 +232,7 @@ am__depfiles_remade = src/$(DEPDIR)/wxdedit-mad_utils.Po \
 	src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Po \
 	src/dialog/$(DEPDIR)/wxdedit-wxmedit_options_dialog.Po \
 	src/wxm/$(DEPDIR)/wxdedit-case_conv.Po \
+	src/wxm/$(DEPDIR)/wxdedit-diff_engine.Po \
 	src/wxm/$(DEPDIR)/wxdedit-recent_list.Po \
 	src/wxm/$(DEPDIR)/wxdedit-searcher.Po \
 	src/wxm/$(DEPDIR)/wxdedit-status_bar.Po \
@@ -806,6 +810,8 @@ wxdedit_SOURCES = $(enc_src) \
 	src/dialog/wxm_sort_dialog.h \
 	src/dialog/wxm_word_count_dialog.cpp \
 	src/dialog/wxm_word_count_dialog.h \
+	src/dialog/wxm_compare_frame.cpp \
+	src/dialog/wxm_compare_frame.h \
 	src/dialog/wxmedit_about_dialog.cpp \
 	src/dialog/wxmedit_about_dialog.h \
 	src/dialog/wxmedit_options_dialog.cpp \
@@ -825,6 +831,8 @@ wxdedit_SOURCES = $(enc_src) \
 	src/wxm/edit/single_line.h \
 	src/wxm/recent_list.cpp \
 	src/wxm/recent_list.h \
+	src/wxm/diff_engine.cpp \
+	src/wxm/diff_engine.h \
 	src/wxm/searcher.cpp \
 	src/wxm/searcher.h \
 	src/wxm/status_bar.cpp \
@@ -1160,6 +1168,9 @@ src/dialog/wxdedit-wxm_sort_dialog.$(OBJEXT):  \
 src/dialog/wxdedit-wxm_word_count_dialog.$(OBJEXT):  \
 	src/dialog/$(am__dirstamp) \
 	src/dialog/$(DEPDIR)/$(am__dirstamp)
+src/dialog/wxdedit-wxm_compare_frame.$(OBJEXT):  \
+	src/dialog/$(am__dirstamp) \
+	src/dialog/$(DEPDIR)/$(am__dirstamp)
 src/dialog/wxdedit-wxmedit_about_dialog.$(OBJEXT):  \
 	src/dialog/$(am__dirstamp) \
 	src/dialog/$(DEPDIR)/$(am__dirstamp)
@@ -1196,6 +1207,8 @@ src/wxm/edit/wxdedit-single_line.$(OBJEXT):  \
 	src/wxm/edit/$(am__dirstamp) \
 	src/wxm/edit/$(DEPDIR)/$(am__dirstamp)
 src/wxm/wxdedit-recent_list.$(OBJEXT): src/wxm/$(am__dirstamp) \
+	src/wxm/$(DEPDIR)/$(am__dirstamp)
+src/wxm/wxdedit-diff_engine.$(OBJEXT): src/wxm/$(am__dirstamp) \
 	src/wxm/$(DEPDIR)/$(am__dirstamp)
 src/wxm/wxdedit-searcher.$(OBJEXT): src/wxm/$(am__dirstamp) \
 	src/wxm/$(DEPDIR)/$(am__dirstamp)
@@ -1375,6 +1388,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/$(DEPDIR)/wxdedit-wxm_printout.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/$(DEPDIR)/wxdedit-wxmedit_app.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/$(DEPDIR)/wxdedit-wxmedit_frame.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/dialog/$(DEPDIR)/wxdedit-wxm_conv_enc_dialog.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/dialog/$(DEPDIR)/wxdedit-wxm_enumeration_dialog.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/dialog/$(DEPDIR)/wxdedit-wxm_find_in_files_dialog.Po@am__quote@ # am--include-marker
@@ -1386,6 +1400,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/dialog/$(DEPDIR)/wxdedit-wxmedit_options_dialog.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/wxm/$(DEPDIR)/wxdedit-case_conv.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@src/wxm/$(DEPDIR)/wxdedit-diff_engine.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/wxm/$(DEPDIR)/wxdedit-recent_list.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/wxm/$(DEPDIR)/wxdedit-searcher.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@src/wxm/$(DEPDIR)/wxdedit-status_bar.Po@am__quote@ # am--include-marker
@@ -1710,6 +1725,20 @@ src/dialog/wxdedit-wxm_word_count_dialog.obj: src/dialog/wxm_word_count_dialog.c
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -c -o src/dialog/wxdedit-wxm_word_count_dialog.obj `if test -f 'src/dialog/wxm_word_count_dialog.cpp'; then $(CYGPATH_W) 'src/dialog/wxm_word_count_dialog.cpp'; else $(CYGPATH_W) '$(srcdir)/src/dialog/wxm_word_count_dialog.cpp'; fi`
 
+src/dialog/wxdedit-wxm_compare_frame.o: src/dialog/wxm_compare_frame.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -MT src/dialog/wxdedit-wxm_compare_frame.o -MD -MP -MF src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Tpo -c -o src/dialog/wxdedit-wxm_compare_frame.o `test -f 'src/dialog/wxm_compare_frame.cpp' || echo '$(srcdir)/'`src/dialog/wxm_compare_frame.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Tpo src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/dialog/wxm_compare_frame.cpp' object='src/dialog/wxdedit-wxm_compare_frame.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -c -o src/dialog/wxdedit-wxm_compare_frame.o `test -f 'src/dialog/wxm_compare_frame.cpp' || echo '$(srcdir)/'`src/dialog/wxm_compare_frame.cpp
+
+src/dialog/wxdedit-wxm_compare_frame.obj: src/dialog/wxm_compare_frame.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -MT src/dialog/wxdedit-wxm_compare_frame.obj -MD -MP -MF src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Tpo -c -o src/dialog/wxdedit-wxm_compare_frame.obj `if test -f 'src/dialog/wxm_compare_frame.cpp'; then $(CYGPATH_W) 'src/dialog/wxm_compare_frame.cpp'; else $(CYGPATH_W) '$(srcdir)/src/dialog/wxm_compare_frame.cpp'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Tpo src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/dialog/wxm_compare_frame.cpp' object='src/dialog/wxdedit-wxm_compare_frame.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -c -o src/dialog/wxdedit-wxm_compare_frame.obj `if test -f 'src/dialog/wxm_compare_frame.cpp'; then $(CYGPATH_W) 'src/dialog/wxm_compare_frame.cpp'; else $(CYGPATH_W) '$(srcdir)/src/dialog/wxm_compare_frame.cpp'; fi`
+
 src/dialog/wxdedit-wxmedit_about_dialog.o: src/dialog/wxmedit_about_dialog.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -MT src/dialog/wxdedit-wxmedit_about_dialog.o -MD -MP -MF src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Tpo -c -o src/dialog/wxdedit-wxmedit_about_dialog.o `test -f 'src/dialog/wxmedit_about_dialog.cpp' || echo '$(srcdir)/'`src/dialog/wxmedit_about_dialog.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Tpo src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Po
@@ -1821,6 +1850,20 @@ src/wxm/wxdedit-recent_list.obj: src/wxm/recent_list.cpp
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/wxm/recent_list.cpp' object='src/wxm/wxdedit-recent_list.obj' libtool=no @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -c -o src/wxm/wxdedit-recent_list.obj `if test -f 'src/wxm/recent_list.cpp'; then $(CYGPATH_W) 'src/wxm/recent_list.cpp'; else $(CYGPATH_W) '$(srcdir)/src/wxm/recent_list.cpp'; fi`
+
+src/wxm/wxdedit-diff_engine.o: src/wxm/diff_engine.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -MT src/wxm/wxdedit-diff_engine.o -MD -MP -MF src/wxm/$(DEPDIR)/wxdedit-diff_engine.Tpo -c -o src/wxm/wxdedit-diff_engine.o `test -f 'src/wxm/diff_engine.cpp' || echo '$(srcdir)/'`src/wxm/diff_engine.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/wxm/$(DEPDIR)/wxdedit-diff_engine.Tpo src/wxm/$(DEPDIR)/wxdedit-diff_engine.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/wxm/diff_engine.cpp' object='src/wxm/wxdedit-diff_engine.o' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -c -o src/wxm/wxdedit-diff_engine.o `test -f 'src/wxm/diff_engine.cpp' || echo '$(srcdir)/'`src/wxm/diff_engine.cpp
+
+src/wxm/wxdedit-diff_engine.obj: src/wxm/diff_engine.cpp
+@am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -MT src/wxm/wxdedit-diff_engine.obj -MD -MP -MF src/wxm/$(DEPDIR)/wxdedit-diff_engine.Tpo -c -o src/wxm/wxdedit-diff_engine.obj `if test -f 'src/wxm/diff_engine.cpp'; then $(CYGPATH_W) 'src/wxm/diff_engine.cpp'; else $(CYGPATH_W) '$(srcdir)/src/wxm/diff_engine.cpp'; fi`
+@am__fastdepCXX_TRUE@	$(AM_V_at)$(am__mv) src/wxm/$(DEPDIR)/wxdedit-diff_engine.Tpo src/wxm/$(DEPDIR)/wxdedit-diff_engine.Po
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	$(AM_V_CXX)source='src/wxm/diff_engine.cpp' object='src/wxm/wxdedit-diff_engine.obj' libtool=no @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCXX_FALSE@	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCXX_FALSE@	$(AM_V_CXX@am__nodep@)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -c -o src/wxm/wxdedit-diff_engine.obj `if test -f 'src/wxm/diff_engine.cpp'; then $(CYGPATH_W) 'src/wxm/diff_engine.cpp'; else $(CYGPATH_W) '$(srcdir)/src/wxm/diff_engine.cpp'; fi`
 
 src/wxm/wxdedit-searcher.o: src/wxm/searcher.cpp
 @am__fastdepCXX_TRUE@	$(AM_V_CXX)$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(wxdedit_CXXFLAGS) $(CXXFLAGS) -MT src/wxm/wxdedit-searcher.o -MD -MP -MF src/wxm/$(DEPDIR)/wxdedit-searcher.Tpo -c -o src/wxm/wxdedit-searcher.o `test -f 'src/wxm/searcher.cpp' || echo '$(srcdir)/'`src/wxm/searcher.cpp
@@ -2851,6 +2894,7 @@ distclean: distclean-recursive
 	-rm -f src/$(DEPDIR)/wxdedit-wxm_printout.Po
 	-rm -f src/$(DEPDIR)/wxdedit-wxmedit_app.Po
 	-rm -f src/$(DEPDIR)/wxdedit-wxmedit_frame.Po
+	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_conv_enc_dialog.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_enumeration_dialog.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_find_in_files_dialog.Po
@@ -2862,6 +2906,7 @@ distclean: distclean-recursive
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxmedit_options_dialog.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-case_conv.Po
+	-rm -f src/wxm/$(DEPDIR)/wxdedit-diff_engine.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-recent_list.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-searcher.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-status_bar.Po
@@ -2979,6 +3024,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f src/$(DEPDIR)/wxdedit-wxm_printout.Po
 	-rm -f src/$(DEPDIR)/wxdedit-wxmedit_app.Po
 	-rm -f src/$(DEPDIR)/wxdedit-wxmedit_frame.Po
+	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_compare_frame.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_conv_enc_dialog.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_enumeration_dialog.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxm_find_in_files_dialog.Po
@@ -2990,6 +3036,7 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxmedit_about_dialog.Po
 	-rm -f src/dialog/$(DEPDIR)/wxdedit-wxmedit_options_dialog.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-case_conv.Po
+	-rm -f src/wxm/$(DEPDIR)/wxdedit-diff_engine.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-recent_list.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-searcher.Po
 	-rm -f src/wxm/$(DEPDIR)/wxdedit-status_bar.Po

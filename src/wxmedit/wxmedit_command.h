@@ -301,6 +301,9 @@ enum { // menu id
     menuKanji2SimpClipboard,
     menuChinese2KanjiClipboard,
     menuWordCount,
+    menuCompareFiles,
+    menuApplyPatch,
+    menuViewPatch,
 
     // window
     menuToggleWindow,

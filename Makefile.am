@@ -46,6 +46,8 @@ wxdedit_SOURCES =	$(enc_src) \
 	src/dialog/wxm_sort_dialog.h \
 	src/dialog/wxm_word_count_dialog.cpp \
 	src/dialog/wxm_word_count_dialog.h \
+	src/dialog/wxm_compare_frame.cpp \
+	src/dialog/wxm_compare_frame.h \
 	src/dialog/wxmedit_about_dialog.cpp \
 	src/dialog/wxmedit_about_dialog.h \
 	src/dialog/wxmedit_options_dialog.cpp \
@@ -65,6 +67,8 @@ wxdedit_SOURCES =	$(enc_src) \
 	src/wxm/edit/single_line.h \
 	src/wxm/recent_list.cpp \
 	src/wxm/recent_list.h \
+	src/wxm/diff_engine.cpp \
+	src/wxm/diff_engine.h \
 	src/wxm/searcher.cpp \
 	src/wxm/searcher.h \
 	src/wxm/status_bar.cpp \
