@@ -993,6 +993,9 @@ MadEdit::MadEdit(wxm::ConfigWriter* cfg_writer, wxWindow* parent, wxWindowID id,
     m_MouseLeftDown=false;
     m_MouseLeftDoubleClick=false;
     m_MouseAtHexTextArea=false;
+    m_MultiCaretEditing=false;
+    m_CtrlClickPending=false;
+    m_CtrlClickOldCaret=0;
     m_MouseMotionTimer=new MadMouseMotionTimer(this);
 
     m_Config->Read(wxT("MouseSelectToCopy"), &m_MouseSelectToCopy, true);
@@ -4450,6 +4453,11 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
                                           wxFileOffset inssize, /*IN*/  xm::BlockVector *insdata,
                                           int *lineid)
 {
+    // an edit that is not made by MultiCaretApply (Undo, Replace, menu commands...)
+    // moves the text under the extra carets: go back to a single caret
+    if(!m_MultiCaretEditing && !m_ExtraCarets.empty())
+        ClearExtraCarets();
+
     MadLineIterator lit;
     wxFileOffset bpos=pos;
     int tmp_rowid;
@@ -7138,6 +7146,13 @@ void MadEdit::ForwardNthUChars(MadLineIterator& lit, int32_t n, wxFileOffset lin
 
 void MadEdit::ProcessCommand(MadEditCommand command)
 {
+    if(!m_ExtraCarets.empty() && command != ecMouseNotify)
+    {
+        if(MultiCaretProcessCommand(command))
+            return;
+        ClearExtraCarets(); // any other command: back to a single caret
+    }
+
     ucs4_t NewAutoCompleteRightChar=0;
     if(command==m_AutoCompleteRightChar && m_CaretPos.pos==m_AutoCompletePos && m_EditMode==emTextMode)
     {
@@ -9123,6 +9138,11 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
         default: break;
         }
     }
+    if (key == WXK_ESCAPE && flags == wxACCEL_NORMAL && !m_ExtraCarets.empty())
+    {
+        ClearExtraCarets(); // back to a single caret
+        return;
+    }
     if (key == WXK_SPACE && flags == wxACCEL_CTRL &&
         CanShowSearchHighlight())
     {
@@ -9262,6 +9282,19 @@ void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
 
         wxFileOffset oldCaretPos=m_CaretPos.pos;
 
+        // Ctrl+click in text mode: add (or remove) an insertion point at button up,
+        // unless the mouse is dragged (Ctrl+drag selects text as before)
+        m_CtrlClickPending = false;
+        if(evt.ControlDown() && !evt.m_shiftDown && !evt.AltDown() && m_EditMode == emTextMode)
+        {
+            m_CtrlClickPending = true;
+            m_CtrlClickOldCaret = oldCaretPos;
+        }
+        else if(!m_ExtraCarets.empty())
+        {
+            ClearExtraCarets();
+        }
+
         m_MouseAtHexTextArea = true;
 
         if(evt.m_shiftDown)
@@ -9366,7 +9399,17 @@ void MadEdit::LogicMouseLeftUp()
         m_MouseLeftDown=false;
         EndUpdateSelection(true);
         m_mouse_capturer->Release();
+
+        if(m_CtrlClickPending)
+        {
+            m_CtrlClickPending = false;
+            if(!m_Selection)            // a click, not a Ctrl+drag selection
+                CtrlClickCaret(m_CtrlClickOldCaret);
+            else
+                ClearExtraCarets();
+        }
     }
+    m_CtrlClickPending = false;
 }
 
 void MadEdit::OnMouseLeftUp(wxMouseEvent &evt)
@@ -10218,6 +10261,9 @@ void MadEdit::OnPaint(wxPaintEvent &evt)
         }
     }
     
+    if(!m_ExtraCarets.empty())
+        PaintExtraCarets(&dc);
+
     if(focuswin==this)
     {
         DisplayCaret(false);
@@ -11309,6 +11355,11 @@ void MadEdit::ACMove(int delta)
 
 void MadEdit::ACUpdate(bool typed, bool manual)
 {
+    if(!m_ExtraCarets.empty())
+    {
+        ACHide();
+        return;
+    }
     if(!(ms_AutoCompletion || manual) || !CanShowSearchHighlight() || m_EditMode != emTextMode ||
        IsReadOnly() || m_Selection)
     {

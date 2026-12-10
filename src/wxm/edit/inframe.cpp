@@ -168,7 +168,9 @@ void InFrameWXMEdit::DoSelectionChanged()
 	wxString readableSize = (filesize < 1024)? wxString(): wxString::Format(_(" (%s)"), HumanReadableFilesize(filesize).c_str());
 	wxm::GetFrameStatusBar().SetField(wxm::STBF_CHARPOS, charpos + readableSize);
 
-	wxString selsize = wxString::Format(_("SelSize: %s"), FormattedNumber(GetSelectionSize()).c_str());
+	wxString selsize = (GetCaretCount() > 1)?
+		wxString::Format(_("Carets: %s"), FormattedNumber(GetCaretCount()).c_str()):
+		wxString::Format(_("SelSize: %s"), FormattedNumber(GetSelectionSize()).c_str());
 	wxm::GetFrameStatusBar().SetField(wxm::STBF_SELECTION, selsize);
 
 	wxm::GetFrameStatusBar().Update(); // repaint immediately

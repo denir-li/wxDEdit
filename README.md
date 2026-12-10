@@ -7,10 +7,11 @@ wxDEdit is a cross-platform text/hex editor written in C++ and wxWidgets. It is 
 wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wrap, a wide range of encodings, column mode, hex mode and more) and adds code folding, word auto-completion and highlighting of all search matches.
 
 - Homepage: <https://github.com/denir-li/wxDEdit>
-- Current version: **1.2**
+- Current version: **1.3**
 
 ## Contents
 
+- [What's new in wxDEdit 1.3](#whats-new-in-wxdedit-13)
 - [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12)
 - [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11)
 - [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10)
@@ -23,6 +24,14 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 - [License & AI Disclosure](#license--ai-disclosure)
 - [Authors](#authors)
 - [Links](#links)
+
+## What's new in wxDEdit 1.3
+
+1. **Multiple insertion points**: in text mode, <kbd>Ctrl</kbd>+click adds an insertion point (caret) at the clicked position, anywhere in the file; the status bar shows how many there are (*Carets: 3*).
+   - Typing, <kbd>Backspace</kbd>, <kbd>Delete</kbd>, <kbd>Enter</kbd>, <kbd>Tab</kbd> and *Paste* act at every insertion point, and one *Undo* restores all of them.
+   - When the clipboard holds as many lines as there are insertion points, *Paste* puts one line at each (in file order); otherwise the whole text is pasted at each.
+   - <kbd>Ctrl</kbd>+click on an insertion point removes it; <kbd>Esc</kbd>, a click without <kbd>Ctrl</kbd>, moving the caret or any other command goes back to a single caret. <kbd>Ctrl</kbd>+drag still selects text.
+   - Within this limited mode, Enter does not indent automatically, there is no auto completion and the overwrite mode is not used.
 
 ## What's new in wxDEdit 1.2
 
@@ -120,6 +129,8 @@ Shortcuts added in wxDEdit:
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | Complete word (may be taken by the input method) |
 | <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | Show the right margin (View menu) |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | Open a terminal in the directory of the file (File menu) |
+| <kbd>Ctrl</kbd>+click | Add or remove an insertion point (text mode) |
+| <kbd>Esc</kbd> | Back to a single insertion point |
 
 In the completion list, use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> to select, <kbd>Enter</kbd> or <kbd>Tab</kbd> to accept and <kbd>Esc</kbd> to cancel.
 
@@ -210,6 +221,7 @@ When wxDEdit quits, it saves its settings to:
 
 ## Version history
 
+- **wxDEdit 1.3**: see [What's new in wxDEdit 1.3](#whats-new-in-wxdedit-13).
 - **wxDEdit 1.2**: see [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12).
 - **wxDEdit 1.1**: see [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11).
 - **wxDEdit 1.0**: see [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10).

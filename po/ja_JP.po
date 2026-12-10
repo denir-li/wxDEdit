@@ -33,7 +33,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-09 19:26+0800\n"
+"POT-Creation-Date: 2026-12-10 11:40+0800\n"
 "PO-Revision-Date: 2016-03-03 21:59+0900\n"
 "Last-Translator: Tilt <tiltstr@gmail.com>\n"
 "Language-Team: Tilt <<tiltstr@gmail.com>>\n"
@@ -2388,28 +2388,33 @@ msgstr "文字位置: %s/%s"
 msgid " (%s)"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:171
+#: src/wxm/edit/inframe.cpp:172
+#, fuzzy, c-format
+msgid "Carets: %s"
+msgstr "文字位置: %s/%s"
+
+#: src/wxm/edit/inframe.cpp:173
 #, c-format
 msgid "SelSize: %s"
 msgstr "セルのサイズ: %s"
 
-#: src/wxm/edit/inframe.cpp:249 src/wxmedit_frame.cpp:1136
+#: src/wxm/edit/inframe.cpp:251 src/wxmedit_frame.cpp:1136
 msgid "Open &Terminal Here"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:1016
+#: src/wxm/edit/inframe.cpp:1018
 msgid "Do you want to discard changes?"
 msgstr "本当に変更を破棄しますか?"
 
-#: src/wxm/edit/inframe.cpp:1050
+#: src/wxm/edit/inframe.cpp:1052
 msgid "This file has been changed by another application."
 msgstr "このファイルは、他のアプリケーションによって変更されています"
 
-#: src/wxm/edit/inframe.cpp:1051
+#: src/wxm/edit/inframe.cpp:1053
 msgid "Do you want to reload it?"
 msgstr "再読み込みしますか?"
 
-#: src/wxm/edit/inframe.cpp:1073
+#: src/wxm/edit/inframe.cpp:1075
 #, c-format
 msgid ""
 "Do you want to continue?\n"
@@ -2420,7 +2425,7 @@ msgstr ""
 "ファイルサイズが %s バイトです.\n"
 "テキスト/列 モードに変更する時に、時間がかかる可能性があります。"
 
-#: src/wxm/edit/inframe.cpp:1073
+#: src/wxm/edit/inframe.cpp:1075
 msgid "Hex Mode to Text/Column Mode"
 msgstr "16 進数モードから テキスト/列モード"
 
@@ -2535,28 +2540,28 @@ msgstr ""
 msgid "No EOL"
 msgstr ""
 
-#: src/wxmedit/wxmedit_advanced.cpp:1307 src/xm/ublock_des.cpp:371
+#: src/wxmedit/wxmedit_advanced.cpp:1308 src/xm/ublock_des.cpp:371
 msgid "Invalid Unicode Characters"
 msgstr "無効な Unicode 文字"
 
-#: src/wxmedit/wxmedit_basic.cpp:1643 src/wxmedit/wxmedit_basic.cpp:1708
+#: src/wxmedit/wxmedit_basic.cpp:1646 src/wxmedit/wxmedit_basic.cpp:1711
 #: src/wxmedit_frame.cpp:2774
 msgid "The Parent Directory of this file does not exist:"
 msgstr "このファイルの親ディレクトリが存在しません:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1728
+#: src/wxmedit/wxmedit_basic.cpp:1731
 msgid "Cannot save this file:"
 msgstr "ファイルを保存できません:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1756
+#: src/wxmedit/wxmedit_basic.cpp:1759
 msgid "Do you want to save this file?"
 msgstr "ファイルを保存しますか?"
 
-#: src/wxmedit/wxmedit_basic.cpp:1767
+#: src/wxmedit/wxmedit_basic.cpp:1770
 msgid "Save File As"
 msgstr "ファイルを保存..."
 
-#: src/wxmedit/wxmedit_basic.cpp:1771 src/wxmedit_frame.cpp:2073
+#: src/wxmedit/wxmedit_basic.cpp:1774 src/wxmedit_frame.cpp:2073
 msgid "Save File"
 msgstr "ファイルを保存"
 

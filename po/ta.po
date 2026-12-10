@@ -39,7 +39,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-09 19:26+0800\n"
+"POT-Creation-Date: 2026-12-10 11:40+0800\n"
 "PO-Revision-Date: 2024-01-10 16:22+0530\n"
 "Last-Translator: தமிழ்நேரம் <https://TamilNeram.github.io>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2394,28 +2394,33 @@ msgstr "எழுத்துநிலை: %s/ %s"
 msgid " (%s)"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:171
+#: src/wxm/edit/inframe.cpp:172
+#, fuzzy, c-format
+msgid "Carets: %s"
+msgstr "எழுத்துநிலை: %s/ %s"
+
+#: src/wxm/edit/inframe.cpp:173
 #, c-format
 msgid "SelSize: %s"
 msgstr "தேர்வுஅளவு: %s"
 
-#: src/wxm/edit/inframe.cpp:249 src/wxmedit_frame.cpp:1136
+#: src/wxm/edit/inframe.cpp:251 src/wxmedit_frame.cpp:1136
 msgid "Open &Terminal Here"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:1016
+#: src/wxm/edit/inframe.cpp:1018
 msgid "Do you want to discard changes?"
 msgstr "மாற்றங்களை நிராகரிக்க விரும்புகிறீர்களா?"
 
-#: src/wxm/edit/inframe.cpp:1050
+#: src/wxm/edit/inframe.cpp:1052
 msgid "This file has been changed by another application."
 msgstr "இந்த கோப்பு மற்றொரு பயன்பாட்டால் மாற்றப்பட்டுள்ளது."
 
-#: src/wxm/edit/inframe.cpp:1051
+#: src/wxm/edit/inframe.cpp:1053
 msgid "Do you want to reload it?"
 msgstr "அதை மீண்டும் ஏற்ற விரும்புகிறீர்களா?"
 
-#: src/wxm/edit/inframe.cpp:1073
+#: src/wxm/edit/inframe.cpp:1075
 #, c-format
 msgid ""
 "Do you want to continue?\n"
@@ -2426,7 +2431,7 @@ msgstr ""
 "கோப்பு அளவு %s பைட்டுகள்.\n"
 "உரை/நெடுவரிசை பயன்முறைக்கு மாற்ற நீண்ட நேரம் மற்றும் பெரிய நினைவுகள் ஆகலாம்."
 
-#: src/wxm/edit/inframe.cpp:1073
+#: src/wxm/edit/inframe.cpp:1075
 msgid "Hex Mode to Text/Column Mode"
 msgstr "உரை/நெடுவரிசை பயன்முறைக்கு பதின்ம பயன்முறை"
 
@@ -2541,28 +2546,28 @@ msgstr "வதிவஉ/0d0a (சாளரங்கள்/வமுஇ)"
 msgid "No EOL"
 msgstr "வரிமுடிவு இல்லை"
 
-#: src/wxmedit/wxmedit_advanced.cpp:1307 src/xm/ublock_des.cpp:371
+#: src/wxmedit/wxmedit_advanced.cpp:1308 src/xm/ublock_des.cpp:371
 msgid "Invalid Unicode Characters"
 msgstr "தவறான ஒருங்குறி எழுத்துக்கள்"
 
-#: src/wxmedit/wxmedit_basic.cpp:1643 src/wxmedit/wxmedit_basic.cpp:1708
+#: src/wxmedit/wxmedit_basic.cpp:1646 src/wxmedit/wxmedit_basic.cpp:1711
 #: src/wxmedit_frame.cpp:2774
 msgid "The Parent Directory of this file does not exist:"
 msgstr "இந்த கோப்பின் பெற்றோர் அடைவு இல்லை:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1728
+#: src/wxmedit/wxmedit_basic.cpp:1731
 msgid "Cannot save this file:"
 msgstr "இந்த கோப்பை சேமிக்க முடியாது:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1756
+#: src/wxmedit/wxmedit_basic.cpp:1759
 msgid "Do you want to save this file?"
 msgstr "இந்த கோப்பை சேமிக்க விரும்புகிறீர்களா?"
 
-#: src/wxmedit/wxmedit_basic.cpp:1767
+#: src/wxmedit/wxmedit_basic.cpp:1770
 msgid "Save File As"
 msgstr "கோப்பை சேமி"
 
-#: src/wxmedit/wxmedit_basic.cpp:1771 src/wxmedit_frame.cpp:2073
+#: src/wxmedit/wxmedit_basic.cpp:1774 src/wxmedit_frame.cpp:2073
 msgid "Save File"
 msgstr "கோப்பை சேமி"
 

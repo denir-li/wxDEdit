@@ -515,6 +515,8 @@ void MadEdit::SetEditMode(MadEditMode mode)
     if (m_EditMode == mode)
         return;
 
+    ClearExtraCarets();
+
     if (mode != emTextMode && m_HasFolds)
         UnfoldAll();
 
@@ -1637,6 +1639,7 @@ void MadEdit::SetCaretPosition(wxFileOffset pos, wxFileOffset selbeg, wxFileOffs
 
 bool MadEdit::LoadFromFile(const wxString& filename, const std::wstring& encoding, bool hexmode)
 {
+    m_ExtraCarets.clear();
     wxFileName fn(filename);
     if (MadDirExists(fn.GetPath(wxPATH_GET_VOLUME)) == 0)
     {

@@ -38,7 +38,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-09 19:26+0800\n"
+"POT-Creation-Date: 2026-12-10 11:40+0800\n"
 "PO-Revision-Date: 2015-03-31 14:56+0100\n"
 "Last-Translator: Adam Massalski <massaada@wp.pl>\n"
 "Language-Team: Adam Massalski <massaada@wp.pl>\n"
@@ -2405,28 +2405,33 @@ msgstr "Pozycja: %s/%s"
 msgid " (%s)"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:171
+#: src/wxm/edit/inframe.cpp:172
+#, fuzzy, c-format
+msgid "Carets: %s"
+msgstr "Pozycja: %s/%s"
+
+#: src/wxm/edit/inframe.cpp:173
 #, c-format
 msgid "SelSize: %s"
 msgstr "Rozmiar zaznaczenia: %s"
 
-#: src/wxm/edit/inframe.cpp:249 src/wxmedit_frame.cpp:1136
+#: src/wxm/edit/inframe.cpp:251 src/wxmedit_frame.cpp:1136
 msgid "Open &Terminal Here"
 msgstr ""
 
-#: src/wxm/edit/inframe.cpp:1016
+#: src/wxm/edit/inframe.cpp:1018
 msgid "Do you want to discard changes?"
 msgstr "czy chcesz porzucić zmiany?"
 
-#: src/wxm/edit/inframe.cpp:1050
+#: src/wxm/edit/inframe.cpp:1052
 msgid "This file has been changed by another application."
 msgstr "Ten plik został zmieniony przez inną aplikację."
 
-#: src/wxm/edit/inframe.cpp:1051
+#: src/wxm/edit/inframe.cpp:1053
 msgid "Do you want to reload it?"
 msgstr "Czy chcesz wczytać ponownie?"
 
-#: src/wxm/edit/inframe.cpp:1073
+#: src/wxm/edit/inframe.cpp:1075
 #, c-format
 msgid ""
 "Do you want to continue?\n"
@@ -2438,7 +2443,7 @@ msgstr ""
 "Konwesja do trybu Tekstowy/kolumnowy może zająć dużo czasu i zużyć dużo "
 "pamięci."
 
-#: src/wxm/edit/inframe.cpp:1073
+#: src/wxm/edit/inframe.cpp:1075
 msgid "Hex Mode to Text/Column Mode"
 msgstr "Tryb heksadecymalny do tekstowy/kolumnowy"
 
@@ -2553,28 +2558,28 @@ msgstr ""
 msgid "No EOL"
 msgstr ""
 
-#: src/wxmedit/wxmedit_advanced.cpp:1307 src/xm/ublock_des.cpp:371
+#: src/wxmedit/wxmedit_advanced.cpp:1308 src/xm/ublock_des.cpp:371
 msgid "Invalid Unicode Characters"
 msgstr "Nieprawidłowy znak Unikod"
 
-#: src/wxmedit/wxmedit_basic.cpp:1643 src/wxmedit/wxmedit_basic.cpp:1708
+#: src/wxmedit/wxmedit_basic.cpp:1646 src/wxmedit/wxmedit_basic.cpp:1711
 #: src/wxmedit_frame.cpp:2774
 msgid "The Parent Directory of this file does not exist:"
 msgstr "Katalog nadrzędny tego pliku nie istnieje:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1728
+#: src/wxmedit/wxmedit_basic.cpp:1731
 msgid "Cannot save this file:"
 msgstr "Nie można zapisać tego pliku:"
 
-#: src/wxmedit/wxmedit_basic.cpp:1756
+#: src/wxmedit/wxmedit_basic.cpp:1759
 msgid "Do you want to save this file?"
 msgstr "Czy chcesz zapisać ten plik?"
 
-#: src/wxmedit/wxmedit_basic.cpp:1767
+#: src/wxmedit/wxmedit_basic.cpp:1770
 msgid "Save File As"
 msgstr "Zapisz jako"
 
-#: src/wxmedit/wxmedit_basic.cpp:1771 src/wxmedit_frame.cpp:2073
+#: src/wxmedit/wxmedit_basic.cpp:1774 src/wxmedit_frame.cpp:2073
 msgid "Save File"
 msgstr "Zapisz plik"
 

@@ -18,6 +18,7 @@
 
 #include <boost/scoped_ptr.hpp>
 #include <climits>
+#include <algorithm>
 #include <boost/algorithm/string/predicate.hpp>
 
 #include <algorithm>
@@ -2324,3 +2325,383 @@ void MadEdit::ConvertTabToSpace()
             InsertString(&newtext[0], newtext.size(), false, false, true);
     }
 }
+
+
+//----------------------------------------------------------------------------
+// multiple insertion points (Ctrl+click in text mode)
+
+void MadEdit::ClearExtraCarets()
+{
+    m_CtrlClickPending = false;
+    if(m_ExtraCarets.empty())
+        return;
+    m_ExtraCarets.clear();
+    m_RepaintAll = true;
+    Refresh(false);
+    DoSelectionChanged(); // status bar: caret count
+}
+
+void MadEdit::CtrlClickCaret(wxFileOffset oldpos)
+{
+    wxFileOffset newpos = m_CaretPos.pos;
+    std::vector<wxFileOffset>::iterator it = std::find(m_ExtraCarets.begin(), m_ExtraCarets.end(), newpos);
+
+    if(newpos == oldpos)
+    {
+        // Ctrl+click on the main caret: remove it, the last added caret becomes the main one
+        if(m_ExtraCarets.empty())
+            return;
+        wxFileOffset pos = m_ExtraCarets.back();
+        m_ExtraCarets.pop_back();
+        SetCaretPosition(pos);
+    }
+    else if(it != m_ExtraCarets.end())
+    {
+        // Ctrl+click on an extra caret: remove it, the main caret stays where it was
+        m_ExtraCarets.erase(it);
+        SetCaretPosition(oldpos);
+    }
+    else
+    {
+        m_ExtraCarets.push_back(oldpos); // the old main caret becomes an extra one
+    }
+
+    m_RepaintAll = true;
+    Refresh(false);
+    DoSelectionChanged();
+}
+
+void MadEdit::PaintExtraCarets(wxDC *dc)
+{
+    if(m_EditMode != emTextMode)
+        return;
+
+    dc->SetPen(*wxTRANSPARENT_PEN);
+    dc->SetBrush(wxBrush(m_Syntax->nw_Color));
+
+    const int left = CachedLineNumberAreaWidth();
+    for(size_t i = 0; i < m_ExtraCarets.size(); ++i)
+    {
+        wxFileOffset pos = m_ExtraCarets[i];
+        if(pos < 0 || pos > m_Lines->m_Size)
+            continue;
+
+        if(m_HasFolds) // don't unfold while painting
+        {
+            MadLineIterator flit;
+            wxFileOffset fpos = pos;
+            int frow;
+            GetLineByPos(flit, fpos, frow);
+            if(flit->m_FoldHidden)
+                continue;
+        }
+
+        MadCaretPos cp;
+        cp.pos = pos;
+        cp.extraspaces = 0;
+        xm::UCQueue ucq;
+        vector<int> widths;
+        int ucpos = 0;
+        UpdateCaretByPos(cp, ucq, widths, ucpos);
+
+        const int xpos = left + m_LeftMarginWidth + cp.xpos - m_DrawingXPos;
+        const int ypos = (int)(cp.rowid - m_TopRow) * m_RowHeight + ((m_RowHeight - m_TextFontHeight) >> 1);
+        if(xpos >= left && xpos < m_ClientWidth && ypos >= 0 && ypos < m_ClientHeight)
+            dc->DrawRectangle(xpos, ypos, 2, m_TextFontHeight);
+    }
+}
+
+std::vector<wxFileOffset> MadEdit::MultiCaretSortedCarets(size_t &mainidx)
+{
+    std::vector<wxFileOffset> carets;
+    carets.push_back(m_CaretPos.pos);
+    for(size_t i = 0; i < m_ExtraCarets.size(); ++i)
+        if(m_ExtraCarets[i] >= 0 && m_ExtraCarets[i] <= m_Lines->m_Size)
+            carets.push_back(m_ExtraCarets[i]);
+
+    std::sort(carets.begin(), carets.end());
+    carets.erase(std::unique(carets.begin(), carets.end()), carets.end());
+    mainidx = std::lower_bound(carets.begin(), carets.end(), m_CaretPos.pos) - carets.begin();
+    return carets;
+}
+
+// ops[i] belongs to carets[i] (ascending); the edits are made from the end of
+// the file backwards, so that the positions of the carets before stay valid,
+// and all of them are one undo step
+void MadEdit::MultiCaretApply(const std::vector<wxFileOffset> &carets,
+                              const std::vector<MultiCaretOp> &ops, size_t mainidx)
+{
+    bool any = false;
+    for(size_t i = 0; i < ops.size(); ++i)
+        if(ops[i].delsize > 0 || !ops[i].ins.empty())
+            any = true;
+    if(!any)
+        return;
+
+    bool oldModified = m_Modified;
+    size_t n = carets.size();
+    std::vector<wxFileOffset> base(n), delta(n);
+
+    MadUndo *undo = m_UndoBuffer->Add();
+    undo->m_CaretPosBefore = m_CaretPos.pos;
+
+    m_MultiCaretEditing = true;
+    for(size_t k = n; k-- > 0; )
+    {
+        const MultiCaretOp &op = ops[k];
+        wxFileOffset inssize = 0;
+
+        if(op.delsize > 0)
+        {
+            MadDeleteUndoData *dud = new MadDeleteUndoData;
+            dud->m_Pos = op.pos;
+            dud->m_Size = op.delsize;
+            MadLineIterator lit = DeleteInsertData(dud->m_Pos, dud->m_Size, &dud->m_Data, 0, nullptr);
+            undo->m_Undos.push_back(dud);
+            m_Lines->Reformat(lit, lit);
+        }
+        if(!op.ins.empty())
+        {
+            MadBlock blk(m_Lines->m_MemData, -1, 0);
+            UCStoBlock(&op.ins[0], op.ins.size(), blk);
+            MadInsertUndoData *iud = new MadInsertUndoData;
+            iud->m_Pos = op.pos;
+            iud->m_Size = blk.m_Size;
+            iud->m_Data.push_back(blk);
+            MadLineIterator lit = DeleteInsertData(iud->m_Pos, 0, nullptr, iud->m_Size, &iud->m_Data);
+            undo->m_Undos.push_back(iud);
+            m_Lines->Reformat(lit, lit);
+            inssize = blk.m_Size;
+        }
+
+        base[k] = op.pos + inssize;
+        delta[k] = inssize - op.delsize;
+    }
+    m_MultiCaretEditing = false;
+
+    // new caret positions: shifted by the edits before them
+    std::vector<wxFileOffset> newpos(n);
+    wxFileOffset shift = 0;
+    for(size_t k = 0; k < n; ++k)
+    {
+        newpos[k] = base[k] + shift;
+        shift += delta[k];
+    }
+
+    wxFileOffset mainpos = newpos[mainidx];
+    m_ExtraCarets.clear();
+    for(size_t k = 0; k < n; ++k)
+        if(newpos[k] != mainpos && std::find(m_ExtraCarets.begin(), m_ExtraCarets.end(), newpos[k]) == m_ExtraCarets.end())
+            m_ExtraCarets.push_back(newpos[k]);
+
+    undo->m_CaretPosAfter = mainpos;
+
+    m_Modified = true;
+    m_Selection = false;
+    m_RepaintAll = true;
+
+    m_CaretPos.pos = mainpos;
+    UpdateCaretByPos(m_CaretPos, m_ActiveRowUChars, m_ActiveRowWidths, m_CaretRowUCharPos);
+    AppearCaret();
+    UpdateScrollBarPos();
+    m_LastCaretXPos = m_CaretPos.xpos;
+    Refresh(false);
+
+    DoSelectionChanged();
+    if(!oldModified)
+        DoStatusChanged();
+}
+
+// texts: one text for all carets, or one per caret (ascending order)
+void MadEdit::MultiCaretInsert(const std::vector< std::vector<ucs4_t> > &texts)
+{
+    size_t mainidx;
+    std::vector<wxFileOffset> carets = MultiCaretSortedCarets(mainidx);
+    std::vector<MultiCaretOp> ops(carets.size());
+    for(size_t k = 0; k < carets.size(); ++k)
+    {
+        ops[k].pos = carets[k];
+        ops[k].ins = (texts.size() == carets.size())? texts[k]: texts[0];
+    }
+    MultiCaretApply(carets, ops, mainidx);
+}
+
+void MadEdit::MultiCaretDelete(bool backspace)
+{
+    size_t mainidx;
+    std::vector<wxFileOffset> carets = MultiCaretSortedCarets(mainidx);
+    std::vector<MultiCaretOp> ops(carets.size());
+
+    for(size_t k = 0; k < carets.size(); ++k)
+    {
+        wxFileOffset pos = carets[k];
+        ops[k].pos = pos;
+
+        MadLineIterator lit;
+        wxFileOffset linestart = pos;
+        int rowid;
+        GetLineByPos(lit, linestart, rowid);
+        wxFileOffset linepos = pos - linestart;
+        wxFileOffset textbeg = lit->m_RowIndices.front().m_Start; // after a BOM
+        wxFileOffset textend = lit->m_Size - lit->m_NewLineSize;
+
+        if(backspace)
+        {
+            if(linepos <= textbeg)
+            {
+                // at the beginning of a line: join it with the previous one
+                if(lit == m_Lines->m_LineList.begin())
+                    continue;
+                --lit;
+                ops[k].delsize = lit->m_NewLineSize;
+                ops[k].pos = pos - linepos - lit->m_NewLineSize;
+            }
+            else
+            {
+                xm::UCQueue ucq;
+                m_Lines->InitNextUChar(lit, textbeg);
+                wxFileOffset p = textbeg, last = 0;
+                while(p < linepos && m_Lines->NextUChar(ucq))
+                {
+                    last = ucq.back().nbytes();
+                    p += last;
+                }
+                ops[k].delsize = last;
+                ops[k].pos = pos - last;
+            }
+        }
+        else
+        {
+            if(linepos >= textend)
+            {
+                ops[k].delsize = lit->m_NewLineSize; // 0 at the end of the file
+            }
+            else
+            {
+                xm::UCQueue ucq;
+                m_Lines->InitNextUChar(lit, linepos);
+                if(m_Lines->NextUChar(ucq))
+                    ops[k].delsize = ucq.back().nbytes();
+            }
+        }
+    }
+
+    MultiCaretApply(carets, ops, mainidx);
+}
+
+bool MadEdit::MultiCaretProcessCommand(MadEditCommand command)
+{
+    if(m_EditMode != emTextMode)
+        return false;
+
+    bool ischar = (command >= ecCharFirst && command <= ecCharLast);
+    if(!ischar && command != ecBackSpace && command != ecDelete && command != ecReturn &&
+       command != ecReturnNoIndent && command != ecTab && command != ecInsertTabChar && command != ecPaste)
+        return false;
+
+    if(IsReadOnly())
+        return true;
+
+    std::vector< std::vector<ucs4_t> > texts(1);
+
+    if(ischar)
+    {
+        texts[0].push_back(ucs4_t(command));
+        MultiCaretInsert(texts);
+    }
+    else if(command == ecBackSpace || command == ecDelete)
+    {
+        MultiCaretDelete(command == ecBackSpace);
+    }
+    else if(command == ecReturn || command == ecReturnNoIndent)
+    {
+        m_newline_for_insert->ValueAppendTo(texts[0]);
+        if(texts[0].empty())
+            texts[0].push_back(0x0A);
+        MultiCaretInsert(texts);
+    }
+    else if(command == ecTab || command == ecInsertTabChar)
+    {
+        if(command == ecTab && m_InsertSpacesInsteadOfTab)
+        {
+            // spaces up to the next tab stop of each caret
+            size_t mainidx;
+            std::vector<wxFileOffset> carets = MultiCaretSortedCarets(mainidx);
+            texts.assign(carets.size(), std::vector<ucs4_t>());
+            int tabwidth = GetTabMaxCharFontWidth();
+            int spacewidth = GetSpaceCharFontWidth();
+            for(size_t k = 0; k < carets.size(); ++k)
+            {
+                MadCaretPos cp;
+                cp.pos = carets[k];
+                cp.extraspaces = 0;
+                xm::UCQueue ucq;
+                vector<int> widths;
+                int ucpos = 0;
+                UpdateCaretByPos(cp, ucq, widths, ucpos);
+                int spaces = (spacewidth > 0)? (tabwidth - cp.xpos % tabwidth) / spacewidth: 0;
+                if(spaces <= 0)
+                    spaces = m_TabColumns;
+                texts[k].assign(spaces, ucs4_t(0x20));
+            }
+            if(carets.size() == 1)
+                texts.resize(1);
+        }
+        else
+        {
+            texts[0].push_back(ucs4_t(0x09));
+        }
+        MultiCaretInsert(texts);
+    }
+    else if(command == ecPaste)
+    {
+        std::vector<ucs4_t> ucs;
+        GetTextFromClipboard(ucs);
+        if(ucs.empty())
+            return true;
+
+        // as many lines as carets: one line for each caret, else the whole text at each
+        std::vector< std::vector<ucs4_t> > lines(1);
+        for(size_t i = 0; i < ucs.size(); ++i)
+        {
+            if(ucs[i] == 0x0D)
+            {
+                if(i + 1 < ucs.size() && ucs[i + 1] == 0x0A)
+                    ++i;
+                lines.push_back(std::vector<ucs4_t>());
+            }
+            else if(ucs[i] == 0x0A)
+                lines.push_back(std::vector<ucs4_t>());
+            else
+                lines.back().push_back(ucs[i]);
+        }
+        if(lines.size() > 1 && lines.back().empty())
+            lines.pop_back(); // text ending with a newline
+
+        if(lines.size() > 1 && lines.size() == GetCaretCount())
+        {
+            // empty lines: nothing to insert at that caret
+            for(size_t k = 0; k < lines.size(); ++k)
+                if(lines[k].empty())
+                    lines[k].push_back(0); // marker, removed below
+            size_t mainidx;
+            std::vector<wxFileOffset> carets = MultiCaretSortedCarets(mainidx);
+            std::vector<MultiCaretOp> ops(carets.size());
+            for(size_t k = 0; k < carets.size(); ++k)
+            {
+                ops[k].pos = carets[k];
+                if(!(lines[k].size() == 1 && lines[k][0] == 0))
+                    ops[k].ins = lines[k];
+            }
+            MultiCaretApply(carets, ops, mainidx);
+        }
+        else
+        {
+            texts[0] = ucs;
+            MultiCaretInsert(texts);
+        }
+    }
+
+    return true;
+}
+

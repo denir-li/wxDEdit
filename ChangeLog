@@ -1,3 +1,8 @@
+2026-12-10 12:30:00 +0800 Denir Li <denir-li@users.noreply.github.com>
+
+	* wxDEdit v1.3:
+	 1. multiple insertion points (limited multi-cursor): Ctrl+click in text mode adds or removes an insertion point; typing, Backspace, Delete, Enter, Tab and Paste act at all of them as one undo step; Paste puts one line at each when the clipboard has as many lines; Esc, a plain click, caret movement or any other command goes back to a single caret; the status bar shows the number of carets.
+
 2026-12-08 17:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 
 	* wxDEdit v1.2:

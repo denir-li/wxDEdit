@@ -273,6 +273,14 @@ public:
 
 protected:
     MadCaretPos     m_CaretPos;
+
+    // multiple insertion points (Ctrl+click, text mode): the other carets,
+    // as file positions; typing, Backspace, Delete, Enter, Tab and Paste apply
+    // to all of them, any other command goes back to a single caret
+    std::vector<wxFileOffset> m_ExtraCarets;
+    bool            m_MultiCaretEditing;    // DeleteInsertData called by MultiCaretApply
+    bool            m_CtrlClickPending;     // Ctrl+left button down: add a caret at button up
+    wxFileOffset    m_CtrlClickOldCaret;
 private:
     xm::UCQueue      m_ActiveRowUChars;  // ucs4 char cache of active row
     vector<int>     m_ActiveRowWidths;  // width cache of active row
@@ -497,6 +505,22 @@ protected:
 
     void PaintText(wxDC *dc, int x, int y, const ucs4_t *text, const int *width, int count, int minleft, int maxright);
     void PaintRightMargin(wxDC *dc, const wxRect &rect, int leftpos, int minleft, int maxright);
+
+    // multiple insertion points
+    struct MultiCaretOp
+    {
+        wxFileOffset pos;      // where to delete/insert
+        wxFileOffset delsize;  // bytes to delete at pos
+        std::vector<ucs4_t> ins; // text to insert at pos
+        MultiCaretOp(): pos(0), delsize(0) {}
+    };
+    void PaintExtraCarets(wxDC *dc);
+    bool MultiCaretProcessCommand(MadEditCommand command);
+    std::vector<wxFileOffset> MultiCaretSortedCarets(size_t &mainidx);
+    void MultiCaretApply(const std::vector<wxFileOffset> &carets, const std::vector<MultiCaretOp> &ops, size_t mainidx);
+    void MultiCaretInsert(const std::vector< std::vector<ucs4_t> > &texts);
+    void MultiCaretDelete(bool backspace);
+    void CtrlClickCaret(wxFileOffset oldpos);
     void PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowcount, const wxColor &bgcolor);
     void PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, const std::vector<int> &xs,
                                const std::vector<int> &ws, const std::vector<size_t> &segs,
@@ -1013,6 +1037,8 @@ public: // basic functions
 
     void GoToLine(int line);
     void SetCaretPosition(wxFileOffset pos, wxFileOffset selbeg=-1, wxFileOffset selend=-1);
+    size_t GetCaretCount() const { return m_ExtraCarets.size() + 1; }
+    void ClearExtraCarets();
 
     bool HasBracePair() { return m_Syntax->m_LeftBrace.size()!=0; }
     void GoToLeftBrace() { ProcessCommand(ecLeftBrace); }

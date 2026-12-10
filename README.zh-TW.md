@@ -7,10 +7,11 @@ wxDEdit 是以 C++ 與 wxWidgets 撰寫的跨平台文字／十六進位編輯�
 wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行、多種編碼、欄模式、十六進位模式等），並新增程式碼摺疊、單字自動補齊，以及標示所有搜尋結果等功能。
 
 - 首頁：<https://github.com/denir-li/wxDEdit>
-- 目前版本：**1.2**
+- 目前版本：**1.3**
 
 ## 目錄
 
+- [wxDEdit 1.3 新功能](#wxdedit-13-新功能)
 - [wxDEdit 1.2 新功能](#wxdedit-12-新功能)
 - [wxDEdit 1.1 新功能](#wxdedit-11-新功能)
 - [wxDEdit 1.0 新功能](#wxdedit-10-新功能)
@@ -23,6 +24,14 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 - [授權條款與 AI 輔助開發聲明](#授權條款與-ai-輔助開發聲明)
 - [作者](#作者)
 - [相關連結](#相關連結)
+
+## wxDEdit 1.3 新功能
+
+1. **多重插入點**：在文字模式下，<kbd>Ctrl</kbd>+滑鼠點擊可在檔案中的任意位置新增插入點（游標），狀態列會顯示插入點數量（「插入點：3」）。
+   - 輸入文字、<kbd>Backspace</kbd>、<kbd>Delete</kbd>、<kbd>Enter</kbd>、<kbd>Tab</kbd> 與「貼上」會同時作用在每個插入點，按一次「還原」即可全部復原。
+   - 剪貼簿的行數與插入點數量相同時，「貼上」會依檔案中的順序在每個插入點各貼上一行；否則在每個插入點貼上完整內容。
+   - 在插入點上再按 <kbd>Ctrl</kbd>+點擊可移除該插入點；按 <kbd>Esc</kbd>、不按 <kbd>Ctrl</kbd> 直接點擊、移動游標或執行其他指令，都會回到單一游標。<kbd>Ctrl</kbd>+拖曳仍是選取文字。
+   - 這是受限的模式：Enter 不會自動縮排，不顯示自動補齊，也不使用覆寫模式。
 
 ## wxDEdit 1.2 新功能
 
@@ -120,6 +129,8 @@ wxDEdit 新增的快速鍵：
 | <kbd>Ctrl</kbd>+<kbd>Space</kbd> | 補齊字詞（可能會被輸入法佔用） |
 | <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> | 顯示右邊界線（「檢視」選單） |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | 在檔案所在目錄開啟終端機（「檔案」選單） |
+| <kbd>Ctrl</kbd>+點擊 | 新增或移除插入點（文字模式） |
+| <kbd>Esc</kbd> | 回到單一插入點 |
 
 在補齊候選列表中，以 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>PgUp</kbd> <kbd>PgDn</kbd> 選擇，<kbd>Enter</kbd> 或 <kbd>Tab</kbd> 確認，<kbd>Esc</kbd> 取消。
 
@@ -210,6 +221,7 @@ wxDEdit 結束時會將設定儲存至：
 
 ## 版本歷程
 
+- **wxDEdit 1.3**：見 [wxDEdit 1.3 新功能](#wxdedit-13-新功能)。
 - **wxDEdit 1.2**：見 [wxDEdit 1.2 新功能](#wxdedit-12-新功能)。
 - **wxDEdit 1.1**：見 [wxDEdit 1.1 新功能](#wxdedit-11-新功能)。
 - **wxDEdit 1.0**：見 [wxDEdit 1.0 新功能](#wxdedit-10-新功能)。
