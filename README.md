@@ -7,11 +7,11 @@ wxDEdit is a cross-platform text/hex editor written in C++ and wxWidgets. It is 
 wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wrap, a wide range of encodings, column mode, hex mode and more) and adds code folding, word auto-completion and highlighting of all search matches.
 
 - Homepage: <https://github.com/denir-li/wxDEdit>
-- Current version: **1.3**
+- Current version: **2.0**
 
 ## Contents
 
-- [What's new in wxDEdit 1.3](#whats-new-in-wxdedit-13)
+- [What's new in wxDEdit 2.0](#whats-new-in-wxdedit-20)
 - [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12)
 - [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11)
 - [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10)
@@ -25,7 +25,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 - [Authors](#authors)
 - [Links](#links)
 
-## What's new in wxDEdit 1.3
+## What's new in wxDEdit 2.0
 
 1. **Multiple insertion points**: in text mode, <kbd>Ctrl</kbd>+click adds an insertion point (caret) at the clicked position, anywhere in the file; the status bar shows how many there are (*Carets: 3*).
    - Typing, <kbd>Backspace</kbd>, <kbd>Delete</kbd>, <kbd>Enter</kbd>, <kbd>Tab</kbd> and *Paste* act at every insertion point, and one *Undo* restores all of them.
@@ -230,7 +230,7 @@ When wxDEdit quits, it saves its settings to:
 
 ## Version history
 
-- **wxDEdit 1.3**: see [What's new in wxDEdit 1.3](#whats-new-in-wxdedit-13).
+- **wxDEdit 2.0**: see [What's new in wxDEdit 2.0](#whats-new-in-wxdedit-20).
 - **wxDEdit 1.2**: see [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12).
 - **wxDEdit 1.1**: see [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11).
 - **wxDEdit 1.0**: see [What's new in wxDEdit 1.0](#whats-new-in-wxdedit-10).

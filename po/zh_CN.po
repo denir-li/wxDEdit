@@ -970,11 +970,11 @@ msgstr "wxDEdit 语法"
 
 #: po/wxstd.po.cpp:235
 msgid "Completion Dictionary"
-msgstr ""
+msgstr "自动补全词典"
 
 #: po/wxstd.po.cpp:236
 msgid "Linux Log (dmesg/syslog)"
-msgstr ""
+msgstr "Linux 日志 (dmesg/syslog)"
 
 #: po/wxstd.po.cpp:237
 msgid "x86 Assembly"
@@ -2087,22 +2087,19 @@ msgstr "界面语言（需要重启 wxDEdit）"
 
 #: src/dialog/wxmedit_options_dialog.cpp:395
 msgid "Follow the system"
-msgstr ""
+msgstr "跟随系统"
 
 #: src/dialog/wxmedit_options_dialog.cpp:395
-#, fuzzy
 msgid "Light"
-msgstr "向右"
+msgstr "浅色"
 
 #: src/dialog/wxmedit_options_dialog.cpp:395
-#, fuzzy
 msgid "Dark"
-msgstr "深红"
+msgstr "深色"
 
 #: src/dialog/wxmedit_options_dialog.cpp:398
-#, fuzzy
 msgid "Theme of User Interface (must restart wxDEdit)"
-msgstr "界面语言（需要重启 wxDEdit）"
+msgstr "界面主题（需要重启 wxDEdit）"
 
 #: src/dialog/wxmedit_options_dialog.cpp:403
 #, c-format
@@ -2110,10 +2107,12 @@ msgid ""
 "Empty: find a terminal automatically. %d is replaced with the directory of "
 "the file; without %d the terminal is started in that directory."
 msgstr ""
+"留空：自动查找终端。%d 会替换为文件所在目录；没有 %d 时，终端会在该目录中启"
+"动。"
 
 #: src/dialog/wxmedit_options_dialog.cpp:405
 msgid "Terminal Command (empty: automatic)"
-msgstr ""
+msgstr "终端命令（留空：自动）"
 
 #: src/dialog/wxmedit_options_dialog.cpp:416
 msgid "Always use this encoding to open file (without encoding detection)"
@@ -2159,7 +2158,7 @@ msgstr "缩进宽度"
 
 #: src/dialog/wxmedit_options_dialog.cpp:477
 msgid "Column of Right Margin (View > Show Right Margin)"
-msgstr ""
+msgstr "右边界线位置（字符数，查看 > 显示右边界线）"
 
 #: src/dialog/wxmedit_options_dialog.cpp:480
 msgid "Insert Space char instead of Tab char"
@@ -2174,17 +2173,16 @@ msgid "Auto complete character pair"
 msgstr "自动完成字符配对"
 
 #: src/dialog/wxmedit_options_dialog.cpp:489
-#, fuzzy
 msgid "Show the word completion list while typing"
-msgstr "输入 3 个字符后自动显示补全候选列表"
+msgstr "输入时自动显示补全候选列表"
 
 #: src/dialog/wxmedit_options_dialog.cpp:498
 msgid "Characters to type before the list is shown"
-msgstr ""
+msgstr "输入几个字符后才显示候选列表"
 
 #: src/dialog/wxmedit_options_dialog.cpp:501
 msgid "Include words from all open files in word completion"
-msgstr ""
+msgstr "自动补全时包含所有已打开文件中的单词"
 
 #: src/dialog/wxmedit_options_dialog.cpp:505
 msgid "Auto copy the mouse-selected text to clipboard"
@@ -2615,7 +2613,7 @@ msgstr "选中长度：%s"
 
 #: src/wxm/edit/inframe.cpp:251 src/wxmedit_frame.cpp:1101
 msgid "Open &Terminal Here"
-msgstr ""
+msgstr "在此打开终端(&T)"
 
 #: src/wxm/edit/inframe.cpp:1018
 msgid "Do you want to discard changes?"
@@ -2949,7 +2947,7 @@ msgstr "关闭当前文件右侧的所有文件"
 
 #: src/wxmedit_frame.cpp:1101
 msgid "Open a terminal in the directory of the file"
-msgstr ""
+msgstr "在文件所在目录打开终端"
 
 #: src/wxmedit_frame.cpp:1102
 msgid "Copy File Pat&h"
@@ -3133,21 +3131,20 @@ msgid "Auto-Complete While T&yping"
 msgstr "输入时自动补全(&Y)"
 
 #: src/wxmedit_frame.cpp:1144
-#, fuzzy
 msgid ""
 "Show the word completion list automatically while typing (the number of "
 "characters is set in Options)"
-msgstr "输入 3 个字符后自动显示补全候选列表"
+msgstr "输入时自动显示补全候选列表（字符数可在选项中设置）"
 
 #: src/wxmedit_frame.cpp:1145
 msgid "Edit Dictionary &for Completion..."
-msgstr ""
+msgstr "编辑自动补全词典(&F)..."
 
 #: src/wxmedit_frame.cpp:1145
 msgid ""
 "Edit the user dictionary of word completion for all files or for the current "
 "syntax"
-msgstr ""
+msgstr "编辑所有文件或当前语法的自动补全用户词典"
 
 #: src/wxmedit_frame.cpp:1148
 msgid "Colum&n"
@@ -3310,16 +3307,14 @@ msgid "Convert Space chars to Tab chars in the selection"
 msgstr "将选中文本中的空格转为制表符(Tab)"
 
 #: src/wxmedit_frame.cpp:1177
-#, fuzzy
 msgid "Indentation Spaces To Tab Chars..."
-msgstr "空格转为制表符(Tab)"
+msgstr "缩进空格转为制表符..."
 
 #: src/wxmedit_frame.cpp:1177
-#, fuzzy
 msgid ""
 "Convert the spaces of indentation to Tab chars in the selected lines or the "
 "whole file"
-msgstr "将选中文本中的空格转为制表符(Tab)"
+msgstr "将选中行或整个文件的缩进空格转为制表符"
 
 #: src/wxmedit_frame.cpp:1179
 msgid "Tri&m Trailing Spaces"
@@ -3644,13 +3639,12 @@ msgid "Show the sign of Space char"
 msgstr "显示空格符号"
 
 #: src/wxmedit_frame.cpp:1370
-#, fuzzy
 msgid "Show &Right Margin"
-msgstr "右边界(mm)："
+msgstr "显示右边界线(&R)"
 
 #: src/wxmedit_frame.cpp:1370
 msgid "Show a vertical line at the right margin (the column is set in Options)"
-msgstr ""
+msgstr "在右边界处显示竖线（位置可在选项中设置）"
 
 #: src/wxmedit_frame.cpp:1371
 msgid "Mark Active Line"
@@ -4174,7 +4168,7 @@ msgstr "关闭所有文件"
 
 #: src/wxmedit_frame.cpp:2023
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "在此打开终端"
 
 #: src/wxmedit_frame.cpp:2026
 msgid "Undo"
@@ -4275,16 +4269,16 @@ msgstr "关闭这个文件夹及其子文件夹中的所有文件："
 
 #: src/wxmedit_frame.cpp:3559
 msgid "No terminal was found."
-msgstr ""
+msgstr "找不到终端。"
 
 #: src/wxmedit_frame.cpp:3560
-#, fuzzy, c-format
+#, c-format
 msgid "Cannot run the terminal: %s"
-msgstr "找不到符合的字符串。"
+msgstr "无法运行终端：%s"
 
 #: src/wxmedit_frame.cpp:3561
 msgid "Set the terminal command in Tools > Options > General."
-msgstr ""
+msgstr "请在“工具 > 选项 > 常规”中设置终端命令。"
 
 #: src/wxmedit_frame.cpp:3622
 msgid ""
@@ -4335,27 +4329,25 @@ msgid "Choose the characters you want to convert:"
 msgstr "选择要转换的字符："
 
 #: src/wxmedit_frame.cpp:4064
-#, fuzzy
 msgid "Convert the indentation of the selected lines to Tab chars."
-msgstr "增加选中行的缩进"
+msgstr "将选中行的缩进转为制表符。"
 
 #: src/wxmedit_frame.cpp:4065
 msgid "Convert the indentation of the whole file to Tab chars."
-msgstr ""
+msgstr "将整个文件的缩进转为制表符。"
 
 #: src/wxmedit_frame.cpp:4066
 msgid "Spaces per Tab:"
-msgstr ""
+msgstr "每个制表符对应的空格数："
 
 #: src/wxmedit_frame.cpp:4066
-#, fuzzy
 msgid "Indentation Spaces To Tab Chars"
-msgstr "空格转为制表符(Tab)"
+msgstr "缩进空格转为制表符"
 
 #: src/wxmedit_frame.cpp:4074
-#, fuzzy, c-format
+#, c-format
 msgid "Lines changed: %d"
-msgstr "行间距: "
+msgstr "已更改行数：%d"
 
 #: src/wxmedit_frame.cpp:4265
 msgid "Line Number: (you can input HexNumber: 0xNNN)"
@@ -4375,21 +4367,20 @@ msgstr "转到文件位置"
 
 #: src/wxmedit_frame.cpp:4574
 msgid "All files (common.dic)"
-msgstr ""
+msgstr "所有文件 (common.dic)"
 
 #: src/wxmedit_frame.cpp:4579
 #, c-format
 msgid "Current syntax: %s (%s.dic)"
-msgstr ""
+msgstr "当前语法：%s (%s.dic)"
 
 #: src/wxmedit_frame.cpp:4586
-#, fuzzy
 msgid "Which dictionary do you want to edit?"
-msgstr "要重新加载这个文件吗？"
+msgstr "要编辑哪个词典？"
 
 #: src/wxmedit_frame.cpp:4587
 msgid "Edit Dictionary for Completion"
-msgstr ""
+msgstr "编辑自动补全词典"
 
 #: src/wxmedit_frame.cpp:5298
 msgid "A Cross-platform Text/Hex Editor"

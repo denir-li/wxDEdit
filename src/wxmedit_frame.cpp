@@ -2014,55 +2014,55 @@ void MadEditFrame::CreateGUIControls()
 
 
     //WxToolBar1
-    WxToolBar1->AddTool(menuNew,      _T("New"),      ToolbarBitmap(new_xpm_idx),       wxNullBitmap, wxITEM_NORMAL, _("New File") );
-    WxToolBar1->AddTool(menuOpen,     _T("Open"),     ToolbarBitmap(fileopen_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Open File") );
-    WxToolBar1->AddTool(menuSave,     _T("Save"),     ToolbarBitmap(filesave_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Save File") );
-    WxToolBar1->AddTool(menuSaveAll,  _T("SaveAll"),  ToolbarBitmap(saveall_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Save All Files") );
-    WxToolBar1->AddTool(menuClose,    _T("Close"),    ToolbarBitmap(fileclose_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Close File") );
-    WxToolBar1->AddTool(menuCloseAll, _T("CloseAll"), ToolbarBitmap(closeall_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Close All Files") );
-    WxToolBar1->AddTool(menuOpenTerminal, _T("Terminal"), ToolbarBitmap(terminal_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Open Terminal Here") );
+    WxToolBar1->AddTool(menuNew,      _("New File"),      ToolbarBitmap(new_xpm_idx),       wxNullBitmap, wxITEM_NORMAL, _("New File") );
+    WxToolBar1->AddTool(menuOpen,     _("Open File"),     ToolbarBitmap(fileopen_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Open File") );
+    WxToolBar1->AddTool(menuSave,     _("Save File"),     ToolbarBitmap(filesave_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Save File") );
+    WxToolBar1->AddTool(menuSaveAll,  _("Save All Files"),  ToolbarBitmap(saveall_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Save All Files") );
+    WxToolBar1->AddTool(menuClose,    _("Close File"),    ToolbarBitmap(fileclose_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Close File") );
+    WxToolBar1->AddTool(menuCloseAll, _("Close All Files"), ToolbarBitmap(closeall_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Close All Files") );
+    WxToolBar1->AddTool(menuOpenTerminal, _("Open Terminal Here"), ToolbarBitmap(terminal_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Open Terminal Here") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuUndo, _T("Undo"), ToolbarBitmap(undo_xpm_idx),wxNullBitmap, wxITEM_NORMAL, _("Undo") );
-    WxToolBar1->AddTool(menuRedo, _T("Redo"), ToolbarBitmap(redo_xpm_idx),wxNullBitmap, wxITEM_NORMAL, _("Redo") );
+    WxToolBar1->AddTool(menuUndo, _("Undo"), ToolbarBitmap(undo_xpm_idx),wxNullBitmap, wxITEM_NORMAL, _("Undo") );
+    WxToolBar1->AddTool(menuRedo, _("Redo"), ToolbarBitmap(redo_xpm_idx),wxNullBitmap, wxITEM_NORMAL, _("Redo") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuCut,   _T("Cut"),   ToolbarBitmap(cut_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Cut") );
-    WxToolBar1->AddTool(menuCopy,  _T("Copy"),  ToolbarBitmap(copy_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Copy") );
-    WxToolBar1->AddTool(menuPaste, _T("Paste"), ToolbarBitmap(paste_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Paste") );
+    WxToolBar1->AddTool(menuCut,   _("Cut"),   ToolbarBitmap(cut_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Cut") );
+    WxToolBar1->AddTool(menuCopy,  _("Copy"),  ToolbarBitmap(copy_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Copy") );
+    WxToolBar1->AddTool(menuPaste, _("Paste"), ToolbarBitmap(paste_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Paste") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuInsertEnumeration, _T("InsertEnum"), ToolbarBitmap(olist_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Insert Ordered Sequence"));
+    WxToolBar1->AddTool(menuInsertEnumeration, _("Insert Ordered Sequence"), ToolbarBitmap(olist_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Insert Ordered Sequence"));
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuIncreaseIndent, _T("IncIndent"), ToolbarBitmap(indent_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Increase Indent") );
-    WxToolBar1->AddTool(menuDecreaseIndent, _T("DecIndent"), ToolbarBitmap(unindent_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Decrease Indent") );
+    WxToolBar1->AddTool(menuIncreaseIndent, _("Increase Indent"), ToolbarBitmap(indent_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Increase Indent") );
+    WxToolBar1->AddTool(menuDecreaseIndent, _("Decrease Indent"), ToolbarBitmap(unindent_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Decrease Indent") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuComment,   _T("Comment"),   ToolbarBitmap(comment_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Comment") );
-    WxToolBar1->AddTool(menuUncomment, _T("Uncomment"), ToolbarBitmap(uncomment_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Uncomment") );
+    WxToolBar1->AddTool(menuComment,   _("Comment"),   ToolbarBitmap(comment_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Comment") );
+    WxToolBar1->AddTool(menuUncomment, _("Uncomment"), ToolbarBitmap(uncomment_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Uncomment") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuFind,         _T("Find"),     ToolbarBitmap(find_xpm_idx),     wxNullBitmap, wxITEM_NORMAL, _("Find") );
-    WxToolBar1->AddTool(menuFindNext,     _T("FindNext"), ToolbarBitmap(findnext_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Find Next") );
-    WxToolBar1->AddTool(menuFindPrevious, _T("FindPrev"), ToolbarBitmap(findprev_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Find Previous") );
-    WxToolBar1->AddTool(menuReplace,      _T("Replace"),  ToolbarBitmap(replace_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Replace") );
+    WxToolBar1->AddTool(menuFind,         _("Find"),     ToolbarBitmap(find_xpm_idx),     wxNullBitmap, wxITEM_NORMAL, _("Find") );
+    WxToolBar1->AddTool(menuFindNext,     _("Find Next"), ToolbarBitmap(findnext_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Find Next") );
+    WxToolBar1->AddTool(menuFindPrevious, _("Find Previous"), ToolbarBitmap(findprev_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Find Previous") );
+    WxToolBar1->AddTool(menuReplace,      _("Replace"),  ToolbarBitmap(replace_xpm_idx),  wxNullBitmap, wxITEM_NORMAL, _("Replace") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuToggleBookmark,       _T("ToggleBookmark"),       ToolbarBitmap(bmktoggle_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Toggle Bookmark") );
-    WxToolBar1->AddTool(menuGotoNextBookmark,     _T("GotoNextBookmark"),     ToolbarBitmap(bmknext_xpm_idx),     wxNullBitmap, wxITEM_NORMAL, _("Go To Next Bookmark") );
-    WxToolBar1->AddTool(menuGotoPreviousBookmark, _T("GotoPreviousBookmark"), ToolbarBitmap(bmkprev_xpm_idx),     wxNullBitmap, wxITEM_NORMAL, _("Go To Previous Bookmark") );
-    WxToolBar1->AddTool(menuClearAllBookmarks,    _T("ClearAllBookmarks"),    ToolbarBitmap(bmkclearall_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Clear All Bookmarks") );
+    WxToolBar1->AddTool(menuToggleBookmark,       _("Toggle Bookmark"),       ToolbarBitmap(bmktoggle_xpm_idx),   wxNullBitmap, wxITEM_NORMAL, _("Toggle Bookmark") );
+    WxToolBar1->AddTool(menuGotoNextBookmark,     _("Go To Next Bookmark"),     ToolbarBitmap(bmknext_xpm_idx),     wxNullBitmap, wxITEM_NORMAL, _("Go To Next Bookmark") );
+    WxToolBar1->AddTool(menuGotoPreviousBookmark, _("Go To Previous Bookmark"), ToolbarBitmap(bmkprev_xpm_idx),     wxNullBitmap, wxITEM_NORMAL, _("Go To Previous Bookmark") );
+    WxToolBar1->AddTool(menuClearAllBookmarks,    _("Clear All Bookmarks"),    ToolbarBitmap(bmkclearall_xpm_idx), wxNullBitmap, wxITEM_NORMAL, _("Clear All Bookmarks") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuNoWrap,       _T("NoWrap"),       ToolbarBitmap(nowrap_xpm_idx),    wxNullBitmap, wxITEM_CHECK, _("No Line Wrap") );
-    WxToolBar1->AddTool(menuWrapByWindow, _T("WrapByWindow"), ToolbarBitmap(wrapbywin_xpm_idx), wxNullBitmap, wxITEM_CHECK, _("Wrap Lines by Window") );
-    WxToolBar1->AddTool(menuWrapByColumn, _T("WrapByColumn"), ToolbarBitmap(wrapbycol_xpm_idx), wxNullBitmap, wxITEM_CHECK, _("Wrap Lines by Max Columns") );
+    WxToolBar1->AddTool(menuNoWrap,       _("No Line Wrap"),       ToolbarBitmap(nowrap_xpm_idx),    wxNullBitmap, wxITEM_CHECK, _("No Line Wrap") );
+    WxToolBar1->AddTool(menuWrapByWindow, _("Wrap Lines by Window"), ToolbarBitmap(wrapbywin_xpm_idx), wxNullBitmap, wxITEM_CHECK, _("Wrap Lines by Window") );
+    WxToolBar1->AddTool(menuWrapByColumn, _("Wrap Lines by Max Columns"), ToolbarBitmap(wrapbycol_xpm_idx), wxNullBitmap, wxITEM_CHECK, _("Wrap Lines by Max Columns") );
 
     WxToolBar1->AddSeparator();
-    WxToolBar1->AddTool(menuTextMode,   _T("TextMode"),   ToolbarBitmap(textmode_xpm_idx),   wxNullBitmap, wxITEM_CHECK, _("Text Mode") );
-    WxToolBar1->AddTool(menuColumnMode, _T("ColumnMode"), ToolbarBitmap(columnmode_xpm_idx), wxNullBitmap, wxITEM_CHECK, _("Column Mode") );
-    WxToolBar1->AddTool(menuHexMode,    _T("HexMode"),    ToolbarBitmap(hexmode_xpm_idx),    wxNullBitmap, wxITEM_CHECK, _("Hex Mode") );
+    WxToolBar1->AddTool(menuTextMode,   _("Text Mode"),   ToolbarBitmap(textmode_xpm_idx),   wxNullBitmap, wxITEM_CHECK, _("Text Mode") );
+    WxToolBar1->AddTool(menuColumnMode, _("Column Mode"), ToolbarBitmap(columnmode_xpm_idx), wxNullBitmap, wxITEM_CHECK, _("Column Mode") );
+    WxToolBar1->AddTool(menuHexMode,    _("Hex Mode"),    ToolbarBitmap(hexmode_xpm_idx),    wxNullBitmap, wxITEM_CHECK, _("Hex Mode") );
 
     WxToolBar1->Realize();
 

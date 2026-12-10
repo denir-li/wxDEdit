@@ -7,11 +7,11 @@ wxDEdit 是以 C++ 與 wxWidgets 撰寫的跨平台文字／十六進位編輯�
 wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行、多種編碼、欄模式、十六進位模式等），並新增程式碼摺疊、單字自動補齊，以及標示所有搜尋結果等功能。
 
 - 首頁：<https://github.com/denir-li/wxDEdit>
-- 目前版本：**1.3**
+- 目前版本：**2.0**
 
 ## 目錄
 
-- [wxDEdit 1.3 新功能](#wxdedit-13-新功能)
+- [wxDEdit 2.0 新功能](#wxdedit-20-新功能)
 - [wxDEdit 1.2 新功能](#wxdedit-12-新功能)
 - [wxDEdit 1.1 新功能](#wxdedit-11-新功能)
 - [wxDEdit 1.0 新功能](#wxdedit-10-新功能)
@@ -25,7 +25,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 - [作者](#作者)
 - [相關連結](#相關連結)
 
-## wxDEdit 1.3 新功能
+## wxDEdit 2.0 新功能
 
 1. **多重插入點**：在文字模式下，<kbd>Ctrl</kbd>+滑鼠點擊可在檔案中的任意位置新增插入點（游標），狀態列會顯示插入點數量（「插入點：3」）。
    - 輸入文字、<kbd>Backspace</kbd>、<kbd>Delete</kbd>、<kbd>Enter</kbd>、<kbd>Tab</kbd> 與「貼上」會同時作用在每個插入點，按一次「還原」即可全部復原。
@@ -230,7 +230,7 @@ wxDEdit 結束時會將設定儲存至：
 
 ## 版本歷程
 
-- **wxDEdit 1.3**：見 [wxDEdit 1.3 新功能](#wxdedit-13-新功能)。
+- **wxDEdit 2.0**：見 [wxDEdit 2.0 新功能](#wxdedit-20-新功能)。
 - **wxDEdit 1.2**：見 [wxDEdit 1.2 新功能](#wxdedit-12-新功能)。
 - **wxDEdit 1.1**：見 [wxDEdit 1.1 新功能](#wxdedit-11-新功能)。
 - **wxDEdit 1.0**：見 [wxDEdit 1.0 新功能](#wxdedit-10-新功能)。
