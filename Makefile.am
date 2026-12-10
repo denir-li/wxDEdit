@@ -69,6 +69,7 @@ wxdedit_SOURCES =	$(enc_src) \
 	src/wxm/searcher.h \
 	src/wxm/status_bar.cpp \
 	src/wxm/status_bar.h \
+	src/wxm/toolbar_icons.h \
 	src/wxm/update.cpp \
 	src/wxm/update.h \
 	src/wxm/utils.cpp \
@@ -183,56 +184,57 @@ noinst_HEADERS =	\
 	src/wxmedit_app.rc \
 	src/dialog/wxm_file_association_dialog.cpp \
 	src/dialog/wxm_file_association_dialog.h \
-	images/bmkclearall.xpm \
-	images/bmknext.xpm \
-	images/bmkprev.xpm \
-	images/bmktoggle.xpm \
-	images/closeall.xpm \
-	images/columnmode.xpm \
-	images/comment.xpm \
-	images/copy.xpm \
-	images/cut.xpm \
-	images/delete.xpm \
 	images/diffmode.xpm \
 	images/down.xpm \
-	images/fileclose.xpm \
-	images/fileopen.xpm \
 	images/filesaveas.xpm \
-	images/filesave.xpm \
-	images/findnext.xpm \
-	images/findprev.xpm \
-	images/find.xpm \
-	images/fontname.xpm \
-	images/fontsize.xpm \
-	images/font.xpm \
 	images/glslmode.xpm \
-	images/hexmode.xpm \
 	images/icons.png \
 	images/icons.svg \
-	images/indent.xpm \
 	images/wxdedit-small.svg \
-	images/new.xpm \
-	images/nowrap.xpm \
-	images/null.xpm \
-	images/olist.xpm \
-	images/options.xpm \
-	images/paste.xpm \
-	images/preview.xpm \
-	images/print.xpm \
-	images/quit.xpm \
-	images/redo.xpm \
-	images/replace.xpm \
-	images/saveall.xpm \
-	images/terminal.xpm \
+	tools/mk_icons.py \
+	images/toolbar/bmkclearall.svg \
+	images/toolbar/bmknext.svg \
+	images/toolbar/bmkprev.svg \
+	images/toolbar/bmktoggle.svg \
+	images/toolbar/closeall.svg \
+	images/toolbar/columnmode.svg \
+	images/toolbar/comment.svg \
+	images/toolbar/copy.svg \
+	images/toolbar/cut.svg \
+	images/toolbar/delete.svg \
+	images/toolbar/fileclose.svg \
+	images/toolbar/fileopen.svg \
+	images/toolbar/filesave.svg \
+	images/toolbar/find.svg \
+	images/toolbar/findnext.svg \
+	images/toolbar/findprev.svg \
+	images/toolbar/font.svg \
+	images/toolbar/fontname.svg \
+	images/toolbar/fontsize.svg \
+	images/toolbar/hexmode.svg \
+	images/toolbar/indent.svg \
+	images/toolbar/new.svg \
+	images/toolbar/nowrap.svg \
+	images/toolbar/null.svg \
+	images/toolbar/olist.svg \
+	images/toolbar/options.svg \
+	images/toolbar/paste.svg \
+	images/toolbar/preview.svg \
+	images/toolbar/print.svg \
+	images/toolbar/quit.svg \
+	images/toolbar/redo.svg \
+	images/toolbar/replace.svg \
+	images/toolbar/saveall.svg \
+	images/toolbar/terminal.svg \
+	images/toolbar/textmode.svg \
+	images/toolbar/uncomment.svg \
+	images/toolbar/undo.svg \
+	images/toolbar/unindent.svg \
+	images/toolbar/wrapbycol.svg \
+	images/toolbar/wrapbywin.svg \
+	images/toolbar/wxdedit_24x24.svg \
 	images/texmode.xpm \
-	images/textmode.xpm \
-	images/uncomment.xpm \
-	images/undo.xpm \
-	images/unindent.xpm \
-	images/wrapbycol.xpm \
-	images/wrapbywin.xpm \
 	images/wxdedit_16x16.xpm \
-	images/wxdedit_24x24.xpm \
 	images/wxdedit_32x32.xpm \
 	images/wxmedit0.xpm \
 	images/wxmedit0.ico \

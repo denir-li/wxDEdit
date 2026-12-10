@@ -32,6 +32,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
    - When the clipboard holds as many lines as there are insertion points, *Paste* puts one line at each (in file order); otherwise the whole text is pasted at each.
    - <kbd>Ctrl</kbd>+click on an insertion point removes it; <kbd>Esc</kbd>, a click without <kbd>Ctrl</kbd>, moving the caret or any other command goes back to a single caret. <kbd>Ctrl</kbd>+drag still selects text.
    - Within this limited mode, Enter does not indent automatically, there is no auto completion and the overwrite mode is not used.
+2. **New icons**: all toolbar and menu icons were redrawn in the flat, rounded style and the colors of the wxDEdit application icon, readable on light and dark toolbars. They are anti-aliased PNG images with a 2× version, so they stay sharp on HiDPI screens. The sources are SVG files in `images/toolbar`; `tools/mk_icons.py` renders them (needs `rsvg-convert`) into `src/wxm/toolbar_icons.h`.
 
 ## What's new in wxDEdit 1.2
 

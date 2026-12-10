@@ -26,6 +26,7 @@
 // disable 4996 {
 #include <wx/filename.h>
 #include <wx/fileconf.h>
+#include <wx/image.h>
 // disable 4996 }
 #ifdef _MSC_VER
 # pragma warning( pop )
@@ -272,6 +273,10 @@ bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
 bool MadEditApp::OnInit()
 {
     xm::EncodingManager::PreInit();
+
+    // the toolbar and menu icons are PNG data (wxm/toolbar_icons.h)
+    if (wxImage::FindHandler(wxBITMAP_TYPE_PNG) == nullptr)
+        wxImage::AddHandler(new wxPNGHandler);
 
     xm::RemoteAccessInit();
 
