@@ -8,6 +8,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "wxmedit_app.h"
+#include <cstdio>
 #include "xm/cxx11.h"
 #include "wxmedit_frame.h"
 #include "mad_utils.h"
@@ -270,9 +271,29 @@ bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
 #endif
 }
 
+#if wxDEBUG_LEVEL > 0 && !defined(_DEBUG)
+static void WXMAssertToStderr(const wxString& file, int line, const wxString& func,
+                              const wxString& cond, const wxString& msg)
+{
+    wxString s = wxString::Format(wxT("wxDEdit: assertion \"%s\" failed in %s() at %s:%d"),
+                                  cond, func, file, line);
+    if (!msg.IsEmpty())
+        s << wxT(": ") << msg;
+    fprintf(stderr, "%s\n", (const char*)s.utf8_str());
+}
+#endif
+
 bool MadEditApp::OnInit()
 {
     xm::EncodingManager::PreInit();
+
+#if wxDEBUG_LEVEL > 0 && !defined(_DEBUG)
+    // a failed assertion of wxWidgets must not show a dialog: inside the event
+    // loop that waits for the clipboard (e.g. pasting from LibreOffice), only
+    // clipboard events are processed, so the dialog could neither be drawn nor
+    // closed and wxDEdit would hang; the message goes to the terminal instead
+    wxSetAssertHandler(WXMAssertToStderr);
+#endif
 
     // the toolbar and menu icons are PNG data (wxm/toolbar_icons.h)
     if (wxImage::FindHandler(wxBITMAP_TYPE_PNG) == nullptr)

@@ -1,3 +1,8 @@
+2026-12-15 16:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
+
+	* wxDEdit v2.0.1:
+	 1. fixed a hang when pasting from LibreOffice Writer on Linux: a wxWidgets assertion inside the event loop that waits for the clipboard showed a dialog that could be neither drawn nor closed. Assertions are now written to the terminal, the Paste item no longer asks the clipboard at every menu/toolbar update on GTK, and nested clipboard requests are refused.
+
 2026-12-10 12:30:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 
 	* wxDEdit v2.0:

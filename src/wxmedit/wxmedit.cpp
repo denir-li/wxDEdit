@@ -4286,8 +4286,24 @@ int MadEdit::TranslateText(const wxChar* pwcs, size_t count, vector<ucs4_t>& ucs
     return linecount;
 }
 
+namespace
+{
+    // wxGTK waits for the clipboard owner in a nested event loop: a second
+    // clipboard request from inside it (e.g. by a menu update) is refused
+    int s_ClipboardBusy = 0;
+    struct ClipboardBusy
+    {
+        ClipboardBusy() { ++s_ClipboardBusy; }
+        ~ClipboardBusy() { --s_ClipboardBusy; }
+    };
+}
+
 int MadEdit::GetTextFromClipboard(vector<ucs4_t>& ucs)
 {
+    if(s_ClipboardBusy)
+        return 0;
+    ClipboardBusy busy;
+
     if(!wxTheClipboard->Open())
         return 0;
 
@@ -4305,6 +4321,9 @@ int MadEdit::GetTextFromClipboard(vector<ucs4_t>& ucs)
 int MadEdit::GetColumnDataFromClipboard(vector<ucs4_t>& ucs)
 {
     int linecount=0;
+
+    if(s_ClipboardBusy)
+        return 0;
 
     if(wxTheClipboard->Open())
     {
@@ -4334,6 +4353,10 @@ int MadEdit::GetColumnDataFromClipboard(vector<ucs4_t>& ucs)
 
 bool MadEdit::GetRawBytesFromClipboardDirectly(vector<char>& cs)
 {
+    if (s_ClipboardBusy)
+        return false;
+    ClipboardBusy busy;
+
     if (!wxTheClipboard->Open())
         return false;
 
@@ -4379,6 +4402,17 @@ void MadEdit::ConvertToRawBytesFromUnicodeText(vector<char>& cs, const vector<uc
 
 bool MadEdit::CanPaste()
 {
+#ifdef __WXGTK__
+    // this is called by every update of the menus and the toolbar: on GTK
+    // asking the clipboard owner each time is slow (LibreOffice) and runs a
+    // nested event loop, so Paste is enabled while the text can be changed
+    // (pasting an empty clipboard does nothing)
+    return !IsReadOnly();
+#else
+    if(s_ClipboardBusy)
+        return false;
+    ClipboardBusy busy;
+
     if(!wxTheClipboard->Open())
         return false;
 
@@ -4396,6 +4430,7 @@ bool MadEdit::CanPaste()
         return true;
 
     return false;
+#endif
 }
 
 
