@@ -33,6 +33,7 @@ syntax_DATA =	extension.list \
 	syntax_lua.syn \
 	syntax_nfo.syn \
 	syntax_nsh.syn \
+	syntax_opl.syn \
 	syntax_pas.syn \
 	syntax_perl.syn \
 	syntax_php.syn \

@@ -7,7 +7,7 @@ wxDEdit is a cross-platform text/hex editor written in C++ and wxWidgets. It is 
 wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wrap, a wide range of encodings, column mode, hex mode and more) and adds code folding, word auto-completion and highlighting of all search matches.
 
 - Homepage: <https://github.com/denir-li/wxDEdit>
-- Current version: **2.0.1**
+- Current version: **2.1**
 
 ## Contents
 
@@ -230,6 +230,7 @@ When wxDEdit quits, it saves its settings to:
 
 ## Version history
 
+- **wxDEdit 2.1**: syntax highlighting and folding for OPL (Open Programming Language) of the Psion SIBO/EPOC computers (Series 3, Series 5/5mx, Revo, netBook, Oregon Scientific OsariS…) and Symbian: `.opl`, `.tpl`, `.oph` and `.oxh` files; the commands and functions are those of the [OpoLua](https://github.com/inseven/opolua) compiler, the constants those of `CONST.OPH`; `PROC`/`ENDP`, `IF`/`ENDIF`, `WHILE`/`ENDWH`, `DO`/`UNTIL`, `VECTOR`/`ENDV` and `APP`/`ENDA` blocks fold.
 - **wxDEdit 2.0.1**: fixes a hang when pasting from LibreOffice (and other programs that are slow to answer clipboard requests) on Linux.
 - **wxDEdit 2.0**: see [What's new in wxDEdit 2.0](#whats-new-in-wxdedit-20).
 - **wxDEdit 1.2**: see [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12).

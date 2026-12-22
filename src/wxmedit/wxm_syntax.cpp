@@ -829,6 +829,11 @@ void MadSyntax::ParseSyntax(const wxString &filename)
         {
             SetInRange(value, m_LineCommentInRange);
         }
+        else if(entry == wxT("linecommentwholeword"))
+        {
+            if(value.Lower() == wxT("yes"))
+                m_LineCommentWholeWord=true;
+        }
         else if(entry == wxT("linecommentatbol"))
         {
             if(value.Lower() == wxT("yes"))
@@ -1101,6 +1106,7 @@ void MadSyntax::Reset()
 
     m_LineCommentAtBOL=false;
     m_LineCommentIndented=false;
+    m_LineCommentWholeWord=false;
     m_EscapeInString=true;
     m_SchemeKeywordColors=true;
     m_DirectiveLeadingAtBOL=false;
@@ -1407,6 +1413,25 @@ void MadSyntax::InitNextWord2(MadLineIterator &lit, size_t row)
     {
         nw_ucqueue.clear();
     }
+    nw_LastPopped = 0;
+}
+
+// LineCommentWholeWord=Yes: the line comment at first (len chars) is a word
+bool MadSyntax::LineCommentIsWord(size_t first, size_t len)
+{
+    ucs4_t prev = (first > 0) ? nw_ucqueue[first - 1].ucs4() : nw_LastPopped;
+    if(prev != 0 && !IsSpace(prev) && !IsDelimiter(prev))
+        return false;
+    size_t n = first + len;
+    if(n >= nw_ucqueue.size())
+        nw_MadLines->NextUChar(nw_ucqueue); // the char after it (or nothing at the end of the line)
+    if(n < nw_ucqueue.size())
+    {
+        ucs4_t next = nw_ucqueue[n].ucs4();
+        if(next != 0x0D && next != 0x0A && !IsSpace(next) && !IsDelimiter(next))
+            return false;
+    }
+    return true;
 }
 
 void MadSyntax::SetEncoding(xm::Encoding *encoding)
@@ -1730,6 +1755,8 @@ int MadSyntax::NextWord(int &wordwidth)
                             {
                                 idx =(this->*FindString)(nw_ucqueue, nw_FirstIndex,
                                     m_LineComment.begin(), m_LineComment.end(), strlen);
+                                if(idx != 0 && m_LineCommentWholeWord && !LineCommentIsWord(nw_FirstIndex, strlen))
+                                    idx = 0;
                                 if(idx != 0)
                                 {
                                     if(IsInRange(nw_State.rangeid, m_LineCommentInRange))
@@ -1867,7 +1894,7 @@ int MadSyntax::NextWord(int &wordwidth)
         do
         {
             nw_Word[idx] = uc;
-            nw_ucqueue.pop_front();
+            { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
             width = nw_MadEdit->GetUCharTextFontWidth(uc, nw_RowIndexIter->m_Width, nw_LineWidth);
             nw_Widths[idx] = width;
@@ -1889,7 +1916,7 @@ int MadSyntax::NextWord(int &wordwidth)
         do
         {
             nw_Word[idx] = uc;
-            nw_ucqueue.pop_front();
+            { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
             width = nw_MadEdit->GetUCharWidth(uc);
             nw_Widths[idx] = width;
@@ -1910,7 +1937,7 @@ int MadSyntax::NextWord(int &wordwidth)
         do
         {
             nw_Word[idx] = uc;
-            nw_ucqueue.pop_front();
+            { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
             width = nw_MadEdit->GetUCharWidth(uc);
             nw_Widths[idx] = width;
@@ -1931,7 +1958,7 @@ int MadSyntax::NextWord(int &wordwidth)
         do
         {
             nw_Word[idx] = uc;
-            nw_ucqueue.pop_front();
+            { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
             width = nw_MadEdit->GetUCharWidth(uc);
             nw_Widths[idx] = width;
@@ -1955,7 +1982,7 @@ int MadSyntax::NextWord(int &wordwidth)
             do
             {
                 nw_Word[idx] = uc;
-                nw_ucqueue.pop_front();
+                { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
                 width = nw_MadEdit->GetUCharWidth(uc);
                 nw_Widths[idx] = width;
@@ -1976,7 +2003,7 @@ int MadSyntax::NextWord(int &wordwidth)
             do
             {
                 nw_Word[idx] = uc;
-                nw_ucqueue.pop_front();
+                { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
                 width = nw_MadEdit->GetUCharWidth(uc);
                 nw_Widths[idx] = width;
@@ -1999,7 +2026,7 @@ int MadSyntax::NextWord(int &wordwidth)
             do
             {
                 nw_Word[idx] = uc;
-                //nw_ucqueue.pop_front(); // cannot pop here
+                //{ nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); } // cannot pop here
 
                 width = nw_MadEdit->GetUCharWidth(uc);
                 nw_Widths[idx] = width;
@@ -2068,7 +2095,7 @@ int MadSyntax::NextWord(int &wordwidth)
                 int i = 0;
                 while(i < idx)
                 {
-                    nw_ucqueue.pop_front();
+                    { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
                     ++i;
                 }
             }
@@ -2077,7 +2104,7 @@ int MadSyntax::NextWord(int &wordwidth)
                 SetAttributes(aeDelimiter);
                 idx = 1;
                 nw_Word[1] = 0;
-                nw_ucqueue.pop_front();
+                { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
                 nw_FirstIndex = old_firstindex - 1;
                 nw_RestCount = old_rest_count - 1;
                 nw_LineWidth = old_line_width + nw_MadEdit->GetUCharWidth(nw_Word[0]);
@@ -2091,7 +2118,7 @@ int MadSyntax::NextWord(int &wordwidth)
             do
             {
                 nw_Word[idx] = uc;
-                nw_ucqueue.pop_front();
+                { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
                 width = nw_MadEdit->GetUCharWidth(uc);
                 nw_Widths[idx] = width;
@@ -2113,7 +2140,7 @@ int MadSyntax::NextWord(int &wordwidth)
             do
             {
                 nw_Word[idx] = uc;
-                nw_ucqueue.pop_front();
+                { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
                 width = nw_MadEdit->GetUCharWidth(uc);
                 nw_Widths[idx] = width;
@@ -2194,7 +2221,7 @@ int MadSyntax::NextWord(int &wordwidth)
         do
         {
             nw_Word[idx] = uc;
-            nw_ucqueue.pop_front();
+            { nw_LastPopped = nw_ucqueue.front().ucs4(); nw_ucqueue.pop_front(); }
 
             width = nw_MadEdit->GetUCharWidth(uc);
             nw_Widths[idx] = width;

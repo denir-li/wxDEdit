@@ -128,6 +128,10 @@ geojson	syntax_json.syn
 webmanifest	syntax_json.syn
 
 ttl	syntax_ttl.syn
+opl	syntax_opl.syn
+tpl	syntax_opl.syn
+oph	syntax_opl.syn
+oxh	syntax_opl.syn
 
 was	syntax_aspect.syn
 

@@ -183,6 +183,7 @@ public:
 
     bool                m_LineCommentAtBOL; // for diff/patch syntax
     bool                m_LineCommentIndented; // LineCommentAtBOL=Indented: spaces before are allowed
+    bool                m_LineCommentWholeWord; // LineCommentWholeWord=Yes: e.g. REM only as a word, not in "premium"
     bool                m_DirectiveLeadingAtBOL;
 
     vector < MadSyntaxRange > m_CustomRange; // user defined ranges
@@ -273,6 +274,8 @@ private: // for NextWord()
     bool nw_ContainCommentOff;
     bool nw_CommentUntilEOL;
     bool nw_BeginOfLine;
+    ucs4_t nw_LastPopped; // the char before the queue (0 at the beginning of the line)
+    bool LineCommentIsWord(size_t first, size_t len);
 
     MadSyntaxRange *nw_SynRange;
 

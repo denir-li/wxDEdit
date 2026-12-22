@@ -7,7 +7,7 @@ wxDEdit 是以 C++ 與 wxWidgets 撰寫的跨平台文字／十六進位編輯�
 wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行、多種編碼、欄模式、十六進位模式等），並新增程式碼摺疊、單字自動補齊，以及標示所有搜尋結果等功能。
 
 - 首頁：<https://github.com/denir-li/wxDEdit>
-- 目前版本：**2.0.1**
+- 目前版本：**2.1**
 
 ## 目錄
 
@@ -230,6 +230,7 @@ wxDEdit 結束時會將設定儲存至：
 
 ## 版本歷程
 
+- **wxDEdit 2.1**：新增 Psion SIBO／EPOC（Series 3、Series 5/5mx、Revo、netBook、Oregon Scientific OsariS…）與 Symbian 的 OPL (Open Programming Language) 語法高亮度與摺疊：支援 `.opl`、`.tpl`、`.oph`、`.oxh` 檔；指令與函式取自 [OpoLua](https://github.com/inseven/opolua) 編譯器，常數取自 `CONST.OPH`；`PROC`/`ENDP`、`IF`/`ENDIF`、`WHILE`/`ENDWH`、`DO`/`UNTIL`、`VECTOR`/`ENDV` 與 `APP`/`ENDA` 區塊可摺疊。
 - **wxDEdit 2.0.1**：修正在 Linux 上從 LibreOffice（以及其他回應剪貼簿較慢的程式）貼上時當掉的問題。
 - **wxDEdit 2.0**：見 [wxDEdit 2.0 新功能](#wxdedit-20-新功能)。
 - **wxDEdit 1.2**：見 [wxDEdit 1.2 新功能](#wxdedit-12-新功能)。

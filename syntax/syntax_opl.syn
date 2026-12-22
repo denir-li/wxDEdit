@@ -1,0 +1,107 @@
+# OPL (Open Programming Language): Psion SIBO and EPOC (Series 3, 3a/c, 5, 5mx, 7,
+# netBook, Revo, Oregon Scientific OsariS...) and Symbian OPL
+# - the commands and functions are those of the opolua compiler (github.com/inseven/opolua),
+#   the constants those of CONST.OPH of EPOC Release 5 (KTrue%, KKeyEnter%...)
+# - '$', '%' and '&' are not delimiters: they are part of names (CHR$, KTrue%, a&)
+# - REM comments are whole words (LineCommentWholeWord): "premium%" is not a comment
+# - folding: every block keyword counts (reserved words), so "IF x : CONTINUE : ENDIF"
+#   on one line opens and closes the block
+Title=OPL (Psion / Symbian)
+CaseSensitive=No
+Delimiter=~`!@#^*()-+=|\{}[]:;"',.<>/?
+LineComment=REM
+LineCommentWholeWord=Yes
+BlockComment=
+EscapeChar=
+StringChar="
+DirectiveLeading=
+KeywordPrefix=
+SpecialWordPrefix=
+IndentChar=
+UnindentChar=
+BracePair=( )
+AutoCompletePair=() ""
+FoldFirstWordOnly=No
+FoldOpen=proc if while do vector app
+FoldClose=endp endif endwh until endv enda
+FoldMiddle=else elseif
+
+
+# System Predefined Color & Style
+TextColor=Black
+TextBgColor=White
+TextStyle=
+
+DelimiterColor=SaddleBrown
+DelimiterBgColor=
+DelimiterStyle=
+
+SpaceColor=Aqua
+SpaceBgColor=
+SpaceStyle=
+
+NumberColor=Blue
+NumberBgColor=
+NumberStyle=
+
+StringColor=Red
+StringBgColor=
+StringStyle=
+
+CommentColor=Teal
+CommentBgColor=
+CommentStyle=
+
+DirectiveColor=Green
+DirectiveBgColor=
+DirectiveStyle=
+
+SpecialWordColor=Navy
+SpecialWordBgColor=
+SpecialWordStyle=
+
+LineNumberColor=White
+LineNumberBgColor=A0A0A0
+LineNumberStyle=
+
+ActiveLineColor=Fuchsia
+
+BookmarkColor=DeepSkyBlue
+BookmarkBgColor=MediumBlue
+
+# User Defined Keywords
+[1.Statements]
+Color=DarkBlue
+BgColor=
+Style=Bold
+InRange=0
+Keyword=PROC ENDP LOCAL GLOBAL IF ELSEIF ELSE ENDIF WHILE ENDWH DO UNTIL BREAK CONTINUE GOTO VECTOR ENDV TRAP ONERR ON OFF RETURN STOP
+
+[2.Declarations]
+Color=DarkOrange
+BgColor=
+Style=Bold
+InRange=0
+Keyword=INCLUDE CONST DECLARE EXTERNAL OPX END BYREF APP CAPTION ICON FLAGS ENDA PATH EXT TYPE
+
+[3.Operators]
+Color=Purple
+BgColor=
+Style=Bold
+InRange=0
+Keyword=AND OR NOT
+
+[4.Commands and Functions]
+Color=ForestGreen
+BgColor=
+Style=
+InRange=0
+Keyword=ABS ACOS ADDR ADJUSTALLOC ALERT ALLOC APPEND APPENDSPRITE ASC ASIN AT ATAN BACK BEEP BEGINTRANS BOOKMARK BUSY CACHE CALL CANCEL CHANGESPRITE CHR$ CLEARFLAGS CLOSE CLOSESPRITE CLS CMD$ COMMITTRANS COMPACT COMPRESS COPY COS COUNT CREATE CREATESPRITE CURSOR DATETOSECS DATIM$ DAY DAYNAME$ DAYS DAYSTODATE DBUTTONS DCHECKBOX DCHOICE DDATE DEDIT DEDITMULTI DEFAULTWIN DEG DELETE DFILE DFLOAT DIALOG DIAMINIT DIAMPOS DINIT DIR$ DLONG DOW DPOSITION DRAWSPRITE DTEXT DTIME DXINPUT EDIT ENTERSEND ENTERSEND0 EOF ERASE ERR ERR$ ERRX$ ESCAPE EVAL EXIST EXP FIND FINDFIELD FINDLIB FIRST FIX$ FLT FONT FREEALLOC gAT gBORDER gBOX gBUTTON gCIRCLE gCLOCK gCLOSE gCLS gCOLOR gCOLORBACKGROUND gCOLORINFO gCOPY gCREATE gCREATEBIT gELLIPSE GEN$ GET GET$ GETCMD$ GETDOC$ GETEVENT GETEVENT32 GETEVENTA32 GETEVENTC GETLIBH gFILL gFONT gGMODE gGREY gHEIGHT gIDENTITY gINFO gINFO32 gINVERT gIPRINT gLINEBY gLINETO gLOADBIT gLOADFONT gMOVE gORDER gORIGINX gORIGINY GOTOMARK gPATT gPEEKLINE gPOLY gPRINT gPRINTB gPRINTCLIP gRANK gSAVEBIT gSCROLL gSETPENWIDTH gSETWIN gSTYLE gTMODE gTWIDTH gUNLOADFONT gUPDATE gUSE gVISIBLE gWIDTH gX gXBORDER gXPRINT gY HEX$ HOUR IABS INPUT INSERT INT INTF INTRANS IOA IOC IOCANCEL IOCLOSE IOOPEN IOREAD IOSEEK IOSIGNAL IOW IOWAIT IOWAITSTAT IOWAITSTAT32 IOWRITE IOYIELD KEY KEY$ KEYA KEYC KILLMARK KMOD LAST LCLOSE LEFT$ LEN LENALLOC LINKLIB LN LOADLIB LOADM LOC LOCK LOG LOPEN LOWER$ LPRINT MAX MCARD MCASC MEAN MENU MID$ MIN MINIT MINUTE MKDIR MODIFY MONTH MONTH$ MPOPUP NEWOBJ NEWOBJH NEXT NUM$ OPEN OPENR OS PARSE$ PAUSE PEEK$ PEEKB PEEKF PEEKL PEEKW PI POINTERFILTER POKE$ POKEB POKEF POKEL POKEW POS POSITION POSSPRITE PRINT PUT RAD RAISE RANDOMIZE REALLOC RECSIZE RENAME REPT$ RIGHT$ RMDIR RND ROLLBACK SCI$ SCREEN SCREENINFO SECOND SECSTODATE SEND SETDOC SETFLAGS SETNAME SETPATH SIN SPACE SQR STATUSWIN STATWININFO STD STYLE SUM TAN TESTEVENT UADD UNLOADLIB UNLOADM UPDATE UPPER$ USE USR USR$ USUB VAL VAR WEEK YEAR
+
+[5.Constants]
+Color=DarkCyan
+BgColor=
+Style=
+InRange=0
+Keyword=KAlertEnter% KAlertEsc% KAlertSpace% KApril% KAugust% KAutoCompact& KBordDblGap% KBordDblShadow% KBordGapAllRound% KBordLosePixel% KBordRoundCorners% KBordSglGap% KBordSglShadow% KBusyBottomLeft% KBusyBottomRight% KBusyMaxText% KBusyTopLeft% KBusyTopRight% KButtExcessShare% KButtExcessToPicture% KButtExcessToText% KButtLayoutTextBottomPictureTop% KButtLayoutTextLeftPictureRight% KButtLayoutTextRightPictureLeft% KButtLayoutTextTopPictureBottom% KButtS3% KButtS3Pressed% KButtS3Raised% KButtS3a% KButtS3aRaised% KButtS3aSemiPressed% KButtS3aSunken% KButtS5% KButtS5Raised% KButtS5SemiPressed% KButtS5Sunken% KButtTextBottom% KButtTextLeft% KButtTextRight% KButtTextTop% KClockAnalog% KClockDigital% KClockFormattedDigital% KClockLargeAnalog% KClockLocaleConformant% KClockSystemSetting% KCmdAppName% KCmdLetter% KCmdLetterCreate$ KCmdLetterOpen$ KCmdLetterRun$ KCmdUsedFile% KColorDefWin16ColorMode% KColorDefWin16GrayMode% KColorDefWin256ColorMode% KColorDefWin256GrayMode% KColorDefWin2GrayMode% KColorDefWin4GrayMode% KColorgCreate16ColorMode% KColorgCreate16GrayMode% KColorgCreate256ColorMode% KColorgCreate256GrayMode% KColorgCreate2GrayMode% KColorgCreate4GrayMode% KCursorTypeGrey% KCursorTypeNotFlashing% KDButtonDel% KDButtonEnter% KDButtonEsc% KDButtonNoLabel% KDButtonPlainKey% KDButtonSpace% KDButtonTab% KDFileAllowFolders% KDFileAllowNullStrings% KDFileAllowWildCards% KDFileEditBox% KDFileEditorDisallowExisting% KDFileEditorQueryExisting% KDFileFoldersOnly% KDFileNameLen% KDFileSelectorWithRom% KDFileSelectorWithSystem% KDPositionCentre% KDPositionLeft% KDPositionRight% KDTextAllowSelection% KDTextBold% KDTextCentre% KDTextLeft% KDTextLineBelow% KDTextRight% KDTextSeparator% KDTime24Hour% KDTimeAbsNoSecs% KDTimeAbsWithSecs% KDTimeDuration% KDTimeDurationNoSecs% KDTimeDurationWithSecs% KDTimeNoHours% KDTimeWithSeconds% KDXInputMaxLen% KDataTypePriorityHigh% KDataTypePriorityLastResort% KDataTypePriorityLow% KDataTypePriorityNormal% KDataTypePriorityNotSupported% KDataTypePriorityUserSpecified% KDatimOffDay% KDatimOffDayName% KDatimOffHour% KDatimOffMinute% KDatimOffMonth% KDatimOffSecond% KDatimOffYear% KDecember% KDefWin16ColourMode% KDefWin4ColourMode% KDefaultWin% KDisplayModeColor16% KDisplayModeColor16M% KDisplayModeColor256% KDisplayModeColor4K% KDisplayModeColor64K% KDisplayModeGray16% KDisplayModeGray2% KDisplayModeGray256% KDisplayModeGray4% KDisplayModeNone% KDisplayModeRGB% KDlgButRight% KDlgCancel% KDlgDensePack% KDlgFillScreen% KDlgNoDrag% KDlgNoTitle% KErrAccess% KErrAlreadyOpen% KErrBadFileType% KErrBatLowFlash% KErrBatLowSound% KErrClosed% KErrDevNotExist% KErrDevOpen% KErrDir% KErrDivideByZero% KErrDrawNotOpen% KErrEof% KErrEsc% KErrExists% KErrFailedToStart% KErrFilePending% KErrFontNotLoaded% KErrFull% KErrGenFail% KErrIOCancelled% KErrIllegal% KErrImage% KErrInTransaction% KErrInUse% KErrIncompUpdateMode% KErrInvalidArgs% KErrInvalidIO% KErrInvalidWindow% KErrLocked% KErrMaxDraw% KErrMaxLoad% KErrModLoad% KErrModNotLoaded% KErrName% KErrNewVer% KErrNoDevices% KErrNoFileSystem% KErrNoFld% KErrNoMemory% KErrNoMod% KErrNoProc% KErrNoProcess% KErrNoReceiver% KErrNoSegments% KErrNoSemaphore% KErrNotExists% KErrNotOpen% KErrNotSupported% KErrNumArg% KErrOpen% KErrOpxNotFound% KErrOpxProcNotFound% KErrOpxVersion% KErrOs% KErrOutOfRange% KErrOverflow% KErrRead% KErrReadOnly% KErrRecSize% KErrRecord% KErrScreenDenied% KErrStopInCallback% KErrStrTooLong% KErrSubs% KErrSyntax% KErrTooManyItems% KErrTooWide% KErrTypeViol% KErrUndef% KErrUnderflow% KErrVolume% KErrWrite% KEvAKMod% KEvAKRep% KEvAPtrModifiers% KEvAPtrOplWindowId% KEvAPtrPositionX% KEvAPtrPositionY% KEvAPtrScreenPosX% KEvAPtrScreenPosY% KEvAPtrType% KEvAPtrWindowId% KEvATime% KEvAType% KEvCommand& KEvDateChanged& KEvFocusGained& KEvFocusLost& KEvKeyDown& KEvKeyUp& KEvNotKeyMask& KEvPtr& KEvPtrButton1Down& KEvPtrButton1Up& KEvPtrButton2Down& KEvPtrButton2Up& KEvPtrButton3Down& KEvPtrButton3Up& KEvPtrButtonRepeat& KEvPtrDrag& KEvPtrEnter& KEvPtrExit& KEvPtrMove& KEvPtrPenDown& KEvPtrPenUp& KEvPtrSwitchOn& KEvSwitchOn& KFalse% KFebruary% KFindBackwards% KFindBackwardsFromEnd% KFindCaseDependent% KFindForwards% KFindForwardsFromStart% KFlagsAppFileBased% KFlagsAppIsHidden% KFontArialBold11& KFontArialBold13& KFontArialBold8& KFontArialNormal11& KFontArialNormal13& KFontArialNormal15& KFontArialNormal18& KFontArialNormal22& KFontArialNormal27& KFontArialNormal32& KFontArialNormal8& KFontCalc13n& KFontCalc18n& KFontCalc24n& KFontCourierBold11& KFontCourierBold13& KFontCourierBold8& KFontCourierNormal11& KFontCourierNormal13& KFontCourierNormal15& KFontCourierNormal18& KFontCourierNormal22& KFontCourierNormal27& KFontCourierNormal32& KFontCourierNormal8& KFontDigital35& KFontEiksym15& KFontMon18b& KFontMon18n& KFontMon9b& KFontMon9n& KFontSquashed& KFontTimesBold11& KFontTimesBold13& KFontTimesBold8& KFontTimesNormal11& KFontTimesNormal13& KFontTimesNormal15& KFontTimesNormal18& KFontTimesNormal22& KFontTimesNormal27& KFontTimesNormal32& KFontTimesNormal8& KFontTiny1& KFontTiny2& KFontTiny3& KFontTiny4& KFriday% KGetCmdLetterBackup$ KGetCmdLetterCreate$ KGetCmdLetterExit$ KGetCmdLetterOpen$ KGetCmdLetterRestart$ KGetCmdLetterUnknown$ KGetMenu% KIoOpenAccessRandom% KIoOpenAccessShare% KIoOpenAccessUpdate% KIoOpenFormatBinary% KIoOpenFormatText% KIoOpenModeAppend% KIoOpenModeCreate% KIoOpenModeOpen% KIoOpenModeReplace% KIoOpenModeUnique% KJanuary% KJuly% KJune% KKeyDel% KKeyDownArrow% KKeyDownArrow32% KKeyEnter% KKeyEsc% KKeyLeftArrow% KKeyLeftArrow32% KKeyMenu% KKeyMenu32% KKeyPageDown% KKeyPageDown32% KKeyPageLeft% KKeyPageLeft32% KKeyPageRight% KKeyPageRight32% KKeyPageUp% KKeyPageUp32% KKeyRightArrow% KKeyRightArrow32% KKeySidebarMenu% KKeySidebarMenu32% KKeySpace% KKeyTab% KKeyUpArrow% KKeyUpArrow32% KKmodCaps% KKmodControl% KKmodFn% KKmodPsion% KKmodShift% KLangAmerican% KLangAustralian% KLangAustrian% KLangBelgianFlemish% KLangBelgianFrench% KLangDanish% KLangDutch% KLangEnglish% KLangFinnish% KLangFrench% KLangGerman% KLangHungarian% KLangIcelandic% KLangInternationalFrench% KLangItalian% KLangNewZealand% KLangNorwegian% KLangPortuguese% KLangRussian% KLangSpanish% KLangSwedish% KLangSwissFrench% KLangSwissGerman% KLangTurkish% KLineBreak% KMPopupPosBottomLeft% KMPopupPosBottomRight% KMPopupPosTopLeft% KMPopupPosTopRight% KMarch% KMaxFloat KMaxInt% KMaxLong& KMaxStringLen% KMay% KMenuCheckBox% KMenuDimmed% KMenuOptionEnd% KMenuOptionMiddle% KMenuOptionStart% KMenuSymbolIndeterminate% KMenuSymbolOn% KMinFloat KMinFloatDenorm KMinInt% KMinLong& KMonday% KNonBreakingHyphen% KNonBreakingSpace% KNonBreakingTab% KNovember% KOctober% KOplStructure% KPageBreak% KParagraphDelimiter% KParseAOffDev% KParseAOffExt% KParseAOffFSys% KParseAOffFilename% KParseAOffPath% KParseAOffWild% KParseWildBoth% KParseWildExt% KParseWildFilename% KParseWildNone% KPictureCharacter% KPointerFilterDrag% KPointerFilterEnterExit% KPointerFilterMove% KPotentialHyphen% KRestrictTo64K& KRgb1in4DitheredGray& KRgbBlack& KRgbBlue& KRgbCyan& KRgbDarkBlue& KRgbDarkCyan& KRgbDarkGray& KRgbDarkGreen& KRgbDarkMagenta& KRgbDarkRed& KRgbDarkYellow& KRgbDitheredLightGray& KRgbGray& KRgbGreen& KRgbMagenta& KRgbRed& KRgbWhite& KRgbYellow& KSInfoAFont% KSInfoALeft% KSInfoAPixH% KSInfoAPixW% KSInfoAReserved1% KSInfoAReserved2% KSInfoAReserved3% KSInfoAScrH% KSInfoAScrW% KSInfoATop% KSaturday% KScreenEllipsis% KScreenLineFeed% KSendSwitchOnMessage& KSeptember% KStatusPending32& KSunday% KTabCharacter% KThursday% KTrue% KTuesday% KTwoDigitExponent& KUidOPO& KUidOplApp& KUidOplDoc& KUidOplFile& KUidOplInterpreter& KUidOpxDll& KVisibleSpaceCharacter% KWednesday% KgClockS5Analog% KgClockS5Digital% KgClockS5Formatted% KgClockS5LargeAnalog% KgClockS5System% KgCreate16ColourMode% KgCreate2ColourMode% KgCreate4ColourMode% KgCreateHasShadow% KgCreateInvisible% KgCreateVisible% KgLoadBitReadOnly% KgLoadBitWriteable% KgModeClear% KgModeInvert% KgModeSet% KgPolyANumDx1% KgPolyANumDy1% KgPolyANumPairs% KgPolyAStartX% KgPolyAStartY% KgPrintBCentredAligned% KgPrintBDefAligned% KgPrintBDefBottom% KgPrintBDefMargin% KgPrintBDefTop% KgPrintBLeftAligned% KgPrintBRightAligned% KgRankBackGround% KgRankForeground% KgStyleBold% KgStyleDoubleHeight% KgStyleInverse% KgStyleItalic% KgStyleMonoFont% KgStyleNormal% KgStyleUnder% KgXBorderS3Type% KgXBorderS3aType% KgXBorderS5Type% KgXPrintInverse% KgXPrintInverseRound% KgXPrintNormal% KgXPrintThinInverse% KgXPrintThinInverseRound% KgXPrintThinUnderlined% KgXPrintUnderlined% KtModeClear% KtModeInvert% KtModeReplace% KtModeSet% kRgbBluePosition& kRgbColorMask& kRgbGreenPosition& kRgbRedPosition&
+

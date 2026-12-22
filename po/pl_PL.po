@@ -38,7 +38,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wxMEdit 3.2\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-10 13:55+0800\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2015-03-31 14:56+0100\n"
 "Last-Translator: Adam Massalski <massaada@wp.pl>\n"
 "Language-Team: Adam Massalski <massaada@wp.pl>\n"
@@ -978,10 +978,14 @@ msgid "Linux Log (dmesg/syslog)"
 msgstr ""
 
 #: po/wxstd.po.cpp:237
+msgid "OPL (Psion / Symbian)"
+msgstr ""
+
+#: po/wxstd.po.cpp:238
 msgid "x86 Assembly"
 msgstr "Asembler x86"
 
-#: po/wxstd.po.cpp:238
+#: po/wxstd.po.cpp:239
 msgid "XML"
 msgstr "XML"
 

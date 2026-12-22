@@ -31,9 +31,9 @@
 #: src/dialog/wxmedit_options_dialog.cpp:784
 msgid ""
 msgstr ""
-"Project-Id-Version: wxDEdit 2.0.1\n"
+"Project-Id-Version: wxDEdit 2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/denir-li/wxDEdit/issues\n"
-"POT-Creation-Date: 2026-12-10 13:55+0800\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2026-12-04 17:40+0800\n"
 "Last-Translator: Denir Li <denir-li@users.noreply.github.com>\n"
 "Language-Team: wxDEdit <https://github.com/denir-li/wxDEdit>\n"
@@ -972,10 +972,14 @@ msgid "Linux Log (dmesg/syslog)"
 msgstr "Linux 記錄檔 (dmesg/syslog)"
 
 #: po/wxstd.po.cpp:237
+msgid "OPL (Psion / Symbian)"
+msgstr "OPL (Psion / Symbian)"
+
+#: po/wxstd.po.cpp:238
 msgid "x86 Assembly"
 msgstr "x86 組合語言"
 
-#: po/wxstd.po.cpp:238
+#: po/wxstd.po.cpp:239
 msgid "XML"
 msgstr "XML"
 

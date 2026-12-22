@@ -234,5 +234,6 @@ _("Windows Registry File");
 _("wxDEdit Syntax");
 _("Completion Dictionary");
 _("Linux Log (dmesg/syslog)");
+_("OPL (Psion / Symbian)");
 _("x86 Assembly");
 _("XML");
