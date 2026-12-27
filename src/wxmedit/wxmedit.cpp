@@ -7,6 +7,14 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit.cpp
+ * @brief MadEdit: painting, caret and selection, the basic edit operation
+ *        (DeleteInsertData), command processing, keyboard and mouse,
+ *        clipboard, folding and word auto-completion.
+ *        MadEdit：繪製、插入點與選取、基本編輯操作（DeleteInsertData）、
+ *        命令處理、鍵盤與滑鼠、剪貼簿、摺疊以及單字自動完成。
+ */
 #include "wxmedit.h"
 #include "../xm/cxx11.h"
 #include "../wxm/def.h"
@@ -44,6 +52,8 @@
 
 // The completion list draws its items itself, so that it uses the colors of the
 // editor (e.g. the Dark scheme) instead of the colors of the system theme.
+// 自動完成清單自行繪製各項目，因此使用編輯器的顏色（例如 Dark 配色），
+// 而不是系統佈景主題的顏色。
 class WXMAutoCompleteList : public wxVListBox
 {
 public:
@@ -89,6 +99,8 @@ private:
     int m_itemh;
 };
 
+/// The popup window of the auto-completion list; it never takes the focus from the editor.
+/// 自動完成清單的彈出視窗；它不會從編輯器搶走焦點。
 class WXMAutoCompletePopup : public wxPopupWindow
 {
 public:
@@ -222,6 +234,7 @@ using std::list;
 
 MadKeyBindings MadEdit::ms_KeyBindings;
 
+/// Width of a hex mode row in chars: offset, 16 bytes, text. 十六進位模式一列的字元寬度：位移、16 個位元組、文字。
 const int HexModeMaxColumns = 78;
 extern const ucs4_t HexHeader[78] =
 {
@@ -236,6 +249,7 @@ static wxCursor ArrowCursor, IBeamCursor;
 
 //==================================================
 
+/// Clipboard data in a private format (length-prefixed). 私有格式的剪貼簿資料（前面加上長度）。
 class MadDataObject : public wxDataObjectSimple
 {
 public:
@@ -254,6 +268,7 @@ public:
     virtual bool GetDataHere(void *buf) const override
     {
         // prepend 0xFFFFFFFF and the length (fixed crash under win98)
+        // 前面加上 0xFFFFFFFF 與長度（修正 Win98 上的當機）
         wxByte *b=(wxByte *)buf;
         b[0]=b[1]=b[2]=b[3]=0xFF;
         b+=4;
@@ -279,6 +294,7 @@ public:
     }
 };
 
+/// Column (rectangular) text on the clipboard. 剪貼簿中的欄（矩形）文字。
 class MadColumnDataObject :public MadDataObject
 {
 public:
@@ -310,6 +326,7 @@ public:
     }
 };
 
+/// Raw bytes on the clipboard (hex mode). 剪貼簿中的原始位元組（十六進位模式）。
 class MadRawBytesObject : public MadDataObject
 {
 public:
@@ -338,6 +355,8 @@ public:
 };
 
 //==================================================
+/// While dragging outside the window: repeat the mouse motion so the text keeps scrolling.
+/// 拖曳到視窗外時：重複送出滑鼠移動事件，讓文字持續捲動。
 class MadMouseMotionTimer : public wxTimer
 {
 private:
@@ -565,6 +584,8 @@ wxString FontWidthManager::DataDir;
 vector<FontWidthManager::FontWidthBuffers> FontWidthManager::FontWidthBuffersVector;
 list<FontWidthManager::VerifiedFlag> FontWidthManager::VerifiedFlagList;
 
+/// Check some cached widths against the real font (the font file may have changed).
+/// 用實際字型檢查部分快取的寬度（字型檔可能已改變）。
 bool FontWidthManager::VerifyFontWidths(wxUint16 *widths, const wxString &fontname, int fontsize, wxWindow *win)
 {
     // check the VerifiedFlag
@@ -714,6 +735,10 @@ void FontWidthManager::Init(const wxString &datadir)
     FontWidthBuffersVector.resize(17); // 0~16 : U+0000 ~ U+10FFFF
 }
 
+/// Width table of plane @p index for a font: from memory, from the file, or a new one
+/// (0 = not measured yet; the least recently used table is reused beyond MaxCount).
+/// 取得某字型第 @p index 個平面的寬度表：來自記憶體、檔案，或新建一個
+/// （0 表示尚未量測；超過 MaxCount 時重複使用最久未用的表格）。
 wxUint16 *FontWidthManager::GetFontWidths(int index, const wxString &fontname, int fontsize, wxWindow *win)
 {
     wxASSERT(index>=0 && index<=16);
@@ -849,6 +874,8 @@ void FontWidthManager::FreeMem()
 
 int MadEdit::ms_Count = 0;
 
+/// Create the editor: read the settings, create the buffers, scroll bars, caret and an empty document.
+/// 建立編輯器：讀取設定，建立緩衝區、捲軸、插入點與一份空白文件。
 MadEdit::MadEdit(wxm::ConfigWriter* cfg_writer, wxWindow* parent, wxWindowID id, const wxPoint& pos, const wxSize& size, long style)
     : MadEditSuperClass(parent, id, pos, size, style)
     , m_TextFont(nullptr), m_HexFont(nullptr), m_cfg_writer(cfg_writer)
@@ -1083,6 +1110,8 @@ MadEdit::~MadEdit()
 
 //==================================================
 
+/// Search from the nearest known point: the document start, m_ValidPos or the end.
+/// 從最近的已知點開始搜尋：文件開頭、m_ValidPos 或結尾。
 int MadEdit::GetLineByRow(MadLineIterator &lit, wxFileOffset &pos, int &rowid)
 {
     int lineid, count, rowid0;
@@ -1182,6 +1211,7 @@ int MadEdit::GetLineByRow(MadLineIterator &lit, wxFileOffset &pos, int &rowid)
     }
 
     // skip lines hidden by code folding (they occupy no row)
+    // 略過被摺疊隱藏的行（它們不佔任何列）
     if(lit->m_FoldHidden)
     {
         MadLineIterator nx = lit;
@@ -1418,6 +1448,7 @@ int MadEdit::GetLineByLine(/*OUT*/ MadLineIterator &lit, /*OUT*/ wxFileOffset &p
 }
 
 
+/// See the declaration. 說明見宣告處。
 void MadEdit::UpdateCaret(MadCaretPos &caretPos,
                           xm::UCQueue &ucharQueue, vector<int> &widthArray,
                           int &ucharPos)
@@ -1426,6 +1457,7 @@ void MadEdit::UpdateCaret(MadCaretPos &caretPos,
     MadRowIndexIterator riter = caretPos.iter->m_RowIndices.begin();
 
     // linepos in middle of BOM
+    // linepos 位於 BOM 中間
     if(caretPos.linepos < riter->m_Start)
     {
         if(m_EditMode==emHexMode)
@@ -1491,6 +1523,7 @@ void MadEdit::UpdateCaret(MadCaretPos &caretPos,
         }
 
         // rowpos in middle of EOL
+        // 列位置位於行尾的換行字元中間
         if(rowpos!=0 && m_EditMode!=emHexMode)
         {
             caretPos.pos-=rowpos;
@@ -1669,6 +1702,8 @@ void MadEdit::InvertRectNormal(wxDC *dc, int x, int y, int w, int h)
     dc->Blit(x, y, w, h, dc, x, y, wxINVERT);
 }
 
+/// Invert pixels by reading the bitmap, inverting it and drawing it back (when wxINVERT doesn't work).
+/// 讀出點陣圖、反相後再畫回去（用於 wxINVERT 無效的情況）。
 void MadEdit::InvertRectManual(wxDC *dc, int x, int y, int w, int h)
 {
     //int ox=x, oy=y, ow=w, oh=h;
@@ -1810,6 +1845,9 @@ void MadEdit::InvertRectManual(wxDC *dc, int x, int y, int w, int h)
 
 
 #if 0
+/// Draw chars one by one at their own widths (fixed positions, independent of font kerning);
+/// spaces are skipped.
+/// 依各字元的寬度逐一繪製（位置固定，不受字型字距調整影響）；空白不繪製。
 void MadEdit::PaintText(wxDC *dc, int x, int y, const ucs4_t *text, const int *width, int count)
 {
     wxString text1;
@@ -1961,11 +1999,13 @@ void MadEdit::PaintText(wxDC *dc, int x, int y, const ucs4_t *text, const int *w
 //===========================================================================
 // Highlight all occurrences of the searching text (gedit-like)
 //===========================================================================
+// 醒目標示搜尋文字的所有出現處（類似 gedit）
 #include <unicode/uchar.h>
 #include <boost/xpressive/xpressive_dynamic.hpp>
 
 namespace
 {
+    /// The text to highlight, shared by all editors. 要醒目標示的文字，所有編輯器共用。
     struct SearchHighlightState
     {
         bool active = false;
@@ -1980,6 +2020,8 @@ namespace
     inline ucs4_t FoldCase(ucs4_t c) { return (ucs4_t)u_foldCase((UChar32)c, U_FOLD_CASE_DEFAULT); }
 }
 
+/// Set the highlighted text (from the Find dialog); an invalid regex highlights nothing.
+/// 設定要醒目標示的文字（來自尋找對話盒）；無效的正規表示式則不標示。
 void MadEdit::SetSearchHighlight(const wxString &text, bool caseSensitive, bool wholeWord, bool regex)
 {
     sg_hl.active = false;
@@ -2027,6 +2069,8 @@ bool MadEdit::HasSearchHighlight()
     return sg_hl.active;
 }
 
+/// For one row: find the matches, paint their background, then redraw their chars in the right colors.
+/// 處理一列：找出符合處、繪製其背景，再以正確的顏色重畫其中的字元。
 void MadEdit::PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, const std::vector<int> &xs,
                                     const std::vector<int> &ws, const std::vector<size_t> &segs,
                                     const std::vector<std::pair<wxColor, wxFont*> > &segattrs,
@@ -2037,6 +2081,7 @@ void MadEdit::PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, 
         return;
 
     // collect matches [begin, end) in this row
+    // 收集此列中的符合範圍 [begin, end)
     std::vector<std::pair<size_t, size_t> > matches;
 
     struct Boundary
@@ -2101,6 +2146,7 @@ void MadEdit::PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, 
         return;
 
     // highlight color: light yellow on light schemes, dark amber on dark schemes
+    // 醒目顏色：淺色配色用淡黃色，深色配色用暗琥珀色
     const int lum = (textbg.Red() * 299 + textbg.Green() * 587 + textbg.Blue() * 114) / 1000;
     const wxColor hlcolor = (lum >= 128) ? wxColor(0xFF, 0xEB, 0x5A) : wxColor(0x80, 0x60, 0x00);
 
@@ -2119,6 +2165,7 @@ void MadEdit::PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, 
         dc->DrawRectangle(cx0, row_top, cx1 - cx0, m_RowHeight);
 
         // redraw the matched characters over the highlight, segment by segment
+        // 逐段在醒目背景上重畫符合的字元
         size_t i = b;
         while(i < e)
         {
@@ -2140,6 +2187,15 @@ void MadEdit::PaintSearchHighlights(wxDC *dc, const std::vector<ucs4_t> &chars, 
     m_Syntax->nw_Color = saved_color;
 }
 
+/**
+ * For every visible row: the left margin (line numbers, bookmarks, fold
+ * markers), the words from MadSyntax::NextWord() with their colors, the
+ * symbols for spaces / tabs / newlines, search highlights, the brace pair,
+ * the right margin and the collapsed block mark.
+ * 對每個可見列：繪製左邊欄（行號、書籤、摺疊標記）、以 MadSyntax::NextWord()
+ * 取得的帶色文字、空白／Tab／換行符號、搜尋醒目標示、配對括號、右邊界線，
+ * 以及已摺疊區塊的標記。
+ */
 void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowcount, const wxColor &bgcolor)
 {
     MadLineIterator lineiter;
@@ -2216,12 +2272,14 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
     int xpos1=0, xpos2=0;
 
     // per-row buffers for highlighting the searching text
+    // 每列用於醒目標示搜尋文字的緩衝區
     std::vector<ucs4_t> hl_chars;
     std::vector<int> hl_xs, hl_ws;
     std::vector<size_t> hl_segs;
     std::vector<std::pair<wxColor, wxFont*> > hl_segattrs;
 
     // Begin Paint Lines
+    // 開始繪製各行
     for(;;)                         // every line
     {
         do                          // every row of line
@@ -2233,6 +2291,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
             hl_chars.clear(); hl_xs.clear(); hl_ws.clear(); hl_segs.clear(); hl_segattrs.clear();
 
             // paint left margin
+            // 繪製左邊欄
             int leftmarginwidth=m_LeftMarginWidth-m_DrawingXPos;
             if(leftmarginwidth>0)
             {
@@ -2378,6 +2437,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
                 }
 
                 // ignore the text outside the rect
+                // 忽略繪製範圍以外的文字
                 if(left > maxright)
                 {
                     if(subrowid + 1 == int(lineiter->RowCount()))
@@ -2397,6 +2457,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
             while(m_Syntax->nw_LineWidth != 0 && wordwidth != 0);
 
             // show end of line
+            // 顯示行尾符號
             if(m_Syntax->nw_EndOfLine && left < maxright && m_ShowEndOfLine)
             {
                 m_Syntax->SetAttributes(aeSpace);
@@ -2404,6 +2465,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
                 int w = m_TextFontAveCharWidth;
 
                 // clear background
+                // 清除背景
                 if(m_Syntax->nw_BgColor != current_bgcolor)
                 {
                     current_bgcolor = m_Syntax->nw_BgColor;
@@ -2505,6 +2567,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
             }
 
             // mark a collapsed block: dotted line under the header line
+            // 標示已摺疊的區塊：在開頭行下方畫一條虛線
             if(lineiter->m_Folded && m_Syntax->nw_EndOfLine)
             {
                 MadAttributes *lnattr = m_Syntax->GetAttributes(aeLineNumber);
@@ -2533,6 +2596,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
         ++lineiter;
         ++lineid;
         // skip lines hidden by code folding
+        // 略過被摺疊隱藏的行
         while(lineiter != m_Lines->m_LineList.end() && lineiter->m_FoldHidden)
         {
             ++lineiter;
@@ -2550,6 +2614,7 @@ void MadEdit::PaintTextLines(wxDC *dc, const wxRect &rect, int toprow, int rowco
 }
 
 // a vertical line at the right margin column, in a color between the text and its background
+// 在右邊界欄位畫一條垂直線，顏色介於文字顏色與背景色之間
 void MadEdit::PaintRightMargin(wxDC *dc, const wxRect &rect, int leftpos, int minleft, int maxright)
 {
     if(!m_ShowRightMargin || m_EditMode == emHexMode)
@@ -2609,6 +2674,8 @@ void MadEdit::PaintHexOffset(wxDC *dc, int x, int y, const ucs4_t *hexdigit, con
     }
 }
 
+/// Hex mode: header, offsets, 16 bytes per row, the text column, and the selection in both areas.
+/// 十六進位模式：標頭、位移、每列 16 個位元組、文字欄，以及兩區中的選取範圍。
 void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bool painthead)
 {
     int left = rect.x;
@@ -2686,6 +2753,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
         left = rect.x;
 
         // paint offset
+        // 繪製位移
         size_t hex = size_t(hexrowpos);
         for(int i = 7; i >= 0; --i)
         {
@@ -2699,6 +2767,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
         left += m_HexFontMaxDigitWidth * 10;
 
         // paint binary data
+        // 繪製二進位資料
         int idx = 0;
         for(int i = 0; i < 16; i++)
         {
@@ -2733,6 +2802,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
         left += m_HexFontMaxDigitWidth * (16 * 3 + 2);
 
         // paint text data
+        // 繪製文字資料
         idx = 0;
         int *pw = m_WidthBuffer + 60;
 
@@ -2818,6 +2888,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
                     else//oldpos < SelPos1
                     {
                         // partial selected
+                        // 部分選取
                         SelLeft = ((int (oldpos) & 0xF)+60) * m_HexFontMaxDigitWidth;
                     }
                 }
@@ -2861,9 +2932,11 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
 
 
         // paint selection
+        // 繪製選取範圍
         if(m_Selection)
         {
             // paint rect in HexArea
+            // 在十六進位區繪製矩形
             if(SelPos1 >= oldhexrowpos)
             {
                 if(SelPos2 < hexrowpos)
@@ -2897,6 +2970,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
             }
 
             // paint rect in TextArea
+            // 在文字區繪製矩形
             if(SelLeft > 0)
             {
                 if(SelRight > 0)
@@ -2937,6 +3011,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
 
 
         // mark hex data
+        // 標示十六進位資料
         if(oldhexrowpos <= MarkPos2)
         {
             int h = m_RowHeight - 1;
@@ -2983,6 +3058,7 @@ void MadEdit::PaintHexLines(wxDC *dc, wxRect &rect, int toprow, int rowcount, bo
         }
 
         // mark char at text area
+        // 標示文字區中的字元
         if(bMarkChar)
         {
             int h = m_RowHeight - 1;
@@ -3013,6 +3089,7 @@ int MadEdit::GetVisibleHexRowCount()
 }
 
 // this will also validate the caretpos if in TextArea
+// 準備各可見列的檔案位置；若插入點在文字區，也會一併校正插入點位置
 void MadEdit::PrepareHexRowIndex(int toprow, int count)
 {
     m_HexTopRow = toprow;
@@ -3191,6 +3268,7 @@ void MadEdit::UpdateTextAreaXPos()
 
 }
 
+/// Hex mode: move the caret between the hex area and the text area (Tab). 十六進位模式：在十六進位區與文字區之間移動插入點（Tab 鍵）。
 void MadEdit::ToggleHexTextArea()
 {
     wxASSERT(m_EditMode == emHexMode);
@@ -3232,6 +3310,7 @@ void MadEdit::ToggleHexTextArea()
 }
 
 // it will change m_TopRow to make Caret shown in screen
+// 會改變 m_TopRow，使插入點顯示在畫面中
 void MadEdit::AppearHexRow(wxFileOffset pos)
 {
     wxASSERT(m_EditMode == emHexMode);
@@ -3459,6 +3538,8 @@ void MadEdit::UpdateHexPosByXPos(int row, int xpos)
 
 
 
+/// Recompute rows (word wrap) and restore the caret, selection and valid position.
+/// 重新計算各列（自動換行），並還原插入點、選取範圍與有效位置。
 void MadEdit::RecountLineWidth(bool bForceRecount)
 {
     if(m_LoadingFile)
@@ -3478,6 +3559,7 @@ void MadEdit::RecountLineWidth(bool bForceRecount)
         m_Lines->RecountLineWidth();
 
         // update ValidPos
+        // 更新 ValidPos
         m_DrawingXPos=0;
         if(m_TopRow<0) m_TopRow=0;
         else if(m_TopRow>=int(m_Lines->m_RowCount)) m_TopRow=int(m_Lines->m_RowCount-1);
@@ -3497,10 +3579,12 @@ void MadEdit::RecountLineWidth(bool bForceRecount)
         m_UpdateValidPos=0;
 
         // update caretpos
+        // 更新插入點位置
         UpdateCaretByPos(m_CaretPos, m_ActiveRowUChars, m_ActiveRowWidths, m_CaretRowUCharPos);
         m_LastCaretXPos=m_CaretPos.xpos;
 
         // update selection pos
+        // 更新選取位置
         if(m_Selection)
         {
             UpdateSelectionPos();
@@ -3594,6 +3678,8 @@ void MadEdit::ResetTextModeScrollBarPos()
     if (m_DrawingXPos<0) m_DrawingXPos = 0;
 }
 
+/// Set the scroll bar ranges and positions from the row count and the widths.
+/// 依列數與寬度設定捲軸的範圍與位置。
 void MadEdit::UpdateScrollBarPos()
 {
     if(m_EditMode!=emHexMode)   // Text/Column Mode
@@ -3774,6 +3860,7 @@ void MadEdit::EndUpdateSelection(bool bSelection)
     }
 }
 
+/// Select [beginpos, endpos]; the caret goes to endpos (or beginpos). 選取 [beginpos, endpos]；插入點移到 endpos（或 beginpos）。
 void MadEdit::SetSelection(wxFileOffset beginpos, wxFileOffset endpos, bool bCaretAtBeginPos)
 {
     wxFileOffset oldCaretPos=m_CaretPos.pos;
@@ -3886,6 +3973,7 @@ void MadEdit::SetSelection(wxFileOffset beginpos, wxFileOffset endpos, bool bCar
     }
 }
 
+/// The text of the column selection, one line per row. 欄選取範圍的文字，每列一行。
 wxFileOffset MadEdit::GetColumnSelection(wxString *ws)
 {
     wxASSERT(m_EditMode==emColumnMode);
@@ -3973,6 +4061,7 @@ wxFileOffset MadEdit::GetColumnSelection(wxString *ws)
     return selsize;
 }
 
+/// Select (or get) the word at the caret, using the ICU word break iterator. 使用 ICU 單字斷詞迭代器，選取（或取得）插入點所在的單字。
 void MadEdit::SelectWordFromCaretPos(wxString *ws)
 {
     if(m_EditMode == emColumnMode && m_CaretPos.extraspaces)
@@ -4003,6 +4092,7 @@ void MadEdit::SelectWordFromCaretPos(wxString *ws)
 
     // now startpos is the begin of line
     // check the word between startpos and endpos
+    // 此時 startpos 是行首；檢查 startpos 與 endpos 之間的單字
 
     UnicodeString ustr;
     xm::UCQueue ucq;
@@ -4172,6 +4262,7 @@ namespace
     };
 };
 
+/// Copy text to the clipboard. 將文字複製到剪貼簿。
 bool MadEdit::PutTextToClipboard(const wxString &ws)
 {
     if(!wxTheClipboard->Open())
@@ -4194,11 +4285,13 @@ bool MadEdit::PutColumnDataToClipboard(const wxString &ws, int linecount)
     wxDataObjectComposite *doc=new wxDataObjectComposite();
 
     // add column data
+    // 加入欄資料
     MadColumnDataObject *coldata=new MadColumnDataObject();
     coldata->SetColumnData(ws, linecount);
     doc->Add(coldata);
 
     // add text data
+    // 加入一般文字資料
     doc->Add(new wxTextDataObject(ws));
 
     bool ok=wxTheClipboard->AddData( doc );
@@ -4232,6 +4325,7 @@ bool MadEdit::PutRawBytesToClipboard(const std::string& cs)
 
 // translate newline & utf16 surrogates
 // return linecount
+// 轉換換行字元與 UTF-16 代理對；傳回行數
 int MadEdit::TranslateText(const wxChar* pwcs, size_t count, vector<ucs4_t>& ucs, bool passNewLine)
 {
     ucs4_t uc;
@@ -4290,6 +4384,8 @@ namespace
 {
     // wxGTK waits for the clipboard owner in a nested event loop: a second
     // clipboard request from inside it (e.g. by a menu update) is refused
+    // wxGTK 在巢狀事件迴圈中等待剪貼簿擁有者：在其中發出的第二個剪貼簿請求
+    // （例如由選單更新觸發）會被拒絕（v2.0.1：避免從 LibreOffice 貼上時卡住）
     int s_ClipboardBusy = 0;
     struct ClipboardBusy
     {
@@ -4407,6 +4503,8 @@ bool MadEdit::CanPaste()
     // asking the clipboard owner each time is slow (LibreOffice) and runs a
     // nested event loop, so Paste is enabled while the text can be changed
     // (pasting an empty clipboard does nothing)
+    // 每次更新選單與工具列都會呼叫這裡：在 GTK 上每次都詢問剪貼簿擁有者
+    // 會很慢（LibreOffice），而且會執行巢狀事件迴圈，因此只要文字可修改就啟用「貼上」
     return !IsReadOnly();
 #else
     if(s_ClipboardBusy)
@@ -4434,11 +4532,13 @@ bool MadEdit::CanPaste()
 }
 
 
+/// Copy file blocks into MadMemData, so they no longer depend on the file. 將檔案區塊複製到 MadMemData，使其不再依賴檔案。
 void MadEdit::CopyFileDataToMem(xm::BlockIterator begin, xm::BlockIterator end)
 {
     wxASSERT(begin != end);
 
     // ToDo: if the size is too large, move data to a temporary file
+    // 待辦：若資料太大，應改存到暫存檔
 
     if(m_Lines->m_FileData == nullptr)
         return;
@@ -4483,6 +4583,19 @@ void MadEdit::CopyFileDataToMem(xm::BlockIterator begin, xm::BlockIterator end)
     while(++begin != end);
 }
 
+/**
+ * Steps 步驟:
+ *  1. unfold blocks in the edited range, find the line at @p pos;
+ *     展開編輯範圍中的摺疊區塊，找出 @p pos 所在的行；
+ *  2. split the line's blocks at @p pos and remove @p delsize bytes
+ *     (possibly over several lines, which are joined);
+ *     在 @p pos 處切開該行的區塊，並移除 @p delsize 個位元組（可能跨越多行，
+ *     這些行會被合併）；
+ *  3. insert the blocks of @p insdata and merge adjacent blocks;
+ *     插入 @p insdata 的區塊，並合併相鄰的區塊；
+ *  4. the caller reformats the changed lines.
+ *     由呼叫端重新排版變更的行。
+ */
 MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
                                           wxFileOffset delsize, /*OUT*/ xm::BlockVector *deldata,
                                           wxFileOffset inssize, /*IN*/  xm::BlockVector *insdata,
@@ -4490,6 +4603,8 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
 {
     // an edit that is not made by MultiCaretApply (Undo, Replace, menu commands...)
     // moves the text under the extra carets: go back to a single caret
+    // 不是由 MultiCaretApply 進行的編輯（復原、取代、選單命令等）會移動額外插入點
+    // 底下的文字：因此回到單一插入點
     if(!m_MultiCaretEditing && !m_ExtraCarets.empty())
         ClearExtraCarets();
 
@@ -4511,6 +4626,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
     wxFileOffset headsize=0, tailsize;
 
     // separate lit->m_Blocks by bpos
+    // 在 bpos 處切開 lit->m_Blocks
     xm::BlockIterator bit = blocks.begin();
     int dist0=-1;
 
@@ -4544,6 +4660,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
 
 
     // delete data from bit
+    // 從 bit 開始刪除資料
     if(delsize>0)
     {
         m_Lines->m_Size-=delsize;
@@ -4728,6 +4845,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
 
 
     // insert data between bit0 and bit
+    // 在 bit0 與 bit 之間插入資料
     if(inssize>0)
     {
         m_Lines->m_Size+=inssize;
@@ -4752,6 +4870,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
             xm::BlockIterator bit2=insdata->end()-1;
 
             // concat head
+            // 合併前段
             if(dist0>=0 && (bit0->m_Pos + bit0->m_Size) == bit1->m_Pos
                 && bit0->m_Data == bit1->m_Data)
             {
@@ -4761,6 +4880,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
             }
 
             // concat tail
+            // 合併後段
             if(datasize>0 && bit!=blocks.end())
             {
                 if((bit2->m_Pos + bit2->m_Size) == bit->m_Pos
@@ -4793,6 +4913,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
     else
     {
         // concat bit0 and bit
+        // 合併 bit0 與 bit
         if(dist0>=0)
         {
             xm::BlockIterator bit0 = blocks.begin()+dist0;
@@ -4816,6 +4937,7 @@ MadLineIterator MadEdit::DeleteInsertData(wxFileOffset pos,
 }
 
 // block should be set before call UCStoBlock
+// 呼叫 UCStoBlock 前必須先設定 block（指向 MadMemData 的結尾）
 void MadEdit::UCStoBlock(const ucs4_t *ucs, size_t count, MadBlock & block)
 {
     MadMemData *md = (MadMemData *) block.m_Data;
@@ -4835,6 +4957,7 @@ void MadEdit::UCStoBlock(const ucs4_t *ucs, size_t count, MadBlock & block)
         std::string enc_uescape;
 
         // the uc is not supported in current encoding
+        // 目前的編碼不支援此字元：改存為 {U+XXXX} 形式的跳脫文字
         if(size == 0)
         {
             enc_uescape.clear();
@@ -4869,6 +4992,7 @@ void MadEdit::UCStoBlock(const ucs4_t *ucs, size_t count, MadBlock & block)
     while(--count > 0);
 }
 
+/// See the declaration. 說明見宣告處。
 void MadEdit::InsertString(const ucs4_t *ucs, size_t count, bool bColumnEditing, bool moveCaret, bool bSelText)
 {
     if(IsReadOnly())// || EditingInHexAera()
@@ -4984,6 +5108,7 @@ void MadEdit::InsertString(const ucs4_t *ucs, size_t count, bool bColumnEditing,
     else
     {
         // Overwrite Mode
+        // 覆寫模式
         if(m_InsertMode == false &&
             ((m_EditMode == emHexMode && m_CaretPos.pos < m_Lines->m_Size) ||
             (m_CaretPos.linepos < m_CaretPos.iter->m_Size - m_CaretPos.iter->m_NewLineSize)))
@@ -5475,6 +5600,7 @@ void MadEdit::InsertColumnString(const ucs4_t *ucs, size_t count, int linecount,
                 if(bColumnEditing==false && bSelText==false && lit == lend)
                 {
                     // append a newline char at end of file
+                    // 在檔案結尾加上一個換行字元
 
                     blk.m_Pos = -1;
                     blk.m_Size = 0;
@@ -5675,6 +5801,7 @@ void MadEdit::InsertColumnString(const ucs4_t *ucs, size_t count, int linecount,
 }
 
 // get indent spaces from current the line of caretpos
+// 取得插入點所在行的縮排空白
 void MadEdit::GetIndentSpaces(int lineid, MadLineIterator lit, vector <ucs4_t> &spaces, bool autoIndent, bool unindentChar)
 {
     wxFileOffset linepos=lit->m_RowIndices.front().m_Start;
@@ -5742,6 +5869,7 @@ void MadEdit::GetIndentSpaces(int lineid, MadLineIterator lit, vector <ucs4_t> &
         }
 
         // trim spaces
+        // 去掉多餘的空白
         while(ucqueue.size()>0 && ucqueue.back().ucs4()<=0x20)
         {
             ucqueue.pop_back();
@@ -5815,13 +5943,16 @@ void MadEdit::ConvertColumns(size_t columns, vector <ucs4_t> &spaces)
 void MadEdit::IncreaseIndentSpaces(vector <ucs4_t> &spaces)
 {
     // calc columns of spaces
+    // 計算空白的欄數
     size_t columns=CalcColumns(spaces);
 
     // increase indent
+    // 增加縮排
     size_t mod=columns%m_IndentColumns;
     columns += (m_IndentColumns-mod);
 
     // convert columns to Tabs or Spaces
+    // 將欄數轉成 Tab 或空白
     ConvertColumns(columns, spaces);
 }
 
@@ -6147,6 +6278,7 @@ MadUndo *MadEdit::DeleteSelection(bool bCorrectCaretPos, vector <int> *rpos, boo
     return undo;
 }
 
+/// Hex mode: type one hex digit (overwrites the high or low half of a byte). 十六進位模式：輸入一個十六進位數字（覆寫位元組的高半部或低半部）。
 void MadEdit::InsertHexChar(int hc) // handle input in hexarea
 {
     wxASSERT(0 <= hc && hc <= 15);
@@ -6320,6 +6452,7 @@ void MadEdit::InsertRawBytes(wxByte *bytes, size_t count, bool overwirte)
 }
 
 // overwrite data in a single Undo
+// 以單一復原步驟覆寫資料
 void MadEdit::OverwriteDataSingle(vector<wxFileOffset> &del_bpos, vector<wxFileOffset> &del_epos,
                          vector<const ucs4_t*> *ins_ucs, vector<wxByte*> *ins_data,
                          vector<wxFileOffset> &ins_len)
@@ -6398,6 +6531,7 @@ void MadEdit::OverwriteDataSingle(vector<wxFileOffset> &del_bpos, vector<wxFileO
         oldblksize=blk.m_Size;
 
         // add ins_data
+        // 加入 ins_data
         if(ins_ucs)
         {
             if(*ins_len_it != 0)
@@ -6419,6 +6553,7 @@ void MadEdit::OverwriteDataSingle(vector<wxFileOffset> &del_bpos, vector<wxFileO
         ++ins_len_it;
 
         // adjust caretpos
+        // 調整插入點位置
         if(caretdiffsize>0)
         {
             wxFileOffset ins_size=blk.m_Size-oldblksize;
@@ -6508,6 +6643,7 @@ void MadEdit::OverwriteDataSingle(vector<wxFileOffset> &del_bpos, vector<wxFileO
 }
 
 // overwrite data in multiple Undos
+// 以多個復原步驟覆寫資料
 void MadEdit::OverwriteDataMultiple(vector<wxFileOffset> &del_bpos, vector<wxFileOffset> &del_epos,
                          vector<const ucs4_t*> *ins_ucs, vector<wxByte*> *ins_data,
                          vector<wxFileOffset> &ins_len)
@@ -6651,6 +6787,8 @@ void MadEdit::OverwriteDataMultiple(vector<wxFileOffset> &del_bpos, vector<wxFil
         DisplayCaret(true);
 }
 
+/// Search backward for the brace matching @p bpi (same BraceIndex, nesting counted).
+/// 往前尋找與 @p bpi 配對的括號（相同 BraceIndex，並計算巢狀層數）。
 void MadEdit::FindLeftBrace(int &rowid, MadLineIterator lit, wxFileOffset linepos, BracePairIndex &bpi)    // find by bpi.BraceIndex
 {
     wxASSERT(m_Syntax->m_LeftBrace.size()!=0);
@@ -6659,6 +6797,7 @@ void MadEdit::FindLeftBrace(int &rowid, MadLineIterator lit, wxFileOffset linepo
     size_t bcount=lit->m_BracePairIndices.size();
 
     // seek for the nearest bpi
+    // 尋找最近的括號
     if(bcount!=0)
     {
         do
@@ -6771,6 +6910,7 @@ void MadEdit::FindLeftBrace(int &rowid, MadLineIterator lit, wxFileOffset linepo
     rowid += (subrowid-1);
 }
 
+/// Search forward for the matching right brace. 往後尋找配對的右括號。
 void MadEdit::FindRightBrace(int &rowid, MadLineIterator lit, wxFileOffset linepos, BracePairIndex &bpi)
 {
     wxASSERT(m_Syntax->m_LeftBrace.size()!=0);
@@ -6890,6 +7030,8 @@ void MadEdit::FindRightBrace(int &rowid, MadLineIterator lit, wxFileOffset linep
     rowid += (subrowid-1);
 }
 
+/// Find the brace at (or before) the caret and its partner, for highlighting.
+/// 找出插入點處（或其前方）的括號及其配對括號，以供醒目標示。
 void MadEdit::FindBracePairUnderCaretPos()
 {
     if(m_Syntax->m_LeftBrace.empty())
@@ -6900,6 +7042,7 @@ void MadEdit::FindBracePairUnderCaretPos()
     }
 
     // check current caretpos is under a brace
+    // 檢查插入點目前是否位於括號上
     vector <BracePairIndex>::iterator bit = m_CaretPos.iter->m_BracePairIndices.begin();
     vector <BracePairIndex>::iterator bitend = m_CaretPos.iter->m_BracePairIndices.end();
 
@@ -7047,6 +7190,7 @@ void MadEdit::CaretPosUpdate()
     m_LastCaretXPos = m_CaretPos.xpos;
 }
 
+/// Ctrl+Left / Ctrl+Right: move by ICU word boundaries. Ctrl+左／Ctrl+右：依 ICU 單字邊界移動。
 void MadEdit::DoPrevWord()
 {
     if (m_CaretPos.extraspaces != 0)
@@ -7179,6 +7323,22 @@ void MadEdit::ForwardNthUChars(MadLineIterator& lit, int32_t n, wxFileOffset lin
     UpdateCaret(m_CaretPos, m_ActiveRowUChars, m_ActiveRowWidths, m_CaretRowUCharPos);
 }
 
+/**
+ * The central dispatcher of the editor:
+ *  - with extra carets, supported commands go to MultiCaretProcessCommand();
+ *  - a character (< 0x110000) is inserted: auto-complete pairs, unindent
+ *    char, overwrite mode, column mode, hex mode;
+ *  - caret commands (ecLeft ... ecSelXXX) move the caret and the selection;
+ *  - edit commands (ecReturn, ecTab, ecDelete, ecBackSpace, ecCutLine,
+ *    ecUndo, ...) change the text.
+ * 編輯器的中央分派函式：
+ *  - 有額外插入點時，支援的命令交給 MultiCaretProcessCommand()；
+ *  - 字元（< 0x110000）會被插入：處理自動補全成對字元、取消縮排字元、
+ *    覆寫模式、欄模式與十六進位模式；
+ *  - 插入點命令（ecLeft … ecSelXXX）移動插入點與選取範圍；
+ *  - 編輯命令（ecReturn、ecTab、ecDelete、ecBackSpace、ecCutLine、ecUndo 等）
+ *    修改文字。
+ */
 void MadEdit::ProcessCommand(MadEditCommand command)
 {
     if(!m_ExtraCarets.empty() && command != ecMouseNotify)
@@ -7194,6 +7354,8 @@ void MadEdit::ProcessCommand(MadEditCommand command)
         // if the previous action is that insert a AutoCompleteLeftChar, 
         // and the following action is that insert a AutoCompleteRightChar,
         // replace the action to ecRight(just move caret right a char)
+        // 若上一個動作是插入 AutoCompleteLeftChar，而這次是插入 AutoCompleteRightChar，
+        // 就改成 ecRight（只把插入點右移一個字元）
         command=ecRight;
     }
     else if(command==ecMouseNotify)
@@ -7346,10 +7508,12 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                 ucs4_t uc=command;
                 
                 // check for AutoCompletePair
+                // 檢查自動補全成對字元
                 int idx;
                 if(m_AutoCompletePair && m_EditMode==emTextMode && (idx=m_Syntax->m_AutoCompleteLeftChar.Find(wxChar(uc)))>=0)
                 {
                     // insert the AutoCompleteLeftChar
+                    // 插入 AutoCompleteLeftChar
                     InsertString(&uc, 1, true, true, false); 
 
                     MadCaretPos *send;
@@ -7364,6 +7528,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
 
                     // check the right char of send is not a normal char, 
                     // if yes, insert the AutoCompleteRightChar
+                    // 檢查右邊的字元不是一般字元；若是，則插入 AutoCompleteRightChar
                     m_Lines->InitNextUChar(send->iter, send->linepos);
                     xm::UCQueue ucqueue;
                     ucs4_t ucb;
@@ -7379,9 +7544,11 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                     bool inserted=false;
 
                     // check for m_UnindentChar
+                    // 檢查 m_UnindentChar
                     if(m_EditMode==emTextMode && m_Syntax->m_UnindentChar.Find(wxChar(uc))>=0)
                     {
                         // check if the chars before uc are all spaces
+                        // 檢查 uc 之前的字元是否全是空白
                         MadCaretPos *sbeg;
                         if(m_Selection)
                         {
@@ -7420,6 +7587,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                                 m_SelectionEnd=&m_SelectionPos2;
                             }
                             // set the pos to the begin of line
+                            // 將位置設為行首
                             m_SelectionBegin->rowid-=m_SelectionBegin->subrowid;
                             m_SelectionBegin->subrowid=0;
                             wxFileOffset spos=m_SelectionBegin->iter->m_RowIndices[0].m_Start;
@@ -7632,6 +7800,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                             std::advance(riter, m_CaretPos.subrowid);
 
                             // set linepos pos for begin of row
+                            // 將 linepos 與 pos 設為列首
                             m_CaretPos.pos += (riter->m_Start - m_CaretPos.linepos);
                             m_CaretPos.linepos = riter->m_Start;
 
@@ -7643,6 +7812,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                             std::advance(riter, m_CaretPos.subrowid + 1);
 
                             // set linepos pos for begin of line
+                            // 將 linepos 與 pos 設為行首
                             m_CaretPos.pos +=
                                 (riter->m_Start - m_CaretPos.linepos) + lit->m_NewLineSize;
 
@@ -7671,6 +7841,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                 case ecSelBeginLine:
                     {
                         // get first non-space char
+                        // 取得第一個非空白字元（含全形空白）；Home 鍵在行首與第一個字之間切換
                         int charpos = 0;
                         int xpos = 0;
                         wxFileOffset len = 0;
@@ -8034,6 +8205,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                             if(m_CaretPos.pos < m_Lines->m_Size)
                             {
                                 // at End of Line
+                                // 位於行尾
                                 if(m_CaretPos.extraspaces == 0 &&
                                     m_CaretPos.linepos == m_CaretPos.iter->m_Size - m_CaretPos.iter->m_NewLineSize)
                                 {
@@ -8072,16 +8244,19 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                                 else
                                 {
                                     // ColumnMode & beyond EOL
+                                    // 欄模式且超過行尾
                                     if(m_CaretPos.extraspaces != 0
                                         && m_CaretPos.subrowid == int(m_CaretPos.iter->RowCount()-1))
                                     {
                                         MadOverwriteUndoData *oudata = new MadOverwriteUndoData();
 
                                         // delete newline char
+                                        // 刪除換行字元
                                         oudata->m_Pos = m_CaretPos.pos;
                                         oudata->m_DelSize = m_CaretPos.iter->m_NewLineSize;
 
                                         // insert spaces
+                                        // 插入空白
                                         vector < ucs4_t > ucs;
                                         ucs.insert(ucs.begin(), m_CaretPos.extraspaces, 0x20);
 
@@ -8302,6 +8477,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                                             wxASSERT(m_CaretRowUCharPos != 0);
 
                                             // delete last char of current row
+                                            // 刪除目前列的最後一個字元
                                             MadDeleteUndoData *dudata = new MadDeleteUndoData;
 
                                             size_t len = m_ActiveRowUChars.back().nbytes();
@@ -8338,6 +8514,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                                         else if(m_CaretPos.rowid != 0)       // to prev line's last row
                                         {
                                             // delete prev line's newline char
+                                            // 刪除前一行的換行字元
                                             MadLineIterator lit = m_CaretPos.iter;
                                             --lit;
 
@@ -8563,6 +8740,7 @@ void MadEdit::ProcessCommand(MadEditCommand command)
                             if(m_CaretPos.pos > 0)     // to prev char
                             {
                                 // confirm the caret is within m_HexRowIndex
+                                // 確認插入點位於 m_HexRowIndex 的範圍內
                                 int row = int(m_CaretPos.pos >> 4);
                                 bool bAtBegin = (size_t(m_CaretPos.pos) & 0x0F) == 0;
                                 if(row < m_TopRow)
@@ -8936,6 +9114,8 @@ void MadEdit::ProcessCommand(MadEditCommand command)
     m_AutoCompleteRightChar=NewAutoCompleteRightChar;
 }
 
+/// Enter: insert a newline with auto-indent (single-line editors override it).
+/// Enter：插入換行字元並自動縮排（單行編輯器會覆寫此函式）。
 void MadEdit::ProcessReturnCommand(MadEditCommand command)
 {
     if (IsReadOnly())
@@ -9070,6 +9250,7 @@ inline bool IsCharFlags(int flags)
 {
 #if defined(__WXGTK__)
     // AltGr is not reported as Alt under GTK: Alt(+Shift)+key is a shortcut, not typing
+    // GTK 不會把 AltGr 回報為 Alt：Alt(+Shift)+按鍵是快速鍵，而非輸入字元
     if ((flags & (wxACCEL_CTRL | wxACCEL_ALT)) == wxACCEL_ALT)
         return false;
 #endif
@@ -9083,6 +9264,8 @@ inline bool IsCharFlags(int flags)
 #if defined(__WXGTK__)
 // GTK reports Shift+Alt+0 as ')' with Shift+Alt, so menu shortcuts like "Shift-Alt-0" don't
 // match. Translate the key back to the unshifted key of the same physical key.
+// GTK 會把 Shift+Alt+0 回報為帶 Shift+Alt 的 ')'，導致 "Shift-Alt-0" 這類選單
+// 快速鍵比對不到；因此轉回同一實體按鍵未按 Shift 時的鍵碼。
 static int UnshiftedKeyCode(const wxKeyEvent& evt)
 {
     GdkKeymap* keymap = gdk_keymap_get_for_display(gdk_display_get_default());
@@ -9097,6 +9280,7 @@ static int UnshiftedKeyCode(const wxKeyEvent& evt)
 }
 #endif
 
+/// Typed text: insert it (or send it to the auto-completion list). 輸入的文字：插入（或交給自動完成清單）。
 void MadEdit::OnChar(wxKeyEvent& evt)
 {
     int flags=wxACCEL_NORMAL;
@@ -9149,6 +9333,8 @@ void MadEdit::OnChar(wxKeyEvent& evt)
 }
 
 
+/// Shortcuts: menu shortcuts go to the main window, edit commands to ProcessCommand().
+/// 快速鍵：選單快速鍵交給主視窗，編輯命令交給 ProcessCommand()。
 void MadEdit::OnKeyDown(wxKeyEvent& evt)
 {
     int flags=wxACCEL_NORMAL;
@@ -9159,6 +9345,7 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
     if (evt.ShiftDown())   flags |= wxACCEL_SHIFT;
 
     // word auto-completion list
+    // 單字自動完成清單：方向鍵、Enter、Tab、Esc 由清單處理
     if (ACVisible() && flags == wxACCEL_NORMAL)
     {
         switch (key)
@@ -9235,6 +9422,7 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
             Freeze();
 
             // fallback to general delete if there's selection
+            // 有選取範圍時改用一般的刪除
             if (!m_Selection)
                 ProcessCommand(cmd == ecDelPrevWord? ecSelPrevWord: ecSelNextWord);
 
@@ -9264,6 +9452,8 @@ void MadEdit::OnKeyDown(wxKeyEvent& evt)
     evt.Skip();
 }
 
+/// Click: fold margin, Ctrl+click (extra caret), Shift+click (extend selection), triple click (line), drag start.
+/// 點擊：摺疊邊欄、Ctrl+點擊（額外插入點）、Shift+點擊（延伸選取）、三擊（整行）、開始拖曳。
 void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
 {
     ACHide();
@@ -9286,6 +9476,7 @@ void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
     int row = evt.m_y / m_RowHeight;
 
     // click on the fold margin (right part of the line number area)
+    // 點擊摺疊邊欄（行號區的右側部分）
     if(m_EditMode != emHexMode)
     {
         const int fw = FoldMarginWidth();
@@ -9319,6 +9510,8 @@ void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
 
         // Ctrl+click in text mode: add (or remove) an insertion point at button up,
         // unless the mouse is dragged (Ctrl+drag selects text as before)
+        // 文字模式下 Ctrl+點擊：放開按鍵時新增（或移除）一個插入點；
+        // 若滑鼠有拖曳則不會（Ctrl+拖曳仍如以往選取文字）
         m_CtrlClickPending = false;
         if(evt.ControlDown() && !evt.m_shiftDown && !evt.AltDown() && m_EditMode == emTextMode)
         {
@@ -9346,6 +9539,7 @@ void MadEdit::OnMouseLeftDown(wxMouseEvent &evt)
         if(m_EditMode != emHexMode)
         {
             // update current caretpos
+            // 更新目前的插入點位置
             row += m_TopRow;
 
             if(row >= int(m_Lines->m_RowCount))
@@ -9466,6 +9660,7 @@ void MadEdit::OnMouseLeftUp(wxMouseEvent &evt)
     evt.Skip();
 }
 
+/// Double click: select the word. 雙擊：選取單字。
 void MadEdit::OnMouseLeftDClick(wxMouseEvent &evt)
 {
     //wxTheApp->GetTopWindow()->SetTitle(wxString::Format(wxT("DClick")));
@@ -9492,6 +9687,7 @@ void MadEdit::OnMouseLeftDClick(wxMouseEvent &evt)
     evt.Skip();
 }
 
+/// Drag: extend the selection (scrolling with the timer outside the window). 拖曳：延伸選取範圍（在視窗外時以計時器捲動）。
 void MadEdit::OnMouseMotion(wxMouseEvent &evt)
 {
     //wxTheApp->GetTopWindow()->SetTitle(wxString::Format(wxT("%d %d"), evt.m_x, evt.m_y));
@@ -9499,6 +9695,7 @@ void MadEdit::OnMouseMotion(wxMouseEvent &evt)
     //ProcessCommand(ecMouseNotify); // no notify on mousemotion
 
     // fix vmware doubleclick bug
+    // 修正 VMware 的雙擊問題
     if(m_MouseLeftDoubleClick && m_DoubleClickX==evt.m_x && m_DoubleClickY==evt.m_y)
     {
         m_DoubleClickX=m_DoubleClickY=-9999;
@@ -9628,6 +9825,7 @@ void MadEdit::OnMouseRightUp(wxMouseEvent &evt)
     DoMouseRightUp();
 }
 
+/// Middle click: paste (X11 style), if enabled. 中鍵：貼上（X11 風格），若已啟用。
 void MadEdit::OnMouseMiddleUp(wxMouseEvent &evt)
 {
     ProcessCommand(ecMouseNotify);
@@ -9691,6 +9889,8 @@ void MadEdit::SetClientSizeData(int w, int h)
     m_HScrollBar->SetSize(wxRect(0, m_ClientHeight, m_ClientWidth + 1, m_HSBHeight));
 }
 
+/// Size of the client area without scroll bars; recreate the bitmaps and place the scroll bars.
+/// 計算不含捲軸的客戶區大小；重建點陣圖並放置捲軸。
 void MadEdit::UpdateClientBitmap()
 {
     int w,h;
@@ -9876,6 +10076,7 @@ void MadEdit::OnHScroll(wxScrollEvent &evt)
     //evt.Skip();
 }
 
+/// Wheel: scroll 3 rows; Ctrl+wheel changes the font size. 滾輪：捲動 3 列；Ctrl+滾輪改變字型大小。
 void MadEdit::OnMouseWheel(wxMouseEvent &evt)
 {
     ACHide();
@@ -9966,6 +10167,13 @@ void MadEdit::OnEraseBackground(wxEraseEvent &evt)
     // do nothing
 }
 
+/**
+ * Painting is done into m_ClientBitmap (text) and m_MarkBitmap (text with
+ * selection), then copied to the window. Only the rows that changed are
+ * repainted unless m_RepaintAll is set.
+ * 先畫到 m_ClientBitmap（文字）與 m_MarkBitmap（含選取範圍的文字），再複製到視窗。
+ * 除非設定了 m_RepaintAll，否則只重畫有變動的列。
+ */
 void MadEdit::OnPaint(wxPaintEvent &evt)
 {
     wxPaintDC dc(this);
@@ -9977,6 +10185,7 @@ void MadEdit::OnPaint(wxPaintEvent &evt)
     {
         // OnSize event has not been raised.
         // So we prepare m_ClientBitmap manaully.
+        // 尚未觸發 OnSize 事件，因此手動準備 m_ClientBitmap。
         UpdateClientBitmap();
     }
 
@@ -10003,6 +10212,7 @@ void MadEdit::OnPaint(wxPaintEvent &evt)
             memdc.SetFont(*m_TextFont);
 
             // calculate rows to paint
+            // 計算要繪製的列
             int rowcount=(int)(m_Lines->m_RowCount-m_TopRow);
             if(rowcount>(int)m_VisibleRowCount)
                 rowcount=(int)m_VisibleRowCount;
@@ -10021,15 +10231,18 @@ void MadEdit::OnPaint(wxPaintEvent &evt)
                 m_UpdateValidPos=0;
 
                 // update LineNumberAreaWidth cache
+                // 更新行號區寬度的快取
                 CacheLineNumberAreaWidth(CalcLineNumberAreaWidth(lit, lineid, rowid, m_TopRow, rowcount));
 
                 // clear client area
+                // 清除客戶區
                 wxColor &bgcolor=m_Syntax->GetAttributes(aeText)->bgcolor;
                 memdc.SetBrush(*wxTheBrushList->FindOrCreateBrush(bgcolor));
                 memdc.SetPen(*wxThePenList->FindOrCreatePen(bgcolor, 1, wxPENSTYLE_SOLID));
                 memdc.DrawRectangle(0, 0, m_ClientWidth, m_ClientHeight);
 
                 // paint rows
+                // 繪製各列
                 wxRect rect(0,0, m_ClientWidth,m_ClientHeight);
                 PaintTextLines(&memdc, rect, m_TopRow, rowcount, bgcolor);
 
@@ -10314,6 +10527,7 @@ void MadEdit::OnPaint(wxPaintEvent &evt)
 }
 
 #ifdef __WXMSW__
+/// Windows: place the IME composition window at the caret. Windows：將輸入法組字視窗放在插入點位置。
 struct IMEAdjuster
 {
     IMEAdjuster(HWND hWnd, const wxPoint& pos): m_hWnd(hWnd), m_hImc(ImmGetContext(hWnd)), m_pos(pos) {}
@@ -10479,6 +10693,7 @@ void MadEdit::SetCaretType(MadCaretType type)
 }
 
 
+/// Scroll so the caret is visible. 捲動使插入點可見。
 void MadEdit::AppearCaret(bool middle)
 {
     if(m_EditMode != emHexMode)
@@ -10604,6 +10819,7 @@ void MadEdit::ShowCaret(bool show)
     }
 }
 
+/// Put the caret at m_CaretPos on the screen (and the IME window). 將插入點（以及輸入法視窗）放到螢幕上 m_CaretPos 的位置。
 void MadEdit::DisplayCaret(bool moveonly)
 {
     wxCaret *caret=GetCaret();
@@ -10693,6 +10909,7 @@ int MadEdit::GetMaxWordWrapWidth()
     return maxwidth;
 }
 
+/// Width of a char in the text font (from the FontWidthManager tables). 字元在文字字型中的寬度（來自 FontWidthManager 的表格）。
 int MadEdit::GetUCharWidth(ucs4_t uc)
 {
     if(uc>0x10FFFF || uc<0) uc='?';
@@ -10789,12 +11006,14 @@ wxMilliClock_t MadEdit::GetTripleClickInterval()
 //===========================================================================
 // Code folding
 //===========================================================================
+// 程式碼摺疊
 bool MadEdit::FoldingAvailable()
 {
     return m_EditMode == emTextMode && !InPrinting() && CanShowSearchHighlight() && m_Syntax->HasFolding();
 }
 
 // number of lines (after the header) that the block of 'header' covers; 0 if it isn't foldable
+// header 的區塊涵蓋的行數（不含開頭行）；不可摺疊時為 0
 int MadEdit::FoldRangeCount(MadLineIterator header)
 {
     if(!header->IsFoldHeader())
@@ -10821,6 +11040,7 @@ int MadEdit::FoldRangeCount(MadLineIterator header)
     }
 
     // unclosed block: up to end of file, but not the trailing empty line
+    // 未結束的區塊：延伸到檔案結尾，但不含最後的空行
     MadLineIterator last = end;
     --last;
     if(count > 0 && last->m_Size == 0)
@@ -10828,6 +11048,7 @@ int MadEdit::FoldRangeCount(MadLineIterator header)
     return count;
 }
 
+/// Collapse: hide @p count lines after @p header. 摺疊：隱藏 @p header 之後的 @p count 行。
 void MadEdit::FoldLine(MadLineIterator header, int count)
 {
     if(count <= 0)
@@ -10845,6 +11066,7 @@ void MadEdit::FoldLine(MadLineIterator header, int count)
     m_HasFolds = true;
 }
 
+/// Expand: show the lines again; nested collapsed blocks stay collapsed. 展開：重新顯示各行；巢狀的已摺疊區塊保持摺疊。
 void MadEdit::UnfoldLine(MadLineIterator header)
 {
     if(!header->m_Folded)
@@ -10883,6 +11105,7 @@ void MadEdit::FoldEnsureLineVisible(MadLineIterator lit)
     while(lit->m_FoldHidden && ++guard < 100000)
     {
         // nearest visible line above: header of the outermost collapsed block covering lit
+        // 上方最近的可見行：涵蓋 lit 的最外層已摺疊區塊的開頭行
         MadLineIterator M = lit;
         while(M != begin && M->m_FoldHidden)
             --M;
@@ -10894,6 +11117,7 @@ void MadEdit::FoldEnsureLineVisible(MadLineIterator lit)
         else
         {
             // inconsistent state: make the lines between M and lit visible
+            // 狀態不一致：讓 M 與 lit 之間的行都可見
             MadLineIterator N = M;
             for(++N; ; ++N)
             {
@@ -10904,6 +11128,7 @@ void MadEdit::FoldEnsureLineVisible(MadLineIterator lit)
     }
 }
 
+/// Move the caret to the header if it is inside a collapsed block. 若插入點位於已摺疊的區塊中，將它移到開頭行。
 void MadEdit::FoldMoveCaretOutOfHidden()
 {
     MadLineIterator lit;
@@ -10929,6 +11154,7 @@ void MadEdit::FoldUpdateAfterChange()
     m_FoldUpdating = true;
 
     // recount rows
+    // 重新計算列數
     size_t rows = 0;
     bool any = false;
     for(MadLineIterator it = m_Lines->m_LineList.begin(); it != m_Lines->m_LineList.end(); ++it)
@@ -10940,6 +11166,7 @@ void MadEdit::FoldUpdateAfterChange()
     m_HasFolds = any;
 
     // reset validpos
+    // 重設 ValidPos
     m_ValidPos_iter = m_Lines->m_LineList.begin();
     m_ValidPos_lineid = 0;
     m_ValidPos_rowid = 0;
@@ -11004,6 +11231,7 @@ void MadEdit::FoldBeforeEdit(wxFileOffset pos, wxFileOffset size)
         FoldUpdateAfterChange();
 }
 
+/// Fold margin click / menu: collapse or expand the block at @p row. 點擊摺疊邊欄或選單：摺疊或展開 @p row 處的區塊。
 bool MadEdit::ToggleFoldAtRow(int row)
 {
     if(!FoldingAvailable() || m_Lines->m_RowCount == 0)
@@ -11028,6 +11256,7 @@ bool MadEdit::ToggleFoldAtRow(int row)
         return false;
 
     // byte range that will be hidden
+    // 將被隱藏的位元組範圍
     wxFileOffset hbeg = lpos + lit->m_Size, hend = hbeg;
     MadLineIterator L = lit;
     ++L;
@@ -11048,6 +11277,7 @@ bool MadEdit::ToggleFoldAtRow(int row)
     return true;
 }
 
+/// Collapse / expand the block at the caret, or the block that contains it. 摺疊／展開插入點所在行的區塊，或包含它的區塊。
 void MadEdit::ToggleFoldAtCaret()
 {
     if(!FoldingAvailable())
@@ -11061,6 +11291,7 @@ void MadEdit::ToggleFoldAtCaret()
     }
 
     // find the enclosing block above the caret
+    // 在插入點上方尋找包含它的區塊
     MadLineIterator begin = m_Lines->m_LineList.begin();
     MadLineIterator M = lit;
     int dist = 0, rows_above = 0;
@@ -11078,6 +11309,7 @@ void MadEdit::ToggleFoldAtCaret()
     }
 }
 
+/// Collapse all blocks (outermost first). 摺疊所有區塊（由最外層開始）。
 void MadEdit::FoldAll()
 {
     if(!FoldingAvailable())
@@ -11105,6 +11337,7 @@ void MadEdit::FoldAll()
     }
 
     // unclosed blocks
+    // 未結束的區塊
     MadLineIterator last = end;
     --last;
     int lastidx = idx - 1;
@@ -11137,6 +11370,8 @@ void MadEdit::UnfoldAll()
 //===========================================================================
 // Word auto-completion
 //===========================================================================
+// 單字自動完成：候選字來自文件中的單字、其他已開啟文件的單字、語法關鍵字
+// 以及使用者字典（common.dic、<語法>.dic）
 bool MadEdit::ms_AutoCompletion = true;
 int  MadEdit::ms_ACMinChars = 3;
 bool MadEdit::ms_ACAllDocuments = true;
@@ -11170,6 +11405,7 @@ wxString MadEdit::ACDictionaryName()
 {
     // syntax_python.syn -> python
     // m_Title is the English title; the syntax table is looked up by the translated one
+    // syntax_python.syn → python；m_Title 是英文標題，而語法表是以翻譯後的標題查詢
     const wxString l10n_title = wxGetTranslation(m_Syntax->m_Title);
     wxString file;
     for(size_t i = 0; i < MadSyntax::GetSyntaxCount() && file.IsEmpty(); ++i)
@@ -11187,6 +11423,7 @@ wxString MadEdit::ACDictionaryName()
 }
 
 // words of <name>.dic in all dictionary folders; the files are re-read when they change
+// 所有字典目錄中 <name>.dic 的單字；檔案變更時會重新讀取
 const std::vector<wxString> &MadEdit::ACDictionaryWords(const wxString &name)
 {
     struct Dict
@@ -11262,6 +11499,7 @@ bool MadEdit::ACIsWordChar(ucs4_t uc)
         return false;
 
     // CJK text has no spaces between words: don't treat it as completion words
+    // 中日韓文字的詞之間沒有空白：不把它們當作自動完成的單字
     UErrorCode err = U_ZERO_ERROR;
     UScriptCode sc = uscript_getScript(UChar32(uc), &err);
     if(sc == USCRIPT_HAN || sc == USCRIPT_HIRAGANA || sc == USCRIPT_KATAKANA || sc == USCRIPT_HANGUL)
@@ -11293,9 +11531,11 @@ bool MadEdit::ACGetPrefix(std::vector<ucs4_t> &prefix, int &bytes, int &width, b
             width += m_ActiveRowWidths[k];
     }
     // a word must not start with a digit
+    // 單字不能以數字開頭
     return !prefix.empty() && !(prefix[0] >= '0' && prefix[0] <= '9');
 }
 
+/// Collect the words of the document (sorted, unique) for completion. 收集文件中的單字（排序並去除重複）以供自動完成。
 void MadEdit::ACBuildIndex()
 {
     boost::unordered_set<wxString, wxStringHash> words;
@@ -11307,6 +11547,7 @@ void MadEdit::ACBuildIndex()
     size_t maxlines = size_t(-1);
 
     // very large files: only the area around the caret
+    // 非常大的檔案：只取插入點附近的範圍
     if(m_Lines->m_Size > 16 * 1024 * 1024)
     {
         lit = m_CaretPos.iter;
@@ -11341,6 +11582,7 @@ void MadEdit::ACBuildIndex()
             else
             {
                 // keep words of 3..64 chars; skip the word being typed at the caret
+                // 只保留 3 到 64 個字元的單字；略過插入點處正在輸入的單字
                 if(w.size() >= 3 && w.size() <= 64 && !(w[0] >= '0' && w[0] <= '9') &&
                    !(caret >= wbeg && caret <= pos))
                 {
@@ -11412,6 +11654,7 @@ void MadEdit::ACUpdate(bool typed, bool manual)
         return;
     }
     // automatic popup only when typing at the end of a word
+    // 只有在單字結尾輸入時才自動彈出
     if(!manual && !ACVisible() && (!typed || wordAfter))
         return;
 
@@ -11425,6 +11668,7 @@ void MadEdit::ACUpdate(bool typed, bool manual)
     const wxString lpre = pre.Lower();
 
     // candidates: document words + syntax keywords (case-insensitive prefix match)
+    // 候選字：文件中的單字 + 語法關鍵字（不分大小寫的前綴比對）
     boost::unordered_set<wxString, wxStringHash> seen;
     std::vector<wxString> exact, other;
     auto add = [&](const wxString &cand)
@@ -11440,6 +11684,7 @@ void MadEdit::ACUpdate(bool typed, bool manual)
         add(it->second);
 
     // words of the other open documents
+    // 其他已開啟文件中的單字
     if(ms_ACAllDocuments)
     {
         for(size_t d = 0; d < ms_ACDocuments.size(); ++d)
@@ -11465,6 +11710,7 @@ void MadEdit::ACUpdate(bool typed, bool manual)
     }
 
     // user dictionaries
+    // 使用者字典
     const wxString dictnames[2] = { wxString(wxT("common")), ACDictionaryName() };
     for(int n = 0; n < 2; ++n)
     {
@@ -11493,6 +11739,7 @@ void MadEdit::ACUpdate(bool typed, bool manual)
     }
 
     // manual trigger with a single candidate: complete it directly
+    // 手動觸發且只有一個候選字時：直接完成
     if(manual && items.GetCount() == 1)
     {
         if(m_ACPopup == nullptr)
@@ -11537,6 +11784,7 @@ void MadEdit::ACAccept()
         ucs.push_back(ucs4_t(wxUniChar(*wit).GetValue()));
 
     // replace the typed prefix with the chosen word
+    // 用選擇的單字取代已輸入的前綴
     if(bytes > 0)
         SetSelection(m_CaretPos.pos - bytes, m_CaretPos.pos);
     InsertRegularText(ucs);
