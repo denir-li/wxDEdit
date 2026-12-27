@@ -6,6 +6,20 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_command.h
+ * @brief Edit commands (ecXXX), menu ids and key bindings.
+ *        編輯命令（ecXXX）、選單編號與快速鍵綁定。
+ *
+ * A key press is looked up in MadKeyBindings: it gives either an edit
+ * command handled by MadEdit::ProcessCommand(), or a menu id handled by
+ * the main window. The bindings are saved in the [KeyBindings] section of
+ * the configuration, as "Ctrl-S= *menuSave" lines ('*' = the shortcut
+ * shown in the menu).
+ * 按鍵會在 MadKeyBindings 中查詢：結果可能是由 MadEdit::ProcessCommand()
+ * 處理的編輯命令，或由主視窗處理的選單編號。綁定儲存在設定檔的
+ * [KeyBindings] 區段，格式如 "Ctrl-S= *menuSave"（'*' 表示顯示在選單上的快速鍵）。
+ */
 #ifndef _WXMEDIT_COMMAND_H_
 #define _WXMEDIT_COMMAND_H_
 
@@ -42,6 +56,14 @@ using boost::unordered_set;
 using std::vector;
 using std::list;
 
+/**
+ * @brief Edit commands. Values 0x20..0x10FFFF are characters to insert;
+ *        the commands start at 0x800000 (caret movement) and above.
+ *        編輯命令。0x20..0x10FFFF 的值代表要插入的字元；
+ *        命令從 0x800000（插入點移動）開始往上編號。
+ *
+ * ecSelXXX = ecXXX with the selection extended. ecSelXXX 表示執行 ecXXX 並延伸選取範圍。
+ */
 enum //MadEditCommand
 {
     ecNone = 0,
@@ -113,6 +135,8 @@ enum //MadEditCommand
     ecMouseNotify // just a notification for MouseEvent
 };
 
+/// Menu ids shared with standard wxWidgets ids (others are in wxmedit_frame.h).
+/// 與 wxWidgets 標準編號共用的選單編號（其他編號在 wxmedit_frame.h 中）。
 enum { // menu id
     menuNew = wxID_NEW,
     menuOpen = wxID_OPEN,
@@ -316,9 +340,12 @@ enum { // menu id
 
 //---------------------------------------------------------------------------
 
-// MadEditShortcut:
-// high word: wxACCEL_ALT | wxACCEL_CTRL | wxACCEL_SHIFT
-// low  word: wxKeyCode
+/**
+ * @brief A shortcut: modifier flags (wxACCEL_ALT | wxACCEL_CTRL |
+ *        wxACCEL_SHIFT) in the high word, wxKeyCode in the low word.
+ *        快速鍵：高位字（high word）為修飾鍵旗標（wxACCEL_ALT | wxACCEL_CTRL |
+ *        wxACCEL_SHIFT），低位字（low word）為 wxKeyCode。
+ */
 typedef int MadEditShortcut;
 typedef int MadEditCommand;
 
@@ -327,12 +354,21 @@ typedef unordered_map<wxString, MadEditCommand, wxStringHash> MadTextCommandMap;
 
 typedef unordered_map<int, MadEditCommand> MadMenuCommandMap;
 
+/// Default shortcuts changed in a version: (old key, command) -> (version, new key).
+/// 某版本中變更的預設快速鍵：（舊按鍵, 命令）→（版本, 新按鍵）。
 typedef unordered_map<std::pair<MadEditShortcut, MadEditCommand>, std::pair<std::string, MadEditShortcut>> WXMChangedShortcutMap;
 
 //---------------------------------------------------------------------------
 
 typedef unordered_set<MadEditShortcut> MadShortcutSet;
 
+/**
+ * @brief The shortcuts of one menu item and/or edit command.
+ *        一個選單項目和（或）編輯命令的所有快速鍵。
+ *
+ * firstsc is the shortcut shown in the menu; the others are in shortcuts.
+ * firstsc 是顯示在選單上的快速鍵，其餘的放在 shortcuts。
+ */
 struct MadKeyBinding
 {
     int             menuid;
@@ -350,6 +386,7 @@ struct MadKeyBinding
         if(firstsc==0) firstsc=sc;
         else shortcuts.insert(sc);
     }
+    /// Make @p sc the shown shortcut (the old one stays as an extra one). 將 @p sc 設為顯示用的快速鍵（舊的保留為額外快速鍵）。
     void AddFirst(int mid, MadEditCommand cmd, MadEditShortcut sc)
     {
         if(mid!=0) menuid=mid;
@@ -398,6 +435,8 @@ typedef unordered_map<int, MadKeyBinding*> MadKeyBindingMap;
 
 //---------------------------------------------------------------------------
 
+/// Make a shortcut; Ctrl+Alt with a printable key becomes Alt+Shift, so typing with AltGr is not taken as a shortcut.
+/// 產生快速鍵；Ctrl+Alt 加可列印按鍵會改成 Alt+Shift，避免用 AltGr 輸入的字元被當成快速鍵。
 MadEditShortcut AdjustedShortcut(int flags, int keyCode);
 
 inline MadEditShortcut Shortcut(int flags, int keyCode)
@@ -405,6 +444,7 @@ inline MadEditShortcut Shortcut(int flags, int keyCode)
     return (flags<<16) | keyCode;
 }
 
+/// "Ctrl-Shift-F" <-> shortcut value. "Ctrl-Shift-F" 字串與快速鍵值互相轉換。
 MadEditShortcut StringToShortcut(const wxString &text);
 wxString ShortcutToString(MadEditShortcut shortcut);
 
@@ -412,6 +452,16 @@ wxString ShortcutToString(MadEditShortcut shortcut);
 
 class wxConfigBase;
 
+/**
+ * @brief All key bindings of the application, with lookup by menu id, by
+ *        edit command and by shortcut.
+ *        應用程式的所有快速鍵綁定，可依選單編號、編輯命令或快速鍵查詢。
+ *
+ * The static maps translate commands and menu ids to and from their names
+ * ("ecLeft", "menuSave") used in the configuration file.
+ * 靜態對照表負責命令與選單編號和其名稱（設定檔中使用的 "ecLeft"、"menuSave"）
+ * 之間的轉換。
+ */
 class MadKeyBindings
 {
 private:
@@ -446,7 +496,9 @@ public:
     MadKeyBindings();
     ~MadKeyBindings();
 
+    /// Add the built-in shortcuts; @p overwrite replaces existing ones. 加入內建快速鍵；@p overwrite 為 true 時取代已存在的設定。
     void AddDefaultBindings(bool overwrite);
+    /// Bind @p shortcut to a menu item (and its edit command, if any). 將 @p shortcut 綁定到選單項目（以及其對應的編輯命令，若有）。
     void Add(MadEditShortcut shortcut, bool first, int menuid, bool overwrite)
     {
         MadKeyBindingMap::iterator scit = m_ShortcutMap->find(shortcut);
@@ -482,6 +534,7 @@ public:
             m_ShortcutMap->insert(MadKeyBindingMap::value_type(shortcut, kb));
         }
     }
+    /// Bind @p shortcut to an edit command. 將 @p shortcut 綁定到編輯命令。
     void Add(MadEditShortcut shortcut, MadEditCommand cmd, bool overwrite, bool first = false)
     {
         MadKeyBindingMap::iterator scit = m_ShortcutMap->find(shortcut);
@@ -518,11 +571,13 @@ public:
     void RemoveByCommand(MadEditCommand cmd); // remove all keys of cmd
     void RemoveByMenuId(int menuid); // remove all keys of menuid
 
+    /// The shown shortcut of a menu item (by its menu name). 依選單名稱取得選單項目顯示的快速鍵。
     wxString GetKeyByMenuText(const wxString &text);
     bool KeyIsAssigned(const wxString &key);
     void GetKeys(int menuid, MadEditCommand editcmd, wxArrayString &keys);
 
     // for menuid only
+    // 只處理選單編號：建立 wxAcceleratorTable 的項目
     void BuildAccelEntries(bool includeFirstSC, vector<wxAcceleratorEntry> &entries);
 
     bool IsEmpty()
@@ -530,6 +585,7 @@ public:
         return m_KeyBindings->empty();
     }
 
+    /// Edit command bound to a key, ecNone if none. 按鍵綁定的編輯命令；沒有時傳回 ecNone。
     MadEditCommand FindCommand(int flags, int keyCode)
     {
         return FindCommand(Shortcut(flags, keyCode));
@@ -555,6 +611,8 @@ public:
     }
 
     // must config->SetPath() before call these functions
+    // 呼叫前必須先以 config->SetPath() 切換到 [KeyBindings] 區段。
+    // LoadFromConfig() 會把 @p prevVersion 之後才變更的預設快速鍵更新為新按鍵。
     void LoadFromConfig(wxConfigBase* config, const wxString& prevVersion);
     void SaveToConfig(wxConfigBase* config);
 };

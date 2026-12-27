@@ -6,6 +6,11 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxm_undo.cpp
+ * @brief Implementation of the undo list (see wxm_undo.h).
+ *        復原清單的實作（參見 wxm_undo.h）。
+ */
 #include "wxm_undo.h"
 #include  "../xm/cxx11.h"
 
@@ -14,6 +19,7 @@
 #define new new(_NORMAL_BLOCK ,__FILE__, __LINE__)
 #endif
 
+/// Free the steps of this action. 釋放此動作的所有步驟。
 MadUndo::~MadUndo()
 {
     if(m_Undos.size())
@@ -47,6 +53,7 @@ void MadUndoBuffer::Clear()
     m_CurrentUndo = m_UndoList.begin();
 }
 
+/// Remove the redo entries (from m_CurrentUndo to the end). 移除可重做的項目（從 m_CurrentUndo 到最後）。
 void MadUndoBuffer::ClearTillEnd()
 {
     if(m_CurrentUndo != m_UndoList.end())
@@ -94,6 +101,7 @@ MadUndo *MadUndoBuffer::GetPrevUndo()
     return &(*it);
 }
 
+/// With @p noCaretMovement, entries without edit steps are skipped. 若指定 @p noCaretMovement，會略過沒有編輯步驟的項目。
 MadUndo *MadUndoBuffer::Undo(bool noCaretMovement)
 {
     if(m_CurrentUndo == m_UndoList.begin())

@@ -9,6 +9,19 @@
 // Licence:     wxWindows licence
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file caret_new.h
+ * @brief A generic blinking caret drawn by the editor itself.
+ *        由編輯器自行繪製的通用閃爍插入點（游標）。
+ *
+ * Based on wxWidgets' generic wxCaret. It saves the pixels under the caret
+ * and draws the caret by inverting its rectangle, so it works the same on
+ * all platforms. The editor sets its size (a block in overwrite mode, a
+ * thin bar in insert mode).
+ * 以 wxWidgets 的通用 wxCaret 為基礎。它會保存插入點下方的像素，並以反相
+ * 矩形的方式繪製，因此在各平台上表現一致。大小由編輯器設定（覆寫模式為
+ * 方塊，插入模式為細線）。
+ */
 #ifndef _WXMEDIT_CARET_NEW_H_
 #define _WXMEDIT_CARET_NEW_H_
 
@@ -19,6 +32,7 @@
 
 class wxCaretNew;
 
+/// Timer that makes the caret blink. 使插入點閃爍的計時器。
 class wxCaretTimerNew : public wxTimer
 {
 public:
@@ -29,6 +43,7 @@ private:
     wxCaretNew *m_caret;
 };
 
+/// The editor's caret; MadEdit calls DoDraw() while painting. 編輯器的插入點；MadEdit 在繪製時呼叫 DoDraw()。
 class wxCaretNew : public wxCaret
 {
     friend class MadEdit;       // for DoDraw()

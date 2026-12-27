@@ -6,6 +6,12 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_command.cpp
+ * @brief Command names, shortcut text conversion, default key bindings and
+ *        their loading / saving.
+ *        命令名稱、快速鍵文字轉換、預設快速鍵，以及其載入與儲存。
+ */
 #include "wxmedit_command.h"
 #include "../wxm/update.h"
 #include "../xm/cxx11.h"
@@ -41,6 +47,7 @@ WXMChangedShortcutMap* MadKeyBindings::ms_ChangedMenuAccels = nullptr;
     ms_CommandTextMap->insert(MadCommandTextMap::value_type(cmd, wxT(#cmd)));\
     ms_TextCommandMap->insert(MadTextCommandMap::value_type(wxT(#cmd), cmd))
 
+/// Helpers to write the default shortcuts. 撰寫預設快速鍵用的輔助函式。
 inline MadEditShortcut Normal(int keyCode)
 {
     return Shortcut(wxACCEL_NORMAL, keyCode);
@@ -76,6 +83,7 @@ inline MadEditShortcut ShiftAlt(int keyCode)
     return Shortcut(wxACCEL_SHIFT | wxACCEL_ALT, keyCode);
 }
 
+/// Fill the command <-> name maps (once). 建立命令與名稱的對照表（只做一次）。
 void MadKeyBindings::InitCommandTextMap()
 {
     ms_CommandTextMap = new MadCommandTextMap();
@@ -251,6 +259,8 @@ int MadKeyBindings::TextToMenuId(const wxString &text)
     return 0;
 }
 
+/// Register a menu id with its name and its edit command (called while building the menus).
+/// 登錄選單編號、其名稱與對應的編輯命令（建立選單時呼叫）。
 void MadKeyBindings::AddMenuTextCommand(int menuid, const wxString &text, MadEditCommand cmd)
 {
     ms_MenuIdTextMap->insert(MadCommandTextMap::value_type(menuid, text));
@@ -270,6 +280,7 @@ MadEditCommand MadKeyBindings::GetCommandFromMenuId(int menuid)
 
 //---------------------------------------------------------------------------
 
+/// Parse "Ctrl-Alt-Shift-Key"; key names as in ShortcutToString(). 解析 "Ctrl-Alt-Shift-按鍵"；按鍵名稱與 ShortcutToString() 相同。
 MadEditShortcut StringToShortcut(const wxString &text)
 {
     // parse the accelerator string
@@ -741,6 +752,7 @@ MadKeyBindings::~MadKeyBindings()
     delete m_ShortcutMap;
 }
 
+/// The built-in shortcuts of the edit commands and the menus. 編輯命令與選單的內建快速鍵。
 void MadKeyBindings::AddDefaultBindings(bool overwrite)
 {
     Add(Normal(WXK_LEFT),            ecLeft, overwrite);
@@ -1058,6 +1070,8 @@ void MadKeyBindings::GetKeys(int menuid, MadEditCommand editcmd, wxArrayString &
     }
 }
 
+/// Accelerator entries of the menu items (@p includeFirstSC: also the shortcuts shown in the menus).
+/// 選單項目的快速鍵項目（@p includeFirstSC：也包含顯示在選單上的快速鍵）。
 void MadKeyBindings::BuildAccelEntries(bool includeFirstSC, vector<wxAcceleratorEntry> &entries)
 {
     MadKeyBindingList::iterator it=m_KeyBindings->begin();
@@ -1096,6 +1110,12 @@ inline MadEditShortcut ShortcutOf(const std::pair<std::string, MadEditShortcut>&
     return pair.second;
 }
 
+/**
+ * Read "key = [*]menuXXX ecXXX" entries. A default shortcut that changed in
+ * a version newer than @p prevVersion is moved to its new key.
+ * 讀取 "按鍵 = [*]menuXXX ecXXX" 項目。若某個預設快速鍵在比 @p prevVersion
+ * 新的版本中被變更，就改用新的按鍵。
+ */
 void MadKeyBindings::LoadFromConfig(wxConfigBase* config, const wxString& prevVersion)
 {
     std::string prevVerStr = (const char*)prevVersion.ToAscii();
@@ -1148,6 +1168,8 @@ void MadKeyBindings::LoadFromConfig(wxConfigBase* config, const wxString& prevVe
     }
 }
 
+/// Write all bindings; entries of keys that are no longer used are deleted.
+/// 寫出所有綁定；不再使用的按鍵項目會被刪除。
 void MadKeyBindings::SaveToConfig(wxConfigBase* config)
 {
     // record all keys in config

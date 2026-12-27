@@ -6,6 +6,11 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file inframe.cpp
+ * @brief Implementation of InFrameWXMEdit (see inframe.h).
+ *        InFrameWXMEdit 的實作（參見 inframe.h）。
+ */
 #include "inframe.h"
 #include "../../xm/cxx11.h"
 #include "../wx_icu.h"
@@ -43,6 +48,7 @@ extern const ucs4_t HexHeader[];
 namespace wxm
 {
 
+/// Writes editor settings to the global wxConfig. 將編輯器設定寫入全域的 wxConfig。
 struct GlobalConfigWriter: public ConfigWriter
 {
 	virtual void Record(const wxString& key, long val) override;
@@ -122,6 +128,7 @@ InFrameWXMEdit::~InFrameWXMEdit()
 	ACUnregisterDocument(this);
 }
 
+/// Status bar texts. 狀態列文字。
 wxString InsertModeText(bool insertmode)
 {
 	static wxString insstr(_("INS"));
@@ -143,6 +150,7 @@ wxString BOMText(bool hasbom)
 
 std::wstring HumanReadableFilesize(uint64_t size);
 
+/// Only the active editor updates the status bar. 只有作用中的編輯器會更新狀態列。
 void InFrameWXMEdit::DoSelectionChanged()
 {
 	g_MainFrame->m_Notebook->ConnectMouseClick();
@@ -183,6 +191,7 @@ void InFrameWXMEdit::DoStatusChanged()
 	// check the title is changed or not
 	int selid = GetIdByEdit(this);
 	// not in the notebook yet (called from the constructor): wxWidgets 3.3 asserts on invalid indexes
+	// 尚未加入分頁（由建構函式呼叫時）：wxWidgets 3.3 對無效索引會觸發 assert
 	if (selid < 0 || selid >= int(g_MainFrame->m_Notebook->GetPageCount()))
 		return;
 
@@ -247,6 +256,7 @@ void InFrameWXMEdit::DoMouseRightUp()
 	wxAssertHandler_t oldHandler = wxSetAssertHandler(nullptr);
 #endif
 	// the context menu is the Edit menu, plus Open Terminal Here (File menu) while it is shown
+	// 右鍵選單即「編輯」選單，顯示期間另外加上「在此開啟終端機」（檔案選單）
 	wxMenuItem* sep = g_Menu_Edit->AppendSeparator();
 	wxMenuItem* term = g_Menu_Edit->Append(menuOpenTerminal, _("Open &Terminal Here"));
 	g_MainFrame->PopupMenu(g_Menu_Edit);
@@ -282,6 +292,8 @@ void InFrameWXMEdit::SetWordWrapMode(MadWordWrapMode mode)
 	Refresh(false);
 }
 
+/// Width needed for the largest visible line number (plus the fold margin).
+/// 顯示目前最大行號所需的寬度（加上摺疊邊欄）。
 int InFrameWXMEdit::CalcLineNumberAreaWidth(MadLineIterator lit, int lineid, int rowid, int toprow, int rowcount)
 {
 	int LineNumberAreaWidth = GetLineNumberAreaWidth(lineid);
@@ -357,6 +369,7 @@ void InFrameWXMEdit::BeginPrint(const wxRect &printRect)
 
 	//SetReadOnly(true);
 	// store settings
+	// 保存目前的設定
 	m_old_ClientWidth = m_ClientWidth;
 	m_old_ClientHeight = m_ClientHeight;
 	m_old_WordWrapMode = m_WordWrapMode;
@@ -369,9 +382,11 @@ void InFrameWXMEdit::BeginPrint(const wxRect &printRect)
 	m_old_DrawingXPos = m_DrawingXPos;
 
 	// apply printing settings
+	// 套用列印設定
 	m_PrintRect = printRect;
 
 	// calc page count
+	// 計算頁數
 	if (GetEditMode() == emHexMode)
 		BeginHexPrinting();
 	else
@@ -427,10 +442,12 @@ void InFrameWXMEdit::BeginHexPrinting()
 	m_Config->SetPath(oldpath);
 
 	// use a temporary MadEdit to print Hex-Data
+	// 使用暫時的 MadEdit 列印十六進位資料
 	m_HexPrintWXMEdit = new wxm::HexPrintingWXMEdit(this, m_HexFont);
 
 	// In Hex-Printing mode, every char is only one maxdigit width.
 	// calc max columns of one line
+	// 十六進位列印模式中每個字元只佔一個數字的寬度；計算一行最多的欄數
 	int maxcols = m_PrintRect.width / m_HexPrintWXMEdit->m_TextFontMaxDigitWidth;
 	if (maxcols == 0) maxcols = 1;
 
@@ -449,6 +466,7 @@ void InFrameWXMEdit::BeginHexPrinting()
 	m_HexPrintWXMEdit->SetMaxColumns(maxcols);
 
 	// calc m_PrintPageCount
+	// 計算 m_PrintPageCount
 	m_RowCountPerPage = m_PrintRect.height / m_RowHeight;
 	if (m_RowCountPerPage == 0)
 		++m_RowCountPerPage;
@@ -502,6 +520,7 @@ void InFrameWXMEdit::EndPrint()
 	if (!InPrinting()) return;
 
 	// restore settings
+	// 還原設定
 	m_ClientWidth = m_old_ClientWidth;
 	m_ClientHeight = m_old_ClientHeight;
 	m_WordWrapMode = m_old_WordWrapMode;
@@ -567,6 +586,7 @@ void InFrameWXMEdit::PrintTextPage(wxDC *dc, int pageNum)
 	int lineid = GetLineByRow(lit, tmppos, rowid);
 
 	// update LineNumberAreaWidth cache
+	// 更新行號區寬度的快取
 	CacheLineNumberAreaWidth(CalcLineNumberAreaWidth(lit, lineid, rowid, toprow, rowcount));
 
 	PaintTextLines(dc, m_PrintRect, toprow, rowcount, *wxWHITE);
@@ -575,6 +595,7 @@ void InFrameWXMEdit::PrintTextPage(wxDC *dc, int pageNum)
 		return;
 
 	// draw a line between LineNumberArea and Text
+	// 在行號區與文字之間畫一條線
 	dc->SetPen(*wxThePenList->FindOrCreatePen(*wxBLACK, 1, wxPENSTYLE_SOLID));
 	int x1 = m_PrintRect.x + CachedLineNumberAreaWidth();
 	dc->DrawLine(x1, m_PrintRect.y, x1, m_PrintRect.y + (rowcount*m_RowHeight));
@@ -657,6 +678,7 @@ void InFrameWXMEdit::PrintHexPage(wxDC *dc, int pageNum)
 	for (int rowidx = 0; rowidx<rowcount; rowidx++, hexrowpos += 16)// for every hex-line
 	{
 		// paint offset
+		// 繪製位移
 		size_t hex = size_t(hexrowpos);
 		for (int i = 7; i >= 0; --i)
 		{
@@ -667,6 +689,7 @@ void InFrameWXMEdit::PrintHexPage(wxDC *dc, int pageNum)
 		lines << wxT(": ");
 
 		// paint Binary Data
+		// 繪製二進位資料
 		pos = hexrowpos;
 		GetLineByPos(lit, pos, rn);
 		pos = hexrowpos - pos;
@@ -699,6 +722,7 @@ void InFrameWXMEdit::PrintHexPage(wxDC *dc, int pageNum)
 		lines << wxT("| ");
 
 		// paint Text Data
+		// 繪製文字資料
 		ucqueue.clear();
 		wxFileOffset rowpos = m_HexRowIndex[rowidx];
 		if (rowpos>hexrowpos)
@@ -808,6 +832,7 @@ void InFrameWXMEdit::PaintLineNumberArea(const wxColor & bgcolor, wxDC * dc, con
 	GetSyntax()->SetAttributes(aeLineNumber);
 
 	// paint background
+	// 繪製背景
 	if (GetSyntax()->nw_BgColor != bgcolor)
 	{
 		dc->SetPen(*wxThePenList->FindOrCreatePen(GetSyntax()->nw_BgColor, 1, wxPENSTYLE_SOLID));
@@ -819,6 +844,7 @@ void InFrameWXMEdit::PaintLineNumberArea(const wxColor & bgcolor, wxDC * dc, con
 		return;
 
 	// fold marker
+	// 摺疊標記：方框內的減號（展開）或加號（已摺疊）
 	const int foldw = FoldMarginWidth();
 	if (foldw > 0 && (lineiter->m_Folded || lineiter->IsFoldHeader()))
 	{
@@ -872,6 +898,7 @@ void InFrameWXMEdit::TrimTrailingSpaces()
 		return;
 
 	// use Regular Expressions to trim all trailing spaces
+	// 使用正規表示式移除所有行尾空白
 	Searcher(false, true)->SetOption(true, false);
 	Searcher(false, true)->ReplaceAll(wxT("[ \t]+(\r|\n|$)"), wxT("$1"));
 }
@@ -898,6 +925,13 @@ void InFrameWXMEdit::InsertEnumeration()
 		InsertRegularText(seq);
 }
 
+/**
+ * Column mode only. Working from the last line up, spaces are inserted
+ * before the first char at or after the caret column, so that the chars
+ * of all lines start at the same column (one Undo step).
+ * 只用於欄模式。從最後一行往上處理，在插入點欄位處（或之後）的第一個字元前
+ * 插入空白，使所有行的這些字元從同一欄開始（一個復原步驟）。
+ */
 void InFrameWXMEdit::ColumnAlign()
 {
 	if (IsReadOnly() || GetEditMode() != emColumnMode)
@@ -1029,6 +1063,8 @@ bool InFrameWXMEdit::Reload()
 	return true;
 }
 
+/// Called when the window gets the focus: compare the file time with the one at load / save.
+/// 視窗取得焦點時呼叫：比較檔案時間與載入／存檔時的時間。
 bool InFrameWXMEdit::ReloadByModificationTime()
 {
 	if (m_Lines->m_Name.IsEmpty())
@@ -1058,9 +1094,12 @@ bool InFrameWXMEdit::ReloadByModificationTime()
 	}
 
 	// YES, reload it.
+	// 是，重新載入。
 	return Reload();
 }
 
+/// Ask before switching a large file from hex to text mode (it may take long).
+/// 將大型檔案從十六進位模式切換到文字模式前先詢問（可能需要較長時間）。
 bool InFrameWXMEdit::ManuallyCancelHexToText()
 {
 	long maxtextfilesize;
@@ -1087,6 +1126,7 @@ wxString InFrameWXMEdit::FormattedNumber(int64_t num)
 	return ICUStrToWx(us);
 }
 
+/// "1.23 MB" style sizes (3 significant digits, like Windows Explorer). "1.23 MB" 格式的大小（3 位有效數字，與 Windows 檔案總管相同）。
 std::wstring WindowsStyleFilesize(double size, const std::wstring& unit)
 {
 	if (size >= 100)

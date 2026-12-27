@@ -7,6 +7,11 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file diff_engine.cpp
+ * @brief Implementation of the diff engine (see diff_engine.h).
+ *        差異比對引擎的實作（參見 diff_engine.h）。
+ */
 #include "diff_engine.h"
 #include <wx/tokenzr.h>
 #include <unordered_map>
@@ -22,9 +27,21 @@ namespace diff
 namespace
 {
 
-// Myers' O(ND) difference algorithm with the linear space refinement
-// ("An O(ND) Difference Algorithm and Its Variations", 1986), as in
-// diff-match-patch's bisect
+/**
+ * @brief Myers' O(ND) difference algorithm with the linear space refinement
+ *        ("An O(ND) Difference Algorithm and Its Variations", 1986), in the
+ *        style of diff-match-patch's bisect.
+ *        Myers 的 O(ND) 差異演算法（線性空間改良版；"An O(ND) Difference
+ *        Algorithm and Its Variations"，1986），寫法參考 diff-match-patch 的 bisect。
+ *
+ * Diff() removes the common prefix and suffix, finds the middle snake with
+ * Bisect() and recurses on both halves. The total work is limited
+ * (maxwork); when it is exceeded the remaining ranges are marked as changed
+ * and @c complete becomes false, so the window never freezes.
+ * Diff() 先去掉共同的前綴與後綴，以 Bisect() 找出中間的 snake，再對前後
+ * 兩半遞迴處理。總運算量有上限（maxwork），超過時剩餘範圍直接標示為不同，
+ * 並將 @c complete 設為 false，因此視窗不會卡住。
+ */
 struct Differ
 {
 	const int* A;
@@ -38,12 +55,14 @@ struct Differ
 	Differ(const int* a, const int* b, std::vector<bool>& changedA, std::vector<bool>& changedB)
 		: A(a), B(b), ca(changedA), cb(changedB), work(0), maxwork(150000000LL), complete(true) {}
 
+	/// Mark both ranges as changed. 將兩個範圍都標示為不同。
 	void MarkAll(int a0, int a1, int b0, int b1)
 	{
 		for (int i = a0; i < a1; ++i) ca[i] = true;
 		for (int j = b0; j < b1; ++j) cb[j] = true;
 	}
 
+	/// Compare A[a0, a1) with B[b0, b1). 比較 A[a0, a1) 與 B[b0, b1)。
 	void Diff(int a0, int a1, int b0, int b1)
 	{
 		// common prefix and suffix
@@ -73,7 +92,18 @@ struct Differ
 		Diff(a0 + x, a1, b0 + y, b1);
 	}
 
-	// finds the middle snake; (x, y) is a split point relative to (a0, b0)
+	/**
+	 * @brief Find the middle snake by searching forward and backward at the
+	 *        same time; (sx, sy) is a split point relative to (a0, b0).
+	 *        同時從前往後與從後往前搜尋，找出中間的 snake；(sx, sy) 是相對於
+	 *        (a0, b0) 的分割點。
+	 *
+	 * v1[k] / v2[k] hold the furthest x reached on diagonal k forward /
+	 * backward. When the two paths overlap, the split point is found.
+	 * v1[k]／v2[k] 記錄正向／反向在對角線 k 上到達的最遠 x。兩條路徑重疊時，
+	 * 就找到了分割點。
+	 * @return false if the work limit was reached 達到運算量上限時傳回 false
+	 */
 	bool Bisect(int a0, int a1, int b0, int b1, int& sx, int& sy)
 	{
 		const int n = a1 - a0, m = b1 - b0;
@@ -163,6 +193,8 @@ struct Differ
 	}
 };
 
+/// Apply the comparison options to a line (remove white space, lower case).
+/// 依比較選項處理一行（去除空白、轉成小寫）。
 wxString Normalize(const wxString& s, const Options& opt)
 {
 	if (!opt.ignoreWhitespace && !opt.ignoreCase)
@@ -181,6 +213,8 @@ wxString Normalize(const wxString& s, const Options& opt)
 	return r;
 }
 
+/// Give every distinct (normalized) line an integer id, shared by A and B.
+/// 為每個不同的（正規化後的）行指定一個整數編號，A 與 B 共用編號。
 void HashLines(const std::vector<wxString>& a, const std::vector<wxString>& b, const Options& opt,
                std::vector<int>& ha, std::vector<int>& hb)
 {
@@ -193,6 +227,7 @@ void HashLines(const std::vector<wxString>& a, const std::vector<wxString>& b, c
 		hb[j] = ids.insert(std::make_pair(Normalize(b[j], opt).ToStdWstring(), (int)ids.size())).first->second;
 }
 
+/// Group consecutive changed lines into hunks. 將連續的差異行組成區段（hunk）。
 std::vector<Hunk> HunksFromFlags(const std::vector<bool>& ca, const std::vector<bool>& cb)
 {
 	std::vector<Hunk> hunks;
@@ -325,6 +360,8 @@ wxString UnifiedDiff(const std::vector<wxString>& a, bool eolA, const wxString& 
 {
 	// a last line without newline differs from the same text with a newline
 	// (as in GNU diff): mark it so it cannot be a context line
+	// 沒有換行字元的最後一行，與內容相同但有換行字元的行視為不同（與 GNU diff
+	// 相同）：在它後面加上私用區字元 U+E000，使它不會成為前後文行。
 	std::vector<Hunk> hunks;
 	if ((!eolA && !a.empty()) || (!eolB && !b.empty()))
 	{
@@ -347,6 +384,7 @@ wxString UnifiedDiff(const std::vector<wxString>& a, bool eolA, const wxString& 
 	while (h < hunks.size())
 	{
 		// group hunks closer than 2*context lines
+		// 相距不到 2*context 行的區段合併成一個 "@@" 區段
 		size_t e = h;
 		while (e + 1 < hunks.size() && hunks[e + 1].a0 - (hunks[e].a0 + hunks[e].an) <= 2 * context)
 			++e;
@@ -396,6 +434,8 @@ wxString UnifiedDiff(const std::vector<wxString>& a, bool eolA, const wxString& 
 namespace
 {
 
+/// File path of a "---"/"+++" line (without the date after a tab, without quotes).
+/// 取出 "---"／"+++" 行中的檔案路徑（去掉 Tab 之後的日期與引號）。
 wxString PatchPath(const wxString& line) // after "--- " / "+++ "
 {
 	wxString p = line;
@@ -408,6 +448,7 @@ wxString PatchPath(const wxString& line) // after "--- " / "+++ "
 	return p;
 }
 
+/// Parse "start,count" or "start" (count 1). 解析 "start,count" 或 "start"（count 為 1）。
 bool ParseRange(const wxString& s, int& start, int& count)
 {
 	// "12,5" or "12"
@@ -469,6 +510,7 @@ std::vector<PatchFile> ParsePatch(const wxString& text)
 					if (hl.StartsWith(wxT("\\")))
 					{
 						// "\ No newline at end of file": belongs to the line before
+						// 「\ No newline at end of file」：屬於前一行
 						if (!h.lines.empty())
 						{
 							wxUniChar t = h.lines.back()[0];
@@ -504,6 +546,8 @@ std::vector<PatchFile> ParsePatch(const wxString& text)
 namespace
 {
 
+/// Do the old lines of a hunk match @p lines at @p pos? @p loose ignores spaces at both ends.
+/// 區段的舊行是否與 @p lines 在 @p pos 處相符？@p loose 會忽略兩端的空白。
 bool MatchAt(const std::vector<wxString>& lines, size_t pos, const std::vector<wxString>& old, bool loose)
 {
 	if (pos + old.size() > lines.size())
@@ -532,6 +576,8 @@ bool MatchAt(const std::vector<wxString>& lines, size_t pos, const std::vector<w
 ApplyResult ApplyPatch(const PatchFile& pf, std::vector<wxString>& lines, bool& eolAtEnd)
 {
 	ApplyResult res;
+	// offset: lines added minus removed so far; minpos: hunks never overlap
+	// offset：目前為止新增減去刪除的行數；minpos：各區段不會重疊
 	int offset = 0;     // lines added - removed by the hunks before
 	size_t minpos = 0;  // a hunk is not applied before the end of the previous one
 
@@ -559,6 +605,8 @@ ApplyResult ApplyPatch(const PatchFile& pf, std::vector<wxString>& lines, bool& 
 		}
 		else
 		{
+			// pass 0: exact, pass 1: ignore spaces at the ends; search outward from the expected line
+			// 第 0 輪：完全相符；第 1 輪：忽略兩端空白；從預期的行往外搜尋
 			for (int pass = 0; pass < 2 && found < 0; ++pass)
 			{
 				bool loose = (pass == 1);
@@ -609,6 +657,7 @@ void PatchFragments(const PatchFile& pf, std::vector<wxString>& oldLines, std::v
 		const PatchHunk& h = pf.hunks[hi];
 		wxString sep = wxString::Format(wxT("@@ -%d,%d +%d,%d @@"), h.oldStart, h.oldCount, h.newStart, h.newCount);
 		// the separator is the same on both sides, so it is not a difference
+		// 分隔行在兩側相同，因此不會被視為差異
 		oldLines.push_back(sep);
 		newLines.push_back(sep);
 		separator.push_back(true);

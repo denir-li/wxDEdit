@@ -7,6 +7,14 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxm_lines.cpp
+ * @brief Implementation of the text buffer: file and memory storage,
+ *        decoding, line reformatting (word wrap, syntax state, folding),
+ *        loading and saving.
+ *        文字緩衝區的實作：檔案與記憶體儲存、解碼、行的重新排版
+ *        （自動換行、語法狀態、摺疊），以及載入與儲存。
+ */
 #include "wxm_lines.h"
 #include "../xm/cxx11.h"
 #include "../xm/encoding/encoding.h"
@@ -77,6 +85,8 @@ namespace wxm
 	}
 } // namespace wxm
 
+// Size of the MadMemData / MadFileData buffers (BUFFER_BITS = log2 of it).
+// MadMemData／MadFileData 緩衝區的大小（BUFFER_BITS 為其以 2 為底的對數）。
 const int BUFFER_SIZE = 1024 * 256;     // 256KB
 const int BUFFER_BITS = 18;
 const int BUFFER_MASK = BUFFER_SIZE - 1;
@@ -94,6 +104,8 @@ bool g_MB2WC_is_utf8=false;
 bool g_MB2WC_check_dir_filename=false;//check dir, filename separately
 
 // return 0: filename not found, 1:yes, -1:no
+/// On Linux, test whether a file name exists as UTF-8 (1) or in the libc locale (-1).
+/// 在 Linux 上測試檔名是以 UTF-8（1）還是以 libc 語系編碼（-1）存在。
 int MadFileNameIsUTF8(const wxString& filename)
 {
     g_WC2MB_2_utf8=false;
@@ -245,6 +257,7 @@ MadMemData::~MadMemData()
     m_Buffers.clear();
 }
 
+/// Byte at @p pos: buffer pos>>18, offset pos&0x3FFFF. 位於 @p pos 的位元組：緩衝區 pos>>18、位移 pos&0x3FFFF。
 wxByte MadMemData::Get(const wxFileOffset &pos)
 {
     wxASSERT((pos >= 0) && (pos < m_Size));
@@ -372,6 +385,7 @@ void MadMemData::Get(const wxFileOffset &pos, wxByte *buffer, size_t size)
     }
 }
 
+/// Append data; @return its position. 附加資料；傳回其位置。
 wxFileOffset MadMemData::Put(wxByte * buffer, size_t size)
 {
     wxASSERT(size > 0);
@@ -417,6 +431,8 @@ wxFileOffset MadMemData::Put(wxByte * buffer, size_t size)
 // MadFileData
 //===========================================================================
 
+/// Open the file and read its first 256 KB. A missing file gives size 0.
+/// 開啟檔案並讀入前 256 KB；檔案不存在時大小為 0。
 MadFileData::MadFileData(const wxString &name)
 {
     m_Name = name;
@@ -465,6 +481,8 @@ MadFileData::~MadFileData()
     if(m_Buffer2)       delete []m_Buffer2;
 }
 
+/// Read through the two caches; the older cache is replaced on a miss.
+/// 透過兩個快取讀取；未命中時取代較舊的快取。
 wxByte MadFileData::Get(const wxFileOffset &pos)
 {
     wxASSERT((pos >= 0) && (pos < m_Size));
@@ -568,6 +586,8 @@ void MadFileData::Get(const wxFileOffset &pos, wxByte * buffer, size_t size)
     m_File.Read(buffer, size);
 }
 
+/// Write at m_SavePos (used while saving) and invalidate the caches.
+/// 在 m_SavePos 寫入（儲存時使用），並使快取失效。
 wxFileOffset MadFileData::Put(wxByte *buffer, size_t size)
 {
     wxFileOffset pos=m_SavePos;
@@ -606,6 +626,7 @@ bool MadFileData::OpenFile()
     return true;
 }
 
+/// Rename the file and reopen it. 重新命名檔案並重新開啟。
 bool MadFileData::Rename(const wxString &name)
 {
     //wxASSERT(handle_ != INVALID_HANDLE_VALUE);
@@ -661,6 +682,7 @@ void MadLine::Empty(void)
     m_BracePairIndices.clear();
 }
 
+/// Check the last code unit of the line in the given encoding. 以指定編碼檢查該行最後一個字元。
 ucs4_t MadLine::LastUCharIsNewLine(xm::Encoding *encoding)
 {
     if(m_Size == 0)
@@ -741,6 +763,7 @@ MadLines::~MadLines(void)
 }
 
 
+/// Remove all lines but one empty line. 移除所有行，只留下一個空行。
 void MadLines::Empty(bool freeAll)
 {
     m_Size = 0;
@@ -808,6 +831,7 @@ void MadLines::SetEncoding(xm::Encoding *encoding)
     m_Encoding=encoding;
 }
 
+/// Fill the NextUChar buffer from the current line's blocks. 從目前行的區塊填滿 NextUChar 緩衝區。
 void MadLines::LoadNewBuffer()
 {
     if(m_NextUChar_BufferSize!=0) // move rest data to begin of buffer
@@ -866,6 +890,8 @@ void MadLines::InitNextUChar(const MadLineIterator &iter, const wxFileOffset pos
 
 }
 
+/// Called by the decoder for each decoded char: push it with its byte length.
+/// 解碼器每解出一個字元就呼叫一次：將它連同位元組長度放入佇列。
 void MadLines::MoveUChar32Bytes(xm::UCQueue &ucqueue, ucs4_t uc, size_t len)
 {
     ucqueue.push_back(xm::CharUnit(uc, (int)len));
@@ -904,6 +930,12 @@ bool MadLines::NextUCharIs0x0A(void)
     return m_Encoding->IsUChar32_LineFeed(buf, size_t(rest));
 }
 
+/**
+ * @brief Decode the char before @p linepos (may move to the previous line).
+ *        Slow for multi-byte encodings: it decodes from the line start.
+ *        解碼 @p linepos 前面的字元（可能移到上一行）。
+ *        對多位元組編碼而言較慢，因為要從行首開始解碼。
+ */
 xm::CharUnit MadLines::PreviousUChar(/*IN_OUT*/MadLineIterator &lit, /*IN_OUT*/wxFileOffset &linepos)
 {
     wxASSERT(linepos>=0);
@@ -956,6 +988,7 @@ xm::CharUnit MadLines::PreviousUChar(/*IN_OUT*/MadLineIterator &lit, /*IN_OUT*/w
 }
 
 
+/// Like MadSyntax::FindStringCase, used while reformatting. 與 MadSyntax::FindStringCase 相同，供重新排版時使用。
 int MadLines::FindStringCase(wxm::ExtUCQueue &ucqueue, MadStringIterator begin,
                             const MadStringIterator &end, size_t &len)
 // 0: none, 1: first, 2:...
@@ -1094,6 +1127,18 @@ int MadLines::FindStringNoCase(wxm::ExtUCQueue &ucqueue, MadStringIterator begin
     return 0;
 }
 
+/**
+ * @brief Syntax state machine used by Reformat(), one char at a time.
+ *        Reformat() 使用的語法狀態機，每次處理一個字元。
+ *
+ * It mirrors MadSyntax::NextWord(): braces, escape char, string / block
+ * comment / range end, directive, block comment / line comment / string /
+ * range start. The result is the state at the end of the line, which is
+ * the start state of the next line.
+ * 其邏輯與 MadSyntax::NextWord() 對應：括號、跳脫字元、字串／區塊註解／
+ * 範圍結束、前置處理指令、區塊註解／行註解／字串／範圍開始。
+ * 結果為該行結尾的狀態，也就是下一行的起始狀態。
+ */
 void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::CharUnit& cu, ucs4_t prevuc, ucs4_t& lastuc, int& notSpaceCount, size_t& eatUCharCount, int& index, size_t& length, size_t bracepos, int*& bracexpos, int& bracexpos_count, MadLineState& state, MadStringIterator& sit, MadStringIterator& sitend, bool BeginOfLine, MadSyntaxRange*& srange)
 {
     ucs4_t uc = cu.ucs4();
@@ -1335,6 +1380,8 @@ void MadLines::DoCheckState(MadLineIterator iter, wxm::ExtUCQueue& ucqueue, xm::
 namespace wxm
 {
 
+/// When a row is wrapped, brace x positions are made relative to the new row.
+/// 一列被自動換行時，把括號的 x 位置改為相對於新的一列。
 struct BraceXPosAdjustor
 {
 	virtual void OnWordwrap(const MadRowIndex& rowidx) = 0;
@@ -1398,6 +1445,8 @@ void BraceXPosAdjustor4RecountLineWidth::OnWordwrap(const MadRowIndex& rowidx)
 	} while (++it != m_bracexpos_thisrow.end());
 }
 
+/// Bytes and width after the last break point (they move to the next row).
+/// 上一個可斷行處之後的位元組數與寬度（換行時會移到下一列）。
 struct NoWrapData
 {
 	size_t nbytes;
@@ -1408,6 +1457,8 @@ struct NoWrapData
 
 } // namespace wxm
 
+/// Close the current row and start a new one (see the declaration).
+/// 結束目前的列並開始新的一列（說明見宣告處）。
 void MadLines::DoWordWrap(MadLineIterator iter, wxm::BraceXPosAdjustor& brxpos_adj, bool text_canmove, bool canbreak, MadRowIndex& rowidx, size_t& rowlen, size_t& rowidx_idx, wxm::NoWrapData& nowrap)
 {
     bool move_text_to_next_line = (text_canmove && !canbreak);
@@ -1457,6 +1508,8 @@ void MadLines::NoWrapAccumulate(wxm::NoWrapData& nowrap, int ucwidth, size_t ucl
     nowrap.width += ucwidth;
 }
 
+/// Decode the whole line (up to the max line length) as UTF-16; the decoding position is kept.
+/// 將整行（最多到行長上限）解碼成 UTF-16；不會改變目前的解碼位置。
 UnicodeString MadLines::DumpUTF16String(MadLineIterator iter)
 {
     wxFileOffset pos_bak = m_NextUChar_Pos;
@@ -1479,6 +1532,21 @@ UnicodeString MadLines::DumpUTF16String(MadLineIterator iter)
     return ustr;
 }
 
+/**
+ * Steps 步驟:
+ *  1. Skip a BOM on the first line. 略過第一行的 BOM。
+ *  2. Decode every char: measure its width, update the syntax state
+ *     (DoCheckState), and start a new row when the wrap width is reached
+ *     (by char, or at ICU line break positions when wrapping by words).
+ *     解碼每個字元：計算寬度、更新語法狀態（DoCheckState），到達換行寬度時
+ *     開始新的一列（以字元為單位，或以字為單位時依 ICU 斷行位置）。
+ *  3. A line longer than the max line length is split into several lines.
+ *     超過行長上限的行會被切成多行。
+ *  4. Compute the fold values (ComputeFold / FoldIndentOf).
+ *     計算摺疊值（ComputeFold／FoldIndentOf）。
+ * A hidden (folded) line is counted as visible while working and hidden again at the end.
+ * 被摺疊隱藏的行在處理期間暫時視為可見，結束時再重新隱藏。
+ */
 MadLineState MadLines::Reformat(MadLineIterator iter)
 {
     ReformatCount = 1;
@@ -1906,6 +1974,12 @@ size_t MadLines::Reformat(MadLineIterator first, MadLineIterator last)
     return count;
 }
 
+/**
+ * @brief FoldIndent=Yes: indentation width of a line in columns.
+ *        FoldIndent=Yes 時：計算一行的縮排寬度（以欄為單位）。
+ * @return -1 for blank and comment lines, -2 inside a block comment or string
+ *         空白行與註解行傳回 -1，在區塊註解或字串中傳回 -2
+ */
 int MadLines::FoldIndentOf(const UnicodeString &ustr, const MadLineState &state)
 {
     if(state.CommentId != 0 || state.StringId != 0)
@@ -2001,6 +2075,8 @@ void MadLines::ComputeIndentFolds()
         Adder::Add(carrier, -int(headers.size()));
 }
 
+/// Recompute the display rows of all lines without changing the syntax state.
+/// 重新計算所有行的顯示列，但不改變語法狀態。
 void MadLines::RecountLineWidth(void)
 {
     MadLineIterator iter = m_LineList.begin();
@@ -2178,6 +2254,8 @@ void MadLines::RecountLineWidth(void)
 
 }
 
+/// Join two lines by appending the blocks of @p lit2 to @p lit1 (adjacent blocks are merged).
+/// 將 @p lit2 的區塊附加到 @p lit1 以合併兩行（相鄰的區塊會合併成一塊）。
 void MadLines::Append(const MadLineIterator &lit1, const MadLineIterator &lit2)
 {
     if(lit2->m_Size == 0)                    // is a empty line
@@ -2202,6 +2280,8 @@ void MadLines::Append(const MadLineIterator &lit1, const MadLineIterator &lit2)
 
 //===========================================================================
 
+/// Choose a syntax by extension, then first line, then file name, else Plain Text.
+/// 依序以副檔名、第一行、檔名選擇語法，都不符合時使用純文字。
 MadSyntax* GetFileSyntax(const wxString& filename, const wxByte* buf, int sz)
 {
     wxFileName fn(filename);
@@ -2227,6 +2307,7 @@ void MadLines::InitFileSyntax()
     m_MadEdit->m_Syntax = m_Syntax;
 }
 
+/// See the declaration. 說明見宣告處。
 bool MadLines::LoadFromFile(const wxString& filename, const std::wstring& encoding, bool hexmode)
 {
     MadFileData *fd = new MadFileData(filename);
@@ -2468,6 +2549,8 @@ void MadLines::SetFileEncoding(const std::wstring& encoding, const std::wstring&
 
 //===========================================================================
 
+/// Cut a file to @p size bytes (the file is created if it doesn't exist).
+/// 將檔案截斷為 @p size 個位元組（檔案不存在時會建立）。
 bool TruncateFile(const wxString &filename, wxFileOffset size)
 {
 #ifdef __WXMSW__
@@ -2569,6 +2652,7 @@ bool TruncateFile(const wxString &filename, wxFileOffset size)
 #endif
 }
 
+/// Copy one block to @p data in 256 KB chunks. 以 256 KB 為單位把一個區塊複製到 @p data。
 void MadLines::WriteBlockToData(MadOutData *data, const xm::BlockIterator &bit)
 {
     wxASSERT(data!=nullptr);
@@ -2643,6 +2727,16 @@ void MadLines::WriteToFile(wxFile &file, MadFileData *oldfd, MadFileData *newfd)
     }
 }
 
+/**
+ * Walk the blocks in file order. A block already at its final position in
+ * the file needs no writing. Otherwise the data of the file between the
+ * write position and the block's source may be overwritten before it is
+ * read, so it must fit into a temporary file; the largest such amount is
+ * returned. The caller checks that the temp directory has this much space.
+ * 依檔案順序走訪各區塊。已經位於檔案最終位置的區塊不需寫入；否則，寫入位置
+ * 與區塊來源之間的檔案資料可能在被讀取之前就被覆寫，因此必須先放進暫存檔。
+ * 傳回所需的最大量，由呼叫端檢查暫存目錄是否有足夠空間。
+ */
 wxFileOffset MadLines::GetMaxTempSize(const wxString &filename)
 {
     if(m_FileData==nullptr || filename!=m_Name || m_Size==0)
@@ -2823,6 +2917,15 @@ void MadLines::DetectSyntax(const wxString &filename)
         m_MadEdit->SetSyntax(tmp_Syntax->GetTitle());
 }
 
+/**
+ * Three cases 三種情況:
+ *  - new file: write all lines 新檔案：寫入所有行;
+ *  - another file: write all lines to it, then use it as the file data
+ *    另一個檔案：寫入所有行後，改用它作為檔案資料;
+ *  - the same file: write the changed blocks back in place, using a temp
+ *    file for data that would be overwritten, then truncate
+ *    同一個檔案：原地寫回有變動的區塊，會被覆寫的資料先移到暫存檔，最後截斷檔案。
+ */
 bool MadLines::SaveToFile(const wxString& filename, const wxString& tempdir)
 {
     if (!m_manual)
@@ -3204,6 +3307,7 @@ MadLineList::MadLineList()
 
 // Toggle bookmark from given position.
 // If there is a bookmark on the given position, remove it. If there is not, add it.
+/// (The bookmark list is kept sorted by line order.) （書籤清單依行的順序排序。）
 void MadLineList::ToggleBookmark(MadLineIterator position)
 {
     if ( m_BookmarkList.empty() )

@@ -26,6 +26,11 @@
     #include <wx/dcmemory.h>
 #endif //WX_PRECOMP
 
+/**
+ * @file caret_new.cpp
+ * @brief Implementation of the generic caret (see caret_new.h).
+ *        通用插入點的實作（參見 caret_new.h）。
+ */
 #include "caret_new.h"
 
 // ----------------------------------------------------------------------------
@@ -50,6 +55,7 @@ void wxCaretTimerNew::Notify()
     m_caret->OnTimer();
 }
 
+/// Toggle the visible state when the window has the focus. 視窗有焦點時，切換插入點的顯示狀態。
 void wxCaretNew::OnTimer()
 {
     // don't blink the caret when we don't have the focus
@@ -106,6 +112,7 @@ void wxCaretNew::DoHide()
     }
 }
 
+/// Move the caret: erase it at the old position and draw it at the new one. 移動插入點：在舊位置擦除，在新位置重畫。
 void wxCaretNew::DoMove()
 {
     if ( IsVisible() )
@@ -145,6 +152,7 @@ void wxCaretNew::DoSize()
 // handling the focus
 // ----------------------------------------------------------------------------
 
+/// Start blinking when the window gets the focus. 視窗取得焦點時開始閃爍。
 void wxCaretNew::OnSetFocus()
 {
     m_hasFocus = true;
@@ -153,6 +161,7 @@ void wxCaretNew::OnSetFocus()
         Refresh();
 }
 
+/// Losing the focus: the caret is no longer drawn (DoDraw() checks m_hasFocus). 失去焦點：不再繪製插入點（DoDraw() 會檢查 m_hasFocus）。
 void wxCaretNew::OnKillFocus()
 {
     m_hasFocus = false;
@@ -226,6 +235,7 @@ void wxCaretNew::Refresh()
 
 #include "wxmedit.h"
 
+/// Draw the caret by inverting its rectangle (FIXINVERT selects how). 以反相其矩形的方式繪製插入點（由 FIXINVERT 選擇實作方式）。
 void wxCaretNew::DoDraw(wxDC *dc)
 {
 

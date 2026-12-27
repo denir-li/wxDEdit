@@ -7,6 +7,19 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxm_compare_frame.cpp
+ * @brief The compare window: DiffView draws the two texts, the gutter with
+ *        merge buttons and the overview; CompareFrame holds the documents,
+ *        computes the differences and handles merging, saving and patches.
+ *        比較視窗：DiffView 負責繪製兩側文字、含合併按鈕的中間欄與總覽列；
+ *        CompareFrame 保存兩份文件、計算差異，並處理合併、存檔與 patch。
+ *
+ * The texts are copied from the editors when the window opens (or on
+ * Refresh); merges change only these copies until a side is saved.
+ * 開啟視窗（或按重新整理）時，會從編輯器複製文字；在存檔之前，合併只會
+ * 修改這些複本。
+ */
 #include "wxm_compare_frame.h"
 #include "../wxm/diff_engine.h"
 #include "../wxmedit_frame.h"
@@ -52,6 +65,7 @@ bool IsEditorOpen(MadEdit* edit)
 namespace
 {
 
+/// File name of a document, or its tab title if it was never saved. 文件的檔名；若從未存檔則使用分頁標題。
 wxString EditorTitle(MadEdit* edit)
 {
 	wxString fn = edit->GetFileName();
@@ -61,9 +75,13 @@ wxString EditorTitle(MadEdit* edit)
 	return (id >= 0)? g_MainFrame->m_Notebook->GetPageText(id): wxString(wxT("?"));
 }
 
+/// A BOM is kept aside, so it is never shown as a difference. BOM 另外保存，因此不會被顯示為差異。
 const wxUniChar BOM(0xFEFF);
 
-// --- one side of the comparison --------------------------------------------
+/**
+ * @brief One side of the comparison: its lines, newline, final newline and BOM.
+ *        比較的其中一側：各行內容、換行字元、結尾是否有換行字元，以及 BOM。
+ */
 struct DiffSide
 {
 	MadEdit* edit;            // the document, or nullptr (patch result, fragments)
@@ -101,8 +119,11 @@ struct DiffSide
 	}
 };
 
+/// Row::hunk value of rows outside the differences. 差異範圍以外的列，其 Row::hunk 值。
 enum { ROW_EQUAL = -1 };
 
+/// A display row: the line shown on each side (-1 = an empty filler row).
+/// 一個顯示列：兩側各自顯示的行（-1 表示空白的填補列）。
 struct Row
 {
 	int l, r;   // line indexes, -1 = filler
@@ -112,7 +133,14 @@ struct Row
 
 class CompareFrame;
 
-// --- the drawing area ------------------------------------------------------
+/**
+ * @brief The drawing area: left text | gutter | right text | overview.
+ *        繪製區域：左側文字 | 中間欄 | 右側文字 | 總覽列。
+ *
+ * It scrolls by rows vertically and by characters horizontally; both text
+ * panes scroll together.
+ * 垂直方向以列為單位捲動，水平方向以字元為單位捲動；兩側文字窗格同步捲動。
+ */
 class DiffView : public wxScrolledCanvas
 {
 public:
@@ -129,12 +157,19 @@ private:
 	void OnMotion(wxMouseEvent& evt);
 	void OnKeyDown(wxKeyEvent& evt);
 
+	/// Compute the x positions of the parts (line number width, pane width, ...).
+	/// 計算各部分的 x 位置（行號寬度、窗格寬度等）。
 	void Layout(int& lnw, int& panew, int& gutterx, int& rightx, int& mapx) const;
 public:
+	/// Width of a text in character cells (tabs expanded, wide chars count 2).
+	/// 文字以字元格計算的寬度（展開 Tab，全形字元算 2 格）。
 	int TextWidthChars(const wxString& s) const;
 private:
+	/// Draw one line; characters marked in @p changed get the inline background.
+	/// 繪製一行；@p changed 中標記的字元使用行內差異背景色。
 	void DrawLine(wxDC& dc, int x, int y, const wxRect& clip, const wxString& s,
 	              const std::vector<bool>* changed, const wxColour& fg, const wxColour& inlineBg);
+	/// Is (mx, my) on a merge button? Gives the hunk and the direction. (mx, my) 是否在合併按鈕上？並傳回區段與方向。
 	bool HitButton(int mx, int my, int& hunk, bool& toRight) const;
 
 	CompareFrame* m_Frame;
@@ -151,6 +186,11 @@ enum
 	ID_UNDO_MERGE, ID_SAVE_LEFT, ID_SAVE_RIGHT, ID_EXPORT, ID_FILECHOICE
 };
 
+/**
+ * @brief The compare window. In patch mode the left side is the original
+ *        file and the right side the patched text (not editable).
+ *        比較視窗。在 patch 模式下，左側為原始檔案，右側為套用 patch 後的文字（不可編輯）。
+ */
 class CompareFrame : public wxFrame
 {
 	friend class DiffView;
@@ -160,18 +200,26 @@ public:
 	// view a patch
 	CompareFrame(wxWindow* parent, const std::vector<PatchFile>& files, const wxString& patchPath);
 
+	/// Compute the differences again and rebuild the display rows. 重新計算差異並重建顯示列。
 	void Recompare();
+	/// Copy difference @p hunk to the other side (an undo state is saved first).
+	/// 將差異 @p hunk 複製到另一側（會先保存一個復原狀態）。
 	void Merge(int hunk, bool toRight);
+	/// Go to the next (+1) or previous (-1) difference. 移到下一個（+1）或上一個（-1）差異。
 	void GoHunk(int dir);
 
 private:
 	void Create(wxWindow* parent, const wxString& title, bool patchMode);
+	/// Patch mode: show file @p idx of the patch. patch 模式：顯示 patch 中的第 @p idx 個檔案。
 	void LoadPatchFile(int idx);
 	void UpdateTitles();
 	void UpdateStatus();
 	void UpdateColors();
+	/// Put the merged text into the document (one Undo step) and save it. 將合併後的文字放回文件（一個復原步驟）並存檔。
 	bool SaveSide(int s);
+	/// Ask whether to save merged sides; false if the user cancels. 詢問是否儲存已合併的一側；使用者取消時傳回 false。
 	bool AskSaveChanges();
+	/// Changed characters of a row of a hunk (cached in m_Inline). 某區段中一列的差異字元（快取於 m_Inline）。
 	const std::vector<bool>* InlineChanges(int row, bool right);
 
 	void OnPrev(wxCommandEvent&) { GoHunk(-1); }
@@ -189,14 +237,18 @@ private:
 	DiffSide m_Side[2];
 	Options m_Opt;
 	std::vector<Hunk> m_Hunks;
+	/// First display row of every hunk. 每個區段的第一個顯示列。
 	std::vector<int> m_HunkRow;
 	std::vector<Row> m_Rows;
+	/// False if the diff was cut short (very large files). 差異比對被提前中止時為 false（檔案非常大時）。
 	bool m_Complete;
 	int m_Current;          // current hunk (navigation), -1 = none
 	int m_MaxChars;         // longest line in chars (tabs expanded)
 
+	/// Cache of inline (character) differences by row. 依列快取的行內（字元）差異。
 	std::map<int, std::pair<std::vector<bool>, std::vector<bool> > > m_Inline;
 
+	/// Merge undo: the lines of both sides before a merge. 合併的復原：合併前兩側的各行內容。
 	struct UndoState { std::vector<wxString> l, r; bool dl, dr; };
 	std::vector<UndoState> m_Undo;
 
@@ -251,6 +303,7 @@ BEGIN_EVENT_TABLE(CompareFrame, wxFrame)
 	EVT_CLOSE(CompareFrame::OnClose)
 END_EVENT_TABLE()
 
+/// Blend two colors. 混合兩種顏色。
 wxColour Mix(const wxColour& a, const wxColour& b, double t) // t = weight of b
 {
 	return wxColour((unsigned char)(a.Red() * (1 - t) + b.Red() * t),
@@ -258,6 +311,7 @@ wxColour Mix(const wxColour& a, const wxColour& b, double t) // t = weight of b
 	                (unsigned char)(a.Blue() * (1 - t) + b.Blue() * t));
 }
 
+/// East Asian wide characters take two cells. 東亞全形字元佔兩格。
 bool IsWide(wxUniChar c)
 {
 	unsigned int u = c.GetValue();
@@ -276,6 +330,7 @@ DiffView::DiffView(CompareFrame* frame, wxWindow* parent)
 	SetBackgroundStyle(wxBG_STYLE_PAINT);
 
 	// the font of the editor
+	// 使用編輯器的字型
 	wxString name;
 	int size = 10;
 	MadEdit* e = g_active_wxmedit;
@@ -330,6 +385,7 @@ void DiffView::UpdateLayout()
 	int lnw, panew, gx, rx, mx;
 	Layout(lnw, panew, gx, rx, mx);
 	// horizontal scrolling: only the overflow of the text panes
+	// 水平捲動範圍：只有超出文字窗格的部分
 	int textw = (m_Frame->m_MaxChars + 2) * m_CharW;
 	int virtw = GetClientSize().GetWidth() + std::max(0, textw - panew);
 	SetVirtualSize(virtw, (int)m_Frame->m_Rows.size() * m_RowH + m_RowH);
@@ -350,10 +406,12 @@ void DiffView::OnSize(wxSizeEvent& evt)
 	evt.Skip();
 }
 
+/// See the declaration. 說明見宣告處。
 void DiffView::DrawLine(wxDC& dc, int x, int y, const wxRect& clip, const wxString& s,
                         const std::vector<bool>* changed, const wxColour& fg, const wxColour& inlineBg)
 {
 	// segments of equal "changed" state, tabs expanded
+	// 依「是否不同」切成數段繪製，並展開 Tab
 	wxString seg;
 	bool segChanged = false;
 	int col = 0;
@@ -405,6 +463,8 @@ void DiffView::DrawLine(wxDC& dc, int x, int y, const wxRect& clip, const wxStri
 	flush();
 }
 
+/// Paint the visible rows of both sides, the gutter bands and buttons, and the overview.
+/// 繪製兩側可見的各列、中間欄的連接帶與按鈕，以及總覽列。
 void DiffView::OnPaint(wxPaintEvent&)
 {
 	wxAutoBufferedPaintDC dc(this);
@@ -479,6 +539,7 @@ void DiffView::OnPaint(wxPaintEvent&)
 	dc.DrawLine(rx + lnw - 1, 0, rx + lnw - 1, cs.GetHeight());
 
 	// gutter: bands joining the hunks, merge buttons
+	// 中間欄：連接兩側區段的色帶，以及合併按鈕
 	dc.SetBrush(wxBrush(Mix(f->m_Bg, f->m_Sep, 0.25)));
 	dc.SetPen(*wxTRANSPARENT_PEN);
 	dc.DrawRectangle(gx, 0, rx - gx, cs.GetHeight());
@@ -493,6 +554,7 @@ void DiffView::OnPaint(wxPaintEvent&)
 		const int y1 = y0 + rows * m_RowH;
 		wxColour c = (hk.an == 0)? f->m_Ins: (hk.bn == 0)? f->m_Del: f->m_Chg;
 		// the band narrows to the side that has no lines
+		// 沒有內容的一側，色帶收窄成一條線
 		const int ly1 = y0 + std::max(1, hk.an) * m_RowH, ry1 = y0 + std::max(1, hk.bn) * m_RowH;
 		wxPoint pts[4] = { wxPoint(gx, y0), wxPoint(rx, y0),
 		                   wxPoint(rx, hk.bn? ry1: y0 + 3), wxPoint(gx, hk.an? ly1: y0 + 3) };
@@ -502,6 +564,7 @@ void DiffView::OnPaint(wxPaintEvent&)
 		(void)y1;
 
 		// buttons: copy to the right / to the left
+		// 按鈕：複製到右側／複製到左側
 		const int by = y0 + 2, bh = m_RowH - 4, bw = 20;
 		if (f->m_Side[1].editable)
 		{
@@ -540,6 +603,7 @@ void DiffView::OnPaint(wxPaintEvent&)
 	}
 
 	// overview of all the differences
+	// 所有差異的總覽
 	dc.SetBrush(wxBrush(Mix(f->m_Bg, f->m_Sep, 0.4)));
 	dc.SetPen(*wxTRANSPARENT_PEN);
 	dc.DrawRectangle(mx, 0, cs.GetWidth() - mx, cs.GetHeight());
@@ -587,6 +651,7 @@ bool DiffView::HitButton(int mx, int my, int& hunk, bool& toRight) const
 	return false;
 }
 
+/// Click: merge button, or jump in the overview. 點擊：合併按鈕，或在總覽列中跳到該處。
 void DiffView::OnLeftDown(wxMouseEvent& evt)
 {
 	SetFocus();
@@ -595,6 +660,7 @@ void DiffView::OnLeftDown(wxMouseEvent& evt)
 	if (evt.GetX() >= mapx)
 	{
 		// click in the overview: show that place
+		// 點擊總覽列：捲動到該位置
 		const int nrows = (int)m_Frame->m_Rows.size();
 		int row = (int)((double)evt.GetY() / std::max(1, GetClientSize().GetHeight()) * nrows);
 		ScrollToRow(row - VisibleRows() / 2);
@@ -623,6 +689,8 @@ void DiffView::OnMotion(wxMouseEvent& evt)
 	evt.Skip();
 }
 
+/// Keyboard scrolling: arrows, Page Up/Down, Home, End; other keys go to the frame (menu accelerators).
+/// 鍵盤捲動：方向鍵、Page Up/Down、Home、End；其他按鍵交給視窗處理（選單快速鍵）。
 void DiffView::OnKeyDown(wxKeyEvent& evt)
 {
 	int x, y;
@@ -645,6 +713,7 @@ void DiffView::OnKeyDown(wxKeyEvent& evt)
 // ===========================================================================
 // CompareFrame
 
+/// Compare two open documents. 比較兩份已開啟的文件。
 CompareFrame::CompareFrame(wxWindow* parent, MadEdit* left, MadEdit* right)
 	: m_Complete(true), m_Current(-1), m_MaxChars(0), m_PatchMode(false), m_PatchIndex(0)
 {
@@ -656,6 +725,7 @@ CompareFrame::CompareFrame(wxWindow* parent, MadEdit* left, MadEdit* right)
 	GoHunk(+1);
 }
 
+/// View a patch: one file at a time, chosen in a list. 檢視 patch：一次一個檔案，從清單中選擇。
 CompareFrame::CompareFrame(wxWindow* parent, const std::vector<PatchFile>& files, const wxString& patchPath)
 	: m_Complete(true), m_Current(-1), m_MaxChars(0), m_PatchMode(true), m_PatchFiles(files),
 	  m_PatchPath(patchPath), m_PatchIndex(0)
@@ -664,6 +734,7 @@ CompareFrame::CompareFrame(wxWindow* parent, const std::vector<PatchFile>& files
 	LoadPatchFile(0);
 }
 
+/// Build the toolbar row, the titles, the view and the status line. 建立工具列、標題、檢視區與狀態列。
 void CompareFrame::Create(wxWindow* parent, const wxString& title, bool patchMode)
 {
 	wxFrame::Create(parent, wxID_ANY, title, wxDefaultPosition, wxSize(1100, 700),
@@ -730,6 +801,7 @@ void CompareFrame::Create(wxWindow* parent, const wxString& title, bool patchMod
 void CompareFrame::UpdateColors()
 {
 	// the colors of the editor (follows the color scheme, e.g. Dark)
+	// 使用編輯器的顏色（跟隨配色方案，例如 Dark）
 	MadEdit* e = g_active_wxmedit;
 	if (m_Side[0].edit != nullptr && IsEditorOpen(m_Side[0].edit))
 		e = m_Side[0].edit;
@@ -776,6 +848,8 @@ void CompareFrame::LoadPatchFile(int idx)
 
 	// find the original file: next to the patch, or in the folder of the
 	// current document; the a/ b/ prefixes and leading folders are dropped
+	// 尋找原始檔案：在 patch 所在目錄，或目前文件所在目錄；會去掉 a/ b/ 前綴
+	// 以及前面的目錄層級後再找
 	wxString target;
 	if (!pf.IsNewFile())
 	{
@@ -872,6 +946,11 @@ void CompareFrame::UpdateStatus()
 	m_Status->SetLabel(s);
 }
 
+/**
+ * Rows: equal lines are paired; a hunk takes max(an, bn) rows and the
+ * shorter side gets filler rows (-1).
+ * 顯示列：相同的行兩兩配對；每個區段佔 max(an, bn) 列，較短的一側以填補列（-1）補齊。
+ */
 void CompareFrame::Recompare()
 {
 	wxBusyCursor busy;
@@ -925,6 +1004,7 @@ const std::vector<bool>* CompareFrame::InlineChanges(int row, bool right)
 		std::pair<std::vector<bool>, std::vector<bool> > p;
 		DiffChars(m_Side[0].lines[r.l], m_Side[1].lines[r.r], p.first, p.second);
 		// a line that changed completely: no inline highlight (the line color says it)
+		// 整行都不同時不標示行內差異（整行的顏色已足以表示）
 		bool alla = std::find(p.first.begin(), p.first.end(), false) == p.first.end();
 		bool allb = std::find(p.second.begin(), p.second.end(), false) == p.second.end();
 		if (alla && allb) { p.first.clear(); p.second.clear(); }
@@ -958,6 +1038,7 @@ void CompareFrame::Merge(int hunk, bool toRight)
 	const int row = m_HunkRow[hunk];
 	Recompare();
 	// the next difference after this one
+	// 移到此處之後的下一個差異
 	m_Current = -1;
 	for (size_t h = 0; h < m_HunkRow.size(); ++h)
 		if (m_HunkRow[h] >= row) { m_Current = (int)h; break; }
@@ -977,6 +1058,7 @@ void CompareFrame::GoHunk(int dir)
 	if (cur < 0)
 	{
 		// from the visible area: the first difference below its top (or the last one above)
+		// 從可見區域開始：取頂端以下的第一個差異（往上時取上方的最後一個）
 		const int top = m_View->TopRow();
 		cur = (int)m_Hunks.size() - 1;
 		for (size_t h = 0; h < m_HunkRow.size(); ++h)
@@ -1004,6 +1086,7 @@ void CompareFrame::OnOption(wxCommandEvent&)
 void CompareFrame::OnRefresh(wxCommandEvent&)
 {
 	// reload both documents (they may have been edited meanwhile)
+	// 重新載入兩份文件（這段期間它們可能已被編輯）
 	if ((m_Side[0].dirty || m_Side[1].dirty) &&
 	    wxMessageBox(_("Discard the merges that are not saved?"), _("Compare Again"), wxYES_NO | wxICON_QUESTION, this) != wxYES)
 		return;
@@ -1015,6 +1098,7 @@ void CompareFrame::OnRefresh(wxCommandEvent&)
 	Recompare();
 }
 
+/// Undo the last merge. 復原上一次合併。
 void CompareFrame::OnUndoMerge(wxCommandEvent&)
 {
 	if (m_Undo.empty())
@@ -1037,6 +1121,7 @@ bool CompareFrame::SaveSide(int s)
 		return false;
 	}
 	// into the document (one Undo step there), then the file
+	// 先放回文件（在文件中為一個復原步驟），再存成檔案
 	side.edit->SetText(side.GetText());
 	int id = g_MainFrame->m_Notebook->GetPageIndex((InFrameWXMEdit*)side.edit);
 	wxString title = (id >= 0)? g_MainFrame->m_Notebook->GetPageText(id): side.title;
@@ -1064,10 +1149,12 @@ bool CompareFrame::AskSaveChanges()
 	return true;
 }
 
+/// Save the differences as a unified diff (.patch). 將差異儲存成 unified diff（.patch）。
 void CompareFrame::OnExport(wxCommandEvent&)
 {
 	wxString la = m_Side[0].title, lb = m_Side[1].title;
 	// git style names when the two files have the same name
+	// 兩個檔名相同時，使用 git 風格的 a/ b/ 名稱
 	if (wxFileName(la).GetFullName() == wxFileName(lb).GetFullName() && la != lb)
 	{
 		la = wxT("a/") + wxFileName(la).GetFullName();
@@ -1121,6 +1208,7 @@ void CompareFrame::OnUpdateUI(wxUpdateUIEvent& evt)
 	}
 }
 
+/// Ask to save merged sides before closing. 關閉前詢問是否儲存已合併的一側。
 void CompareFrame::OnClose(wxCloseEvent& evt)
 {
 	if (evt.CanVeto() && !AskSaveChanges())
@@ -1134,6 +1222,10 @@ void CompareFrame::OnClose(wxCloseEvent& evt)
 // ===========================================================================
 // choosing the documents
 
+/**
+ * @brief Tools > Compare Files dialog: for each side an open document or a file.
+ *        「比較檔案」對話盒：每一側可選擇已開啟的文件或檔案。
+ */
 class CompareFilesDialog : public wxDialog
 {
 public:
@@ -1164,6 +1256,7 @@ public:
 			grid->Add(b, 0);
 		}
 		// left: the current document; right: the next one
+		// 左側：目前的文件；右側：下一份文件
 		if (active >= 0)
 		{
 			m_Combo[0]->SetSelection(active);
@@ -1178,6 +1271,7 @@ public:
 	}
 
 	// the document of a side (opened if it is a file); nullptr if none
+	// 取得某一側的文件（若選的是檔案則先開啟）；沒有時傳回 nullptr
 	MadEdit* GetEdit(int s)
 	{
 		int sel = m_Combo[s]->GetSelection();
@@ -1219,6 +1313,8 @@ private:
 	wxArrayString m_Names;
 };
 
+/// Read a patch file: UTF-8 / UTF-16 with BOM, UTF-8, else the local encoding.
+/// 讀取 patch 檔：帶 BOM 的 UTF-8／UTF-16、UTF-8，否則使用本地編碼。
 wxString ReadTextFile(const wxString& path, bool& ok)
 {
 	wxString text;
@@ -1227,12 +1323,14 @@ wxString ReadTextFile(const wxString& path, bool& ok)
 	if (ok && text.IsEmpty() && f.Length() > 0)
 	{
 		// not UTF-8/UTF-16: the local encoding
+		// 不是 UTF-8／UTF-16：使用本地編碼
 		f.Seek(0);
 		ok = f.ReadAll(&text, *wxConvCurrent);
 	}
 	return text;
 }
 
+/// File dialog filter for patch files. 檔案對話盒的 patch 檔案過濾條件。
 wxString PatchFilter()
 {
 	return _("Patch files (*.patch;*.diff)|*.patch;*.diff|All files|*");
@@ -1299,6 +1397,8 @@ void ApplyPatchFile(wxWindow* parent)
 
 		// the target: a file named in the patch (relative to the patch, the
 		// current document or the current folder), else the current document
+		// 套用目標：patch 中列出的檔案（相對於 patch、目前文件或目前目錄），
+		// 否則為目前的文件
 		wxString target;
 		wxArrayString bases;
 		bases.Add(wxFileName(patchPath).GetPath());
@@ -1340,6 +1440,7 @@ void ApplyPatchFile(wxWindow* parent)
 		else if (pf.IsNewFile())
 		{
 			// a new file: a new document named as in the patch
+			// 新檔案：建立一份以 patch 中名稱命名的新文件
 			wxString p = pf.newPath;
 			if (p.StartsWith(wxT("b/"))) p = p.Mid(2);
 			wxFileName fn(wxFileName(patchPath).GetPath() + wxFileName::GetPathSeparator() + p);

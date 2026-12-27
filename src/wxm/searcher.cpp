@@ -7,6 +7,11 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file searcher.cpp
+ * @brief Implementation of the searchers (see searcher.h).
+ *        搜尋器的實作（參見 searcher.h）。
+ */
 #include "searcher.h"
 #include "../xm/cxx11.h"
 #include "../wxmedit/wxmedit.h"
@@ -32,6 +37,8 @@ using namespace boost::xpressive;
 #define new new(_NORMAL_BLOCK ,__FILE__, __LINE__)
 #endif
 
+/// Lower-case a char for case-insensitive search (bytes are never changed).
+/// 不分大小寫搜尋時將字元轉成小寫（位元組永遠不轉換）。
 template<typename char_type>
 inline char_type NormalCase(char_type ch, bool sensitive)
 {
@@ -44,6 +51,12 @@ inline wxByte NormalCase(wxByte ch, bool sensitive)
 	return ch;
 }
 
+/**
+ * @brief Jump table of the Sunday algorithm for bytes: for every byte, how
+ *        far the pattern can move when that byte follows the window.
+ *        位元組版 Sunday 演算法的跳躍表：記錄當某個位元組出現在比對視窗之後時，
+ *        樣式可以往後移動多遠。
+ */
 class JumpTable_Hex
 {
 private:
@@ -68,6 +81,8 @@ public:
 
 typedef boost::unordered_map<unsigned int, int> UCS4_Map;
 
+/// The same for UCS-4 chars: an array for the BMP, a hash map above it.
+/// 同上，但用於 UCS-4 字元：基本多文種平面（BMP）使用陣列，其上使用雜湊表。
 class JumpTable_UCS4
 {
 private:
@@ -108,6 +123,11 @@ public:
 	}
 };
 
+/**
+ * @brief Find @p pattern in [begin, end) with the jump table.
+ *        利用跳躍表在 [begin, end) 中尋找 @p pattern。
+ * @return true and [begin, end) set to the match 找到時傳回 true，並將 [begin, end) 設為符合範圍
+ */
 template <typename CharIter, typename JumpTable, typename Seq>
 bool Search(CharIter &begin, CharIter &end, const Seq& pattern,
 	const JumpTable &jump_table, bool bCaseSensitive)
@@ -191,6 +211,8 @@ bool Search(CharIter &begin, CharIter &end, const Seq& pattern,
 }
 
 
+// Windows: wchar_t is 16 bits, so xpressive needs its own traits for ucs4_t.
+// Windows：wchar_t 為 16 位元，因此 xpressive 需要為 ucs4_t 自訂 traits。
 #ifdef __WXMSW__
 namespace boost { namespace xpressive { namespace detail
 {
@@ -307,12 +329,18 @@ typedef cpp_regex_traits<ucs4_t> ucs4_regex_traits;
 #endif
 
 
+/// A decoding queue shared by iterator copies (lock = number of users). 由多個迭代器複本共用的解碼佇列（lock 為使用者數量）。
 struct UCQueueSet
 {
 	xm::UCQueue  ucq;
 	int          lock;
 };
 
+/**
+ * @brief Bidirectional iterator over the chars of the document, decoding
+ *        the bytes on the fly; used by the plain and regex searchers.
+ *        在文件字元上移動的雙向迭代器，即時解碼位元組；供一般與正規表示式搜尋器使用。
+ */
 struct UCIterator : public WXMCharIterator   // ucs4_t widechar iterator
 {
 	typedef std::bidirectional_iterator_tag iterator_category;
@@ -571,6 +599,7 @@ void MadCaretPos::AssignWith(const WXMCharIterator& ucit)
 }
 
 // convert escape char to literal char
+// 將跳脫序列（\n、\t、\\ 等）轉成實際的字元
 ucs4string ConvertEscape(const ucs4string &str)
 {
 	ucs4string out;
@@ -601,6 +630,7 @@ ucs4string ConvertEscape(const ucs4string &str)
 }
 
 // Hex Search
+/// Bidirectional iterator over the bytes of the document (hex search). 在文件位元組上移動的雙向迭代器（十六進位搜尋用）。
 struct ByteIterator : public WXMCharIterator
 {
 	typedef std::bidirectional_iterator_tag iterator_category;
@@ -845,6 +875,7 @@ bool TextSearcher::NextRegexSearchingPos(MadCaretPos& cp, const wxString &expr)
 	return true;
 }
 
+/// Search in [beginpos, endpos] (see the declaration). 在 [beginpos, endpos] 中搜尋（說明見宣告處）。
 MadSearchResult TextSearcher::Search(/*IN_OUT*/MadCaretPos& beginpos, /*IN_OUT*/MadCaretPos& endpos,
 	const wxString &text)
 {
@@ -920,6 +951,12 @@ MadSearchResult TextSearcher::FindNext(const wxString &text,
 	return state;
 }
 
+/**
+ * Searching backward is done forward in blocks of 50 KB (or 8 x the text
+ * length) before the caret; inside a block the last match is kept.
+ * 往前搜尋的做法，是在插入點之前以 50 KB（或文字長度的 8 倍）為一個區段
+ * 往後搜尋；每個區段中保留最後一個符合項目。
+ */
 MadSearchResult TextSearcher::FindPrevious(const wxString &text,
 	wxFileOffset rangeFrom, wxFileOffset rangeTo)
 {
@@ -1134,6 +1171,7 @@ int TextSearcher::FindAll(const wxString &expr, bool bFirstOnly,
 	return count;
 }
 
+/// All replacements are collected first and done as one Undo step. 先收集所有取代，再以單一復原步驟一次完成。
 int TextSearcher::ReplaceAll(const wxString &expr, const wxString &fmt,
 	vector<wxFileOffset> *pbegpos, vector<wxFileOffset> *pendpos,
 	wxFileOffset rangeFrom, wxFileOffset rangeTo)
@@ -1246,6 +1284,7 @@ void TextSearcher::UpdateWXMEditCaret(wxFileOffset& pos, MadCaretPos& cp)
 }
 
 static JumpTable_UCS4 sg_jtab;
+/// Build the jump table (shared, rebuilt only when the pattern changes). 建立跳躍表（共用，只有樣式改變時才重建）。
 bool StringSearcher::SearchingPrepare(const ucs4string& exprstr, const wxString& text)
 {
 	sg_jtab.Build(exprstr);
@@ -1262,6 +1301,7 @@ bool StringSearcher::DoSearch(bool& found, UCIterator& fbegin, UCIterator& fend,
 }
 
 static basic_regex<UCIterator> sg_expression;
+/// Compile the expression; false if it is invalid. 編譯運算式；無效時傳回 false。
 bool RegexSearcher::SearchingPrepare(const ucs4string& exprstr, const wxString& text)
 {
 	try
@@ -1322,6 +1362,7 @@ MadSearchResult StringSearcher::Replace(ucs4string &out, const MadCaretPos& begi
 	return SR_YES;
 }
 
+/// Format the replacement with the groups of the match ($1, $2 ...). 以符合結果中的群組（$1、$2 等）格式化取代內容。
 MadSearchResult RegexSearcher::Replace(ucs4string &out, const MadCaretPos& beginpos, const MadCaretPos& endpos,
 	const wxString &expr, const wxString &fmt)
 {
@@ -1352,6 +1393,7 @@ MadSearchResult RegexSearcher::Replace(ucs4string &out, const MadCaretPos& begin
 	return SR_YES;
 }
 
+/// Byte search in [beginpos, endpos]. 在 [beginpos, endpos] 中搜尋位元組。
 MadSearchResult HexSearcher::SearchHex(/*IN_OUT*/MadCaretPos& beginpos, /*IN_OUT*/MadCaretPos& endpos,
 	const std::vector<wxByte>& hex)
 {

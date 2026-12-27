@@ -6,6 +6,13 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxm_syntax.cpp
+ * @brief Loading of syntax files and color schemes, the highlighting
+ *        tokenizer (NextWord) and the per-line folding scanner (ComputeFold).
+ *        語法檔與配色方案的載入、語法高亮度斷詞器（NextWord），
+ *        以及逐行的摺疊掃描器（ComputeFold）。
+ */
 #include "wxm_syntax.h"
 #include "../xm/cxx11.h"
 #include "wxmedit.h"
@@ -38,6 +45,8 @@ const wxChar *SystemAttributesName[] = {
     wxT("Directive"), wxT("SpecialWord"), wxT("LineNumber"), wxT("ActiveLine"), wxT("Bookmark"),
 };
 
+/// Default text colors / background colors of the built-in elements (index: MadAttributeElement).
+/// 內建元素的預設前景色與背景色（索引為 MadAttributeElement）。
 const wxChar *SystemAttributesColor[]= {
     wxT("Black"), wxT("SaddleBrown"), wxT("Aqua"), wxT("Blue"), wxT("Red"), wxT("Teal"), wxT("Green"), wxT("Maroon"), wxT("White"), wxT("Fuchsia"), wxT("DeepSkyBlue")
 };
@@ -47,12 +56,15 @@ const wxChar *SystemAttributesBgColor[]= {
 
 const wxString MadPlainTextTitle(wxT("Plain Text"));
 
+/// Directories that contain syntax files, in search order. 存放語法檔的目錄，依搜尋順序排列。
 vector<wxString> g_SynPaths;
 
 typedef deque< pair<wxString, wxString> > StringPairTable;
 typedef deque< pair<wxString, wxString> >::iterator StringPairIterator;
 
 // synfile of g_TitleSynfileTable is full path
+/// (title, full path) of every syntax, sorted by title; "Plain Text" first.
+/// 每個語法的（標題, 完整路徑），依標題排序，「純文字」排第一。
 StringPairTable g_TitleSynfileTable;
 
 // syntax scheme files table (filename[*], fullpath)
@@ -61,12 +73,24 @@ StringPairTable g_NameSchfileTable;
 typedef unordered_map<wxString, wxString, wxStringHash> StringMap;
 
 // synfile of below is filename only
+/// extension.list / firstline.list / filename.list: key -> .syn file name.
+/// extension.list／firstline.list／filename.list：關鍵字 → .syn 檔名。
 StringMap g_ExtSynfileMap;
 StringMap g_FirstlineSynfileMap;
 StringMap g_FilenameSynfileMap;
 
+/// Translated title -> original title. 翻譯後的標題 → 原始標題。
 std::map<wxString, wxString> g_l10n_syntitle_map;
 
+/**
+ * @brief Read a "key synfile" list file (lines starting with '#' are comments).
+ *        讀取「關鍵字 語法檔」格式的清單檔（以 '#' 開頭的行為註解）。
+ *
+ * An existing key is not replaced, so files in earlier syntax paths win.
+ * 已存在的關鍵字不會被取代，因此先加入的語法目錄優先。
+ * @param noCase store the keys in upper case (case-insensitive lookup)
+ *               以大寫儲存關鍵字（不分大小寫查詢）
+ */
 void LoadListFile(const wxString &listfile, StringMap &map, bool noCase)
 {
     wxTextFile list;
@@ -113,6 +137,16 @@ void LoadListFile(const wxString &listfile, StringMap &map, bool noCase)
 wxString MadSyntax::s_AttributeFilePath;
 bool MadSyntax::s_Loaded=false;
 
+/**
+ * @brief Build the global syntax and scheme tables from all syntax paths.
+ *        從所有語法目錄建立全域的語法表與配色方案表。
+ *
+ * Only the Title= entry of each .syn file is read here; the full file is
+ * parsed later when a syntax is used. Built-in schemes (not in the user
+ * directory) get a '*' after their name and are listed first.
+ * 這裡只讀取各 .syn 檔的 Title= 項目，完整內容等到實際使用時才解析。
+ * 內建配色方案（不在使用者目錄中）名稱後面會加上 '*'，並排在前面。
+ */
 void MadSyntax::LoadSyntaxFiles()
 {
     for(size_t i=0;i<g_SynPaths.size();i++)
@@ -197,6 +231,8 @@ void MadSyntax::LoadSyntaxFiles()
         }
 
         // load syntax scheme files
+        // built-in schemes are inserted at 'front', user schemes after them at 'back'
+        // 內建配色方案插入在 front 位置，使用者配色方案則插在其後的 back 位置
         cont=dir.GetFirst(&filename, wxT("*.sch"), wxDIR_FILES);
         static int front=0, back=0;
         while(cont)
@@ -306,6 +342,8 @@ wxString MadSyntax::GetAttributeFileByTitle(const wxString &title)
     return file;
 }
 
+/// Create the syntax with this (translated) title, or a plain text syntax.
+/// 建立此（翻譯後）標題的語法；找不到時建立純文字語法。
 MadSyntax* MadSyntax::GetSyntaxByTitle(const wxString &title)
 {
     if(!s_Loaded) LoadSyntaxFiles();
@@ -319,6 +357,8 @@ MadSyntax* MadSyntax::GetSyntaxByTitle(const wxString &title)
     return new MadSyntax(); // return a default syntax
 }
 
+/// Create the syntax for a file extension, nullptr if unknown.
+/// 依副檔名建立語法；未知的副檔名傳回 nullptr。
 MadSyntax* MadSyntax::GetSyntaxByExt(const wxString &ext)
 {
     if(!s_Loaded) LoadSyntaxFiles();
@@ -345,6 +385,14 @@ MadSyntax* MadSyntax::GetSyntaxByExt(const wxString &ext)
     return nullptr;
 }
 
+/**
+ * @brief Create the syntax whose firstline.list key appears in the first
+ *        non-empty line of the file data (e.g. "#!/usr/bin/perl", "<?xml").
+ *        若檔案內容第一個非空白行包含 firstline.list 中的某個關鍵字
+ *        （例如 "#!/usr/bin/perl"、"<?xml"），就建立對應的語法。
+ * @param data raw file bytes (treated as 8-bit chars) 檔案的原始位元組（視為 8 位元字元）
+ * @return nullptr if no key matches 沒有符合的關鍵字時傳回 nullptr
+ */
 MadSyntax* MadSyntax::GetSyntaxByFirstLine(const wxByte* data, int size)
 {
     if (data == nullptr || size == 0)
@@ -397,6 +445,8 @@ MadSyntax* MadSyntax::GetSyntaxByFirstLine(const wxByte* data, int size)
     return nullptr;
 }
 
+/// Create the syntax for a full file name (filename.list), nullptr if unknown.
+/// 依完整檔名（filename.list）建立語法；未知時傳回 nullptr。
 MadSyntax* MadSyntax::GetSyntaxByFileName(const wxString &filename)
 {
     if(!s_Loaded) LoadSyntaxFiles();
@@ -440,6 +490,12 @@ wxString MadSyntax::GetSchemeName(size_t index)
     return wxEmptyString;
 }
 
+/**
+ * @brief Path of a scheme file. "Default" means the colors written in the
+ *        .syn file itself.
+ *        取得配色方案檔的路徑。"Default" 代表 .syn 檔本身寫的顏色。
+ * @param star [out] true for read-only (built-in) schemes 唯讀（內建）方案時為 true
+ */
 wxString MadSyntax::GetSchemeFileByName(const wxString &schname, MadSyntax *default_syn, bool &star)
 {
     if(!s_Loaded) LoadSyntaxFiles();
@@ -468,6 +524,15 @@ wxString MadSyntax::GetSchemeFileByName(const wxString &schname, MadSyntax *defa
     return wxEmptyString;
 }
 
+/**
+ * @brief Apply color scheme @p schname to @p syn.
+ *        將配色方案 @p schname 套用到 @p syn。
+ *
+ * With SchemeKeywordColors=No (e.g. the log syntax, where red means an
+ * error) the keyword colors and range backgrounds of @p syn are kept.
+ * 若語法設定 SchemeKeywordColors=No（例如記錄檔語法中紅色代表錯誤），
+ * 則保留 @p syn 原本的關鍵字顏色與範圍背景色。
+ */
 bool MadSyntax::LoadScheme(const wxString &schname, MadSyntax *syn)
 {
     bool star;
@@ -507,6 +572,15 @@ bool MadSyntax::LoadScheme(const wxString &schname, MadSyntax *syn)
     return true;
 }
 
+/**
+ * @brief Save the colors of @p syn as user scheme @p schname (.sch).
+ *        將 @p syn 的顏色存成使用者配色方案 @p schname（.sch）。
+ *
+ * A new scheme gets at least 5 ranges and 10 keyword groups so it can be
+ * applied to most syntaxes.
+ * 新建的配色方案至少含 5 個範圍與 10 個關鍵字群組，以便套用到大多數語法。
+ * @return false for built-in schemes 內建配色方案傳回 false
+ */
 bool MadSyntax::SaveScheme(const wxString &schname, MadSyntax *syn)
 {
     wxASSERT(syn!=nullptr);
@@ -561,6 +635,8 @@ bool MadSyntax::SaveScheme(const wxString &schname, MadSyntax *syn)
     return true;
 }
 
+/// Delete a user scheme file (built-in schemes are not deleted).
+/// 刪除使用者配色方案檔（不會刪除內建方案）。
 bool MadSyntax::DeleteScheme(const wxString &schname)
 {
     bool star;
@@ -611,6 +687,27 @@ void MadSyntax::LoadFromFile(const wxString &filename)
     ParseSyntax(filename);
 }
 
+/**
+ * @brief Parse all entries of a syntax / scheme / attribute file.
+ *        解析語法檔、配色方案檔或屬性檔的所有項目。
+ *
+ * The file is an INI file read with wxFileConfig. Keys are
+ * case-insensitive. Global keys describe the language (comments, strings,
+ * folding...), "xxxColor/xxxBgColor/xxxStyle" set the built-in element
+ * attributes, and every [n.Name] group is a keyword group. After reading,
+ * the InRange lists get their defaults and the strings are lower-cased
+ * when the syntax is case-insensitive.
+ *
+ * 檔案為 INI 格式，以 wxFileConfig 讀取，鍵名不分大小寫。全域鍵描述語言本身
+ * （註解、字串、摺疊等）；"xxxColor/xxxBgColor/xxxStyle" 設定內建元素的屬性；
+ * 每個 [編號.名稱] 群組為一個關鍵字群組。讀完後會為 InRange 清單補上預設值，
+ * 若語法不分大小寫，則把各字串轉成小寫。
+ *
+ * Note: wxFileConfig keeps only the last value of a repeated key, so every
+ * keyword group must have exactly one "Keyword=" line.
+ * 注意：wxFileConfig 對重複的鍵只保留最後一個值，因此每個關鍵字群組只能有
+ * 一行 "Keyword="。
+ */
 void MadSyntax::ParseSyntax(const wxString &filename)
 {
     wxFileConfig syn(wxEmptyString,wxEmptyString,filename,wxEmptyString,wxCONFIG_USE_RELATIVE_PATH|wxCONFIG_USE_NO_ESCAPE_CHARACTERS);
@@ -1069,6 +1166,8 @@ void MadSyntax::ParseSyntax(const wxString &filename)
 
 }
 
+/// Clear the rules and set the default attributes (also frees memory).
+/// 清除規則並設定預設屬性（同時釋放記憶體）。
 void MadSyntax::Reset()
 {
     m_Title = MadPlainTextTitle;
@@ -1186,6 +1285,8 @@ MadSyntaxKeyword *MadSyntax::GetCustomKeyword(const wxString &name)
     return &(*it);
 }
 
+/// Parse a color: a name from wxTheColourDatabase, RRGGBB, or "None".
+/// 解析顏色：wxTheColourDatabase 中的名稱、RRGGBB，或 "None"。
 void MadSyntax::SetColor(const wxString &value, wxColour &c)
 {
     if(value.Upper()==wxT("NONE"))
@@ -1206,6 +1307,8 @@ void MadSyntax::SetColor(const wxString &value, wxColour &c)
     }
 }
 
+/// Parse a style string with the words Bold / Italic / Underline / StrikeOut.
+/// 解析包含 Bold／Italic／Underline／StrikeOut 的樣式字串。
 void MadSyntax::SetStyle(const wxString &value, MadFontStyles &fs)
 {
     wxStringTokenizer tkz(value);
@@ -1236,6 +1339,7 @@ void MadSyntax::SetStyle(const wxString &value, MadFontStyles &fs)
     }
 }
 
+/// Parse a space/comma separated list of range ids. 解析以空白或逗號分隔的範圍編號清單。
 void MadSyntax::SetInRange(const wxString &value, vector < int > &ir)
 {
     wxStringTokenizer tkz(value);
@@ -1287,6 +1391,13 @@ wxString MadSyntax::GetAttributeName(MadAttributeElement ae)
     return wxGetTranslation(wxString(SystemAttributesName[ae]));
 }
 
+/**
+ * @brief Set nw_Color, nw_BgColor and nw_Font for the next word.
+ *        為下一個字設定 nw_Color、nw_BgColor 與 nw_Font。
+ *
+ * Normal text keeps the background of the current range / comment / string.
+ * 一般文字沿用目前範圍、註解或字串的背景色。
+ */
 void MadSyntax::SetAttributes(MadAttributes *attr)
 {
     if(attr == m_SystemAttributes + aeText)
@@ -1322,6 +1433,12 @@ void MadSyntax::SetAttributes(MadAttributes *attr)
 }
 
 
+/**
+ * @brief First stage of tokenizer setup, once per paint or print page.
+ *        斷詞器設定的第一階段，每次繪製或每頁列印做一次。
+ * @param word   output buffer of the chars of a word 輸出字元的緩衝區
+ * @param widths output buffer of the char widths 輸出字元寬度的緩衝區
+ */
 void MadSyntax::InitNextWord1(MadLines *madlines, ucs4_t *word, int *widths, const wxString &fontname, int fontsize, int fontfamily)
 {
     nw_MadLines=madlines;
@@ -1341,6 +1458,14 @@ void MadSyntax::InitNextWord1(MadLines *madlines, ucs4_t *word, int *widths, con
         FindString=&MadSyntax::FindStringNoCase;
 }
 
+/**
+ * @brief Second stage: start a row. The state saved at the start of the
+ *        line (MadLineState) is restored, so strings and comments that
+ *        started on earlier lines continue correctly.
+ *        第二階段：開始處理一列。還原該行開頭儲存的狀態（MadLineState），
+ *        讓從前面行延續下來的字串與註解能正確接續。
+ * @param row row index inside the (wrapped) line 在（自動換行的）行中的列索引
+ */
 void MadSyntax::InitNextWord2(MadLineIterator &lit, size_t row)
 {
     nw_LineIter = lit;
@@ -1417,6 +1542,18 @@ void MadSyntax::InitNextWord2(MadLineIterator &lit, size_t row)
 }
 
 // LineCommentWholeWord=Yes: the line comment at first (len chars) is a word
+/**
+ * @brief LineCommentWholeWord=Yes: check that the line comment leader found
+ *        at nw_ucqueue[first] (@p len chars) is a whole word.
+ *        LineCommentWholeWord=Yes 時，檢查在 nw_ucqueue[first] 找到的
+ *        行註解起始字串（@p len 個字元）是否為完整的字。
+ *
+ * The char before it must be the line start, a space or a delimiter, and
+ * the char after it must be the line end, a space or a delimiter. This
+ * makes OPL "REM" a comment, but not the "rem" inside "premium%".
+ * 它前面的字元必須是行首、空白或分隔字元，後面的字元必須是行尾、空白或
+ * 分隔字元。如此 OPL 的 "REM" 會被視為註解，而 "premium%" 中的 "rem" 不會。
+ */
 bool MadSyntax::LineCommentIsWord(size_t first, size_t len)
 {
     ucs4_t prev = (first > 0) ? nw_ucqueue[first - 1].ucs4() : nw_LastPopped;
@@ -1439,6 +1576,7 @@ void MadSyntax::SetEncoding(xm::Encoding *encoding)
     nw_Encoding=encoding;
 }
 
+/// Case-sensitive version, see the declaration. 區分大小寫的版本，說明見宣告處。
 // 0: none, 1: first, 2:...
 int MadSyntax::FindStringCase(xm::UCQueue & ucqueue, size_t first,
                         MadStringIterator begin, const MadStringIterator & end,
@@ -1502,6 +1640,8 @@ int MadSyntax::FindStringCase(xm::UCQueue & ucqueue, size_t first,
     return 0;
 }
 
+/// Case-insensitive version (ASCII letters only); the strings are already lower case.
+/// 不分大小寫的版本（只處理 ASCII 字母）；要比對的字串已事先轉成小寫。
 int MadSyntax::FindStringNoCase(xm::UCQueue & ucqueue, size_t first,
                    MadStringIterator begin, const MadStringIterator & end,
                    size_t & len)
@@ -1576,6 +1716,30 @@ int MadSyntax::FindStringNoCase(xm::UCQueue & ucqueue, size_t first,
     return 0;
 }
 
+/**
+ * @brief The highlighting tokenizer: return the next word of the row.
+ *        語法高亮度斷詞器：傳回該列的下一個字。
+ *
+ * Stage 1 (when nw_RestCount is 0) is a state machine that reads chars
+ * into nw_ucqueue until the state changes (a string, comment, range or
+ * directive starts or ends) or the row ends. The checks are done in this
+ * order: escape char, string end, block comment end, range end, directive,
+ * block comment start, line comment start, string start, range start.
+ *
+ * Stage 2 cuts the first word out of the queue and classifies it: spaces,
+ * comment, directive, string, number, special word, keyword (with or
+ * without KeywordPrefix), delimiters, or plain text (chars >= 0x100 are
+ * always text). A word never crosses the row width.
+ *
+ * 第一階段（nw_RestCount 為 0 時）是一個狀態機：持續把字元讀入 nw_ucqueue，
+ * 直到狀態改變（字串、註解、範圍或前置處理指令開始或結束）或該列結束。
+ * 檢查順序為：跳脫字元、字串結束、區塊註解結束、範圍結束、前置處理指令、
+ * 區塊註解開始、行註解開始、字串開始、範圍開始。
+ *
+ * 第二階段從佇列中切出第一個字並加以分類：空白、註解、前置處理指令、字串、
+ * 數字、特殊字、關鍵字（有或沒有 KeywordPrefix）、分隔字元，或一般文字
+ * （>= 0x100 的字元一律視為文字）。一個字不會超過該列的寬度。
+ */
 // return wordlength
 int MadSyntax::NextWord(int &wordwidth)
 {
@@ -1620,6 +1784,8 @@ int MadSyntax::NextWord(int &wordwidth)
                 break;
             }
 
+            // Inside a line comment nothing else is checked until the end of the line.
+            // 在行註解中，直到行尾都不再檢查其他規則。
             if(!nw_CommentUntilEOL)
             {
 				ucs4_t firstuc = nw_ucqueue[nw_FirstIndex].ucs4();
@@ -1630,6 +1796,8 @@ int MadSyntax::NextWord(int &wordwidth)
 
                     if(m_CheckState && firstuc < 0x100)
                     {
+                        // EscapeCharInString=No: the escape char only works outside strings (Markdown code spans).
+                        // EscapeCharInString=No：跳脫字元只在字串外有效（Markdown 的程式碼片段）。
                         // check EscapeChar
                         if(firstuc == nw_EscapeChar && (m_EscapeInString || nw_State.stringid == 0))
                         {
@@ -1748,6 +1916,8 @@ int MadSyntax::NextWord(int &wordwidth)
                             }
                         }
 
+                        // LineCommentAtBOL: only at column 0 (diff/patch); LineCommentIndented: spaces before allowed.
+                        // LineCommentAtBOL：只在第 0 欄（diff/patch）；LineCommentIndented：允許前面有空白。
                         // check Line Comment On
                         if(!m_LineCommentAtBOL||nw_BeginOfLine||(m_LineCommentIndented&&nw_NotSpaceCount==1))
                         {
@@ -1828,6 +1998,8 @@ int MadSyntax::NextWord(int &wordwidth)
                     }
                 }
             }
+        // No state change at this char: it belongs to the current word(s).
+        // 此字元沒有造成狀態改變：它屬於目前的字。
         _NEXTUCHAR_:
             ++nw_FirstIndex;
             ++nw_RestCount;
@@ -1841,6 +2013,8 @@ int MadSyntax::NextWord(int &wordwidth)
 
     nw_BeginOfLine=false;
 
+    // Stage 2: the background follows the state (comment > directive > string > range > text).
+    // 第二階段：背景色依狀態決定（註解 > 前置處理指令 > 字串 > 範圍 > 一般文字）。
     // set current bgcolor by state
     bool setbgcolor=false;
     if(nw_State.blkcmtid!=0 || nw_State.linecmt!=0)
@@ -2017,6 +2191,10 @@ int MadSyntax::NextWord(int &wordwidth)
             nw_Word[idx] = 0;
 
         }
+        // A KeywordPrefix char starts a keyword only if the whole word is a
+        // keyword; otherwise the prefix char alone is returned as a delimiter.
+        // KeywordPrefix 字元只有在整個字是關鍵字時才算關鍵字開頭，
+        // 否則只把這個字元當成分隔字元傳回。
         else if(m_KeywordPrefix.Find(wxChar(uc))>=0)
         {
             size_t old_firstindex = nw_FirstIndex;
@@ -2134,6 +2312,8 @@ int MadSyntax::NextWord(int &wordwidth)
             nw_Word[idx] = 0;
 
         }
+        // A word of letters/digits: look it up in every keyword group active in this range.
+        // 由字母與數字組成的字：在此範圍內生效的每個關鍵字群組中查詢。
         else // for Keywords
         {
             // get full word
@@ -2242,6 +2422,8 @@ int MadSyntax::NextWord(int &wordwidth)
 
     wordwidth = nw_LineWidth - old_line_width;
 
+    // The queued words of this state are done: switch to the next state.
+    // 此狀態下佇列中的字已處理完：切換到下一個狀態。
     if(nw_RestCount == 0)
     {
         // reset bgcolor
@@ -2281,6 +2463,8 @@ int MadSyntax::NextWord(int &wordwidth)
         nw_State = nw_NextState;
     }
 
+    // End of the row: continue with the next row of a wrapped line.
+    // 該列結束：接著處理自動換行後的下一列。
     if(nw_LineWidth == nw_RowIndexIter->m_Width)
     {
         nw_LineWidth = 0;
@@ -2301,6 +2485,8 @@ int MadSyntax::NextWord(int &wordwidth)
 }
 
 // for Printing
+/// Before printing without syntax colors: save all colors and use black on white.
+/// 不帶語法顏色列印前：保存所有顏色，改用白底黑字。
 void MadSyntax::BeginPrint(bool printSyntax)
 {
     m_PrintSyntax=printSyntax;
@@ -2342,6 +2528,7 @@ void MadSyntax::BeginPrint(bool printSyntax)
     }
 }
 
+/// Restore the colors saved by BeginPrint(). 還原 BeginPrint() 保存的顏色。
 void MadSyntax::EndPrint()
 {
     if(m_PrintSyntax) return;
@@ -2372,6 +2559,13 @@ void MadSyntax::EndPrint()
     }
 }
 
+/**
+ * @brief Load the user's colors of this syntax (.att), or a given file.
+ *        載入此語法的使用者顏色（.att）或指定的檔案。
+ *
+ * If the user never saved colors, wxDEdit applies the default "Dark" scheme.
+ * 若使用者從未儲存過顏色，wxDEdit 會套用預設的 "Dark" 配色方案。
+ */
 void MadSyntax::LoadAttributes(const wxString &file)
 {
     wxString attfile=file;
@@ -2393,6 +2587,8 @@ void MadSyntax::LoadAttributes(const wxString &file)
     }
 }
 
+/// Color name for saving: a known name, RRGGBB, or "None".
+/// 儲存用的顏色名稱：已知的名稱、RRGGBB，或 "None"。
 wxString GetColorName(wxColour &c)
 {
     if(!c.Ok() || c==wxNullColour) return wxString(wxT("None"));
@@ -2404,6 +2600,7 @@ wxString GetColorName(wxColour &c)
     }
     return name;
 }
+/// Style string for saving, e.g. " Bold Italic". 儲存用的樣式字串，例如 " Bold Italic"。
 wxString GetStyleString(MadFontStyles s)
 {
     wxString str;
@@ -2413,6 +2610,8 @@ wxString GetStyleString(MadFontStyles s)
     return str;
 }
 
+/// Save the colors (ranges, built-in elements, keyword groups) to an .att/.sch file.
+/// 將顏色（範圍、內建元素、關鍵字群組）存到 .att／.sch 檔。
 void MadSyntax::SaveAttributes(const wxString &file)
 {
     wxString attfile=file;
@@ -2480,6 +2679,8 @@ void MadSyntax::SaveAttributes(const wxString &file)
     }
 }
 
+/// Copy the colors of @p syn by position (range n, keyword group n).
+/// 依位置（第 n 個範圍、第 n 個關鍵字群組）複製 @p syn 的顏色。
 void MadSyntax::AssignAttributes(MadSyntax *syn, bool add)
 {
     if(this == syn || syn == nullptr) return;
@@ -2531,6 +2732,7 @@ void MadSyntax::AssignAttributes(MadSyntax *syn, bool add)
 //===========================================================================
 namespace
 {
+    /// Unicode lower case for case-insensitive folding words. 摺疊關鍵字不分大小寫時用的 Unicode 小寫轉換。
     inline ucs4_t FoldLower(ucs4_t c)
     {
         return (ucs4_t)u_tolower((UChar32)c);
@@ -2549,6 +2751,26 @@ namespace
     }
 }
 
+/**
+ * Folding is computed per line from the line text and the tokenizer state
+ * at its start, independent of the drawing code:
+ *  1. Skip strings and comments, collect brace events and words.
+ *  2. A block comment that spans lines is a fold when FoldComment=Yes.
+ *  3. Resolve the words: FoldOpen +1, FoldClose -1, FoldMiddle -1 then +1.
+ *     FoldFirstWordOnly keeps only the first word, FoldStatementStart only
+ *     words after ; & | ( { ` (shell), and a FoldWord with a lastword
+ *     (TTL "if ... then") counts only if the line ends with it.
+ * The editor sums @p net over the lines to get the depth of every line.
+ *
+ * 摺疊依據每一行的文字與該行開頭的斷詞器狀態逐行計算，與繪製程式碼無關：
+ *  1. 略過字串與註解，收集括號事件與字。
+ *  2. 當 FoldComment=Yes 時，跨行的區塊註解可摺疊。
+ *  3. 判定各字：FoldOpen +1、FoldClose -1、FoldMiddle 先 -1 再 +1。
+ *     FoldFirstWordOnly 只看第一個字；FoldStatementStart 只看 ; & | ( { `
+ *     之後的字（shell）；帶有 lastword 的 FoldWord（TTL 的 "if ... then"）
+ *     只有在該行以它結尾時才算數。
+ * 編輯器把各行的 @p net 累加起來，即得到每一行的深度。
+ */
 void MadSyntax::ComputeFold(const UnicodeString &ustr, const MadLineState &state, int &net, int &minv)
 {
     net = 0;
@@ -2613,6 +2835,8 @@ void MadSyntax::ComputeFold(const UnicodeString &ustr, const MadLineState &state
             continue;
         }
 
+        // (always as a whole word for word-like leaders, independent of LineCommentWholeWord)
+        // （像字一樣的起始字串一律需為完整的字，與 LineCommentWholeWord 無關）
         // line comment: rest of line is ignored
         bool is_lc = false;
         for(size_t k = 0; k < m_LineComment.size(); ++k)
