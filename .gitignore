@@ -3,3 +3,6 @@ po/zh.gmo
 po/zh_HK.gmo
 po/zh_MO.gmo
 po/zh_SG.gmo
+
+# Doxygen output (run "doxygen" to generate)
+doc/api/

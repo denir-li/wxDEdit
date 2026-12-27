@@ -3,6 +3,7 @@
 	* wxDEdit v2.1:
 	 1. added OPL (Psion SIBO/EPOC and Symbian) syntax highlighting and folding: .opl, .tpl, .oph, .oxh; 279 commands and functions (OpoLua compiler), 524 constants (CONST.OPH); folding of PROC/ENDP, IF/ELSEIF/ELSE/ENDIF, WHILE/ENDWH, DO/UNTIL, VECTOR/ENDV, APP/ENDA.
 	 2. new syntax option LineCommentWholeWord=Yes: the line comment starts only as a whole word (OPL "REM", not "premium%").
+	 3. bilingual (English / Traditional Chinese) Doxygen comments in the syntax engine, text buffer, undo, caret, editor control, search, diff engine, compare window, key bindings, main window and application; Doxyfile (doxygen -> doc/api/html).
 
 2026-12-15 16:00:00 +0800 Denir Li <denir-li@users.noreply.github.com>
 

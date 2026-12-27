@@ -1,0 +1,36 @@
+# Doxygen configuration of wxDEdit: run "doxygen" in the source directory,
+# the API documentation is written to doc/api/html/index.html.
+# wxDEdit 的 Doxygen 設定：在原始碼目錄執行 "doxygen"，
+# API 文件會輸出到 doc/api/html/index.html。
+#
+# The comments of the sources are bilingual: English first, then
+# Traditional Chinese.
+# 原始碼的註解為雙語：先英文，後正體中文。
+
+PROJECT_NAME           = wxDEdit
+PROJECT_NUMBER         = 2.1
+PROJECT_BRIEF          = "A cross-platform text / hex editor (fork of wxMEdit / MadEdit)"
+OUTPUT_DIRECTORY       = doc/api
+OUTPUT_LANGUAGE        = English
+INPUT_ENCODING         = UTF-8
+INPUT                  = src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.hpp *.cpp
+EXCLUDE_PATTERNS       = */trad_simp.cpp */encoding/cp*.cpp */toolbar_icons.h */xpm/*
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES   = YES
+SOURCE_BROWSER         = YES
+STRIP_FROM_PATH        = src
+FULL_PATH_NAMES        = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HAVE_DOT               = NO
+CALL_GRAPH             = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_LOGFILE           = doc/api/doxygen-warnings.txt
+PREDEFINED             = __WXGTK__ wxMAJOR_VERSION=3 wxUSE_UNICODE=1
+WARN_IF_INCOMPLETE_DOC = NO

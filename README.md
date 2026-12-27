@@ -188,6 +188,10 @@ make
 sudo make install
 ```
 
+### Source code documentation
+
+The main parts of the source code (syntax engine, text buffer, editor control, search, compare window, main window) have Doxygen comments in English and Traditional Chinese. Run `doxygen` in the source directory to generate the API documentation in `doc/api/html/index.html`.
+
 ### Supported platforms
 
 **Linux, BSD, macOS, OpenIndiana, other Unix-like systems and Haiku (`__WXGTK__`)**
@@ -230,7 +234,7 @@ When wxDEdit quits, it saves its settings to:
 
 ## Version history
 
-- **wxDEdit 2.1**: syntax highlighting and folding for OPL (Open Programming Language) of the Psion SIBO/EPOC computers (Series 3, Series 5/5mx, Revo, netBook, Oregon Scientific OsariS…) and Symbian: `.opl`, `.tpl`, `.oph` and `.oxh` files; the commands and functions are those of the [OpoLua](https://github.com/inseven/opolua) compiler, the constants those of `CONST.OPH`; `PROC`/`ENDP`, `IF`/`ENDIF`, `WHILE`/`ENDWH`, `DO`/`UNTIL`, `VECTOR`/`ENDV` and `APP`/`ENDA` blocks fold.
+- **wxDEdit 2.1**: syntax highlighting and folding for OPL (Open Programming Language) of the Psion SIBO/EPOC computers (Series 3, Series 5/5mx, Revo, netBook, Oregon Scientific OsariS…) and Symbian: `.opl`, `.tpl`, `.oph` and `.oxh` files; the commands and functions are those of the [OpoLua](https://github.com/inseven/opolua) compiler, the constants those of `CONST.OPH`; `PROC`/`ENDP`, `IF`/`ENDIF`, `WHILE`/`ENDWH`, `DO`/`UNTIL`, `VECTOR`/`ENDV` and `APP`/`ENDA` blocks fold. The main parts of the source code have Doxygen comments in English and Traditional Chinese (`Doxyfile`).
 - **wxDEdit 2.0.1**: fixes a hang when pasting from LibreOffice (and other programs that are slow to answer clipboard requests) on Linux.
 - **wxDEdit 2.0**: see [What's new in wxDEdit 2.0](#whats-new-in-wxdedit-20).
 - **wxDEdit 1.2**: see [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12).

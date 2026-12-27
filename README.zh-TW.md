@@ -188,6 +188,10 @@ make
 sudo make install
 ```
 
+### 原始碼文件
+
+原始碼的主要部分（語法引擎、文字緩衝區、編輯元件、搜尋、比較視窗、主視窗）附有英文與正體中文的 Doxygen 註解。在原始碼目錄執行 `doxygen`，即可在 `doc/api/html/index.html` 產生 API 文件。
+
 ### 支援平台
 
 **Linux、BSD、macOS、OpenIndiana、其他類 Unix 系統與 Haiku（`__WXGTK__`）**
@@ -230,7 +234,7 @@ wxDEdit 結束時會將設定儲存至：
 
 ## 版本歷程
 
-- **wxDEdit 2.1**：新增 Psion SIBO／EPOC（Series 3、Series 5/5mx、Revo、netBook、Oregon Scientific OsariS…）與 Symbian 的 OPL (Open Programming Language) 語法高亮度與摺疊：支援 `.opl`、`.tpl`、`.oph`、`.oxh` 檔；指令與函式取自 [OpoLua](https://github.com/inseven/opolua) 編譯器，常數取自 `CONST.OPH`；`PROC`/`ENDP`、`IF`/`ENDIF`、`WHILE`/`ENDWH`、`DO`/`UNTIL`、`VECTOR`/`ENDV` 與 `APP`/`ENDA` 區塊可摺疊。
+- **wxDEdit 2.1**：新增 Psion SIBO／EPOC（Series 3、Series 5/5mx、Revo、netBook、Oregon Scientific OsariS…）與 Symbian 的 OPL (Open Programming Language) 語法高亮度與摺疊：支援 `.opl`、`.tpl`、`.oph`、`.oxh` 檔；指令與函式取自 [OpoLua](https://github.com/inseven/opolua) 編譯器，常數取自 `CONST.OPH`；`PROC`/`ENDP`、`IF`/`ENDIF`、`WHILE`/`ENDWH`、`DO`/`UNTIL`、`VECTOR`/`ENDV` 與 `APP`/`ENDA` 區塊可摺疊。原始碼的主要部分加上了英文與正體中文的 Doxygen 註解（`Doxyfile`）。
 - **wxDEdit 2.0.1**：修正在 Linux 上從 LibreOffice（以及其他回應剪貼簿較慢的程式）貼上時當掉的問題。
 - **wxDEdit 2.0**：見 [wxDEdit 2.0 新功能](#wxdedit-20-新功能)。
 - **wxDEdit 1.2**：見 [wxDEdit 1.2 新功能](#wxdedit-12-新功能)。
