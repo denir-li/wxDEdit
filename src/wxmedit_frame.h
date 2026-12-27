@@ -7,6 +7,19 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_frame.h
+ * @brief The main window: menus, toolbar, status bar, the notebook of
+ *        editors (tabs) and the Find in Files results.
+ *        主視窗：選單、工具列、狀態列、編輯器分頁（notebook）以及
+ *        「在檔案中尋找」的結果。
+ *
+ * Every menu item has an OnXXX handler (the command) and most have an
+ * OnUpdateUI_XXX handler that enables / checks it for the active editor
+ * (g_active_wxmedit).
+ * 每個選單項目都有一個 OnXXX 處理函式（執行命令），大多數還有 OnUpdateUI_XXX
+ * 處理函式，依作用中的編輯器（g_active_wxmedit）啟用或勾選該項目。
+ */
 #ifndef _WXMEDIT_FRAME_H_
 #define _WXMEDIT_FRAME_H_
 
@@ -56,16 +69,20 @@ class wxMadAuiNotebook;
 class wxAuiNotebookEvent;
 class MadEdit;
 
+// Events sent by the update checker thread. 更新檢查執行緒送出的事件。
 BEGIN_DECLARE_EVENT_TYPES()
     DECLARE_LOCAL_EVENT_TYPE( wxmEVT_RESULT_AUTOCHECKUPDATES, wxNewEventType() )
     DECLARE_LOCAL_EVENT_TYPE( wxmEVT_RESULT_MANUALCHECKUPDATES, wxNewEventType() )
 END_DECLARE_EVENT_TYPES()
 
+/// The main window of wxDEdit. wxDEdit 的主視窗。
 class MadEditFrame : public wxFrame
 {
 private:
     DECLARE_EVENT_TABLE()
 
+    /// Position and size of the window when it is not maximized (saved in the config).
+    /// 視窗未最大化時的位置與大小（儲存於設定檔）。
     wxRect m_nml_rect;
 public:
     MadEditFrame( wxWindow *parent, wxWindowID id = 1, const wxString &title = wxT("wxDEdit"),
@@ -91,7 +108,9 @@ public:
     }; //End of Enum
 
 public:
+    /// The tabs; every page is a wxm::InFrameWXMEdit. 分頁；每一頁都是一個 wxm::InFrameWXMEdit。
     wxMadAuiNotebook *m_Notebook;
+    /// Counter for the names of new files ("NoName1", ...). 新檔案名稱的計數器（"NoName1" 等）。
     int           m_NewFileCount;
     wxConfigBase  *m_Config;
     wxImageList   *m_ImageList;
@@ -99,10 +118,13 @@ public:
 	wxm::wxRecentList *m_RecentEncodings;
 	wxm::wxRecentList *m_RecentFonts;
 
+    /// Layout of the notebook and the bottom panel (Find in Files results). 管理分頁區與下方面板（在檔案中尋找結果）的版面。
     wxAuiManager m_AuiManager; // wxAUI
     wxAuiNotebook *m_InfoNotebook; //
     wxTreeCtrl *m_FindInFilesResults;
 
+    // ---- Update UI handlers: enable / check menu items and toolbar buttons ----
+    // ---- Update UI 處理函式：啟用／勾選選單項目與工具列按鈕 ----
     void OnUpdateUI_MenuFile_CheckCount(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuFile_CheckNamed(wxUpdateUIEvent& event);
     void OnUpdateUI_MenuFileRecentFiles(wxUpdateUIEvent& event);
@@ -168,6 +190,7 @@ public:
 
     void OnUpdateUI_MenuHelp_CheckUpdates(wxUpdateUIEvent& event);
 
+    // ---- File menu ---- 檔案選單
     void OnFileNew(wxCommandEvent& event);
     void OnFileOpen(wxCommandEvent& event);
     void OnFileSave(wxCommandEvent& event);
@@ -189,6 +212,7 @@ public:
     void OnFileRecentFile(wxCommandEvent& event);
     void OnFileExit(wxCommandEvent& event);
 
+    // ---- Edit menu ---- 編輯選單
     void OnEditUndo(wxCommandEvent& event);
     void OnEditRedo(wxCommandEvent& event);
     void OnEditCut(wxCommandEvent& event);
@@ -226,14 +250,17 @@ public:
     void OnEditToFullWidthByOptions(wxCommandEvent& event);
     void OnEditTabToSpace(wxCommandEvent& event);
     void OnEditSpaceToTab(wxCommandEvent& event);
+    /// (wxDEdit) Open a terminal in the folder of the current file. （wxDEdit）在目前檔案所在目錄開啟終端機。
     void OnFileOpenTerminal(wxCommandEvent& event);
     void OnUpdateUI_MenuFileOpenTerminal(wxUpdateUIEvent& event);
+    /// (wxDEdit) Convert indentation spaces to tabs. （wxDEdit）將縮排空白轉成 Tab。
     void OnEditIndentSpacesToTabs(wxCommandEvent& event);
     void OnEditTrimTrailingSpaces(wxCommandEvent& event);
     void OnEditInsertEnumeration(wxCommandEvent& event);
     void OnEditColumnAlign(wxCommandEvent& event);
     void OnEditColumnPaste(wxCommandEvent& event);
 
+    // ---- Search menu ---- 搜尋選單
     void OnSearchFind(wxCommandEvent& event);
     void OnSearchFindNext(wxCommandEvent& event);
     void OnSearchFindPrevious(wxCommandEvent& event);
@@ -250,6 +277,7 @@ public:
     void OnSearchGotoPreviousBookmark(wxCommandEvent& event);
     void OnSearchClearAllBookmarks(wxCommandEvent& event);
 
+    // ---- View menu ---- 檢視選單
     void OnViewEncoding(wxCommandEvent& event);
     void OnViewRecentEncoding(wxCommandEvent& event);
     void OnViewSyntax(wxCommandEvent& event);
@@ -265,6 +293,7 @@ public:
     void OnViewWrapByColumn(wxCommandEvent& event);
     void OnViewDisplayBookmark(wxCommandEvent& event);
     void OnViewDisplayLineNumber(wxCommandEvent& event);
+    /// (wxDEdit) Folding, word completion and dictionaries. （wxDEdit）摺疊、單字自動完成與字典。
     void OnViewToggleFold(wxCommandEvent& event);
     void OnEditCompleteWord(wxCommandEvent& event);
     void OnEditAutoCompletion(wxCommandEvent& event);
@@ -282,6 +311,7 @@ public:
     void OnViewColumnMode(wxCommandEvent& event);
     void OnViewHexMode(wxCommandEvent& event);
 
+    // ---- Tools menu ---- 工具選單
     void OnToolsOptions(wxCommandEvent& event);
     void OnToolsHighlighting(wxCommandEvent& event);
 #ifdef __WXMSW__
@@ -307,10 +337,12 @@ public:
     void OnToolsKanji2SimpClipboard(wxCommandEvent& event);
     void OnToolsChinese2KanjiClipboard(wxCommandEvent& event);
     void OnToolsWordCount(wxCommandEvent& event);
+    /// (wxDEdit) File compare and patches (see dialog/wxm_compare_frame.h). （wxDEdit）檔案比較與 patch（參見 dialog/wxm_compare_frame.h）。
     void OnToolsCompareFiles(wxCommandEvent& event);
     void OnToolsApplyPatch(wxCommandEvent& event);
     void OnToolsViewPatch(wxCommandEvent& event);
 
+    // ---- Window and Help menus ---- 視窗與說明選單
     void OnWindowToggleWindow(wxCommandEvent& event);
     void OnWindowPreviousWindow(wxCommandEvent& event);
     void OnWindowNextWindow(wxCommandEvent& event);
@@ -320,30 +352,46 @@ public:
 
     void OnSize(wxSizeEvent& event);
 private:
+    /// （中文：防止 CloseFile() 與 OnNotebookPageClosing() 重入。）
     bool m_PageClosing; // prevent from reentry of CloseFile(), OnNotebookPageClosing()
 
     typedef std::map<xm::EncodingGroupID, wxMenu*> EncGrps;
+    /// Encoding submenus by group. 依群組區分的編碼子選單。
     EncGrps m_encgrps;
 
 public:
     int OpenedFileCount();
     // if filename is empty, open a new file
+    /**
+     * @brief Open a file in a new tab (or activate its tab if already open).
+     *        在新分頁中開啟檔案（若已開啟則切換到該分頁）。
+     *
+     * An empty @p filename creates a new document. @p bmklns restores bookmarks.
+     * @p filename 為空字串時建立新文件；@p bmklns 用來還原書籤。
+     */
     void OpenFile(const wxString &filename, bool mustExist, const LineNumberList& bmklns=LineNumberList());
+    /// Close a tab (asks to save first). 關閉分頁（會先詢問是否存檔）。
     void CloseFile(int pageId);
     void CloseAllFiles(bool force);
+    /// Keys of the frame (shortcuts not handled by the editor). 主視窗的按鍵（編輯器未處理的快速鍵）。
     void MadEditFrameKeyDown(wxKeyEvent& event);
     void SetPageFocus(int pageId);
     wxm::InFrameWXMEdit* GetEditByFileName(const wxString &filename, int &id);
+    /// Rebuild the menu shortcuts after the key bindings changed. 快速鍵綁定變更後重建選單快速鍵。
     void ResetAcceleratorTable();
 
 protected:
     void MadEditFrameClose(wxCloseEvent& event);
     void EncodingGroupMenuAppend(ssize_t idx, const wxString& text, size_t rsv_cnt);
     size_t ReserveEncodingGrupMenus();
+    /// Build the View > Encoding menu, grouped by script. 建立依文字系統分組的「檢視 > 編碼」選單。
     void InitEncodingMenus();
+    /// Build the menus, toolbar, status bar and notebook. 建立選單、工具列、狀態列與分頁區。
     void CreateGUIControls();
 
     void OnNotebookPageChanging(wxAuiNotebookEvent& event);
+    /// Another tab was selected: update g_active_wxmedit, the title and the status bar.
+    /// 切換到另一個分頁：更新 g_active_wxmedit、標題與狀態列。
     void OnNotebookPageChanged(wxAuiNotebookEvent& event);
     void OnNotebookPageClosing(wxAuiNotebookEvent& event);
     void OnNotebookPageClosed(bool bZeroPage=false);//wxAuiNotebookEvent& event); //wxAUI doesn't support this event
@@ -351,11 +399,14 @@ protected:
 
     void OnSizeStatusBar(wxSizeEvent &evt);
     //void OnChar(wxKeyEvent& evt);
+    /// The window was activated: check whether the active file changed on disk.
+    /// 視窗被啟用：檢查目前的檔案在磁碟上是否被修改。
     void OnActivate(wxActivateEvent &evt);
 
     void OnResultAutoCheckUpdates(wxEvent &evt);
     void OnResultManualCheckUpdates(wxEvent &evt);
 
+    /// Ask to save a modified file; false if the user cancels. 詢問是否儲存已修改的檔案；使用者取消時傳回 false。
     bool QueryCloseFile(int idx);
     bool QueryCloseAllFiles();
 
@@ -369,6 +420,7 @@ protected:
 #endif
 
 public:
+    /// Find in Files results tree. 「在檔案中尋找」的結果樹。
     void ResetFindInFilesResults();
     void AddItemToFindInFilesResults(const wxString &text, size_t index, const wxString &filename, int pageid, const wxFileOffset &begpos, wxFileOffset &endpos);
 
@@ -378,6 +430,8 @@ public:
     wxRect GetNormalRect();
 };
 
+/// The notebook of editors, with helpers to list the pages in tab order.
+/// 編輯器的分頁區，並提供依分頁順序列出各頁的輔助函式。
 class wxMadAuiNotebook : public wxAuiNotebook
 {
 public:
@@ -407,6 +461,8 @@ public:
 
     std::list<PageData> GetPagesList();
 
+    /// Open files and their bookmarks, saved at exit to reopen them next time.
+    /// 已開啟的檔案及其書籤；結束時儲存，下次啟動時重新開啟。
     size_t GetFilesListForReload(wxm::FileList& filelist);
 
     struct FunctorA
@@ -425,9 +481,12 @@ protected:
     void OnMouseClick(wxMouseEvent &evt);
 };
 
+/// The main window. 主視窗。
 extern MadEditFrame *g_MainFrame;
+/// A second instance passed its command line (files to open). 第二個執行個體傳來它的命令列（要開啟的檔案）。
 extern void OnReceiveMessage(const wchar_t *msg, size_t size);
 
+/// Tab index of an editor (-1 if not found). 編輯器所在的分頁索引（找不到時為 -1）。
 inline int GetIdByEdit(wxWindow* edit)
 {
     return g_MainFrame->m_Notebook->GetPageIndex(edit);

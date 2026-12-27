@@ -7,6 +7,13 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_app.cpp
+ * @brief Program start: command line, single instance, configuration,
+ *        language, UI theme, fonts, the main window and reopening files.
+ *        程式啟動：命令列、單一執行個體、設定檔、介面語言、佈景主題、字型、
+ *        主視窗，以及重新開啟上次的檔案。
+ */
 #include "wxmedit_app.h"
 #include <cstdio>
 #include "xm/cxx11.h"
@@ -52,6 +59,7 @@ IMPLEMENT_APP(MadEditApp)
 HANDLE g_Mutex=NULL;
 #endif
 
+/// The locale for the user interface language. 使用者介面語言所使用的 locale。
 wxLocale* g_locale = new wxLocale();
 extern wxm::InFrameWXMEdit* g_active_wxmedit;
 
@@ -95,6 +103,8 @@ extern const size_t g_LanguageCount = sizeof(g_LanguageValue)/sizeof(int);
 
 // User interface theme: 0 = follow the system, 1 = light, 2 = dark (default, like the editor).
 // Must be applied before any window is created.
+// 介面佈景主題：0 = 跟隨系統，1 = 淺色，2 = 深色（預設，與編輯器一致）。
+// 必須在建立任何視窗之前套用。
 static void ApplyGtkUITheme(long theme)
 {
     if (theme != 1 && theme != 2)
@@ -105,6 +115,7 @@ static void ApplyGtkUITheme(long theme)
         return;
 
     // use the base theme ("Yaru-dark" -> "Yaru") and choose its variant
+    // 使用基本佈景主題（"Yaru-dark" → "Yaru"）並選擇其深淺變化
     gchar* name = nullptr;
     g_object_get(settings, "gtk-theme-name", &name, nullptr);
     if (name != nullptr)
@@ -131,6 +142,7 @@ void on_activate(GApplication* application)
     wxLogTrace(wxT("wxDEdit activated%s\n"), wxT(""));
 }
 
+/// GTK single instance: files opened by a second start are sent here. GTK 單一執行個體：第二次啟動時要開啟的檔案會送到這裡。
 void on_files_open(GApplication* application, GFile** files, gint n_files, const gchar *hint)
 {
     wxString wxs;
@@ -149,6 +161,8 @@ void on_files_open(GApplication* application, GFile** files, gint n_files, const
 #endif // __WXGTK__
 
 
+/// At exit: save the key bindings and the version, save and free the font width caches, delete the config.
+/// 結束時：儲存快速鍵綁定與版本，儲存並釋放字型寬度快取，刪除設定物件。
 void DeleteConfig()
 {
     if(!g_DoNotSaveSettings)
@@ -162,6 +176,7 @@ void DeleteConfig()
         else
         {
             // save MadEdit::KeyBindings
+            // 儲存 MadEdit 的快速鍵綁定
             cfg->SetPath(wxT("/KeyBindings"));
             MadEdit::ms_KeyBindings.SaveToConfig(cfg);
         }
@@ -179,6 +194,8 @@ void DeleteConfig()
     wxFileConfig::Set(nullptr);
 }
 
+/// Windows: send the file list to a running instance (WM_COPYDATA); true if sent.
+/// Windows：將檔案清單送給已在執行的執行個體（WM_COPYDATA）；已送出時傳回 true。
 bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
 {
 #ifdef __WXMSW__
@@ -219,6 +236,7 @@ bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
         return false;
 
    // send msg to the previous instance
+   // 傳送訊息給先前的執行個體
     WINDOWPLACEMENT wp;
     wp.length=sizeof(WINDOWPLACEMENT);
     GetWindowPlacement(prevapp, &wp);
@@ -272,6 +290,8 @@ bool OpenFilesInPrevInst(const wxString& flist, int argc, wxChar** argv)
 }
 
 #if wxDEBUG_LEVEL > 0 && !defined(_DEBUG)
+/// (v2.0.1) wxWidgets assertions go to stderr instead of a dialog (see OnInit()).
+/// （v2.0.1）wxWidgets 的 assert 訊息輸出到 stderr，而不是顯示對話盒（參見 OnInit()）。
 static void WXMAssertToStderr(const wxString& file, int line, const wxString& func,
                               const wxString& cond, const wxString& msg)
 {
@@ -283,6 +303,7 @@ static void WXMAssertToStderr(const wxString& file, int line, const wxString& fu
 }
 #endif
 
+/// Program start (see the file description). 程式啟動（參見檔案說明）。
 bool MadEditApp::OnInit()
 {
     xm::EncodingManager::PreInit();
@@ -292,10 +313,14 @@ bool MadEditApp::OnInit()
     // loop that waits for the clipboard (e.g. pasting from LibreOffice), only
     // clipboard events are processed, so the dialog could neither be drawn nor
     // closed and wxDEdit would hang; the message goes to the terminal instead
+    // wxWidgets 的 assert 失敗不可顯示對話盒：在等待剪貼簿的事件迴圈中（例如從
+    // LibreOffice 貼上時）只會處理剪貼簿事件，對話盒既無法繪製也無法關閉，
+    // wxDEdit 會因此卡住；因此改把訊息輸出到終端機
     wxSetAssertHandler(WXMAssertToStderr);
 #endif
 
     // the toolbar and menu icons are PNG data (wxm/toolbar_icons.h)
+    // 工具列與選單圖示為 PNG 資料（wxm/toolbar_icons.h）
     if (wxImage::FindHandler(wxBITMAP_TYPE_PNG) == nullptr)
         wxImage::AddHandler(new wxPNGHandler);
 
@@ -303,10 +328,13 @@ bool MadEditApp::OnInit()
 
     // fixed application name: configuration in ~/.wxdedit (or %APPDATA%\wxdedit)
     // regardless of the executable file name, separated from wxMEdit
+    // 固定的應用程式名稱：不論執行檔名稱為何，設定檔都在 ~/.wxdedit（或
+    // %APPDATA%\wxdedit），與 wxMEdit 分開
     SetAppName(wxT("wxdedit"));
     wxm::AppPath::Instance().Init(GetAppName());
 
     // parse commandline to filelist
+    // 將命令列解析成檔案清單
     wxm::FileList filelist;
     for(int i=1; i<argc; i++)
     {
@@ -316,6 +344,7 @@ bool MadEditApp::OnInit()
     }
 
     // init wxConfig
+    // 初始化 wxConfig
     wxFileConfig *cfg=new wxFileConfig(wxEmptyString, wxEmptyString, wxm::AppPath::Instance().ConfigPath(), 
                                        wxEmptyString, wxCONFIG_USE_RELATIVE_PATH|wxCONFIG_USE_NO_ESCAPE_CHARACTERS);
     cfg->SetExpandEnvVars(false);
@@ -326,6 +355,7 @@ bool MadEditApp::OnInit()
     cfg->Read(wxT("/wxMEdit/SingleInstance"), &bSingleInstance, true);
 
     // check SingleInstance and send filelist to previous instance
+    // 檢查單一執行個體設定，並把檔案清單送給先前的執行個體
     if(bSingleInstance && OpenFilesInPrevInst(filelist.String(), argc, argv))
         return false;
 
@@ -339,6 +369,7 @@ bool MadEditApp::OnInit()
     if(bDisableWarningMessage)
     {
         // redirect "IPP request failed" message to /dev/null
+        // 將 "IPP request failed" 訊息導向 /dev/null
         int fdnull = open ("/dev/null", O_WRONLY, 0);
         if(fdnull >= 0)
         {
@@ -350,12 +381,14 @@ bool MadEditApp::OnInit()
 
 #if defined(__WXGTK__) || (defined(__WXMSW__) && wxCHECK_VERSION(3, 3, 0))
     // user interface theme: 0 = follow the system, 1 = light, 2 = dark (default)
+    // 介面佈景主題：0 = 跟隨系統，1 = 淺色，2 = 深色（預設）
     long uitheme = 2;
     cfg->Read(wxT("/wxMEdit/UITheme"), &uitheme, 2);
 # ifdef __WXGTK__
     ApplyGtkUITheme(uitheme);
 # else
     // unofficial dark mode of wxWidgets 3.3 (Windows 10 or later); before any window is created
+    // wxWidgets 3.3 的非正式深色模式（Windows 10 以上）；須在建立任何視窗之前設定
     if (uitheme == 2)
         MSWEnableDarkMode(DarkMode_Always);
     else if (uitheme == 0)
@@ -364,6 +397,7 @@ bool MadEditApp::OnInit()
 #endif
 
     // init locale
+    // 初始化介面語言
     wxString strlang;
     cfg->Read(wxT("/wxMEdit/Language"), &strlang);
     int lang=g_LanguageValue[0];
@@ -395,6 +429,7 @@ bool MadEditApp::OnInit()
     g_locale->AddCatalog(wxT("wxdedit"));
 
     // set colors
+    // 設定顏色
     wxm::SetL10nHtmlColors();
 
     wxm::UpdatePeriods::Instance().Initialize();
@@ -426,6 +461,7 @@ bool MadEditApp::OnInit()
     }
 
     // load FontWidth buffers
+    // 載入字型寬度快取
     cfg->Read(wxT("/wxMEdit/FontWidthBufferMaxCount"), &FontWidthManager::MaxCount, 10);
     if(FontWidthManager::MaxCount < 4) FontWidthManager::MaxCount=4;
     else if(FontWidthManager::MaxCount>40) FontWidthManager::MaxCount=40;
@@ -433,6 +469,7 @@ bool MadEditApp::OnInit()
 
 
     // create the main frame
+    // 建立主視窗
     MadEditFrame *myFrame = new MadEditFrame(nullptr, 1 , wxEmptyString, pos, size);
     SetTopWindow(myFrame);
 
@@ -446,6 +483,7 @@ bool MadEditApp::OnInit()
     wxm::AutoCheckUpdates(cfg);
 
     // reload files previously opened
+    // 重新開啟上次開啟的檔案
     wxString files;
     cfg->Read(wxT("/wxMEdit/ReloadFilesList"), &files);
     files += filelist.String();
@@ -453,6 +491,7 @@ bool MadEditApp::OnInit()
     if(!files.IsEmpty())
     {
         // use OnReceiveMessage() to open the files
+        // 使用 OnReceiveMessage() 開啟這些檔案
         OnReceiveMessage(files.c_str(), (files.size()+1)*sizeof(wxChar));
     }
 
@@ -466,9 +505,11 @@ bool MadEditApp::OnInit()
     wxString readmeDir = wxm::AppPath::Instance().AppDir();
 #endif
     // portable builds keep the README next to the executable
+    // 免安裝版把 README 放在執行檔旁邊
     if (!wxFileExists(readmeDir + wxT("README.md")))
         readmeDir = wxm::AppPath::Instance().AppDir();
     // Show the Traditional Chinese README to zh_TW/zh_HK/zh_MO users when it exists.
+    // 若存在正體中文 README，就顯示給 zh_TW／zh_HK／zh_MO 的使用者。
     wxString readmeFile = readmeDir + wxT("README.md");
     wxString localeName = g_locale->GetCanonicalName();
     if (localeName.StartsWith(wxT("zh_TW")) || localeName.StartsWith(wxT("zh_HK")) ||
@@ -489,6 +530,8 @@ bool MadEditApp::OnInit()
 
         // The README uses long lines (Markdown paragraphs): wrap it by the
         // window, but keep the user's default wrap mode for other files.
+        // README 使用長行（Markdown 段落）：依視窗寬度換行，但其他檔案仍維持使用者
+        // 預設的換行模式。
         if (g_active_wxmedit != nullptr)
         {
             wxString oldpath = cfg->GetPath();
@@ -508,10 +551,12 @@ bool MadEditApp::OnInit()
     return true;
 }
 
+/// Program end (the settings were saved when the main window closed). 程式結束（設定已在主視窗關閉時儲存）。
 int MadEditApp::OnExit()
 {
     xm::RemoteAccessCleanup();
 
     // save settings in FrameClose();
+    // 設定已在 FrameClose() 中儲存
     return 0;
 }

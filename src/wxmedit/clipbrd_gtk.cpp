@@ -14,6 +14,11 @@
 #include "../xm/cxx11.h"
 #include "clipbrd_gtk.h"
 
+/**
+ * @file clipbrd_gtk.cpp
+ * @brief wxGTK 2 only: patched copy of wxWidgets' GTK clipboard (see clipbrd_gtk.h).
+ *        僅用於 wxGTK 2：修補過的 wxWidgets GTK 剪貼簿程式碼（參見 clipbrd_gtk.h）。
+ */
 #if wxMAJOR_VERSION == 2
 
 // For compilers that support precompilation, includes "wx.h".

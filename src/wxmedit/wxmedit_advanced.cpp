@@ -7,6 +7,16 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_advanced.cpp
+ * @brief MadEdit functions of the Edit and Tools menus: BOM, encoding and
+ *        Chinese conversion, newline conversion, indent, comment, case,
+ *        half / full width, word count, sorting, wrap / newline and
+ *        space / tab conversion, and the multiple insertion points.
+ *        MadEdit 在「編輯」與「工具」選單中的功能：BOM、編碼與中文轉換、
+ *        換行字元轉換、縮排、註解、大小寫、半形／全形、字數統計、排序、
+ *        自動換行與換行字元互轉、空白與 Tab 互轉，以及多重插入點。
+ */
 #include "wxmedit.h"
 #include "../xm/cxx11.h"
 #include "trad_simp.h"
@@ -34,6 +44,7 @@ namespace algo = boost::algorithm;
 
 //==============================================================================
 
+/// Add or remove the BOM of a Unicode file (one Undo step). 加入或移除 Unicode 檔案的 BOM（一個復原步驟）。
 void MadEdit::ToggleBOM()
 {
     if(IsReadOnly() || !IsTextFile() || !IsUnicodeFile())
@@ -63,6 +74,7 @@ void MadEdit::ToggleBOM()
         UpdateCaretByPos(m_CaretPos, m_ActiveRowUChars, m_ActiveRowWidths, m_CaretRowUCharPos);
 
         // update selection pos
+        // 更新選取位置
         if(m_Selection)
         {
             if((m_SelectionBegin->pos-=len)<0) m_SelectionBegin->pos=0;
@@ -115,6 +127,8 @@ void MadEdit::ToggleBOM()
 }
 
 
+/// Simplified / Traditional / Japanese kanji conversion of a text (trad_simp tables).
+/// 文字的簡體／繁體／日文漢字轉換（使用 trad_simp 對照表）。
 wxString *ConvertTextToNewString(const wxString& text, MadConvertChineseFlag flag)
 {
     wxString *ptext=nullptr;
@@ -131,6 +145,8 @@ wxString *ConvertTextToNewString(const wxString& text, MadConvertChineseFlag fla
     return ptext;
 }
 
+/// Decode the text, optionally convert Chinese, and re-encode it in @p newenc (one Undo step).
+/// 解碼文字，視需要進行中文轉換，再以 @p newenc 重新編碼（一個復原步驟）。
 void MadEdit::ConvertEncoding(const std::wstring & newenc, MadConvertEncodingFlag flag)
 {
     if (IsReadOnly() || !IsTextFile())
@@ -201,6 +217,8 @@ void MadEdit::ConvertEncoding(const std::wstring & newenc, MadConvertEncodingFla
     RestoreLocations(loc);
 }
 
+/// Chinese conversion of the selection or the whole text, in the same encoding.
+/// 在相同編碼下，對選取範圍或整份文字進行中文轉換。
 void MadEdit::ConvertChinese(MadConvertEncodingFlag flag)
 {
     if(IsReadOnly() || !IsTextFile() || m_Lines->m_Size==0)
@@ -236,6 +254,7 @@ void MadEdit::ConvertChinese(MadConvertEncodingFlag flag)
     RestoreLocations(loc);
 }
 
+/// Rewrite every newline as @p nl (one Undo step). 將每個換行字元改寫為 @p nl（一個復原步驟）。
 void MadEdit::ConvertNewLine(const wxm::NewLineChar& nl)
 {
     if(IsReadOnly() || !IsTextFile())
@@ -280,6 +299,7 @@ void MadEdit::ConvertNewLine(const wxm::NewLineChar& nl)
             }
 
             // add line text
+            // 加入該行文字
             lit->Get(0, buf, size);
             m_Lines->m_MemData->Put(buf, size);
             blk.m_Size+=size;
@@ -289,6 +309,7 @@ void MadEdit::ConvertNewLine(const wxm::NewLineChar& nl)
             break;
 
         // add newline char
+        // 加入換行字元
         m_Lines->m_MemData->Put(newlinedata, newlinesize);
         blk.m_Size+=newlinesize;
 
@@ -350,6 +371,7 @@ void MadEdit::ConvertNewLine(const wxm::NewLineChar& nl)
     DoStatusChanged();
 }
 
+/// The selected bytes as hex text ("0D 0A" or "0D0A"). 以十六進位文字表示選取的位元組（"0D 0A" 或 "0D0A"）。
 void MadEdit::GetSelHexString(wxString &ws, bool withSpace)
 {
     if(!m_Selection) return;
@@ -390,6 +412,7 @@ void MadEdit::CopyAsHexString(bool withSpace)
 }
 
 
+/// Indent / unindent the selected lines (or the caret line) by one level. 將選取的行（或插入點所在行）增加／減少一層縮排。
 void MadEdit::IncreaseDecreaseIndent(bool incIndent)
 {
     if(IsReadOnly() || m_EditMode==emHexMode)
@@ -417,6 +440,7 @@ void MadEdit::IncreaseDecreaseIndent(bool incIndent)
         }
 
         // save first line pos
+        // 記下第一行的位置
         linestartpos=lit->m_RowIndices.front().m_Start;
         m_SelectionPos1.pos = m_SelectionBegin->pos - m_SelectionBegin->linepos + linestartpos;
     }
@@ -452,6 +476,7 @@ void MadEdit::IncreaseDecreaseIndent(bool incIndent)
         ucqueue.clear();
 
         // get spaces at begin of line
+        // 取得行首的空白
         while(m_Lines->NextUChar(ucqueue))
         {
             uc=ucqueue.back().ucs4();
@@ -467,6 +492,7 @@ void MadEdit::IncreaseDecreaseIndent(bool incIndent)
         }
 
         // writeback the indent-spaces and rest content of line
+        // 寫回縮排空白與該行其餘內容
         if(spaces.size()!=0 || (uc!=0x0D && uc!=0x0A)) // this line is not a empty line
         {
             if(incIndent)
@@ -482,6 +508,7 @@ void MadEdit::IncreaseDecreaseIndent(bool incIndent)
         if(count==0 && !SelEndAtBOL)
         {
             // exclude NewLine chars
+            // 不包含換行字元
             size -= lit->m_NewLineSize;
             delsize -= lit->m_NewLineSize;
         }
@@ -549,6 +576,8 @@ void MadEdit::IncreaseDecreaseIndent(bool incIndent)
     if(sc) DoStatusChanged();
 }
 
+/// Insert / remove the syntax's line comment after the indentation of every selected line (one Undo step).
+/// 在每個選取行的縮排之後插入／移除語法的行註解字串（一個復原步驟）。
 void MadEdit::CommentUncomment(bool comment)
 {
     if(IsReadOnly() || m_EditMode==emHexMode || m_Syntax->m_LineComment.empty())
@@ -634,6 +663,7 @@ void MadEdit::CommentUncomment(bool comment)
         }
 
         // comment/uncomment the line
+        // 加上或移除該行的註解
         if(uc!=0x0D && uc!=0x0A) // this line is not a empty line
         {
             // get data from the line
@@ -651,6 +681,7 @@ void MadEdit::CommentUncomment(bool comment)
                 if(cmt!=commentstr)
                 {
                     // insert the comment string
+                    // 插入註解字串
                     spaces.insert(spaces.end(), commentstr.begin(), commentstr.end());
                 }
             }
@@ -738,6 +769,7 @@ void MadEdit::CommentUncomment(bool comment)
 }
 
 
+/// Case conversion of the selection (see wxm/case_conv). 選取範圍的大小寫轉換（參見 wxm/case_conv）。
 void MadEdit::ToUpperCase()
 {
     if(IsReadOnly() || !m_Selection)
@@ -821,6 +853,7 @@ void MadEdit::InvertCase()
 
 //==============================================================================
 // data are from http://zh.wikipedia.org/wiki/%E5%85%A8%E5%BD%A2
+// 半形／全形對照資料取自維基百科「全形」條目
 ucs2_t ASCII_Halfwidth_Fullwidth_Table[]=
 {
     //halfwidth, fullwidth,
@@ -1092,6 +1125,7 @@ void InitFullwidthTable(ucs2_t *Fullwidth_Table, ucs2_t *hftable)
     while(*hftable != 0);
 }
 
+/// Build (once) the conversion table for the chosen character groups. 為選定的字元群組建立（一次）轉換表。
 ucs2_t *GetHalfwidthTable(bool ascii, bool japanese, bool korean, bool other)
 {
     static ucs2_t *Halfwidth_Table=nullptr; // halfwidth-char to fullwidth-char table
@@ -1147,6 +1181,8 @@ inline ucs4_t tofullwidth(ucs4_t uc, ucs2_t *half)
     return uc;
 }
 
+/// Convert full-width chars of the selection to half width (ASCII, Japanese kana, Korean, other).
+/// 將選取範圍中的全形字元轉成半形（ASCII、日文假名、韓文、其他）。
 void MadEdit::ToHalfWidth(bool ascii, bool japanese, bool korean, bool other)
 {
     if(IsReadOnly() || !m_Selection)
@@ -1228,6 +1264,10 @@ void MadEdit::ToFullWidth(bool ascii, bool japanese, bool korean, bool other)
 }
 
 
+/// Tools > Word Count: bytes, words, chars, spaces, controls, full / ambiguous width, lines,
+/// and the count per Unicode block.
+/// 工具 > 字數統計：位元組、單字、字元、空白、控制字元、全形／寬度不定字元、行數，
+/// 以及各 Unicode 區塊的字數。
 void MadEdit::WordCount(bool selection, wxm::WordCountData& data)
 {
     xm::UnicodeBlockSet& ublock_set = xm::UnicodeBlockSet::GetInstance();
@@ -1254,6 +1294,7 @@ void MadEdit::WordCount(bool selection, wxm::WordCountData& data)
     data.bytes = int(endpos - nowpos);
 
     // begin counting
+    // 開始統計
     xm::UCQueue ucqueue;
     m_Lines->InitNextUChar(lit, linepos);
     int idx=0, count=0;
@@ -1311,6 +1352,7 @@ void MadEdit::WordCount(bool selection, wxm::WordCountData& data)
 
 
 //==============================================================================
+/// One line to sort, with its number part for numeric sorting. 一行待排序的資料，以及數值排序用的數字部分。
 struct SortLineData
 {
     static bool s_casesensitive;
@@ -1321,6 +1363,7 @@ struct SortLineData
     int lineid;
     vector<ucs4_t> ucdata;
     // for numeric sorting. int_begin=-1 indicates invalid number
+    // 數值排序用；int_begin = -1 表示不是有效的數字
     int int_begin, int_len, frac_begin, frac_len;
     bool negative;
 
@@ -1497,6 +1540,7 @@ bool SortLineData::Equal(const SortLineData *data)
 
 
 // it's LessThan Comparable. For std::sort().
+// 符合 LessThan Comparable，供 std::sort() 使用
 struct SortLineComp
 {
     static bool s_numeric;
@@ -1529,6 +1573,7 @@ struct SortLineComp
                 }
 
                 // compare integer
+                // 比較整數部分
                 if(data1->int_len < data2->int_len) return true;
                 if(data1->int_len > data2->int_len) return false;
 
@@ -1551,6 +1596,7 @@ struct SortLineComp
                 }
 
                 // compare fraction
+                // 比較小數部分
                 const int it1beg=data1->frac_begin;
                 const int it2beg=data2->frac_begin;
                 if(it2beg < 0) return false;
@@ -1598,6 +1644,8 @@ struct SortLineComp
 };
 bool SortLineComp::s_numeric=false;
 
+/// Sort lines (ascending / descending, case, numeric, remove duplicates); one Undo step.
+/// 排序各行（遞增／遞減、大小寫、數值、移除重複）；一個復原步驟。
 void MadEdit::SortLines(MadSortFlags flags, int beginline, int endline)
 {
     if(IsReadOnly() || m_EditMode==emHexMode)
@@ -1667,9 +1715,11 @@ void MadEdit::SortLines(MadSortFlags flags, int beginline, int endline)
     }
 
     // sort lines
+    // 排序各行
     std::stable_sort(lines.begin(), lines.end());
 
     // put the sorted lines to MemData
+    // 將排序後的各行放入 MemData
     MadBlock blk(m_Lines->m_MemData, m_Lines->m_MemData->m_Size, 0);
 
     vector<wxByte> buffervector;
@@ -1742,6 +1792,7 @@ void MadEdit::SortLines(MadSortFlags flags, int beginline, int endline)
     while(slit != slitend);
 
     // free all data in datalist
+    // 釋放 datalist 中的所有資料
     std::list<SortLineData*>::iterator dit=datalist.begin();
     do
     {
@@ -1814,6 +1865,7 @@ void MadEdit::SortLines(MadSortFlags flags, int beginline, int endline)
     if(sc) DoStatusChanged();
 }
 
+/// Insert a newline at every wrap point of the selection (or the file). 在選取範圍（或整個檔案）的每個自動換行處插入換行字元。
 void MadEdit::ConvertWordWrapToNewLine()
 {
     if(IsReadOnly() || GetEditMode()==emHexMode || m_Lines->m_LineCount==m_Lines->m_RowCount)
@@ -1882,6 +1934,7 @@ void MadEdit::ConvertWordWrapToNewLine()
     }
 }
 
+/// Remove the newlines of the selection, joining its lines. 移除選取範圍中的換行字元，將各行合併。
 void MadEdit::ConvertNewLineToWordWrap()
 {
     if(IsReadOnly() || GetEditMode()==emHexMode || !IsSelected())
@@ -1935,6 +1988,8 @@ void MadEdit::ConvertNewLineToWordWrap()
     }
 }
 
+/// Append the rows [firstrow, lastrow] of a line to @p newtext with newlines between them.
+/// 將一行中 [firstrow, lastrow] 的各列附加到 @p newtext，列與列之間加上換行字元。
 void MadEdit::AppendNewLine(vector<ucs4_t>& newtext, const MadLineIterator& lit, size_t firstrow, size_t lastrow, size_t subrowid)
 {
     if(GetEditMode() == emColumnMode)
@@ -1952,6 +2007,9 @@ void MadEdit::AppendNewLine(vector<ucs4_t>& newtext, const MadLineIterator& lit,
 // lines, to tabs of `spaces` columns; columns left over stay spaces (alignment).
 // Lines with only blanks are not changed. Returns the number of changed lines, -1 if
 // the text can't be changed. One undo step.
+// 將選取行（或所有行）的縮排（行首的空白與 Tab）轉成每 `spaces` 欄一個 Tab；
+// 剩下不足一個 Tab 的欄保持為空白（用於對齊）。只有空白的行不變。
+// 傳回變更的行數；文字無法修改時傳回 -1。一個復原步驟。
 int MadEdit::ConvertIndentSpacesToTabs(int spaces)
 {
     if(IsReadOnly() || GetEditMode() == emHexMode || spaces < 1)
@@ -2017,6 +2075,7 @@ int MadEdit::ConvertIndentSpacesToTabs(int spaces)
     return changed;
 }
 
+/// Replace runs of spaces that reach a tab stop by tabs (selection). 將選取範圍中延伸到定位點的連續空白取代為 Tab。
 void MadEdit::ConvertSpaceToTab()
 {
     if(IsReadOnly() || GetEditMode()==emHexMode || !IsSelected())
@@ -2185,6 +2244,7 @@ void MadEdit::ConvertSpaceToTab()
     }
 }
 
+/// Replace tabs by spaces up to the next tab stop (selection). 將選取範圍中的 Tab 取代為到下一個定位點的空白。
 void MadEdit::ConvertTabToSpace()
 {
     if(IsReadOnly() || GetEditMode()==emHexMode || !IsSelected())
@@ -2329,7 +2389,9 @@ void MadEdit::ConvertTabToSpace()
 
 //----------------------------------------------------------------------------
 // multiple insertion points (Ctrl+click in text mode)
+// 多重插入點（文字模式下 Ctrl+點擊）
 
+/// Back to a single caret. 回到單一插入點。
 void MadEdit::ClearExtraCarets()
 {
     m_CtrlClickPending = false;
@@ -2341,6 +2403,7 @@ void MadEdit::ClearExtraCarets()
     DoSelectionChanged(); // status bar: caret count
 }
 
+/// See the declaration. 說明見宣告處。
 void MadEdit::CtrlClickCaret(wxFileOffset oldpos)
 {
     wxFileOffset newpos = m_CaretPos.pos;
@@ -2349,6 +2412,7 @@ void MadEdit::CtrlClickCaret(wxFileOffset oldpos)
     if(newpos == oldpos)
     {
         // Ctrl+click on the main caret: remove it, the last added caret becomes the main one
+        // 在主插入點上 Ctrl+點擊：移除它，最後加入的插入點成為主插入點
         if(m_ExtraCarets.empty())
             return;
         wxFileOffset pos = m_ExtraCarets.back();
@@ -2358,6 +2422,7 @@ void MadEdit::CtrlClickCaret(wxFileOffset oldpos)
     else if(it != m_ExtraCarets.end())
     {
         // Ctrl+click on an extra caret: remove it, the main caret stays where it was
+        // 在額外插入點上 Ctrl+點擊：移除它，主插入點留在原處
         m_ExtraCarets.erase(it);
         SetCaretPosition(oldpos);
     }
@@ -2428,6 +2493,8 @@ std::vector<wxFileOffset> MadEdit::MultiCaretSortedCarets(size_t &mainidx)
 // ops[i] belongs to carets[i] (ascending); the edits are made from the end of
 // the file backwards, so that the positions of the carets before stay valid,
 // and all of them are one undo step
+// ops[i] 屬於 carets[i]（遞增排序）；編輯從檔案結尾往前進行，讓前面插入點的
+// 位置保持有效，且全部算作一個復原步驟
 void MadEdit::MultiCaretApply(const std::vector<wxFileOffset> &carets,
                               const std::vector<MultiCaretOp> &ops, size_t mainidx)
 {
@@ -2480,6 +2547,7 @@ void MadEdit::MultiCaretApply(const std::vector<wxFileOffset> &carets,
     m_MultiCaretEditing = false;
 
     // new caret positions: shifted by the edits before them
+    // 新的插入點位置：依前面各次編輯造成的位移調整
     std::vector<wxFileOffset> newpos(n);
     wxFileOffset shift = 0;
     for(size_t k = 0; k < n; ++k)
@@ -2513,6 +2581,7 @@ void MadEdit::MultiCaretApply(const std::vector<wxFileOffset> &carets,
 }
 
 // texts: one text for all carets, or one per caret (ascending order)
+// texts：所有插入點使用同一段文字，或每個插入點一段（依遞增順序）
 void MadEdit::MultiCaretInsert(const std::vector< std::vector<ucs4_t> > &texts)
 {
     size_t mainidx;
@@ -2526,6 +2595,8 @@ void MadEdit::MultiCaretInsert(const std::vector< std::vector<ucs4_t> > &texts)
     MultiCaretApply(carets, ops, mainidx);
 }
 
+/// Backspace / Delete at every caret (at a line start / end the lines are joined).
+/// 在每個插入點執行 Backspace／Delete（在行首／行尾時會合併兩行）。
 void MadEdit::MultiCaretDelete(bool backspace)
 {
     size_t mainidx;
@@ -2550,6 +2621,7 @@ void MadEdit::MultiCaretDelete(bool backspace)
             if(linepos <= textbeg)
             {
                 // at the beginning of a line: join it with the previous one
+                // 位於行首：與前一行合併
                 if(lit == m_Lines->m_LineList.begin())
                     continue;
                 --lit;
@@ -2589,6 +2661,8 @@ void MadEdit::MultiCaretDelete(bool backspace)
     MultiCaretApply(carets, ops, mainidx);
 }
 
+/// Typing, Backspace, Delete, Enter, Tab and Paste at all carets; other commands return false.
+/// 在所有插入點執行輸入、Backspace、Delete、Enter、Tab 與貼上；其他命令傳回 false。
 bool MadEdit::MultiCaretProcessCommand(MadEditCommand command)
 {
     if(m_EditMode != emTextMode)
@@ -2625,6 +2699,7 @@ bool MadEdit::MultiCaretProcessCommand(MadEditCommand command)
         if(command == ecTab && m_InsertSpacesInsteadOfTab)
         {
             // spaces up to the next tab stop of each caret
+            // 各插入點補空白到下一個定位點
             size_t mainidx;
             std::vector<wxFileOffset> carets = MultiCaretSortedCarets(mainidx);
             texts.assign(carets.size(), std::vector<ucs4_t>());
@@ -2661,6 +2736,7 @@ bool MadEdit::MultiCaretProcessCommand(MadEditCommand command)
             return true;
 
         // as many lines as carets: one line for each caret, else the whole text at each
+        // 剪貼簿行數與插入點數相同時，每個插入點各貼一行；否則每個插入點貼上全部文字
         std::vector< std::vector<ucs4_t> > lines(1);
         for(size_t i = 0; i < ucs.size(); ++i)
         {
@@ -2681,6 +2757,7 @@ bool MadEdit::MultiCaretProcessCommand(MadEditCommand command)
         if(lines.size() > 1 && lines.size() == GetCaretCount())
         {
             // empty lines: nothing to insert at that caret
+            // 空行：該插入點不插入任何內容
             for(size_t k = 0; k < lines.size(); ++k)
                 if(lines[k].empty())
                     lines[k].push_back(0); // marker, removed below

@@ -6,6 +6,11 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_app.h
+ * @brief The application object of wxDEdit.
+ *        wxDEdit 的應用程式物件。
+ */
 #ifndef _WXMEDIT_APP_H_
 #define _WXMEDIT_APP_H_
 
@@ -28,6 +33,7 @@
 # pragma warning( pop )
 #endif
 
+/// Starts the program (OnInit) and cleans up at exit (OnExit). 啟動程式（OnInit），並在結束時清理（OnExit）。
 class MadEditApp:public wxApp
 {
 public:

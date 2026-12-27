@@ -6,6 +6,14 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_basic.cpp
+ * @brief MadEdit basic functions: syntax, encoding and font settings,
+ *        edit modes, display options, getting and setting text, clipboard
+ *        commands, undo / redo, loading and saving.
+ *        MadEdit 的基本功能：語法、編碼與字型設定、編輯模式、顯示選項、
+ *        取得與設定文字、剪貼簿命令、復原／重做，以及載入與存檔。
+ */
 #include "wxmedit.h"
 #include "../xm/cxx11.h"
 #include "../wxm/edit/simple.h"
@@ -48,6 +56,8 @@ extern const ucs4_t HexHeader[];
 
 //==============================================================================
 
+// Shapes of the newline symbols (CR, LF, CRLF) in a 10x18 box, scaled to the font later.
+// 換行符號（CR、LF、CRLF）的形狀，定義在 10x18 的方框中，之後再依字型縮放。
 const std::vector<wxPoint> CR_Points = boost::assign::list_of
     ( wxPoint( 3,  5) )
     ( wxPoint( 1,  9) )
@@ -74,6 +84,7 @@ const std::vector<wxPoint> CRLF_Points = boost::assign::list_of
     ( wxPoint( 3, 13) )
     ( wxPoint(10, 18) ); // max value
 
+/// Change the syntax and reformat the text (folds are opened first). 變更語法並重新排版文字（會先展開摺疊）。
 void MadEdit::SetSyntax(const wxString &title, bool manual)
 {
     if (m_Syntax->GetTitle() == title)
@@ -98,6 +109,7 @@ void MadEdit::SetSyntax(const wxString &title, bool manual)
         return;
 
     // data is text
+    // 資料為文字
     ReformatAll();
 
     DoStatusChanged();
@@ -107,6 +119,7 @@ void MadEdit::SetSyntax(const wxString &title, bool manual)
     Refresh(false);
 }
 
+/// Copy the colors of @p syn (after the Highlighting dialog). 複製 @p syn 的顏色（在「語法高亮度」對話盒之後）。
 void MadEdit::ApplySyntaxAttributes(MadSyntax *syn, bool matchTitle)
 {
     if(!matchTitle || syn->GetTitle()==m_Syntax->GetTitle())
@@ -122,6 +135,8 @@ void MadEdit::ApplySyntaxAttributes(MadSyntax *syn, bool matchTitle)
     }
 }
 
+/// Read the text in another encoding; the font of that encoding is used if one is set.
+/// 以另一種編碼解讀文字；若該編碼設定了專用字型，則改用該字型。
 void MadEdit::SetEncoding(const std::wstring & encname)
 {
     if (algo::iequals(encname, m_Encoding->GetName()))
@@ -178,6 +193,7 @@ void MadEdit::SetRecordCaretMovements(bool value)
 }
 
 
+/// Scale a symbol shape to the size of a char. 將符號形狀縮放到一個字元的大小。
 void MadEdit::CalcEOLMarkPoints(std::vector<wxPoint>& dest, const std::vector<wxPoint>& src, const wxSize& charsz)
 {
     const int maxX = src.rbegin()->x;
@@ -243,6 +259,8 @@ void MadEdit::CalcTabMarkPoints(std::vector<wxPoint>& dest, const wxSize& charsz
         ( wxPoint(x + dx, y) );
 }
 
+/// Set the text font: measure the line height and widths and recompute the rows.
+/// 設定文字字型：量測行高與字元寬度，並重新計算各列。
 void MadEdit::SetTextFont(const wxString &name, int size, bool forceReset)
 {
     if(size < 1) size = 1;
@@ -274,6 +292,7 @@ void MadEdit::SetTextFont(const wxString &name, int size, bool forceReset)
             m_TextFontSpaceCharWidth=GetUCharWidth(0x20);
 
             // DO NOT use GetCharWidth(), for it takes '0' under Windows indeed, 'g' under other OSes
+            // 不要使用 GetCharWidth()：它在 Windows 上取 '0' 的寬度，在其他系統上取 'g'
             m_TextFontAveCharWidth = std::max(GetUCharWidth('g'), m_TextFontSpaceCharWidth);
 
             m_TextFontMaxDigitWidth = GetUCharWidth('0');
@@ -419,6 +438,7 @@ void MadEdit::SetFixedWidthMode(bool mode)
     }
 }
 
+/// Line spacing in percent of the font height (100..500). 行距，以字型高度的百分比表示（100..500）。
 void MadEdit::SetLineSpacing(int percent)
 {
     if(percent<100) percent=100;
@@ -439,6 +459,7 @@ void MadEdit::SetLineSpacing(int percent)
     }
 }
 
+/// Leaving hex mode: lines are reformatted (asks first for large files). 離開十六進位模式：重新排版各行（大檔案會先詢問）。
 void MadEdit::HexModeToTextMode(MadEditMode mode)
 {
     if (!m_LoadingFile)
@@ -488,6 +509,7 @@ void MadEdit::HexModeToTextMode(MadEditMode mode)
         m_DoRecountLineWidth = false;
 
         // reset m_ValidPos
+        // 重設 m_ValidPos
         m_ValidPos_iter = m_CaretPos.iter;
         m_ValidPos_lineid = m_CaretPos.lineid;
         m_ValidPos_rowid = m_CaretPos.rowid - m_CaretPos.subrowid;
@@ -510,6 +532,7 @@ void MadEdit::HexModeToTextMode(MadEditMode mode)
     }
 }
 
+/// Switch between text, column and hex mode (keeps the caret position). 在文字、欄與十六進位模式之間切換（保留插入點位置）。
 void MadEdit::SetEditMode(MadEditMode mode)
 {
     if (m_EditMode == mode)
@@ -674,6 +697,7 @@ void MadEdit::HideScrollBars()
     m_HScrollBar->Show(false);
 }
 
+/// Tab width in columns (1..80); the rows are recomputed. Tab 寬度（1..80 欄）；會重新計算各列。
 void MadEdit::SetTabColumns(long value)
 {
     if(m_TabColumns != value && value >= 1 && value <= 80)
@@ -712,6 +736,7 @@ void MadEdit::SetShowEndOfLine(bool value)
         Refresh(false);
     }
 }
+/// (wxDEdit) Show the right margin line. （wxDEdit）顯示右邊界線。
 void MadEdit::SetShowRightMargin(bool value)
 {
     if(value!=m_ShowRightMargin)
@@ -784,6 +809,7 @@ void MadEdit::SetMarkBracePair(bool value)
     }
 }
 
+/// Wrap column for "wrap by column" mode. 「依欄位換行」模式的換行欄位。
 void MadEdit::SetMaxColumns(long cols)
 {
     if(m_MaxColumns!=cols)
@@ -825,6 +851,8 @@ void MadEdit::SetInsertMode(bool mode)
 }
 
 
+/// Caret line, sub-row (of a wrapped line) and column, all 0-based; in hex mode column is the byte offset.
+/// 插入點的行、子列（自動換行的行中）與欄，皆從 0 起算；十六進位模式下欄為位元組位移。
 void MadEdit::GetCaretPosition(int &line, int &subrow, wxFileOffset &column)
 {
     line = m_CaretPos.lineid;
@@ -870,6 +898,7 @@ void MadEdit::GetSelectionLineId(int &beginline, int &endline)
 }
 
 
+/// The selected text (column mode: the rows joined by newlines). 選取的文字（欄模式：各列以換行字元連接）。
 void MadEdit::GetSelText(wxString &ws)
 {
     if(!m_Selection)
@@ -935,6 +964,7 @@ void MadEdit::GetText(wxString &ws, bool ignoreBOM)
     while(pos < m_Lines->m_Size);
 }
 
+/// Replace the whole text in one Undo step (used by the compare window). 以一個復原步驟取代全部文字（比較視窗使用）。
 void MadEdit::SetText(const wxString &ws)
 {
     MadLineIterator lit;
@@ -1051,6 +1081,7 @@ void MadEdit::SetText(const wxString &ws)
     DoSelectionChanged();
 }
 
+/// Text of line @p line (0-based), at most @p maxlen chars; false if cut. 第 @p line 行的文字（從 0 起算），最多 @p maxlen 個字元；被截斷時傳回 false。
 bool MadEdit::GetLine(wxString &ws, int line, size_t maxlen, bool ignoreBOM)
 {
     wxFileOffset pos = 0;
@@ -1221,6 +1252,7 @@ void MadEdit::CopyRegularText()
     PutTextToClipboard(ws);
 }
 
+/// Hex mode: copy the selected bytes. 十六進位模式：複製選取的位元組。
 void MadEdit::CopyRawBytes()
 {
     wxFileOffset pos = m_SelectionBegin->pos;
@@ -1304,6 +1336,7 @@ void MadEdit::PasteRawBytes(bool overwirte)
         InsertRawBytes((wxByte*)&cs[0], cs.size(), overwirte);
 }
 
+/// Paste in the form that fits the mode and the clipboard content. 依模式與剪貼簿內容選擇適當的方式貼上。
 void MadEdit::PasteFromClipboard(bool overwirte)
 {
     if(IsReadOnly())
@@ -1318,6 +1351,14 @@ void MadEdit::PasteFromClipboard(bool overwirte)
 }
 
 
+/**
+ * Undo the last action: its steps are undone from the last to the first,
+ * the changed lines reformatted, and the caret put back. An entry without
+ * steps only moves the caret. The document is unmodified again when the
+ * undo position reaches the save point.
+ * 復原上一個動作：從最後一個步驟往前逐一復原，重新排版變更的行，並把插入點
+ * 放回原處。沒有步驟的項目只移動插入點。復原位置回到存檔點時，文件即恢復為未修改。
+ */
 void MadEdit::Undo()
 {
     MadUndo *undo = m_UndoBuffer->Undo(!m_RecordCaretMovements);
@@ -1427,6 +1468,7 @@ void MadEdit::Undo()
     Update();   // repaint immediately
 }
 
+/// Redo the next action (the steps in their original order). 重做下一個動作（依原本的順序執行各步驟）。
 void MadEdit::Redo()
 {
     MadUndo *redo = m_UndoBuffer->Redo(!m_RecordCaretMovements);
@@ -1536,6 +1578,7 @@ void MadEdit::Redo()
     Update();   // repaint immediately
 }
 
+/// Move the caret to line @p line (1-based) and show it. 將插入點移到第 @p line 行（從 1 起算）並顯示出來。
 void MadEdit::GoToLine(int line)
 {
     wxFileOffset oldCaretPos=m_CaretPos.pos;
@@ -1637,6 +1680,8 @@ void MadEdit::SetCaretPosition(wxFileOffset pos, wxFileOffset selbeg, wxFileOffs
 }
 
 
+/// Open a file and reset the undo list, carets, folds, selection and scroll position.
+/// 開啟檔案，並重設復原紀錄、插入點、摺疊、選取範圍與捲動位置。
 bool MadEdit::LoadFromFile(const wxString& filename, const std::wstring& encoding, bool hexmode)
 {
     m_ExtraCarets.clear();
@@ -1703,6 +1748,8 @@ bool MadEdit::LoadFromFile(const wxString& filename, const std::wstring& encodin
     return true;
 }
 
+/// Save; when free memory is low, the data moved while saving goes to a temp file next to the file.
+/// 存檔；可用記憶體不足時，存檔過程中被搬移的資料改存到檔案旁的暫存檔。
 bool MadEdit::SaveToFile(const wxString &filename)
 {
     wxFileName fn(filename);
@@ -1723,6 +1770,7 @@ bool MadEdit::SaveToFile(const wxString &filename)
         tempdir=fn.GetPath(wxPATH_GET_VOLUME|wxPATH_GET_SEPARATOR);
 
         // ToDo: test the disk size
+        // 待辦：檢查磁碟剩餘空間
 
     }
 
@@ -1745,6 +1793,7 @@ bool MadEdit::SaveToFile(const wxString &filename)
     return true;
 }
 
+/// See the declaration. 說明見宣告處。
 int MadEdit::Save(bool ask, const wxString &title, bool saveas) // return YES, NO, CANCEL
 {
     int ret=wxID_YES;
@@ -1805,6 +1854,7 @@ int MadEdit::Save(bool ask, const wxString &title, bool saveas) // return YES, N
     return ret;
 }
 
+/// Remember the caret, top row and bookmarks (before reloading / converting). 記住插入點、最上方列與書籤（重新載入或轉換之前）。
 MadEdit::WXMLocations MadEdit::SaveLocations()
 {
     WXMLocations loc;

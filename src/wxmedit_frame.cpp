@@ -7,6 +7,14 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_frame.cpp
+ * @brief The main window: menu and toolbar definitions (CommandTable),
+ *        default settings, opening and closing files, the menu handlers,
+ *        Find in Files results, printing and the Options dialog.
+ *        主視窗：選單與工具列定義（CommandTable）、預設設定、開啟與關閉檔案、
+ *        各選單處理函式、在檔案中尋找的結果、列印，以及「選項」對話盒。
+ */
 #include "wxmedit_frame.h"
 #include "xm/cxx11.h"
 #include "wxmedit/wxmedit.h"
@@ -145,6 +153,8 @@
 
 namespace wxm
 {
+/// Home page (wxDEdit), upstream (wxMEdit) and license links shown in the About dialog.
+/// 「關於」對話盒中顯示的首頁（wxDEdit）、上游（wxMEdit）與授權連結。
 const wxString g_wxMEdit_Homepage_URL(wxT("https://github.com/denir-li/wxDEdit"));
 const wxString g_wxMEdit_Upstream_URL(wxT("https://wxmedit.github.io/"));
 const wxString g_wxMEdit_License_URL(wxT("https://www.gnu.org/licenses/gpl-3.0.html"));
@@ -207,8 +217,10 @@ wxString g_lastpath_closingfiles;
 using wxm::InFrameWXMEdit;
 
 MadEditFrame* g_MainFrame = nullptr;
+/// The editor of the selected tab (nullptr if no file is open). 目前所選分頁的編輯器（沒有開啟檔案時為 nullptr）。
 InFrameWXMEdit* g_active_wxmedit = nullptr;
 int g_PrevPageID=-1;
+/// Check the file times when the window is activated. 視窗被啟用時檢查檔案時間。
 bool g_CheckModTimeForReload = true;
 
 wxMenu *g_PopMenu_Tab = nullptr;
@@ -251,6 +263,7 @@ wxAcceleratorEntry g_AccelFindNext, g_AccelFindPrev;
 //---------------------------------------------------------------------------
 
 // for RestoreCaretPos
+// 用於還原插入點位置：記住最近開啟檔案的插入點、編碼、字型與十六進位模式
 struct FileCaretPosManager
 {
     struct PosData
@@ -447,6 +460,7 @@ FileCaretPosManager g_FileCaretPosManager;
 //---------------------------------------------------------------------------
 
 // for FindInFilesResults
+// 「在檔案中尋找」結果中每一項的資料（檔案、位置）
 class CaretPosData: public wxTreeItemData
 {
 public:
@@ -462,6 +476,8 @@ public:
 #ifndef __WXMSW__   // for Linux filename checking/converting
 MadConvFileName MadConvFileNameObj;
 
+/// Linux: repair a file name given in the wrong encoding on the command line.
+/// Linux：修正以錯誤編碼從命令列傳入的檔名。
 wxString FixFileNameEncoding(const wxString &filename)
 {
     size_t len=filename.Len();
@@ -501,6 +517,7 @@ wxString FixFileNameEncoding(const wxString &filename)
 #endif
 
 
+/// Drag and drop of files onto the window opens them. 將檔案拖放到視窗上即可開啟。
 class DnDFile : public wxFileDropTarget
 {
 public:
@@ -653,6 +670,8 @@ void wxMadAuiNotebook::OnMouseClick(wxMouseEvent &evt)
 
 //---------------------------------------------------------------------------
 
+/// Bring the window to the front and open the files sent by another instance.
+/// 將視窗帶到最前面，並開啟另一個執行個體傳來的檔案。
 void OnReceiveMessage(const wchar_t *msg, size_t size)
 {
 #ifdef __WXMSW__
@@ -690,6 +709,7 @@ void OnReceiveMessage(const wchar_t *msg, size_t size)
 }
 
 // return true for name; false for title
+// 傳回 true 表示取得檔名，false 表示取得的是分頁標題
 bool GetActiveMadEditPathNameOrTitle(wxString &name)
 {
     name = g_active_wxmedit->GetFileName();
@@ -713,6 +733,7 @@ void ApplySyntaxAttributes(MadSyntax *syn)
     }
 }
 
+/// Repaint every open editor (after option or color changes). 重繪所有開啟的編輯器（變更選項或顏色之後）。
 void RepaintAllEditors()
 {
     if(g_MainFrame == nullptr || g_MainFrame->m_Notebook == nullptr)
@@ -755,6 +776,8 @@ void UpdateMenus()
 //---------------------------------------------------------------------------
 
 // enum & sort the facenames
+// 列舉並排序字型名稱
+/// Lists the installed fonts for View > Font Name. 列出已安裝的字型，供「檢視 > 字型名稱」使用。
 class MadFontEnumerator : public wxFontEnumerator
 {
     wxArrayString m_facenames_foldcase;
@@ -793,6 +816,8 @@ DEFINE_LOCAL_EVENT_TYPE( wxmEVT_RESULT_AUTOCHECKUPDATES )
 DEFINE_LOCAL_EVENT_TYPE( wxmEVT_RESULT_MANUALCHECKUPDATES )
 
    //Add Custom Events only in the appropriate Block.
+// Event table: EVT_UPDATE_UI entries first, then EVT_MENU entries, by menu.
+// 事件表：先列出 EVT_UPDATE_UI 項目，再列出 EVT_MENU 項目，依選單分組。
 BEGIN_EVENT_TABLE(MadEditFrame,wxFrame)
 	EVT_SIZE(MadEditFrame::OnSize)
 	EVT_AUINOTEBOOK_PAGE_CHANGING(ID_NOTEBOOK, MadEditFrame::OnNotebookPageChanging)
@@ -1074,6 +1099,16 @@ END_EVENT_TABLE()
 
 //==========================================================
 // do not use wxGetTranslation() now
+/**
+ * CommandTable: every menu item and toolbar button: edit command, menu
+ * level, menu id, id name (for key bindings), text, default shortcut,
+ * kind, toolbar image, submenu pointer and status bar hint. The texts are
+ * translated later, when the menus are built.
+ * CommandTable：每個選單項目與工具列按鈕：編輯命令、選單層級、選單編號、
+ * 編號名稱（用於快速鍵綁定）、文字、預設快速鍵、種類、工具列圖示、子選單指標
+ * 與狀態列提示。文字在建立選單時才翻譯。
+ */
+// 此處暫不使用 wxGetTranslation()：_() 只標記要翻譯的字串
 #undef _
 #define _(s)    wxT(s)
 
@@ -1434,6 +1469,7 @@ CommandData CommandTable[]=
     // end menu
 
     // begin editor
+    // 只有編輯命令（沒有選單）的項目
     { ecLeft,      -1, 0, 0, 0, 0, wxITEM_NORMAL , -1, 0, _("Move caret left one char")},
     { ecRight,     -1, 0, 0, 0, 0, wxITEM_NORMAL , -1, 0, _("Move caret right one char")},
     { ecUp,        -1, 0, 0, 0, 0, wxITEM_NORMAL , -1, 0, _("Move caret up one line")},
@@ -1484,10 +1520,13 @@ CommandData CommandTable[]=
 };
 
 // restore the definition of _(s)
+// 還原 _(s) 的定義
 #undef _
 #define _(s)    wxGetTranslation(_T(s))
 //==========================================================
 
+/// Write the default values of the settings that are missing in the config.
+/// 為設定檔中缺少的設定寫入預設值。
 void LoadDefaultSettings(wxConfigBase *m_Config)
 {
     m_Config->SetPath(wxT("/wxMEdit"));
@@ -1559,6 +1598,8 @@ void LoadDefaultSettings(wxConfigBase *m_Config)
 
 // Tabs of wxAuiSimpleTabArt are drawn with a hard-coded white active tab, black text and
 // black buttons. Under a dark theme, use the colors of the theme instead.
+// wxAuiSimpleTabArt 的分頁固定畫成白色作用中分頁、黑色文字與黑色按鈕；
+// 在深色佈景主題下改用主題的顏色。
 class WXMTabArt : public wxAuiSimpleTabArt
 {
 public:
@@ -1580,6 +1621,7 @@ public:
     virtual wxAuiTabArt* Clone() wxOVERRIDE
     {
         // copying tab arts is not allowed in wxWidgets 3.3: create a new one
+        // wxWidgets 3.3 不允許複製 tab art：建立新的一個
         WXMTabArt* art = new WXMTabArt;
         art->SetFlags(m_flags);
         art->SetNormalFont(m_normalFont);
@@ -1614,6 +1656,7 @@ private:
 };
 
 // toolbar icon idx: 24 px and 48 px (HiDPI) PNG
+// 工具列圖示 idx：24 px 與 48 px（HiDPI）的 PNG
 #if wxCHECK_VERSION(3, 1, 6)
 static wxBitmapBundle ToolbarBitmap(int idx)
 {
@@ -1629,6 +1672,11 @@ static wxBitmap ToolbarBitmap(int idx)
 }
 #endif
 
+/**
+ * Set up the syntax, dictionary and font width paths, read the settings,
+ * build the window (CreateGUIControls) and restore its size.
+ * 設定語法、字典與字型寬度的路徑，讀取設定，建立視窗（CreateGUIControls）並還原其大小。
+ */
 MadEditFrame::MadEditFrame( wxWindow *parent, wxWindowID id, const wxString &title, const wxPoint &position, const wxSize& size, long style )
     : wxFrame( parent, id, title, position, size, style)
 {
@@ -1645,6 +1693,7 @@ MadEditFrame::MadEditFrame( wxWindow *parent, wxWindowID id, const wxString &tit
     MadSyntax::SetAttributeFilePath(wxm::AppPath::Instance().HomeDir() + wxT("syntax/"));
 
     // user dictionaries of word completion
+    // 單字自動完成的使用者字典
     MadEdit::SetACUserDictionaryPath(wxm::AppPath::Instance().HomeDir() + wxT("dict/"));
     MadEdit::AddACDictionaryPath(wxm::AppPath::Instance().AppDir() + wxT("dict/"));
 #if defined(__WXGTK__)
@@ -1729,6 +1778,7 @@ size_t MadEditFrame::ReserveEncodingGrupMenus()
     return reserve_grps.size();
 }
 
+/// See the declaration. 說明見宣告處。
 void MadEditFrame::InitEncodingMenus()
 {
     xm::EncodingManager& encmgr = xm::EncodingManager::Instance();
@@ -1745,6 +1795,7 @@ void MadEditFrame::InitEncodingMenus()
     }
 }
 
+/// Copy a menu item into another menu (the tab context menu). 將選單項目複製到另一個選單（分頁的右鍵選單）。
 void CloneMenuItem(wxMenu* menu, const wxMenu* srcmenu, int itemid)
 {
     if (itemid == 0)
@@ -1767,6 +1818,13 @@ void CloneMenuItem(wxMenu* menu, const wxMenu* srcmenu, int itemid)
     menu->Append(item);
 }
 
+/**
+ * Build the menus from CommandTable (with translated texts and the key
+ * bindings), the toolbar, the status bar, the notebook and the Find in
+ * Files results panel (wxAUI).
+ * 依 CommandTable 建立選單（翻譯後的文字與快速鍵）、工具列、狀態列、分頁區，
+ * 以及「在檔案中尋找」結果面板（wxAUI）。
+ */
 void MadEditFrame::CreateGUIControls()
 {
     m_wxmstatusbar.Init(this, ID_WXSTATUSBAR1);
@@ -1774,6 +1832,7 @@ void MadEditFrame::CreateGUIControls()
     WxToolBar1 = new wxToolBar(this, ID_WXTOOLBAR1, wxPoint(0, 0), wxSize(392, 38));
 #if wxCHECK_VERSION(3, 1, 0)
     // SetToolBitmapSize takes window pixels; keep the requested size at 24 DIPs.
+    // SetToolBitmapSize 使用視窗像素；將要求的大小維持在 24 DIP。
     WxToolBar1->SetToolBitmapSize(WxToolBar1->FromDIP(wxSize(24, 24)));
 #else
     WxToolBar1->SetToolBitmapSize(wxSize(24, 24));
@@ -1799,6 +1858,7 @@ void MadEditFrame::CreateGUIControls()
 #endif
 
     // load MenuText
+    // 載入選單文字
     {
         CommandData *cd = &CommandTable[0];
         do
@@ -1812,6 +1872,7 @@ void MadEditFrame::CreateGUIControls()
     }
 
     // load keybindings
+    // 載入快速鍵綁定
     if(m_Config->Exists(wxT("/KeyBindings")))
     {
         wxString prevVersion;
@@ -1822,6 +1883,7 @@ void MadEditFrame::CreateGUIControls()
     }
 
     // add keybinding of ecToggleWindow
+    // 加入 ecToggleWindow 的快速鍵
     wxString str=GetMenuKey(wxT("menuToggleWindow"), wxEmptyString);
     if(!str.IsEmpty())
     {
@@ -1840,6 +1902,7 @@ void MadEditFrame::CreateGUIControls()
 
 
     // add menuitems
+    // 加入選單項目
     g_PopMenu_Tab = new wxMenu(0L);
     g_Menu_File = new wxMenu(0L);
     g_Menu_Edit = new wxMenu(0L);
@@ -1921,6 +1984,7 @@ void MadEditFrame::CreateGUIControls()
     while(cd->menu_level>=0);
 
     // right click menu of tab
+    // 分頁的右鍵選單
     int FileMenuInTabIDs[] = { menuSave, menuReload, 0, menuClose, menuCloseAll, menuCloseAllButThis,
                                menuCloseAllToTheLeft, menuCloseAllToTheRight, 0, menuCopyFullPath,
                                menuCopyFilename, menuCopyFileDir, 0, menuPrintPreview, menuPrint };
@@ -1929,6 +1993,7 @@ void MadEditFrame::CreateGUIControls()
         CloneMenuItem(g_PopMenu_Tab, g_Menu_File, itemid);
 
     // set FindNext/FindPrev keys for search/replace dialog
+    // 為尋找／取代對話盒設定「找下一個／找上一個」的按鍵
     g_AccelFindNext.Set(0, 0, 0, 0);
     g_AccelFindPrev.Set(0, 0, 0, 0);
 
@@ -2071,6 +2136,7 @@ void MadEditFrame::CreateGUIControls()
 
 
     // information window
+    // 資訊視窗（下方面板）
     int infoW = 300, infoH = 130;
     m_Config->Read(wxT("/wxMEdit/AutoCompletion"), &MadEdit::ms_AutoCompletion, true);
     m_Config->Read(wxT("/wxMEdit/AutoCompletionMinChars"), &MadEdit::ms_ACMinChars, 3);
@@ -2109,6 +2175,8 @@ void MadEditFrame::CreateGUIControls()
     m_wxmstatusbar.ConnectSizeEvent(wxSizeEventHandler(MadEditFrame::OnSizeStatusBar));
 }
 
+/// Closing: ask to save, remember the open files, window size and settings, then destroy.
+/// 關閉：詢問是否存檔，記住已開啟的檔案、視窗大小與設定，然後銷毀視窗。
 void MadEditFrame::MadEditFrameClose(wxCloseEvent& event)
 {
     // --> Don't use Close with a Frame,
@@ -2125,6 +2193,7 @@ void MadEditFrame::MadEditFrameClose(wxCloseEvent& event)
 
 
     // save ReloadFilesList
+    // 儲存下次啟動時要重新開啟的檔案清單
     wxm::FileList filelist;
     size_t count = m_Notebook->GetPageCount();
     bool bb=true;
@@ -2185,6 +2254,7 @@ void MadEditFrame::MadEditFrameClose(wxCloseEvent& event)
     }
 
     // reset SearchInSelection
+    // 重設「在選取範圍中搜尋」
     m_Config->Write(wxT("/wxMEdit/SearchInSelection"), false);
     m_Config->Write(wxT("/wxMEdit/SearchFrom"), wxEmptyString);
     m_Config->Write(wxT("/wxMEdit/SearchTo"), wxEmptyString);
@@ -2227,6 +2297,7 @@ void MadEditFrame::MadEditFrameClose(wxCloseEvent& event)
     delete g_locale;
 
     // quit app normally.
+    // 正常結束應用程式。
     Destroy();
 }
 
@@ -2274,6 +2345,7 @@ void MadEditFrame::SetPageFocus(int pageId)
     OnNotebookPageChanged(event);
 }
 
+/// The editor of an open file and its tab index (nullptr if not open). 已開啟檔案的編輯器及其分頁索引（未開啟時為 nullptr）。
 InFrameWXMEdit* MadEditFrame::GetEditByFileName(const wxString &filename, int &id)
 {
     int count=int(m_Notebook->GetPageCount());
@@ -2444,6 +2516,7 @@ void MadEditFrame::OnSizeStatusBar(wxSizeEvent &evt)
     //evt.Skip();
 //}
 
+/// See the declaration. 說明見宣告處。
 void MadEditFrame::OnActivate(wxActivateEvent &evt)
 {
     if(evt.GetActive() && g_active_wxmedit)
@@ -2474,6 +2547,8 @@ void MadEditFrame::OnResultManualCheckUpdates(wxEvent &evt)
 
 //---------------------------------------------------------------------------
 
+/// The shortcut of a menu item: the user's binding, or @p defaultkey if it is still free.
+/// 選單項目的快速鍵：使用者綁定的按鍵；若 @p defaultkey 尚未被使用，則用它。
 wxString MadEditFrame::GetMenuKey(const wxString &menu, const wxString &defaultkey)
 {
     wxString key = MadEdit::ms_KeyBindings.GetKeyByMenuText(menu);
@@ -2483,18 +2558,21 @@ wxString MadEditFrame::GetMenuKey(const wxString &menu, const wxString &defaultk
     }
 
     // defaultkey is empty
+    // defaultkey 為空
     if(defaultkey.IsEmpty())
     {
         return wxEmptyString;
     }
 
     // check the defaultkey is applied to other menuitem or not
+    // 檢查 defaultkey 是否已用於其他選單項目
     if(MadEdit::ms_KeyBindings.KeyIsAssigned(defaultkey))
     {
         return wxEmptyString;
     }
 
     // the defaultkey doesn't apply yet, add it
+    // defaultkey 尚未使用：加入它
     int menuid=MadKeyBindings::TextToMenuId(menu);
     MadEditShortcut sc=StringToShortcut(defaultkey);
     if(menuid!=0 && sc!=0)
@@ -2621,6 +2699,7 @@ void MadEditFrame::AddItemToFindInFilesResults(const wxString &text, size_t inde
         else
         {
             // sort the results
+            // 排序結果
             wxTreeItemIdValue cookie;
             wxTreeItemId id=m_FindInFilesResults->GetFirstChild(m_FindInFilesResults->GetRootItem(), cookie);
             size_t before=0;
@@ -2656,6 +2735,7 @@ int MadEditFrame::OpenedFileCount()
     return (int)m_Notebook->GetPageCount();
 }
 
+/// See the declaration. 說明見宣告處。
 void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const LineNumberList& bmklns)
 {
     wxString title;
@@ -2668,6 +2748,7 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
         int selid=m_Notebook->GetSelection();
 
         // check this file is opened or not
+        // 檢查此檔案是否已開啟
         int count=int(m_Notebook->GetPageCount());
         for(int id=0;id<count;id++)
         {
@@ -2676,6 +2757,7 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
                 continue;
 
             // YES, it's opened. Activate it.
+            // 是，已開啟：切換到該分頁。
             g_CheckModTimeForReload=false;
             m_Notebook->SetSelection(id);
 
@@ -2715,6 +2797,7 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
         title=fn.GetFullName();
 
         // test parent dir
+        // 檢查上層目錄
         if(MadDirExists(fn.GetPath(wxPATH_GET_VOLUME))==0)
         {
             wxLogError(wxString(_("The Parent Directory of this file does not exist:")) + wxT("\n\n") + filename);
@@ -2722,6 +2805,7 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
         }
 
         // test access mode
+        // 檢查存取權限
         MadConvFileName_WC2MB_UseLibc uselibc(utf8test<0);
         if(exists && wxFile::Access(filename.c_str(), wxFile::read)==false)
         {
@@ -2736,10 +2820,12 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
         && !wxmedit->IsModified() && wxmedit->GetFileName().IsEmpty())
     {
         // load file in g_active_wxmedit
+        // 在 g_active_wxmedit 中載入檔案（目前的分頁是未修改的空白新檔案時）
     }
     else
     {
         // create a new MadEdit
+        // 建立新的 MadEdit
         wxmedit = new InFrameWXMEdit(m_Notebook, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxWANTS_CHARS);
 
         g_PrevPageID=m_Notebook->GetSelection();
@@ -2769,6 +2855,7 @@ void MadEditFrame::OpenFile(const wxString &filename, bool mustExist, const Line
         else
         {
             // add filename, fontname, and encoding to recentlist
+            // 將檔名、字型名稱與編碼加入最近使用清單
             m_RecentFiles->AddFileToHistory(filename);
 
             wxmedit->RestoreBookmarkByLineNumberList(bmklns);
@@ -3263,11 +3350,13 @@ void MadEditFrame::OnUpdateUI_MenuHelp_CheckUpdates(wxUpdateUIEvent& event)
 
 //---------------------------------------------------------------------------
 
+/// New File: Create a new file. 新增檔案：建立新檔案。
 void MadEditFrame::OnFileNew(wxCommandEvent& event)
 {
     OpenFile(wxEmptyString, false);
 }
 
+/// Open File: Open an existing file. 開啟檔案：開啟已存在的檔案。
 void MadEditFrame::OnFileOpen(wxCommandEvent& event)
 {
     wxString dir;
@@ -3300,6 +3389,7 @@ void MadEditFrame::OnFileOpen(wxCommandEvent& event)
     }
 }
 
+/// Save File: Save the file. 儲存：儲存檔案。
 void MadEditFrame::OnFileSave(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr)
@@ -3315,6 +3405,7 @@ void MadEditFrame::OnFileSave(wxCommandEvent& event)
     }
 }
 
+/// Save As: Save the file with a new name. 另存為：以新檔案名儲存。
 void MadEditFrame::OnFileSaveAs(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr)
@@ -3330,6 +3421,7 @@ void MadEditFrame::OnFileSaveAs(wxCommandEvent& event)
     }
 }
 
+/// Save All: Save all files. 儲存所有檔案：儲存所有檔案。
 void MadEditFrame::OnFileSaveAll(wxCommandEvent& event)
 {
     int selid=m_Notebook->GetSelection();
@@ -3385,6 +3477,7 @@ void MadEditFrame::OnFileSaveAll(wxCommandEvent& event)
     while(++id<count);
 }
 
+/// Reload File: Reload the file. 重新載入檔案：重新載入檔案。
 void MadEditFrame::OnFileReload(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr)
@@ -3393,12 +3486,14 @@ void MadEditFrame::OnFileReload(wxCommandEvent& event)
     }
 }
 
+/// Close File: Close the file. 關閉檔案：關閉檔案。
 void MadEditFrame::OnFileClose(wxCommandEvent& event)
 {
     int idx=m_Notebook->GetSelection();
     CloseFile(idx);
 }
 
+/// Close All under Folder: Close all files in given folder and in all the subfolders. 關閉指定資料夾下所有檔案：關閉指定資料夾及其子資料夾中的所有檔案。
 void MadEditFrame::OnFileCloseByPath(wxCommandEvent& event)
 {
     const wxString& dir = wxDirSelector(_("Close all files in this foler and in all the subfolers:"), wxm::g_lastpath_closingfiles,
@@ -3425,6 +3520,7 @@ void MadEditFrame::OnFileCloseByPath(wxCommandEvent& event)
     }
 }
 
+/// Close All: Close all files. 關閉所有檔案：關閉所有檔案。
 void MadEditFrame::OnFileCloseAll(wxCommandEvent& event)
 {
     if(QueryCloseAllFiles())
@@ -3443,12 +3539,14 @@ void MadEditFrame::OnFileCloseAll(wxCommandEvent& event)
     }
 }
 
+/// Close All BUT This: Close all files except the current one. 關閉所有其它檔案：關閉除目前檔案外的所有檔案。
 void MadEditFrame::OnFileCloseAllButThis(wxCommandEvent& event)
 {
     OnFileCloseAllToTheLeft(event);
     OnFileCloseAllToTheRight(event);
 }
 
+/// Close All To The Left: Close all files at the left side of current one. 關閉左側的所有檔案：關閉目前檔案左側的所有檔案。
 void MadEditFrame::OnFileCloseAllToTheLeft(wxCommandEvent& event)
 {
     for (int pgid = m_Notebook->GetPagesList().begin()->pageid;
@@ -3459,6 +3557,7 @@ void MadEditFrame::OnFileCloseAllToTheLeft(wxCommandEvent& event)
     }
 }
 
+/// Close All To The Right: Close all files at the right side of current one. 關閉右側的所有檔案：關閉目前檔案右側的所有檔案。
 void MadEditFrame::OnFileCloseAllToTheRight(wxCommandEvent& event)
 {
     for (int pgid = m_Notebook->GetPagesList().rbegin()->pageid;
@@ -3470,22 +3569,26 @@ void MadEditFrame::OnFileCloseAllToTheRight(wxCommandEvent& event)
 }
 
 
+/// Copy Full Path: Copy full file path to clipboard. 複製全路徑：複製檔案全路徑到剪貼簿中。
 void MadEditFrame::OnFileCopyFullPath(wxCommandEvent& event)
 {
     MadEdit::PutTextToClipboard(g_active_wxmedit->GetFileName());
 }
 
+/// Copy File Name: Copy file name to clipboard. 複製檔案名：複製檔案名到剪貼簿中。
 void MadEditFrame::OnFileCopyFilename(wxCommandEvent& event)
 {
     MadEdit::PutTextToClipboard(wxFileName(g_active_wxmedit->GetFileName()).GetFullName());
 }
 
+/// Copy Containing Directory: Copy containing directory to clipboard. 複製所在目錄：複製所在目錄到剪貼簿中。
 void MadEditFrame::OnFileCopyFileDir(wxCommandEvent& event)
 {
     MadEdit::PutTextToClipboard(wxFileName(g_active_wxmedit->GetFileName()).GetPath());
 }
 
 // directory of the active file; the home directory for a new file
+// 目前檔案所在的目錄；新檔案則使用家目錄
 static wxString TerminalDirectory()
 {
     wxString dir;
@@ -3504,6 +3607,7 @@ static wxString FindInPath(const wxString& exe)
 }
 
 // command line of a terminal; empty if none was found
+// 終端機的命令列；找不到時傳回空字串（可用設定 /wxMEdit/TerminalCommand 指定，%d 代表目錄）
 static wxString TerminalCommand(const wxString& dir)
 {
     wxString cmd;
@@ -3517,6 +3621,7 @@ static wxString TerminalCommand(const wxString& dir)
 
 #ifdef __WXMSW__
     // Windows Terminal, else the command prompt (started in the directory)
+    // Windows Terminal，否則使用命令提示字元（在該目錄啟動）
     if (!FindInPath(wxT("wt.exe")).empty())
         return wxT("wt.exe -d \"") + dir + wxT("\"");
     return wxT("cmd.exe /K");
@@ -3537,6 +3642,7 @@ static wxString TerminalCommand(const wxString& dir)
 #endif
 }
 
+/// Open Terminal Here: Open a terminal in the directory of the file. 在此開啟終端機：在檔案所在目錄開啟終端機。
 void MadEditFrame::OnFileOpenTerminal(wxCommandEvent& event)
 {
     wxString dir = TerminalDirectory();
@@ -3569,6 +3675,7 @@ void MadEditFrame::OnUpdateUI_MenuFileOpenTerminal(wxUpdateUIEvent& event)
 }
 
 
+/// Page Setup: Setup the pages for printing. 版面設定：設定列印時的版面格式。
 void MadEditFrame::OnFilePageSetup(wxCommandEvent& event)
 {
     //(*g_PageSetupData) = *g_PrintData;
@@ -3602,12 +3709,14 @@ void MadEditFrame::OnFilePageSetup(wxCommandEvent& event)
     }
 }
 
+/// Print Preview: Preview the result of printing. 列印預覽：預覽列印的結果。
 void MadEditFrame::OnFilePrintPreview(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
         return;
 
     // Pass two printout objects: for preview, and possible printing.
+    // 傳入兩個 printout 物件：一個供預覽，一個供可能的列印。
     wxPrintDialogData printDialogData(g_PageSetupData->GetPrintData());//*g_PrintData);
 
     wxPrintPreview *preview = new wxPrintPreview(new MadPrintout, new MadPrintout, &printDialogData);
@@ -3659,6 +3768,8 @@ void PrintOut(wxWindow *parentWin)
 
 #if defined(__WXMSW__)
 /* temp modal-dialog for printing */
+/// A modal dialog shown while printing, so the text can't be edited meanwhile.
+/// 列印期間顯示的強制回應對話盒，避免在此期間編輯文字。
 class TempPrintDialog : public wxDialog
 {
 private:
@@ -3694,6 +3805,7 @@ void TempPrintDialog::OnPaint(wxPaintEvent &evt)
 }
 #endif
 
+/// Print: Print the file. 列印：列印檔案。
 void MadEditFrame::OnFilePrint(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -3708,6 +3820,7 @@ void MadEditFrame::OnFilePrint(wxCommandEvent& event)
 }
 
 
+/// File > Recent Files: open the chosen file. 檔案 > 最近開啟的檔案：開啟選擇的檔案。
 void MadEditFrame::OnFileRecentFile(wxCommandEvent& event)
 {
     int idx=event.GetId()-wxID_FILE1;
@@ -3718,61 +3831,73 @@ void MadEditFrame::OnFileRecentFile(wxCommandEvent& event)
     }
 }
 
+/// Exit: Quit wxDEdit. 結束：結束 wxDEdit。
 void MadEditFrame::OnFileExit(wxCommandEvent& event)
 {
     Close(false);
 }
 
+/// Undo: Undo the last action. 還原：還原上一個動作。
 void MadEditFrame::OnEditUndo(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->Undo();
 }
 
+/// Redo: Redo the previously undone action. 重做：重做之前還原的動作。
 void MadEditFrame::OnEditRedo(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->Redo();
 }
 
+/// Cut: Cut the selection and put it on the Clipboard. 剪下：剪下選取的資料到剪貼簿中。
 void MadEditFrame::OnEditCut(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CutToClipboard();
 }
 
+/// Copy: Copy the selection and put it on the Clipboard. 複製：複製選取的資料到剪貼簿中。
 void MadEditFrame::OnEditCopy(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CopyToClipboard();
 }
 
+/// Paste: Insert data from the Clipboard. 貼上：將剪貼簿中的資料插入到檔案中。
 void MadEditFrame::OnEditPaste(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->PasteFromClipboard(false);
 }
 
+/// Paste with Overwriting: Overwrite data from the Clipboard. 覆蓋貼上：將剪貼簿的資料覆蓋到檔案中。
 void MadEditFrame::OnEditPasteOvr(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->PasteFromClipboard(true);
 }
 
+/// Delete: Delete data. 刪除：刪除資料。
 void MadEditFrame::OnEditDelete(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->Delete();
 }
 
+/// Cut Line: Cut the selected lines and put it on the Clipboard. 剪下整行：剪下選取行到剪貼簿中。
 void MadEditFrame::OnEditCutLine(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CutLine();
 }
 
+/// Delete Line: Delete the selected lines. 刪除整行：刪除選取行。
 void MadEditFrame::OnEditDeleteLine(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->DeleteLine();
 }
 
+/// Select All: Select all data. 選取全部：選取全部的資料。
 void MadEditFrame::OnEditSelectAll(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->SelectAll();
 }
 
+/// Insert a tab char (also when Tab inserts spaces). 插入 Tab 字元（即使 Tab 鍵設定為插入空白）。
 void MadEditFrame::OnEditInsertTabChar(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -3780,6 +3905,7 @@ void MadEditFrame::OnEditInsertTabChar(wxCommandEvent& event)
     g_active_wxmedit->InsertTabChar();
 }
 
+/// Insert Date and Time: Insert date and time at current position. 插入日期、時間：插入日期、時間到目前位置。
 void MadEditFrame::OnEditInsertDateTime(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -3787,6 +3913,7 @@ void MadEditFrame::OnEditInsertDateTime(wxCommandEvent& event)
     g_active_wxmedit->InsertDateTime();
 }
 
+/// Sort Lines (Ascending): Sort the selected or all lines in ascending order. 排序文字行(遞增)：將選取的或全部文字行按遞增方式排序。
 void MadEditFrame::OnEditSortAscending(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr && g_active_wxmedit->GetEditMode()!=emHexMode)
@@ -3797,6 +3924,7 @@ void MadEditFrame::OnEditSortAscending(wxCommandEvent& event)
     }
 }
 
+/// Sort Lines (Descending): Sort the selected or all lines in descending order. 排序文字行(遞減)：將選取的或全部文字行按遞減方式排序。
 void MadEditFrame::OnEditSortDescending(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr && g_active_wxmedit->GetEditMode()!=emHexMode)
@@ -3807,6 +3935,7 @@ void MadEditFrame::OnEditSortDescending(wxCommandEvent& event)
     }
 }
 
+/// Sort Lines (Ascending, CaseSensitive): Sort lines in ascending order and with case-sensitive. 排序文字行(遞增，區分大小寫)：將文字行按遞增及區分大小寫方式排序。
 void MadEditFrame::OnEditSortAscendingCase(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr && g_active_wxmedit->GetEditMode()!=emHexMode)
@@ -3817,6 +3946,7 @@ void MadEditFrame::OnEditSortAscendingCase(wxCommandEvent& event)
     }
 }
 
+/// Sort Lines (Descending, CaseSensitive): Sort lines in descending order and with case-sensitive. 排序文字行(遞減，區分大小寫)：將文字行按遞減及區分大小寫方式排序。
 void MadEditFrame::OnEditSortDescendingCase(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr && g_active_wxmedit->GetEditMode()!=emHexMode)
@@ -3827,6 +3957,7 @@ void MadEditFrame::OnEditSortDescendingCase(wxCommandEvent& event)
     }
 }
 
+/// Sort Lines by Current Options: Sort the selected or all lines by using current options. 使用目前設定的選項排序：使用目前設定的選項來排序文字行。
 void MadEditFrame::OnEditSortByOptions(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr && g_active_wxmedit->GetEditMode()!=emHexMode)
@@ -3854,6 +3985,7 @@ void MadEditFrame::OnEditSortByOptions(wxCommandEvent& event)
     }
 }
 
+/// Sort Options: Set the sort options. 排序選項：設定排序選項。
 void MadEditFrame::OnEditSortOptions(wxCommandEvent& event)
 {
     if (g_active_wxmedit==nullptr || g_active_wxmedit->GetEditMode()==emHexMode)
@@ -3904,62 +4036,75 @@ void MadEditFrame::OnEditSortOptions(wxCommandEvent& event)
     m_Config->SetPath(oldpath);
 }
 
+/// Copy As Hex String: Copy the selection as hex-string. 複製為十六進位字串：將選取資料複製為十六進位字串。
 void MadEditFrame::OnEditCopyAsHexString(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CopyAsHexString(false);
 }
+/// Copy As Hex String with Space: Copy the selection as hex-string with space. 複製為十六進位字串(含空格)：將選取資料複製為含空格的十六進位字串。
 void MadEditFrame::OnEditCopyAsHexStringWithSpace(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CopyAsHexString(true);
 }
 
+/// Increase Indent: Increase the indent of seleted lines. 增加縮排：增加選取行的縮排。
 void MadEditFrame::OnEditIncIndent(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->IncreaseDecreaseIndent(true);
 }
+/// Decrease Indent: Decrease the indent of seleted lines. 減少縮排：減少選取行的縮排。
 void MadEditFrame::OnEditDecIndent(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->IncreaseDecreaseIndent(false);
 }
 
+/// Comment: Comment out the selected lines. 註解：註解選取行。
 void MadEditFrame::OnEditComment(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CommentUncomment(true);
 }
+/// Uncomment: Uncomment the selected lines. 取消註解：將選取行的註解取消。
 void MadEditFrame::OnEditUncomment(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->CommentUncomment(false);
 }
 
+/// WordWraps To NewLine Chars: Convert WordWraps to NewLine chars in the file or selection. 自動換行轉為換行字元：將檔案或選取文字的自動換行轉為換行字元。
 void MadEditFrame::OnEditWordWrapToNewLine(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ConvertWordWrapToNewLine();
 }
+/// NewLine Chars To WordWraps: Convert NewLine chars to WordWraps in the selection. 換行字元轉為自動換行：將選取文字中的換行字元轉為自動換行。
 void MadEditFrame::OnEditNewLineToWordWrap(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ConvertNewLineToWordWrap();
 }
 
+/// To UpperCase: Convert the selection to uppercase. 轉為大寫：將選取的文字轉為大寫。
 void MadEditFrame::OnEditToUpperCase(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ToUpperCase();
 }
 
+/// To LowerCase: Convert the selection to lowercase. 轉為小寫：將選取的文字轉為小寫。
 void MadEditFrame::OnEditToLowerCase(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ToLowerCase();
 }
 
+/// Invert the case of the selection. 反轉選取範圍的大小寫。
 void MadEditFrame::OnEditInvertCase(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->InvertCase();
 }
 
+/// To Halfwidth: Convert the selection to halfwidth. 轉為半形：將選取的文字轉為半形。
 void MadEditFrame::OnEditToHalfWidth(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ToHalfWidth();
 }
 
+/// To Halfwidth by Options: Convert the selection to halfwidth by options. 轉為半形(使用選項)：將選取的文字轉為半形(使用選項)。
 void MadEditFrame::OnEditToHalfWidthByOptions(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -3999,11 +4144,13 @@ void MadEditFrame::OnEditToHalfWidthByOptions(wxCommandEvent& event)
     }
 }
 
+/// To Fullwidth: Convert the selection to fullwidth. 轉為全形：將選取的文字轉為全形。
 void MadEditFrame::OnEditToFullWidth(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ToFullWidth();
 }
 
+/// To Fullwidth by Options: Convert the selection to fullwidth by options. 轉為全形(使用選項)：將選取的文字轉為全形(使用選項)。
 void MadEditFrame::OnEditToFullWidthByOptions(wxCommandEvent& event)
 {
     if(g_active_wxmedit == nullptr) return;
@@ -4042,15 +4189,18 @@ void MadEditFrame::OnEditToFullWidthByOptions(wxCommandEvent& event)
     }
 }
 
+/// Tab Chars To Space Chars: Convert Tab chars to Space chars in the selection. 定位符號(Tab)轉為空格：將選取文字中的定位符號(Tab)轉為空格。
 void MadEditFrame::OnEditTabToSpace(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ConvertTabToSpace();
 }
+/// Space Chars To Tab Chars: Convert Space chars to Tab chars in the selection. 空格轉為定位符號(Tab)：將選取文字中的空格轉為定位符號(Tab)。
 void MadEditFrame::OnEditSpaceToTab(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ConvertSpaceToTab();
 }
 
+/// Indentation Spaces To Tab Chars: Convert the spaces of indentation to Tab chars in the selected lines or the whole file. 縮排空格轉為定位符號(Tab)：將選取行或整個檔案的縮排空格轉為定位符號(Tab)。
 void MadEditFrame::OnEditIndentSpacesToTabs(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4074,21 +4224,25 @@ void MadEditFrame::OnEditIndentSpacesToTabs(wxCommandEvent& event)
             wxString::Format(_("Lines changed: %d"), changed));
 }
 
+/// Trim Trailing Spaces: Trim trailing spaces at the end of lines. 刪除行尾空格：刪除每行最後的空格。
 void MadEditFrame::OnEditTrimTrailingSpaces(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr) g_active_wxmedit->TrimTrailingSpaces();
 }
 
+/// Insert Ordered Sequence: Insert ordered sequence with certain format in specified numbering system. 插入有序序列：在指定數字系統中按特定格式插入有序序列。
 void MadEditFrame::OnEditInsertEnumeration(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr) g_active_wxmedit->InsertEnumeration();
 }
 
+/// Column Align: Delete spaces at the right of column selection. 列對齊：刪除已選區塊右側的空白符號。
 void MadEditFrame::OnEditColumnAlign(wxCommandEvent& event)
 {
     if (g_active_wxmedit!=nullptr) g_active_wxmedit->ColumnAlign();
 }
 
+/// Column Paste: Paste in each line of column selection. 列貼上：在已選區塊的每一行貼上。
 void MadEditFrame::OnEditColumnPaste(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr) g_active_wxmedit->ColumnPaste();
@@ -4098,6 +4252,7 @@ namespace wxm
 {
 
 template<typename DLG>
+/// Put the selected text (or the word at the caret) into the Find dialog. 將選取的文字（或插入點處的單字）放入尋找對話盒。
 struct SearchingTextAssigner
 {
 	bool AssignSelectedText()
@@ -4145,6 +4300,7 @@ private:
 
 }
 
+/// Find: Find a string. 尋找：尋找字串。
 void MadEditFrame::OnSearchFind(wxCommandEvent& event)
 {
     if (g_active_wxmedit==nullptr)
@@ -4168,6 +4324,7 @@ void MadEditFrame::OnSearchFind(wxCommandEvent& event)
     GetSearchReplaceDialog(this).m_FindText->SetFocus();
 }
 
+/// Find Next: Find next occurrence. 尋找下一個：到字串下一次出現的位置。
 void MadEditFrame::OnSearchFindNext(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4182,6 +4339,7 @@ void MadEditFrame::OnSearchFindNext(wxCommandEvent& event)
     GetSearchReplaceDialog(this).WxButtonFindNextClick(e);
 }
 
+/// Find Previous: Find previous occurrence. 尋找上一個：到字串上一次出現的位置。
 void MadEditFrame::OnSearchFindPrevious(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4196,6 +4354,7 @@ void MadEditFrame::OnSearchFindPrevious(wxCommandEvent& event)
     GetSearchReplaceDialog(this).WxButtonFindPrevClick(e);
 }
 
+/// Replace: Replace a string. 取代：取代字串。
 void MadEditFrame::OnSearchReplace(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4220,6 +4379,7 @@ void MadEditFrame::OnSearchReplace(wxCommandEvent& event)
     GetSearchReplaceDialog(this).m_FindText->SetFocus();
 }
 
+/// Find/Replace in Files: Find or replace a string in files. 多檔案尋找/取代：在多個檔案中尋找或取代資料。
 void MadEditFrame::OnSearchFindInFiles(wxCommandEvent& event)
 {
     GetFindInFilesDialog(this).Show();
@@ -4243,6 +4403,7 @@ void MadEditFrame::OnSearchFindInFiles(wxCommandEvent& event)
     GetFindInFilesDialog(this).m_FindText->SetFocus();
 }
 
+/// Show/Hide the Results of Find/Replace in Files: Show or hide the results of find or replace a string in files. 顯示或隱藏多檔案尋找/取代的結果：顯示或隱藏多檔案尋找/取代的結果。
 void MadEditFrame::OnSearchShowFindInFilesResults(wxCommandEvent& event)
 {
     if(m_AuiManager.GetPane(m_InfoNotebook).IsShown())
@@ -4256,6 +4417,7 @@ void MadEditFrame::OnSearchShowFindInFilesResults(wxCommandEvent& event)
     m_AuiManager.Update();
 }
 
+/// Go To Line: Go to the specified line. 跳到某行：跳到指定行。
 void MadEditFrame::OnSearchGoToLine(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4281,6 +4443,7 @@ void MadEditFrame::OnSearchGoToLine(wxCommandEvent& event)
     }
 }
 
+/// Go To Position: Go to the specified position. 跳到檔案位置：跳到指定的位置。
 void MadEditFrame::OnSearchGoToPosition(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4300,6 +4463,7 @@ void MadEditFrame::OnSearchGoToPosition(wxCommandEvent& event)
     }
 }
 
+/// Go To Left Brace: Go to left brace. 跳到左括號：跳到左括號。
 void MadEditFrame::OnSearchGoToLeftBrace(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4307,6 +4471,7 @@ void MadEditFrame::OnSearchGoToLeftBrace(wxCommandEvent& event)
 
     g_active_wxmedit->GoToLeftBrace();
 }
+/// Go To Right Brace: Go to right brace. 跳到右括號：跳到右括號。
 void MadEditFrame::OnSearchGoToRightBrace(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4315,24 +4480,28 @@ void MadEditFrame::OnSearchGoToRightBrace(wxCommandEvent& event)
     g_active_wxmedit->GoToRightBrace();
 }
 
+/// Toggle Bookmark: Toggle bookmark at current line. 設定/取消書籤：在目前行設定/取消書籤。
 void MadEditFrame::OnSearchToggleBookmark(wxCommandEvent& event)
 {
     if ( g_active_wxmedit )
         g_active_wxmedit->ToggleBookmark();
 }
 
+/// Go To Next Bookmark: Go to the next bookmark. 跳到下一書籤：跳到下一書籤處。
 void MadEditFrame::OnSearchGotoNextBookmark(wxCommandEvent& event)
 {
     if ( g_active_wxmedit )
         g_active_wxmedit->GotoNextBookmark();
 }
 
+/// Go To Previous Bookmark: Go to the previous bookmark. 跳到上一書籤：跳到上一書籤處。
 void MadEditFrame::OnSearchGotoPreviousBookmark(wxCommandEvent& event)
 {
     if ( g_active_wxmedit )
         g_active_wxmedit->GotoPreviousBookmark();
 }
 
+/// Clear All Bookmarks: Clear all bookmarks from current file. 清除所有書籤：清除目前檔案中的所有書籤。
 void MadEditFrame::OnSearchClearAllBookmarks(wxCommandEvent& event)
 {
     if ( g_active_wxmedit )
@@ -4340,6 +4509,7 @@ void MadEditFrame::OnSearchClearAllBookmarks(wxCommandEvent& event)
 }
 
 
+/// View > Encoding: read the file in the chosen encoding. 檢視 > 編碼：以選擇的編碼解讀檔案。
 void MadEditFrame::OnViewEncoding(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4357,6 +4527,7 @@ void MadEditFrame::OnViewEncoding(wxCommandEvent& event)
     m_RecentFonts->AddItemToHistory(str);
 }
 
+/// View > Encoding > recent encodings. 檢視 > 編碼 > 最近使用的編碼。
 void MadEditFrame::OnViewRecentEncoding(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4384,6 +4555,7 @@ void MadEditFrame::OnViewRecentEncoding(wxCommandEvent& event)
     }
 }
 
+/// View > Syntax: choose the syntax manually. 檢視 > 語法：手動選擇語法。
 void MadEditFrame::OnViewSyntax(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4394,6 +4566,7 @@ void MadEditFrame::OnViewSyntax(wxCommandEvent& event)
     g_active_wxmedit->SetSyntax(title, true);
 }
 
+/// View > Font Name. 檢視 > 字型名稱。
 void MadEditFrame::OnViewFontName(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4410,6 +4583,7 @@ void MadEditFrame::OnViewFontName(wxCommandEvent& event)
     m_RecentFonts->AddItemToHistory(fontname);
 }
 
+/// View > Font Name > recent fonts. 檢視 > 字型名稱 > 最近使用的字型。
 void MadEditFrame::OnViewRecentFont(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4428,6 +4602,7 @@ void MadEditFrame::OnViewRecentFont(wxCommandEvent& event)
     }
 }
 
+/// View > Font Size. 檢視 > 字型大小。
 void MadEditFrame::OnViewFontSize(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4442,6 +4617,7 @@ void MadEditFrame::OnViewFontSize(wxCommandEvent& event)
     g_active_wxmedit->SetFont(fn, fs);
 }
 
+/// Set Font: Change font settings. 設定字型：變更字型設定。
 void MadEditFrame::OnViewSetFont(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4487,6 +4663,8 @@ void MadEditFrame::OnViewSetFont(wxCommandEvent& event)
     }
 }
 
+/// State of a check menu item (wxGTK 3 doesn't report it when sent by a shortcut).
+/// 核取選單項目的狀態（wxGTK 3 由快速鍵觸發時不會回報此狀態）。
 bool IsEventChecked(wxCommandEvent& event, boost::function<bool(InFrameWXMEdit& wxmedit)> getOldState)
 {
 #if defined(__WXGTK__) && wxMAJOR_VERSION == 3
@@ -4496,6 +4674,7 @@ bool IsEventChecked(wxCommandEvent& event, boost::function<bool(InFrameWXMEdit& 
 #endif
 }
 
+/// Fixed Width Mode: Set/Unset the font with Fixed Width. 固定寬度模式：設定或取消字型為固定的寬度。
 void MadEditFrame::OnViewFixedWidthMode(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4504,6 +4683,7 @@ void MadEditFrame::OnViewFixedWidthMode(wxCommandEvent& event)
     g_active_wxmedit->SetFixedWidthMode(IsEventChecked(event, &InFrameWXMEdit::GetFixedWidthMode));
 }
 
+/// View > Tab Column. 檢視 > Tab 欄數。
 void MadEditFrame::OnViewTabColumn(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4513,6 +4693,7 @@ void MadEditFrame::OnViewTabColumn(wxCommandEvent& event)
     g_active_wxmedit->SetTabColumns(col);
 }
 
+/// View > Line Spacing. 檢視 > 行距。
 void MadEditFrame::OnViewLineSpacing(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4522,6 +4703,7 @@ void MadEditFrame::OnViewLineSpacing(wxCommandEvent& event)
     g_active_wxmedit->SetLineSpacing(ls);
 }
 
+/// No Wrap: Do not wrap lines. 不自動換行：取消自動換行。
 void MadEditFrame::OnViewNoWrap(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4529,6 +4711,7 @@ void MadEditFrame::OnViewNoWrap(wxCommandEvent& event)
 
     g_active_wxmedit->SetWordWrapMode(wwmNoWrap);
 }
+/// Wrap By Window: Wrap the lines by the window width. 按視窗寬度自動換行：按視窗的寬度來自動換行。
 void MadEditFrame::OnViewWrapByWindow(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4536,6 +4719,7 @@ void MadEditFrame::OnViewWrapByWindow(wxCommandEvent& event)
 
     g_active_wxmedit->SetWordWrapMode(wwmWrapByWindow);
 }
+/// Wrap By Column: Wrap the lines by the specified Max Columns. 按指定列數自動換行：按設定的最大列數來自動換行。
 void MadEditFrame::OnViewWrapByColumn(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4544,6 +4728,7 @@ void MadEditFrame::OnViewWrapByColumn(wxCommandEvent& event)
     g_active_wxmedit->SetWordWrapMode(wwmWrapByColumn);
 }
 
+/// Display Line Number: Display the Line Numbers. 顯示行號：顯示行號。
 void MadEditFrame::OnViewDisplayLineNumber(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4551,11 +4736,13 @@ void MadEditFrame::OnViewDisplayLineNumber(wxCommandEvent& event)
 
     g_active_wxmedit->SetLineNumberVisible(IsEventChecked(event, &InFrameWXMEdit::LineNumberVisible));
 }
+/// Complete Word: Show the word completion list (words in the file and syntax keywords). 補齊字詞：顯示自動補齊候選列表（檔案中的字詞與語法關鍵字）。
 void MadEditFrame::OnEditCompleteWord(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr)
         g_active_wxmedit->ShowAutoCompletion();
 }
+/// Auto-Complete While Typing: Show the word completion list automatically while typing (the number of characters is set in Options). 輸入時自動補齊：輸入時自動顯示補齊候選列表（字元數可在選項中設定）。
 void MadEditFrame::OnEditAutoCompletion(wxCommandEvent& event)
 {
     MadEdit::ms_AutoCompletion = event.IsChecked();
@@ -4567,6 +4754,7 @@ void MadEditFrame::OnUpdateUI_MenuEditAutoCompletion(wxUpdateUIEvent& event)
 {
     event.Check(MadEdit::ms_AutoCompletion);
 }
+/// Edit Dictionary for Completion: Edit the user dictionary of word completion for all files or for the current syntax. 編輯自動補齊字典：編輯所有檔案或目前語法的自動補齊使用者字典。
 void MadEditFrame::OnEditCompletionDictionary(wxCommandEvent& event)
 {
     wxArrayString choices;
@@ -4610,21 +4798,25 @@ void MadEditFrame::OnEditCompletionDictionary(wxCommandEvent& event)
     }
     OpenFile(file, false);
 }
+/// Toggle Fold: Collapse or expand the block at the caret. 切換摺疊：摺疊或展開游標所在的區塊。
 void MadEditFrame::OnViewToggleFold(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr)
         g_active_wxmedit->ToggleFoldAtCaret();
 }
+/// Fold All: Collapse all foldable blocks. 全部摺疊：摺疊所有可摺疊的區塊。
 void MadEditFrame::OnViewFoldAll(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr)
         g_active_wxmedit->FoldAll();
 }
+/// Unfold All: Expand all collapsed blocks. 全部展開：展開所有已摺疊的區塊。
 void MadEditFrame::OnViewUnfoldAll(wxCommandEvent& event)
 {
     if (g_active_wxmedit != nullptr)
         g_active_wxmedit->UnfoldAll();
 }
+/// Display Bookmark: Display the Bookmarks. 顯示書籤：顯示書籤。
 void MadEditFrame::OnViewDisplayBookmark(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4632,6 +4824,7 @@ void MadEditFrame::OnViewDisplayBookmark(wxCommandEvent& event)
 
     g_active_wxmedit->SetBookmarkVisible(IsEventChecked(event, &InFrameWXMEdit::BookmarkVisible));
 }
+/// Show End Of Line: Show the sign of EndOfLine. 顯示行尾符號號：顯示每行結尾符號。
 void MadEditFrame::OnViewShowEndOfLine(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4639,6 +4832,7 @@ void MadEditFrame::OnViewShowEndOfLine(wxCommandEvent& event)
 
     g_active_wxmedit->SetShowEndOfLine(IsEventChecked(event, &InFrameWXMEdit::GetShowEndOfLine));
 }
+/// Show Tab Char: Show the sign of Tab char. 顯示定位符號(Tab)：顯示定位符號(Tab)。
 void MadEditFrame::OnViewShowTabChar(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4646,6 +4840,7 @@ void MadEditFrame::OnViewShowTabChar(wxCommandEvent& event)
 
     g_active_wxmedit->SetShowTabChar(IsEventChecked(event, &InFrameWXMEdit::GetShowTabChar));
 }
+/// Show Space Char: Show the sign of Space char. 顯示空格字元：顯示空格符號。
 void MadEditFrame::OnViewShowSpaceChar(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4653,6 +4848,7 @@ void MadEditFrame::OnViewShowSpaceChar(wxCommandEvent& event)
 
     g_active_wxmedit->SetShowSpaceChar(IsEventChecked(event, &InFrameWXMEdit::GetShowSpaceChar));
 }
+/// Mark Active Line: Mark the current line. 標示目前行：標示目前行。
 void MadEditFrame::OnViewMarkActiveLine(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4660,12 +4856,14 @@ void MadEditFrame::OnViewMarkActiveLine(wxCommandEvent& event)
 
     g_active_wxmedit->SetMarkActiveLine(IsEventChecked(event, &InFrameWXMEdit::GetMarkActiveLine));
 }
+/// Show Right Margin: Show a vertical line at the right margin (the column is set in Options). 顯示右邊界線：在右邊界處顯示垂直線（位置可在選項中設定）。
 void MadEditFrame::OnViewShowRightMargin(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
         return;
 
     // a global preference: apply it to all open files
+    // 全域偏好設定：套用到所有已開啟的檔案
     bool show = IsEventChecked(event, &InFrameWXMEdit::GetShowRightMargin);
     for (size_t id = 0; id < m_Notebook->GetPageCount(); ++id)
         ((InFrameWXMEdit*)m_Notebook->GetPage(id))->SetShowRightMargin(show);
@@ -4675,6 +4873,7 @@ void MadEditFrame::OnUpdateUI_MenuViewShowRightMargin(wxUpdateUIEvent& event)
     event.Enable(g_active_wxmedit!=nullptr);
     event.Check(g_active_wxmedit!=nullptr && g_active_wxmedit->GetShowRightMargin());
 }
+/// Mark Brace Pair: Mark the BracePair under the caret. 標示括號：標示游標所在處的括號。
 void MadEditFrame::OnViewMarkBracePair(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4683,6 +4882,7 @@ void MadEditFrame::OnViewMarkBracePair(wxCommandEvent& event)
     g_active_wxmedit->SetMarkBracePair(IsEventChecked(event, &InFrameWXMEdit::GetMarkBracePair));
 }
 
+/// Text Mode: Change the editing mode to Text-Mode. 一般文字模式：變更編輯模式為一般文字模式。
 void MadEditFrame::OnViewTextMode(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4690,6 +4890,7 @@ void MadEditFrame::OnViewTextMode(wxCommandEvent& event)
 
     g_active_wxmedit->SetEditMode(emTextMode);
 }
+/// Column Mode: Change the editing mode to Column-Mode. 區塊模式：變更編輯模式為區塊模式。
 void MadEditFrame::OnViewColumnMode(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4697,6 +4898,7 @@ void MadEditFrame::OnViewColumnMode(wxCommandEvent& event)
 
     g_active_wxmedit->SetEditMode(emColumnMode);
 }
+/// Hex Mode: Change the editing mode to Hex-Mode. 十六進位模式：變更編輯模式為十六進位模式。
 void MadEditFrame::OnViewHexMode(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -4706,6 +4908,8 @@ void MadEditFrame::OnViewHexMode(wxCommandEvent& event)
 }
 
 
+/// Tools > Options: show the dialog, then apply and save the changed settings to all editors.
+/// 工具 > 選項：顯示對話盒，然後將變更的設定套用到所有編輯器並儲存。
 void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 {
     if(g_OptionsDialog==nullptr)
@@ -4715,6 +4919,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
     if(g_OptionsDialog->ShowModal()==wxID_OK)
     {
         // save options
+        // 儲存選項
         wxString oldpath=m_Config->GetPath();
         m_Config->SetPath(wxT("/wxMEdit"));
 
@@ -4722,6 +4927,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
         wxString mc, tc, ic;
 
         // General page
+        // 「一般」頁
         m_Config->Write(wxT("UpdatesCheckingPeriod"), g_OptionsDialog->GetSelectedUpdatePeroid());
 
         wxm::g_check_prerelease =  g_OptionsDialog->WxCheckBoxCheckPrerelease->GetValue();
@@ -4765,6 +4971,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 #endif
 
         // Edit page
+        // 「編輯」頁
         m_Config->Write(wxT("MaxLineLength"), g_OptionsDialog->WxEditMaxLineLength->GetValue());
 
         mc=g_OptionsDialog->WxEditMaxColumns->GetValue();
@@ -4835,6 +5042,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
         }
 
         // Print page
+        // 「列印」頁
         bool bb;
         long ll;
         wxString ss;
@@ -4881,10 +5089,12 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
 
 
         // Keys page
+        // 「按鍵」頁
         extern bool g_ResetAllKeys;
         g_ResetAllKeys=g_OptionsDialog->WxCheckBoxResetAllKeys->GetValue();
 
         // apply the changed keybindings
+        // 套用變更的快速鍵
         if(g_OptionsDialog->ChangedTreeItemDataList.size()!=0)
         {
             list<TreeItemData*> ChangedMenuList;
@@ -4897,6 +5107,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
                 CommandData *cd = tid->cmddata;
 
                 // remove key of changed menu
+                // 移除已變更選單的按鍵
                 if(cd->menu_id > 0)
                 {
                     wxString menukey, newkey;
@@ -4910,6 +5121,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
                     if(menukey.Lower() != newkey.Lower())
                     {
                         // add it to ChangedMenuList for modifying menukey later
+                        // 加入 ChangedMenuList，稍後修改選單上顯示的按鍵
                         ChangedMenuList.push_back(tid);
                     }
 
@@ -4924,6 +5136,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
             }
 
             // add the keys of changed comnnad
+            // 加入已變更命令的按鍵
             tidit=g_OptionsDialog->ChangedTreeItemDataList.begin();
             while(tidit!=tiditend)
             {
@@ -4949,6 +5162,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
             }
 
             // change the menukey
+            // 變更選單上顯示的按鍵
             tidit=ChangedMenuList.begin();
             tiditend=ChangedMenuList.end();
             while(tidit!=tiditend)
@@ -4979,6 +5193,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
         }
 
         // Misc page
+        // 「其他」頁
         extern bool g_DoNotSaveSettings;
         g_DoNotSaveSettings=g_OptionsDialog->WxCheckBoxDoNotSaveSettings->GetValue();
 
@@ -4997,6 +5212,7 @@ void MadEditFrame::OnToolsOptions(wxCommandEvent& event)
     }
 }
 
+/// Syntax Highlighting Settings: Change syntax highlighting settings. 語法高亮度設定：修改語法高亮度設定。
 void MadEditFrame::OnToolsHighlighting(wxCommandEvent& event)
 {
     if(g_HighlightingDialog==nullptr) g_HighlightingDialog=new WXMHighlightingDialog(this);
@@ -5019,6 +5235,7 @@ void MadEditFrame::OnToolsHighlighting(wxCommandEvent& event)
 }
 
 #ifdef __WXMSW__
+/// File Type Associations: Change file type associations. 檔案關聯：修改檔案關聯設定。
 void MadEditFrame::OnToolsFileAssociation(wxCommandEvent& event)
 {
     WXMFileAssociationDialog fadialog(this);
@@ -5026,12 +5243,14 @@ void MadEditFrame::OnToolsFileAssociation(wxCommandEvent& event)
 }
 #endif
 
+/// Purge Histories: Change file type associations. 清除歷史記錄：修改檔案關聯設定。
 void MadEditFrame::OnToolsPurgeHistories(wxCommandEvent& event)
 {
     WXMPurgeHistoriesDialog dlg(this);
     dlg.ShowModal();
 }
 
+/// Add/Remove BOM: Add/Remove Unicode BOM. 插入/刪除 BOM：插入/刪除 Unicode BOM。
 void MadEditFrame::OnToolsToggleBOM(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5039,6 +5258,7 @@ void MadEditFrame::OnToolsToggleBOM(wxCommandEvent& event)
 
     g_active_wxmedit->ToggleBOM();
 }
+/// Convert To CRLF/0D0A (Windows/DOS): Convert the file format to Windows/DOS format. 轉換為 CRLF/0D0A (Windows/DOS)：轉換檔案格式為 Windows/DOS 的格式。
 void MadEditFrame::OnToolsConvertToDOS(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5046,6 +5266,7 @@ void MadEditFrame::OnToolsConvertToDOS(wxCommandEvent& event)
 
     g_active_wxmedit->ConvertNewLine(wxm::g_nl_dos);
 }
+/// Convert To CR/0D (Classic Mac OS): Convert the file format to classic Mac OS format. 轉換為 CR/0D (傳統 Mac OS)：轉換檔案格式為傳統 Mac OS 的格式。
 void MadEditFrame::OnToolsConvertToMAC(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5053,6 +5274,7 @@ void MadEditFrame::OnToolsConvertToMAC(wxCommandEvent& event)
 
     g_active_wxmedit->ConvertNewLine(wxm::g_nl_mac);
 }
+/// Convert To LF/0A (UNIX/macOS): Convert the file format to UNIX/macOS format. 轉換為 LF/0A (UNIX/macOS)：轉換檔案格式為 UNIX/macOS 的格式。
 void MadEditFrame::OnToolsConvertToUNIX(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5061,6 +5283,7 @@ void MadEditFrame::OnToolsConvertToUNIX(wxCommandEvent& event)
     g_active_wxmedit->ConvertNewLine(wxm::g_nl_unix);
 }
 
+/// Insert CRLF/0D0A (Windows/DOS): Insert CR&LF chars when pressing Enter key. 插入 CRLF/0D0A (Windows/DOS)：按Enter鍵時插入 CR&LF 字元。
 void MadEditFrame::OnToolsInsertDOS(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5068,6 +5291,7 @@ void MadEditFrame::OnToolsInsertDOS(wxCommandEvent& event)
 
     g_active_wxmedit->SetInsertNewLine(wxm::g_nl_dos);
 }
+/// Insert CR/0D (Classic Mac OS): Insert CR char when pressing Enter key. 插入 CR/0D (傳統 Mac OS)：按Enter鍵時插入 CR 字元。
 void MadEditFrame::OnToolsInsertMAC(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5075,6 +5299,7 @@ void MadEditFrame::OnToolsInsertMAC(wxCommandEvent& event)
 
     g_active_wxmedit->SetInsertNewLine(wxm::g_nl_mac);
 }
+/// Insert LF/0A (UNIX/macOS): Insert LF char when pressing Enter key. 插入 LF/0A (UNIX/macOS)：按Enter鍵時插入 LF 字元。
 void MadEditFrame::OnToolsInsertUNIX(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5084,6 +5309,7 @@ void MadEditFrame::OnToolsInsertUNIX(wxCommandEvent& event)
 }
 
 
+/// Convert File Encoding: Convert to the specified encoding. 轉換檔案編碼：轉換為指定的編碼。
 void MadEditFrame::OnToolsConvertEncoding(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5110,6 +5336,7 @@ void MadEditFrame::OnToolsConvertEncoding(wxCommandEvent& event)
     }
 }
 
+/// File: Simplified Chinese to Traditional Chinese: Convert simplified Chinese chars to traditional Chinese chars in the file. 檔案：簡體中文 => 正體中文：把檔案中的簡體字轉換成正體字。
 void MadEditFrame::OnToolsSimp2TradChinese(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5117,6 +5344,7 @@ void MadEditFrame::OnToolsSimp2TradChinese(wxCommandEvent& event)
     g_active_wxmedit->ConvertChinese(cefSC2TC);
 }
 
+/// File: Traditional Chinese to Simplified Chinese: Convert traditional Chinese chars to simplified Chinese chars in the file. 檔案：正體中文 => 簡體中文：把檔案中的正體字轉換成簡體字。
 void MadEditFrame::OnToolsTrad2SimpChinese(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5124,6 +5352,7 @@ void MadEditFrame::OnToolsTrad2SimpChinese(wxCommandEvent& event)
     g_active_wxmedit->ConvertChinese(cefTC2SC);
 }
 
+/// File: Japanese Kanji to Traditional Chinese: Convert Japanese Kanji to traditional Chinese chars in the file. 檔案：日文漢字 => 正體中文：把檔案中的日文漢字轉換成正體字。
 void MadEditFrame::OnToolsKanji2TradChinese(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5131,6 +5360,7 @@ void MadEditFrame::OnToolsKanji2TradChinese(wxCommandEvent& event)
     g_active_wxmedit->ConvertChinese(cefJK2TC);
 }
 
+/// File: Japanese Kanji to Simplified Chinese: Convert Japanese Kanji to simplified Chinese chars in the file. 檔案：日文漢字 => 簡體中文：把檔案中的日文漢字轉換成簡體字。
 void MadEditFrame::OnToolsKanji2SimpChinese(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5138,6 +5368,7 @@ void MadEditFrame::OnToolsKanji2SimpChinese(wxCommandEvent& event)
     g_active_wxmedit->ConvertChinese(cefJK2SC);
 }
 
+/// File: Chinese to Japanese Kanji: Convert Chinese chars to Japanese Kanji in the file. 檔案：中文漢字 => 日文漢字：把檔案中的中文漢字轉換成日文漢字。
 void MadEditFrame::OnToolsChinese2Kanji(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5145,31 +5376,37 @@ void MadEditFrame::OnToolsChinese2Kanji(wxCommandEvent& event)
     g_active_wxmedit->ConvertChinese(cefC2JK);
 }
 
+/// Clipboard: Simplified Chinese to Traditional Chinese: Convert simplified Chinese chars to traditional Chinese chars in the clipboard. 剪貼簿：簡體中文 => 正體中文：把剪貼簿中的簡體字轉換成正體字。
 void MadEditFrame::OnToolsSimp2TradClipboard(wxCommandEvent& event)
 {
     ConvertChineseInClipboard(ccfSimp2Trad);
 }
 
+/// Clipboard: Traditional Chinese to Simplified Chinese: Convert traditional Chinese chars to simplified Chinese chars in the clipboard. 剪貼簿：正體中文 => 簡體中文：把剪貼簿中的正體字轉換成簡體字。
 void MadEditFrame::OnToolsTrad2SimpClipboard(wxCommandEvent& event)
 {
     ConvertChineseInClipboard(ccfTrad2Simp);
 }
 
+/// Clipboard: Japanese Kanji to Traditional Chinese: Convert Japanese Kanji to traditional Chinese chars in the clipboard. 剪貼簿：日文漢字 => 正體中文：把剪貼簿中的日文漢字轉換成正體字。
 void MadEditFrame::OnToolsKanji2TradClipboard(wxCommandEvent& event)
 {
     ConvertChineseInClipboard(ccfKanji2Trad);
 }
 
+/// Clipboard: Japanese Kanji to Simplified Chinese: Convert Japanese Kanji to simplified Chinese chars in the clipboard. 剪貼簿：日文漢字 => 簡體中文：把剪貼簿中的日文漢字轉換成簡體字。
 void MadEditFrame::OnToolsKanji2SimpClipboard(wxCommandEvent& event)
 {
     ConvertChineseInClipboard(ccfKanji2Simp);
 }
 
+/// Clipboard: Chinese to Japanese Kanji: Convert Chinese chars to Japanese Kanji in the clipboard. 剪貼簿：中文漢字 => 日文漢字：把剪貼簿中的中文漢字轉換成日文漢字。
 void MadEditFrame::OnToolsChinese2KanjiClipboard(wxCommandEvent& event)
 {
     ConvertChineseInClipboard(ccfChinese2Kanji);
 }
 
+/// Word Count: Count the words and chars of the file or selection. 統計字數：統計檔案或選取文字的字數。
 void MadEditFrame::OnToolsWordCount(wxCommandEvent& event)
 {
     if (g_active_wxmedit == nullptr)
@@ -5179,21 +5416,25 @@ void MadEditFrame::OnToolsWordCount(wxCommandEvent& event)
     dialog.ShowModal();
 }
 
+/// Compare Files: Compare two files side by side and merge the differences. 比較檔案：並排比較兩個檔案並合併差異。
 void MadEditFrame::OnToolsCompareFiles(wxCommandEvent& event)
 {
     wxm::ShowCompareFilesDialog(this);
 }
 
+/// Apply Patch: Apply a patch file (unified diff) to the files it names or to the current file. 套用 Patch：將 Patch 檔（unified diff）套用到其中指定的檔案或目前的檔案。
 void MadEditFrame::OnToolsApplyPatch(wxCommandEvent& event)
 {
     wxm::ApplyPatchFile(this);
 }
 
+/// View Patch: Show the original files and the patched texts side by side. 檢視 Patch：並排顯示原始檔案與套用 Patch 後的內容。
 void MadEditFrame::OnToolsViewPatch(wxCommandEvent& event)
 {
     wxm::ViewPatchFile(this);
 }
 
+/// Toggle Window: Switch to the previous active window. 切換視窗：切換到前一次開啟的視窗。
 void MadEditFrame::OnWindowToggleWindow(wxCommandEvent& event)
 {
     int count=int(m_Notebook->GetPageCount());
@@ -5230,6 +5471,7 @@ void MadEditFrame::OnWindowToggleWindow(wxCommandEvent& event)
     g_active_wxmedit->ReloadByModificationTime();
 }
 
+/// Previous Window: Activate the previous window. 前一個視窗：切換到前一個視窗。
 void MadEditFrame::OnWindowPreviousWindow(wxCommandEvent& event)
 {
     if(m_Notebook->GetPageCount()<=1) return;
@@ -5251,6 +5493,7 @@ void MadEditFrame::OnWindowPreviousWindow(wxCommandEvent& event)
     g_CheckModTimeForReload=true;
     g_active_wxmedit->ReloadByModificationTime();
 }
+/// Next Window: Activate the next window. 後一個視窗：切換到後一個視窗。
 void MadEditFrame::OnWindowNextWindow(wxCommandEvent& event)
 {
     if(m_Notebook->GetPageCount()<=1) return;
@@ -5273,11 +5516,13 @@ void MadEditFrame::OnWindowNextWindow(wxCommandEvent& event)
     g_active_wxmedit->ReloadByModificationTime();
 }
 
+/// Check for updates: Check for new versions of wxDEdit. 檢查更新：檢查新版本的 wxDEdit。
 void MadEditFrame::OnHelpCheckUpdates(wxCommandEvent& event)
 {
     wxm::ManualCheckUpdates();
 }
 
+/// Credits text of the About dialog. 「關於」對話盒中的致謝文字。
 const wxString& GetCredits()
 {
     static wxString credits;
@@ -5290,6 +5535,7 @@ const wxString& GetCredits()
     return credits;
 }
 
+/// About wxDEdit: Show about dialog. 關於 wxDEdit：顯示關於對話框。
 void MadEditFrame::OnHelpAbout(wxCommandEvent& event)
 {
     wxm::g_wxMEdit_About_URL = wxm::g_wxMEdit_Homepage_URL;

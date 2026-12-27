@@ -11,6 +11,13 @@
 // Licence:     wxWindows licence
 /////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file clipbrd_gtk.h
+ * @brief wxGTK 2 only: a wxClipboard with a working primary selection
+ *        (middle-click paste). Not compiled with wxWidgets 3.
+ *        僅用於 wxGTK 2：可正確使用 primary selection（中鍵貼上）的 wxClipboard。
+ *        使用 wxWidgets 3 時不會編譯。
+ */
 #ifndef _WXMEDIT_CLIPBOARD_GTK_H_
 #define _WXMEDIT_CLIPBOARD_GTK_H_
 

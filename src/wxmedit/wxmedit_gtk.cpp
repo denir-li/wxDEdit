@@ -6,12 +6,24 @@
 // License:     GPLv3
 ///////////////////////////////////////////////////////////////////////////////
 
+/**
+ * @file wxmedit_gtk.cpp
+ * @brief GTK input method support.
+ *        GTK 輸入法支援。
+ *
+ * With wxWidgets 3 only GetWindowIMContext() is used: MadEdit places the
+ * IME candidate window at the caret with it. The rest is a fixed key press
+ * handler for CJK input methods under wxGTK 2.
+ * 使用 wxWidgets 3 時只用到 GetWindowIMContext()：MadEdit 以它把輸入法的
+ * 候選字視窗放在插入點位置。其餘部分是 wxGTK 2 下為中日韓輸入法修正的按鍵處理函式。
+ */
 #include "../xm/cxx11.h"
 #include "wxmedit.h"
 #include <gtk/gtk.h>
 
 #if wxMAJOR_VERSION == 3
 
+/// The GTK input method context of a window. 取得視窗的 GTK 輸入法 context。
 GtkIMContext* GetWindowIMContext(wxWindow *win)
 {
     return win->m_imContext;

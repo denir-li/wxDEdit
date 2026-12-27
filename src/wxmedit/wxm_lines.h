@@ -743,9 +743,11 @@ public:
      *
      * Saving to the opened file itself writes only the changed blocks back;
      * data in the file that would be overwritten before it is read is first
-     * moved to a temporary file in @p tempdir.
+     * moved to memory, or to a temporary file in @p tempdir if one is given
+     * (MadEdit::SaveToFile() does that when free memory is low).
      * 儲存回原本開啟的檔案時，只會寫回有變動的區塊；檔案中那些會在讀取前就被
-     * 覆寫的資料，會先搬到 @p tempdir 中的暫存檔。
+     * 覆寫的資料，會先搬到記憶體；若有指定 @p tempdir，則搬到該目錄中的暫存檔
+     * （可用記憶體不足時，MadEdit::SaveToFile() 會指定）。
      */
     bool SaveToFile(const wxString& filename, const wxString& tempdir);
     wxFileOffset GetSize() { return m_Size; }
