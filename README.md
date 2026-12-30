@@ -147,12 +147,13 @@ For the shortcuts inherited from wxMEdit, see [Keyboard shortcuts change in wxME
 
 ## Portable builds
 
-Both portable builds keep `syntax/` and `locale/` next to the executable and need no installation.
+All portable builds keep `syntax/` and `locale/` next to the executable and need no installation.
 
 | Package | Contents | Requirements |
 | --- | --- | --- |
-| `wxdedit-1.1-linux-x86_64.tar.xz` | `wxdedit` with ICU, wxWidgets and libstdc++ linked statically | x86-64 Linux with GTK 3 and a glibc not older than the build machine's |
-| `wxdedit-1.1-windows-x86_64.zip` | `wxdedit.exe` with ICU, wxWidgets, libcurl and the C++ runtime linked statically | 64-bit Windows; only system DLLs are used |
+| `wxdedit-2.1-linux-x86_64.tar.xz` | `wxdedit` with ICU, wxWidgets and libstdc++ linked statically | x86-64 Linux with GTK 3 and a glibc not older than the build machine's |
+| `wxdedit-2.1-linux-aarch64.tar.xz` | the same for 64-bit ARM | arm64 (aarch64) Linux with GTK 3 and glibc 2.38 or newer, e.g. Debian 13, Mobian, Ubuntu 24.04, Raspberry Pi OS (64-bit) |
+| `wxdedit-2.1-windows-x86_64.zip` | `wxdedit.exe` with ICU, wxWidgets, libcurl and the C++ runtime linked statically | 64-bit Windows; only system DLLs are used |
 
 On Windows, settings are saved to `wxdedit.cfg` next to `wxdedit.exe` when that folder is writable, so the whole folder can be carried on a USB drive.
 
@@ -167,6 +168,21 @@ sudo apt install build-essential autoconf automake libtool pkg-config \
 ```
 
 The script downloads and builds ICU and wxWidgets as static libraries, then builds wxDEdit against them. The result is a portable folder and a `.tar.xz` archive. Environment variables: `WORK` (work directory, default `~/wxdedit-build`) and `JOBS` (parallel jobs, default `nproc`).
+
+### Portable Linux arm64 binary (cross-compiled on x86-64)
+
+```sh
+sudo dpkg --add-architecture arm64
+# Ubuntu only: add http://ports.ubuntu.com/ubuntu-ports/ with "Architectures: arm64" to the apt sources
+# (and "Architectures: amd64 i386" to the existing ones); Debian's archive has all architectures
+sudo apt update
+sudo apt install --no-install-recommends g++-aarch64-linux-gnu qemu-user-static
+./make-sysroot.sh                                     # DEBARCH=arm64, SYSROOT=~/sysroot-arm64
+HOST=aarch64-linux-gnu SYSROOT=~/sysroot-arm64 \
+    ICU_NATIVE_BUILD=~/wxdedit-build/icu/source ./build-static.sh
+```
+
+`make-sysroot.sh` downloads the arm64 GTK 3 and libcurl development packages with their dependencies and extracts them into a sysroot, without installing them (installing `libgtk-3-dev:arm64` with apt would replace the host's python3 with the arm64 one). `build-static.sh` then cross-compiles ICU, wxWidgets and wxDEdit; `ICU_NATIVE_BUILD` is the ICU tree of a native build (run `./build-static.sh` once without `HOST`). The result can be tried on x86-64 with `qemu-user-static`.
 
 ### Portable Windows binary (cross-compiled on Linux)
 

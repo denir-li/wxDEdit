@@ -147,12 +147,13 @@ wxDEdit 新增的快速鍵：
 
 ## 免安裝版
 
-兩種免安裝版都把 `syntax/` 與 `locale/` 放在執行檔旁邊，不需要安裝。
+所有免安裝版都把 `syntax/` 與 `locale/` 放在執行檔旁邊，不需要安裝。
 
 | 檔案 | 內容 | 執行需求 |
 | --- | --- | --- |
-| `wxdedit-1.1-linux-x86_64.tar.xz` | 靜態連結 ICU、wxWidgets、libstdc++ 的 `wxdedit` | x86-64 Linux，需有 GTK 3，且 glibc 版本不低於編譯機器 |
-| `wxdedit-1.1-windows-x86_64.zip` | 靜態連結 ICU、wxWidgets、libcurl 與 C++ runtime 的 `wxdedit.exe` | 64 位元 Windows，只使用系統內建的 DLL |
+| `wxdedit-2.1-linux-x86_64.tar.xz` | 靜態連結 ICU、wxWidgets、libstdc++ 的 `wxdedit` | x86-64 Linux，需有 GTK 3，且 glibc 版本不低於編譯機器 |
+| `wxdedit-2.1-linux-aarch64.tar.xz` | 同上，64 位元 ARM 版 | arm64（aarch64）Linux，需有 GTK 3 與 glibc 2.38 以上，例如 Debian 13、Mobian、Ubuntu 24.04、Raspberry Pi OS（64 位元） |
+| `wxdedit-2.1-windows-x86_64.zip` | 靜態連結 ICU、wxWidgets、libcurl 與 C++ runtime 的 `wxdedit.exe` | 64 位元 Windows，只使用系統內建的 DLL |
 
 在 Windows 上，若 `wxdedit.exe` 所在資料夾可寫入，設定會存成同一資料夾中的 `wxdedit.cfg`，整個資料夾可直接放進隨身碟帶著走。
 
@@ -167,6 +168,21 @@ sudo apt install build-essential autoconf automake libtool pkg-config \
 ```
 
 腳本會下載 ICU 與 wxWidgets 並編譯成靜態函式庫，再以它們編譯 wxDEdit，最後產生免安裝資料夾與 `.tar.xz` 壓縮檔。可用的環境變數：`WORK`（工作目錄，預設為 `~/wxdedit-build`）與 `JOBS`（平行編譯數，預設為 `nproc`）。
+
+### Linux arm64 免安裝版（在 x86-64 上交叉編譯）
+
+```sh
+sudo dpkg --add-architecture arm64
+# 僅 Ubuntu：在 apt 來源加入 http://ports.ubuntu.com/ubuntu-ports/，並標上 "Architectures: arm64"
+#（原有來源則標上 "Architectures: amd64 i386"）；Debian 的套件庫本身就包含所有架構
+sudo apt update
+sudo apt install --no-install-recommends g++-aarch64-linux-gnu qemu-user-static
+./make-sysroot.sh                                     # DEBARCH=arm64, SYSROOT=~/sysroot-arm64
+HOST=aarch64-linux-gnu SYSROOT=~/sysroot-arm64 \
+    ICU_NATIVE_BUILD=~/wxdedit-build/icu/source ./build-static.sh
+```
+
+`make-sysroot.sh` 會下載 arm64 的 GTK 3、libcurl 開發套件及其相依套件，解開到 sysroot 目錄，但不會安裝到系統（若用 apt 安裝 `libgtk-3-dev:arm64`，主機的 python3 會被換成 arm64 版）。接著由 `build-static.sh` 交叉編譯 ICU、wxWidgets 與 wxDEdit；`ICU_NATIVE_BUILD` 是原生編譯的 ICU 目錄（先不設定 `HOST` 執行一次 `./build-static.sh` 即可取得）。編譯結果可在 x86-64 上以 `qemu-user-static` 試跑。
 
 ### Windows 免安裝版（在 Linux 上交叉編譯）
 
