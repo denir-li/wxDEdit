@@ -11,6 +11,7 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 
 ## Contents
 
+- [What's new in wxDEdit 2.1](#whats-new-in-wxdedit-21)
 - [What's new in wxDEdit 2.0](#whats-new-in-wxdedit-20)
 - [What's new in wxDEdit 1.2](#whats-new-in-wxdedit-12)
 - [What's new in wxDEdit 1.1](#whats-new-in-wxdedit-11)
@@ -24,6 +25,17 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 - [License & AI Disclosure](#license--ai-disclosure)
 - [Authors](#authors)
 - [Links](#links)
+
+## What's new in wxDEdit 2.1
+
+1. **OPL syntax highlighting and folding**: OPL (Open Programming Language) of the Psion SIBO/EPOC computers (Series 3, Series 5/5mx, Revo, netBook, Oregon Scientific OsariS…) and Symbian.
+   - Files: `.opl`, `.tpl`, `.oph` and `.oxh`; keywords are case-insensitive, and `$`, `%` and `&` are part of names (`CHR$`, `count&`, `KTrue%`).
+   - The 279 commands and functions are those of the [OpoLua](https://github.com/inseven/opolua) compiler (graphics `gXXX`, dialogs `dXXX`, menus `mXXX`, I/O, databases, sprites…), the 524 constants those of `CONST.OPH` (EPOC R5), e.g. `KKeyEsc%` and `KRgbRed&`.
+   - Strings with `""` inside, hex numbers such as `&7FFF0000`, and `REM` comments at the start of a line or after `:`.
+   - `PROC`/`ENDP`, `IF`/`ELSEIF`/`ELSE`/`ENDIF`, `WHILE`/`ENDWH`, `DO`/`UNTIL`, `VECTOR`/`ENDV` and `APP`/`ENDA` blocks fold; a block written on one line (`IF k%=3 : CONTINUE : ENDIF`) has no fold marker.
+2. **New syntax file option `LineCommentWholeWord=Yes`**: a line comment starts only when its leader is a whole word, so OPL `REM` is a comment but the `rem` in `premium%` is not.
+3. **Portable Linux arm64 (aarch64) build** `wxdedit-2.1-linux-aarch64.tar.xz`, for arm64 Linux with GTK 3 and glibc 2.38 or newer (Debian 13, Mobian, Ubuntu 24.04, Raspberry Pi OS 64-bit…). It is cross-compiled on x86-64: see [Portable Linux arm64 binary](#portable-linux-arm64-binary-cross-compiled-on-x86-64).
+4. **Source code documentation**: the main parts of the source code have Doxygen comments in English and Traditional Chinese; run `doxygen` to generate the API documentation (see [Source code documentation](#source-code-documentation)).
 
 ## What's new in wxDEdit 2.0
 
@@ -104,6 +116,8 @@ wxDEdit keeps every feature of wxMEdit (bookmarks, syntax highlighting, word wra
 | `FoldStatementStart=Yes` | Fold words count only at the start of a statement (e.g. after `;`, `&&`, `\|`) |
 | `FoldComment=Yes` | Multi-line block comments can be folded |
 | `FoldIndent=Yes` | Blocks are defined by indentation (Python): a line opens a block when the next code line is indented deeper |
+
+Other option (2.1): `LineCommentWholeWord=Yes` makes a line comment start only when its leader is a whole word (OPL `REM`).
 
 ## Word completion
 

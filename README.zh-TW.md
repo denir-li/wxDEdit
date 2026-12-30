@@ -11,6 +11,7 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 
 ## 目錄
 
+- [wxDEdit 2.1 新功能](#wxdedit-21-新功能)
 - [wxDEdit 2.0 新功能](#wxdedit-20-新功能)
 - [wxDEdit 1.2 新功能](#wxdedit-12-新功能)
 - [wxDEdit 1.1 新功能](#wxdedit-11-新功能)
@@ -24,6 +25,17 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 - [授權條款與 AI 輔助開發聲明](#授權條款與-ai-輔助開發聲明)
 - [作者](#作者)
 - [相關連結](#相關連結)
+
+## wxDEdit 2.1 新功能
+
+1. **OPL 語法高亮度與摺疊**：支援 Psion SIBO／EPOC 系列（Series 3、Series 5/5mx、Revo、netBook、Oregon Scientific OsariS…）與 Symbian 的 OPL（Open Programming Language）。
+   - 副檔名：`.opl`、`.tpl`、`.oph`、`.oxh`；關鍵字不分大小寫，`$`、`%`、`&` 視為名稱的一部分（`CHR$`、`count&`、`KTrue%`）。
+   - 279 個指令與函式取自 [OpoLua](https://github.com/inseven/opolua) 編譯器（圖形 `gXXX`、對話盒 `dXXX`、選單 `mXXX`、I/O、資料庫、sprite…），524 個常數取自 `CONST.OPH`（EPOC R5），例如 `KKeyEsc%`、`KRgbRed&`。
+   - 支援字串中以 `""` 表示引號、`&7FFF0000` 這類十六進位數字，以及位於行首或 `:` 之後的 `REM` 註解。
+   - 可摺疊 `PROC`/`ENDP`、`IF`/`ELSEIF`/`ELSE`/`ENDIF`、`WHILE`/`ENDWH`、`DO`/`UNTIL`、`VECTOR`/`ENDV`、`APP`/`ENDA` 區塊；寫在同一行的區塊（`IF k%=3 : CONTINUE : ENDIF`）不會出現摺疊標記。
+2. **語法檔新選項 `LineCommentWholeWord=Yes`**：行註解的起始字串必須是完整的字才算註解，因此 OPL 的 `REM` 是註解，但 `premium%` 中的 `rem` 不是。
+3. **Linux arm64（aarch64）免安裝版** `wxdedit-2.1-linux-aarch64.tar.xz`，適用於有 GTK 3 與 glibc 2.38 以上的 arm64 Linux（Debian 13、Mobian、Ubuntu 24.04、Raspberry Pi OS 64 位元…）。此版本在 x86-64 上交叉編譯，請參閱 [Linux arm64 免安裝版](#linux-arm64-免安裝版在-x86-64-上交叉編譯)。
+4. **原始碼文件**：原始碼的主要部分加上英文與正體中文的 Doxygen 註解；執行 `doxygen` 即可產生 API 文件（參閱[原始碼文件](#原始碼文件)）。
 
 ## wxDEdit 2.0 新功能
 
@@ -104,6 +116,8 @@ wxDEdit 保留了 wxMEdit 的所有功能（書籤、語法高亮、自動換行
 | `FoldStatementStart=Yes` | 摺疊關鍵字必須位於敘述開頭才算數（例如 `;`、`&&`、`\|` 之後） |
 | `FoldComment=Yes` | 可摺疊多行的區塊註解 |
 | `FoldIndent=Yes` | 依縮排決定區塊（Python）：下一行程式碼縮排較深時，該行即為區塊開頭 |
+
+其他選項（2.1）：`LineCommentWholeWord=Yes` 使行註解的起始字串必須是完整的字才算註解（OPL 的 `REM`）。
 
 ## 單字自動補齊
 
